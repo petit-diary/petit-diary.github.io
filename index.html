@@ -545,6 +545,130 @@ a:hover{text-decoration:underline}
 }
 .col-item.done .col-name{color:var(--ink-secondary)}
 
+/* Cooking Recipe Cards */
+.dish-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:12px;
+}
+.dish-card{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:16px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  background-color:var(--surface);
+  cursor:pointer;
+  min-width:0;
+  transition:border-color 150ms var(--ease),background-color 150ms var(--ease);
+}
+.dish-card:hover{border-color:var(--border-strong)}
+.dish-card.done{
+  background-color:var(--surface-raised);
+  border-color:var(--accent-border);
+  box-shadow:var(--highlight);
+}
+.dish-top{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  min-width:0;
+}
+.dish-top input{
+  accent-color:var(--accent);
+  width:16px;
+  height:16px;
+  margin:2px 0 0;
+  cursor:pointer;
+  flex-shrink:0;
+}
+.dish-icon{
+  width:40px;
+  height:40px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  flex-shrink:0;
+}
+.dish-card.done .dish-icon{background-color:var(--surface)}
+.dish-icon img{
+  width:36px;
+  height:36px;
+  object-fit:contain;
+  display:block;
+}
+.dish-head-text{min-width:0;flex:1}
+.dish-name{
+  font-size:14px;
+  font-weight:500;
+  color:var(--ink);
+  line-height:1.3;
+  word-break:break-word;
+}
+.dish-card.done .dish-name{color:var(--ink-secondary)}
+.dish-sub{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:4px;
+  font-size:12px;
+  color:var(--ink-muted);
+}
+.dish-ings{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  padding-top:12px;
+  border-top:1px solid var(--border);
+}
+.dish-note{
+  padding-top:12px;
+  border-top:1px solid var(--border);
+  font-size:12px;
+  color:var(--ink-secondary);
+  line-height:1.45;
+}
+.ing-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 8px;
+  border-radius:var(--radius-xs);
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+  font-size:12px;
+  color:var(--ink);
+  line-height:1.25;
+}
+.dish-card.done .ing-chip{background-color:var(--surface)}
+.ing-chip img{
+  width:16px;
+  height:16px;
+  object-fit:contain;
+  flex-shrink:0;
+  display:block;
+}
+.ing-qual{
+  color:var(--warn-ink);
+  font-size:11px;
+  font-weight:500;
+}
+.dish-meta{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:auto;
+  font-size:12px;
+  color:var(--ink-muted);
+}
+.dish-buff{color:var(--ink-secondary)}
+
 .toolbar{
   display:flex;
   gap:12px;
@@ -1156,7 +1280,7 @@ footer{
   .kpi-value.kpi-compact{font-size:16px}
   .account-label{display:none}
   .card,.species-card{padding:16px}
-  .recipe-grid,.item-grid,.source-grid,.col-grid{grid-template-columns:1fr}
+  .recipe-grid,.item-grid,.source-grid,.col-grid,.dish-grid{grid-template-columns:1fr}
   .add-form .select,.add-form .btn{width:100%}
 }
 </style>
@@ -1562,7 +1686,11 @@ const I18N = {
     markSet:"Отметить все",
     unmarkSet:"Снять все",
     rewardLabel:"Награда",
-    customSavedTitle:"Ваши добавленные записи"
+    customSavedTitle:"Ваши добавленные записи",
+    allTools:"Вся утварь",
+    searchCooking:"Поиск блюда, ингредиента или утвари",
+    staminaShort:"Сила",
+    levelShort:"Ур."
   },
   en: {
     brandSub:"Encyclopedia & tracker",
@@ -1651,7 +1779,11 @@ const I18N = {
     markSet:"Mark all",
     unmarkSet:"Clear",
     rewardLabel:"Reward",
-    customSavedTitle:"Your custom entries"
+    customSavedTitle:"Your custom entries",
+    allTools:"All utensils",
+    searchCooking:"Search dish, ingredient, or utensil",
+    staminaShort:"Stamina",
+    levelShort:"Lv."
   }
 };
 
@@ -1743,6 +1875,7 @@ let flowerStatus = "all";
 let itemQuery = "";
 let itemSub = "";
 let colStatus = "all";
+let cookTool = "";
 
 let currentUser = null;
 let saveTimer = null;
@@ -1972,6 +2105,7 @@ function renderTabs() {
       itemQuery = "";
       itemSub = "";
       colStatus = "all";
+      cookTool = "";
       localStorage.setItem("ppt_state", JSON.stringify(state));
       renderContent();
       renderTabs();
@@ -2280,6 +2414,8 @@ function updateOmnidexKpis(sets) {
 function renderOmnidexSetsHtml(catId, sets) {
   const q = itemQuery.trim().toLowerCase();
   const base = window.OMNIDEX_BASE || "https://mumu-petitplanet.com";
+  const isCooking = catId === "cooking" && !!window.COOKING_RECIPES;
+  const recs = isCooking ? window.COOKING_RECIPES : null;
   const blocks = [];
 
   for (const s of sets) {
@@ -2294,8 +2430,22 @@ function renderOmnidexSetsHtml(catId, sets) {
       const done = !!state.owned[`col-${key}`];
       if (colStatus === "todo" && done) return false;
       if (colStatus === "done" && !done) return false;
+      const rec = recs ? recs[key] : null;
+      if (isCooking && cookTool && (!rec || rec.toolRu !== cookTool)) return false;
       if (setMatches) return true;
-      return ruName.toLowerCase().includes(q) || enName.toLowerCase().includes(q);
+      if (ruName.toLowerCase().includes(q) || enName.toLowerCase().includes(q)) return true;
+      if (rec) {
+        if ((rec.toolRu && rec.toolRu.toLowerCase().includes(q)) || (rec.toolEn && rec.toolEn.toLowerCase().includes(q))) return true;
+        if ((rec.buffRu && rec.buffRu.toLowerCase().includes(q)) || (rec.buffEn && rec.buffEn.toLowerCase().includes(q))) return true;
+        if ((rec.noteRu && rec.noteRu.toLowerCase().includes(q)) || (rec.noteEn && rec.noteEn.toLowerCase().includes(q))) return true;
+        if (rec.ings && rec.ings.some(ig =>
+          (ig[0] && ig[0].toLowerCase().includes(q)) ||
+          (ig[1] && ig[1].toLowerCase().includes(q)) ||
+          (ig[2] && ig[2].toLowerCase().includes(q)) ||
+          (ig[3] && ig[3].toLowerCase().includes(q))
+        )) return true;
+      }
+      return false;
     });
 
     if (!visibleItems.length) continue;
@@ -2306,6 +2456,68 @@ function renderOmnidexSetsHtml(catId, sets) {
     const setTitle = language === "en" ? s.en : s.ru;
     const setSub = language === "en" ? s.ru : s.en;
     const reward = language === "en" ? s.rwEn : s.rwRu;
+
+    const gridHtml = isCooking
+      ? `<div class="dish-grid">
+          ${visibleItems.map(it => {
+            const [key, ruName, enName, imgPath] = it;
+            const done = !!state.owned[`col-${key}`];
+            const name = language === "en" ? enName : ruName;
+            const rec = recs[key];
+            const tool = rec ? (language === "en" ? rec.toolEn : rec.toolRu) : "";
+            const lv = rec ? (language === "en" ? rec.lvEn : rec.lvRu) : "";
+            const isRareLv = rec && (rec.lvRu === "Секретные" || rec.lvRu === "Чудесное");
+            const buff = rec ? (language === "en" ? rec.buffEn : rec.buffRu) : "";
+            const note = rec ? (language === "en" ? rec.noteEn : rec.noteRu) : "";
+            const ingsHtml = rec && rec.ings && rec.ings.length
+              ? `<div class="dish-ings">${rec.ings.map(ig => {
+                  const igName = language === "en" ? ig[1] : ig[0];
+                  const igQual = language === "en" ? ig[3] : ig[2];
+                  const igImg = ig[4] ? `<img src="${esc(base + ig[4])}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+                  return `<span class="ing-chip">${igImg}<span>${esc(igName)}</span>${igQual ? `<span class="ing-qual">${esc(igQual)}</span>` : ""}</span>`;
+                }).join("")}</div>`
+              : (note ? `<div class="dish-note">${esc(note)}</div>` : "");
+            const metaParts = [];
+            if (rec && rec.pwr) metaParts.push(`<span class="num">${esc(t("staminaShort"))}: ${rec.pwr}</span>`);
+            if (rec && rec.cl) metaParts.push(`<span class="num">${esc(t("levelShort"))} ${rec.cl}</span>`);
+            if (buff) metaParts.push(`<span class="dish-buff">${esc(buff)}</span>`);
+            return `
+              <label class="dish-card ${done ? "done" : ""}" data-col-item="${esc(key)}">
+                <div class="dish-top">
+                  <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
+                  <span class="dish-icon" aria-hidden="true">
+                    <img src="${esc(base + imgPath)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+                  </span>
+                  <div class="dish-head-text">
+                    <div class="dish-name">${esc(name)}</div>
+                    <div class="dish-sub">
+                      ${tool ? `<span>${esc(tool)}</span>` : ""}
+                      ${lv ? (isRareLv ? `<span class="tag tag-rare">${esc(lv)}</span>` : `<span>· ${esc(lv)}</span>`) : ""}
+                    </div>
+                  </div>
+                </div>
+                ${ingsHtml}
+                ${metaParts.length ? `<div class="dish-meta">${metaParts.join("")}</div>` : ""}
+              </label>
+            `;
+          }).join("")}
+        </div>`
+      : `<div class="col-grid">
+          ${visibleItems.map(it => {
+            const [key, ruName, enName, imgPath] = it;
+            const done = !!state.owned[`col-${key}`];
+            const name = language === "en" ? enName : ruName;
+            return `
+              <label class="col-item ${done ? "done" : ""}" data-col-item="${esc(key)}">
+                <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
+                <span class="col-icon" aria-hidden="true">
+                  <img src="${esc(base + imgPath)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+                </span>
+                <span class="col-name">${esc(name)}</span>
+              </label>
+            `;
+          }).join("")}
+        </div>`;
 
     blocks.push(`
       <article class="set-card" data-set-card="${esc(s.id)}">
@@ -2323,22 +2535,7 @@ function renderOmnidexSetsHtml(catId, sets) {
             <button type="button" class="btn btn-sm" data-toggle-set="${esc(s.id)}">${esc(allDone ? t("unmarkSet") : t("markSet"))}</button>
           </div>
         </div>
-        <div class="col-grid">
-          ${visibleItems.map(it => {
-            const [key, ruName, enName, imgPath] = it;
-            const done = !!state.owned[`col-${key}`];
-            const name = language === "en" ? enName : ruName;
-            return `
-              <label class="col-item ${done ? "done" : ""}" data-col-item="${esc(key)}">
-                <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
-                <span class="col-icon" aria-hidden="true">
-                  <img src="${esc(base + imgPath)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
-                </span>
-                <span class="col-name">${esc(name)}</span>
-              </label>
-            `;
-          }).join("")}
-        </div>
+        ${gridHtml}
       </article>
     `);
   }
@@ -2426,6 +2623,7 @@ function bindOmnidexEvents(catId, sets) {
 
 function renderOmnidexCategoryView(c, sets) {
   const st = getOmnidexCatStats(sets);
+  const isCooking = c.id === "cooking" && !!window.COOKING_RECIPES;
   const legacyList = state.custom[c.id] || [];
   const legacyHtml = legacyList.length ? `
     <details class="rules" style="margin-top:16px">
@@ -2433,6 +2631,23 @@ function renderOmnidexCategoryView(c, sets) {
       <div id="items" class="item-grid" style="margin-top:12px">${renderItemGridHtml(c.id)}</div>
     </details>
   ` : "";
+
+  let toolBarHtml = "";
+  if (isCooking) {
+    const toolMap = new Map();
+    for (const r of Object.values(window.COOKING_RECIPES)) {
+      if (r.toolRu && !toolMap.has(r.toolRu)) toolMap.set(r.toolRu, r.toolEn || r.toolRu);
+    }
+    const tools = [...toolMap.entries()].sort((a, b) => a[0].localeCompare(b[0], "ru"));
+    toolBarHtml = `
+      <div class="toolbar" style="margin-top:12px;margin-bottom:0">
+        <div class="filters" id="toolFilters">
+          <button type="button" class="filter-btn ${cookTool === "" ? "active" : ""}" data-tool="">${esc(t("allTools"))}</button>
+          ${tools.map(([ruT, enT]) => `<button type="button" class="filter-btn ${cookTool === ruT ? "active" : ""}" data-tool="${esc(ruT)}">${esc(language === "en" ? enT : ruT)}</button>`).join("")}
+        </div>
+      </div>
+    `;
+  }
 
   document.getElementById("content").innerHTML = `
     <div class="card">
@@ -2460,7 +2675,7 @@ function renderOmnidexCategoryView(c, sets) {
       <div class="toolbar" style="margin-bottom:0">
         <div class="search-box">
           ${ICONS.search}
-          <input id="colSearch" class="input" type="search" value="${esc(itemQuery)}" placeholder="${esc(t("searchCollections"))}">
+          <input id="colSearch" class="input" type="search" value="${esc(itemQuery)}" placeholder="${esc(isCooking ? t("searchCooking") : t("searchCollections"))}">
         </div>
         <select id="colStatusFilter" class="select" aria-label="Status">
           <option value="all" ${colStatus === "all" ? "selected" : ""}>${esc(t("filterAll"))}</option>
@@ -2468,6 +2683,7 @@ function renderOmnidexCategoryView(c, sets) {
           <option value="done" ${colStatus === "done" ? "selected" : ""}>${esc(t("filterDone"))}</option>
         </select>
       </div>
+      ${toolBarHtml}
     </div>
 
     <div id="colList">${renderOmnidexSetsHtml(c.id, sets)}</div>
@@ -2484,6 +2700,16 @@ function renderOmnidexCategoryView(c, sets) {
     document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(c.id, sets);
     bindOmnidexEvents(c.id, sets);
   };
+  if (isCooking) {
+    document.querySelectorAll("[data-tool]").forEach(btn => {
+      btn.onclick = () => {
+        cookTool = btn.dataset.tool;
+        document.querySelectorAll("[data-tool]").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(c.id, sets);
+        bindOmnidexEvents(c.id, sets);
+      };
+    });
+  }
 
   bindOmnidexEvents(c.id, sets);
   if (legacyList.length) bindCategoryItems(c.id);
