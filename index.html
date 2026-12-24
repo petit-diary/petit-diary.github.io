@@ -336,6 +336,126 @@ a:hover{text-decoration:underline}
   transform:scaleX(0);
   transition:transform 240ms var(--ease);
 }
+.cat-prog-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin-bottom:20px;
+}
+@media (max-width:820px){
+  .cat-prog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.cat-prog-card{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  background-color:var(--surface);
+  color:inherit;
+  text-align:left;
+  cursor:pointer;
+  transition:border-color 150ms var(--ease),background-color 150ms var(--ease);
+}
+.cat-prog-card:hover{
+  border-color:var(--border-strong);
+  background-color:var(--surface-raised);
+}
+.cat-prog-card.active{
+  border-color:var(--accent-border);
+  background-color:var(--surface-raised);
+}
+.cat-prog-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  font-size:12px;
+}
+.cat-prog-name{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-weight:500;
+  color:var(--ink);
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.cat-prog-name .icon{
+  width:14px;
+  height:14px;
+  color:var(--ink-muted);
+  flex-shrink:0;
+}
+.cat-prog-pct{
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--ink-secondary);
+  flex-shrink:0;
+}
+.cat-prog-card.complete .cat-prog-pct{
+  color:var(--accent);
+  font-weight:500;
+}
+.cat-prog-bar{
+  height:4px;
+  width:100%;
+  background-color:var(--track);
+  border-radius:999px;
+  overflow:hidden;
+}
+.cat-prog-bar i{
+  display:block;
+  height:100%;
+  width:100%;
+  background-color:var(--accent);
+  transform-origin:left center;
+  transform:scaleX(0);
+  transition:transform 240ms var(--ease);
+}
+.cat-prog-sub{
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--ink-muted);
+}
+.cat-view-progress{
+  height:4px;
+  width:100%;
+  background-color:var(--track);
+  border-radius:999px;
+  overflow:hidden;
+  margin:10px 0 14px;
+}
+.cat-view-progress i{
+  display:block;
+  height:100%;
+  width:100%;
+  background-color:var(--accent);
+  transform-origin:left center;
+  transform:scaleX(0);
+  transition:transform 240ms var(--ease);
+}
+.cat-view-prog-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:12px;
+  color:var(--ink-muted);
+  margin-top:10px;
+}
+.cat-view-prog-row b{
+  color:var(--ink);
+  font-weight:500;
+}
+.cat-view-prog-row .cat-view-progress{
+  margin:0;
+  flex:1;
+  margin-left:12px;
+  margin-right:12px;
+}
 
 /* Underline Tab Navigation */
 .tabs-bar{
@@ -888,30 +1008,30 @@ a:hover{text-decoration:underline}
   background-color:var(--surface);
   border:1px solid var(--border);
   border-radius:var(--radius-lg);
-  padding:20px;
-  margin-bottom:16px;
+  padding:14px 16px;
+  margin-bottom:10px;
   box-shadow:var(--shadow-sm);
 }
 .species-head{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:16px;
+  gap:12px;
   flex-wrap:wrap;
-  padding-bottom:16px;
+  padding-bottom:10px;
   border-bottom:1px solid var(--border);
-  margin-bottom:16px;
+  margin-bottom:10px;
 }
 .species-id{
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:10px;
   min-width:0;
 }
 .flower-thumb{
   position:relative;
-  width:72px;
-  height:72px;
+  width:52px;
+  height:52px;
   border-radius:var(--radius-md);
   border:1px solid var(--border);
   background-color:var(--surface-raised);
@@ -987,15 +1107,15 @@ a:hover{text-decoration:underline}
 .breed-steps{
   display:flex;
   flex-direction:column;
-  gap:14px;
+  gap:8px;
 }
 .breed-step{
   display:flex;
   flex-direction:column;
-  gap:10px;
+  gap:6px;
 }
 .breed-step + .breed-step{
-  padding-top:14px;
+  padding-top:8px;
   border-top:1px dashed var(--border);
 }
 .breed-step-head{
@@ -1070,17 +1190,17 @@ a:hover{text-decoration:underline}
 }
 .recipe-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(288px,1fr));
-  gap:12px;
+  grid-template-columns:repeat(auto-fill,minmax(228px,1fr));
+  gap:8px;
 }
 .recipe-card{
   position:relative;
   display:flex;
   flex-direction:column;
-  gap:12px;
+  gap:8px;
   border:1px solid var(--border);
   border-radius:var(--radius-md);
-  padding:16px;
+  padding:10px 12px;
   background-color:var(--surface);
   cursor:pointer;
   transition:border-color 150ms var(--ease),background-color 150ms var(--ease);
@@ -1122,20 +1242,20 @@ a:hover{text-decoration:underline}
 .color-chip{
   display:inline-flex;
   align-items:center;
-  gap:6px;
-  padding:4px 8px 4px 4px;
+  gap:5px;
+  padding:2px 7px 2px 3px;
   border-radius:var(--radius-sm);
   border:1px solid var(--border);
   background-color:var(--surface-raised);
-  font-size:12px;
+  font-size:11.5px;
   font-weight:400;
   color:var(--ink);
 }
 .recipe-card.done .color-chip{background-color:var(--surface)}
 .chip-icon{
   position:relative;
-  width:32px;
-  height:32px;
+  width:26px;
+  height:26px;
   border-radius:50%;
   border:1.5px solid var(--border);
   overflow:hidden;
@@ -1157,8 +1277,8 @@ a:hover{text-decoration:underline}
 }
 .result-icon{
   position:relative;
-  width:64px;
-  height:64px;
+  width:48px;
+  height:48px;
   border-radius:50%;
   border:2px solid var(--border);
   background-color:var(--surface-raised);
@@ -1169,9 +1289,9 @@ a:hover{text-decoration:underline}
 }
 .result-icon img{
   position:absolute;
-  inset:4px;
-  width:calc(100% - 8px);
-  height:calc(100% - 8px);
+  inset:3px;
+  width:calc(100% - 6px);
+  height:calc(100% - 6px);
   object-fit:contain;
   display:block;
   opacity:0;
@@ -1217,8 +1337,8 @@ a:hover{text-decoration:underline}
 .recipe-result{
   display:flex;
   align-items:center;
-  gap:12px;
-  padding-top:12px;
+  gap:8px;
+  padding-top:8px;
   border-top:1px solid var(--border);
 }
 .recipe-arrow{
@@ -1884,6 +2004,8 @@ footer{
     <div class="progress-fill" id="totalbar"></div>
   </div>
 
+  <div class="cat-prog-grid" id="catProgressGrid" aria-label="Category progress"></div>
+
   <nav class="tabs-bar" aria-label="Categories">
     <div class="tabs" id="tabs"></div>
   </nav>
@@ -2363,7 +2485,11 @@ const I18N = {
     legendBase:"Обычные",
     legendGen2:"2-е поколение",
     legendRare:"Редкие",
-    legendSuper:"Супер редкие"
+    legendSuper:"Супер редкие",
+    allLevels:"Все уровни",
+    cookSortSets:"По комплектам",
+    cookSortAsc:"Сначала простые",
+    cookSortDesc:"Сначала чудесные"
   },
   en: {
     brandSub:"Encyclopedia & tracker",
@@ -2523,7 +2649,11 @@ const I18N = {
     legendBase:"Base",
     legendGen2:"2nd Gen",
     legendRare:"Rare",
-    legendSuper:"Stellar"
+    legendSuper:"Stellar",
+    allLevels:"All levels",
+    cookSortSets:"By sets",
+    cookSortAsc:"Simple → Miracle",
+    cookSortDesc:"Miracle → Simple"
   }
 };
 
@@ -2683,7 +2813,17 @@ let itemQuery = "";
 let itemSub = "";
 let colStatus = "all";
 let cookTool = "";
+let cookLevel = "";
+let cookSort = "default";
 let clothGroup = "";
+
+const COOK_LEVELS = [
+  { ru: "Простые", en: "Simple", order: 1 },
+  { ru: "Фирменные", en: "Signature", order: 2 },
+  { ru: "Банкетные", en: "Banquet", order: 3 },
+  { ru: "Секретные", en: "Secret", order: 4 },
+  { ru: "Чудесное", en: "Miracle", order: 5 }
+];
 
 let currentUser = null;
 let saveTimer = null;
@@ -2968,6 +3108,67 @@ function getAllOmnidexItemKeys() {
   return keys;
 }
 
+function getCategoryProgressList() {
+  const flowerTotal = flowerData.reduce((n, f) => n + f[3].length, 0);
+  const flowerDone = flowerData.reduce((n, f, i) => n + f[3].filter((_, j) => !!state.owned[`fl-${i}-${j}`]).length, 0);
+  const list = [
+    { id: "flowers", label: t("tabFlowers"), icon: ICONS.flowers, done: flowerDone, total: flowerTotal }
+  ];
+  for (const c of categories) {
+    const sets = getOmnidexSets(c.id);
+    if (sets) {
+      const st = getOmnidexCatStats(sets);
+      list.push({ id: c.id, label: tr(c.name), icon: ICONS[c.id] || ICONS.other, done: st.doneItems, total: st.totalItems });
+    } else {
+      const arr = state.custom[c.id] || [];
+      const done = arr.filter(x => x && x.done).length;
+      list.push({ id: c.id, label: tr(c.name), icon: ICONS[c.id] || ICONS.other, done, total: arr.length });
+    }
+  }
+  return list;
+}
+
+function switchActiveTab(tabId) {
+  active = tabId;
+  state.tab = active;
+  itemQuery = "";
+  itemSub = "";
+  colStatus = "all";
+  cookTool = "";
+  cookLevel = "";
+  cookSort = "default";
+  clothGroup = "";
+  localStorage.setItem("ppt_state", JSON.stringify(state));
+  renderContent();
+  renderTabs();
+  renderCategoryProgressGrid();
+  queueCloudSave();
+}
+
+function renderCategoryProgressGrid() {
+  const el = document.getElementById("catProgressGrid");
+  if (!el) return;
+  const list = getCategoryProgressList();
+  el.innerHTML = list.map(it => {
+    const ratio = it.total ? it.done / it.total : 0;
+    const pct = Math.round(ratio * 100);
+    const complete = it.total > 0 && it.done === it.total;
+    return `
+      <button type="button" class="cat-prog-card${active === it.id ? " active" : ""}${complete ? " complete" : ""}" data-prog-tab="${esc(it.id)}">
+        <div class="cat-prog-top">
+          <span class="cat-prog-name">${it.icon}<span>${esc(it.label)}</span></span>
+          <span class="cat-prog-pct">${pct}%</span>
+        </div>
+        <div class="cat-prog-bar"><i style="transform:scaleX(${ratio})"></i></div>
+        <div class="cat-prog-sub">${it.done} / ${it.total}</div>
+      </button>
+    `;
+  }).join("");
+  el.querySelectorAll("[data-prog-tab]").forEach(btn => {
+    btn.onclick = () => switchActiveTab(btn.dataset.progTab);
+  });
+}
+
 function renderStats() {
   const flowerTotal = flowerData.reduce((n, f) => n + f[3].length, 0);
   const flowerDone = flowerData.reduce((n, f, i) => n + f[3].filter((_, j) => !!state.owned[`fl-${i}-${j}`]).length, 0);
@@ -2987,6 +3188,14 @@ function renderStats() {
   document.getElementById("percent").textContent = `${pct}%`;
   document.getElementById("totalbar").style.transform = `scaleX(${ratio})`;
   document.getElementById("flowerstat").textContent = `${flowerDone} / ${flowerTotal}`;
+  renderCategoryProgressGrid();
+
+  const flBar = document.getElementById("flowerProgBar");
+  const flTxt = document.getElementById("flowerProgText");
+  const flPct = document.getElementById("flowerProgPct");
+  if (flBar) flBar.style.transform = `scaleX(${flowerTotal ? flowerDone / flowerTotal : 0})`;
+  if (flTxt) flTxt.textContent = `${flowerDone} / ${flowerTotal}`;
+  if (flPct) flPct.textContent = `${flowerTotal ? Math.round((flowerDone / flowerTotal) * 100) : 0}%`;
 }
 
 function renderTabs() {
@@ -3010,19 +3219,7 @@ function renderTabs() {
     </button>
   `).join("");
   document.querySelectorAll("[data-tab]").forEach(btn => {
-    btn.onclick = () => {
-      active = btn.dataset.tab;
-      state.tab = active;
-      itemQuery = "";
-      itemSub = "";
-      colStatus = "all";
-      cookTool = "";
-      clothGroup = "";
-      localStorage.setItem("ppt_state", JSON.stringify(state));
-      renderContent();
-      renderTabs();
-      queueCloudSave();
-    };
+    btn.onclick = () => switchActiveTab(btn.dataset.tab);
   });
 }
 
@@ -3149,10 +3346,7 @@ function renderFlowerListHtml() {
                   <div class="recipe-result">
                     <span class="recipe-arrow" aria-hidden="true">→</span>
                     ${variantIconHtml(slug, r[2], true, gRes)}
-                    <div>
-                      <div class="recipe-result-name">${esc(trColor(slug, r[2]))}</div>
-                      <div class="recipe-result-sub">${esc(displayName)}</div>
-                    </div>
+                    <div class="recipe-result-name">${esc(trColor(slug, r[2]))}</div>
                   </div>
                 </label>
               `;
@@ -3228,6 +3422,10 @@ function bindFlowerCards() {
 
 function renderFlowerView() {
   const regions = [...new Set(flowerData.map(f => f[2]))];
+  const flowerTotal = flowerData.reduce((n, f) => n + f[3].length, 0);
+  const flowerDone = flowerData.reduce((n, f, i) => n + f[3].filter((_, j) => !!state.owned[`fl-${i}-${j}`]).length, 0);
+  const flowerRatio = flowerTotal ? flowerDone / flowerTotal : 0;
+  const flowerPct = Math.round(flowerRatio * 100);
   document.getElementById("content").innerHTML = `
     <div class="card">
       <div class="section-head">
@@ -3235,6 +3433,12 @@ function renderFlowerView() {
           <h2>${esc(t("flowersTitle"))}</h2>
           <p>${esc(t("flowersSub"))}</p>
         </div>
+      </div>
+
+      <div class="cat-view-prog-row">
+        <b class="num" id="flowerProgText">${flowerDone} / ${flowerTotal}</b>
+        <div class="cat-view-progress" aria-hidden="true"><i id="flowerProgBar" style="transform:scaleX(${flowerRatio})"></i></div>
+        <span class="num" id="flowerProgPct">${flowerPct}%</span>
       </div>
 
       <div class="toolbar">
@@ -3378,9 +3582,51 @@ function updateOmnidexKpis(sets) {
   const sEl = document.getElementById("colSetsKpi");
   const iEl = document.getElementById("colItemsKpi");
   const pEl = document.getElementById("colPctKpi");
+  const barEl = document.getElementById("colProgBar");
   if (sEl) sEl.textContent = `${st.doneSets} / ${st.totalSets}`;
   if (iEl) iEl.textContent = `${st.doneItems} / ${st.totalItems}`;
   if (pEl) pEl.textContent = `${st.pct}%`;
+  if (barEl) barEl.style.transform = `scaleX(${st.totalItems ? st.doneItems / st.totalItems : 0})`;
+}
+
+function getEffectiveSets(catId, sets) {
+  if (catId !== "cooking" || !window.COOKING_RECIPES || cookSort === "default") return sets;
+  const recs = window.COOKING_RECIPES;
+  const seen = new Set();
+  const buckets = new Map(COOK_LEVELS.map(lv => [lv.ru, []]));
+  for (const s of sets) {
+    for (const it of s.items) {
+      const k = it[0];
+      if (seen.has(k)) continue;
+      seen.add(k);
+      const lvRu = recs[k] && recs[k].lvRu ? recs[k].lvRu : "";
+      if (!buckets.has(lvRu)) buckets.set(lvRu, []);
+      buckets.get(lvRu).push(it);
+    }
+  }
+  const ordered = cookSort === "lvDesc" ? [...COOK_LEVELS].reverse() : COOK_LEVELS;
+  const out = [];
+  for (const lv of ordered) {
+    const arr = buckets.get(lv.ru) || [];
+    if (!arr.length) continue;
+    arr.sort((a, b) => {
+      const ca = (recs[a[0]] && recs[a[0]].cl) || 0;
+      const cb = (recs[b[0]] && recs[b[0]].cl) || 0;
+      if (ca !== cb) return ca - cb;
+      const na = language === "en" ? a[2] : a[1];
+      const nb = language === "en" ? b[2] : b[1];
+      return na.localeCompare(nb, language === "en" ? "en" : "ru");
+    });
+    out.push({
+      id: `cook-lv-${lv.en.toLowerCase()}`,
+      ru: lv.ru,
+      en: lv.en,
+      rwRu: "",
+      rwEn: "",
+      items: arr
+    });
+  }
+  return out;
 }
 
 function resolveImg(path) {
@@ -3412,9 +3658,10 @@ function renderOmnidexSetsHtml(catId, sets) {
   const q = itemQuery.trim().toLowerCase();
   const isCooking = catId === "cooking" && !!window.COOKING_RECIPES;
   const recs = isCooking ? window.COOKING_RECIPES : null;
+  const viewSets = getEffectiveSets(catId, sets);
   const blocks = [];
 
-  for (const s of sets) {
+  for (const s of viewSets) {
     if (catId === "clothing" && clothGroup && (s.grp || "sets") !== clothGroup) continue;
     const setMatches = !q ||
       s.ru.toLowerCase().includes(q) ||
@@ -3429,6 +3676,7 @@ function renderOmnidexSetsHtml(catId, sets) {
       if (colStatus === "done" && !done) return false;
       const rec = recs ? recs[key] : null;
       if (isCooking && cookTool && (!rec || rec.toolRu !== cookTool)) return false;
+      if (isCooking && cookLevel && (!rec || rec.lvRu !== cookLevel)) return false;
       if (setMatches) return true;
       if (ruName.toLowerCase().includes(q) || enName.toLowerCase().includes(q)) return true;
       if (rec) {
@@ -3562,7 +3810,8 @@ function updateSetCardUi(setObj) {
 }
 
 function bindOmnidexEvents(catId, sets) {
-  const byId = new Map(sets.map(s => [s.id, s]));
+  const viewSets = getEffectiveSets(catId, sets);
+  const byId = new Map(viewSets.map(s => [s.id, s]));
 
   document.querySelectorAll("[data-open-key]").forEach(card => {
     card.onclick = () => openItemModal(card.dataset.openCat, card.dataset.openSet, card.dataset.openKey);
@@ -3588,7 +3837,7 @@ function bindOmnidexEvents(catId, sets) {
         if (inp) inp.checked = checked;
       });
 
-      for (const s of sets) {
+      for (const s of viewSets) {
         if (s.items.some(it => it[0] === key)) updateSetCardUi(s);
       }
       updateOmnidexKpis(sets);
@@ -3620,7 +3869,7 @@ function bindOmnidexEvents(catId, sets) {
           if (inp) inp.checked = next;
         });
       }
-      for (const other of sets) {
+      for (const other of viewSets) {
         if (other.items.some(it => affectedKeys.has(it[0]))) updateSetCardUi(other);
       }
       updateOmnidexKpis(sets);
@@ -3648,8 +3897,10 @@ function renderOmnidexCategoryView(c, sets) {
   let subBarHtml = "";
   if (isCooking) {
     const toolMap = new Map();
+    const lvCounts = new Map(COOK_LEVELS.map(lv => [lv.ru, 0]));
     for (const r of Object.values(window.COOKING_RECIPES)) {
       if (r.toolRu && !toolMap.has(r.toolRu)) toolMap.set(r.toolRu, r.toolEn || r.toolRu);
+      if (r.lvRu && lvCounts.has(r.lvRu)) lvCounts.set(r.lvRu, lvCounts.get(r.lvRu) + 1);
     }
     const tools = [...toolMap.entries()].sort((a, b) => a[0].localeCompare(b[0], "ru"));
     subBarHtml = `
@@ -3657,6 +3908,12 @@ function renderOmnidexCategoryView(c, sets) {
         <div class="filters" id="toolFilters">
           <button type="button" class="filter-btn ${cookTool === "" ? "active" : ""}" data-tool="">${esc(t("allTools"))}</button>
           ${tools.map(([ruT, enT]) => `<button type="button" class="filter-btn ${cookTool === ruT ? "active" : ""}" data-tool="${esc(ruT)}">${esc(language === "en" ? enT : ruT)}</button>`).join("")}
+        </div>
+      </div>
+      <div class="toolbar" style="margin-top:8px;margin-bottom:0">
+        <div class="filters" id="levelFilters">
+          <button type="button" class="filter-btn ${cookLevel === "" ? "active" : ""}" data-cook-lv="">${esc(t("allLevels"))} <span class="tab-count num">${st.totalItems}</span></button>
+          ${COOK_LEVELS.map(lv => `<button type="button" class="filter-btn ${cookLevel === lv.ru ? "active" : ""}" data-cook-lv="${esc(lv.ru)}">${esc(language === "en" ? lv.en : lv.ru)} <span class="tab-count num">${lvCounts.get(lv.ru) || 0}</span></button>`).join("")}
         </div>
       </div>
     `;
@@ -3708,12 +3965,18 @@ function renderOmnidexCategoryView(c, sets) {
         <div class="kpi"><span class="kpi-label">${esc(t("itemsLabel"))}</span><b class="kpi-value kpi-compact num" id="colItemsKpi">${st.doneItems} / ${st.totalItems}</b></div>
         <div class="kpi"><span class="kpi-label">${esc(t("kpiPercent"))}</span><b class="kpi-value num" id="colPctKpi">${st.pct}%</b></div>
       </div>
+      <div class="cat-view-progress" aria-hidden="true"><i id="colProgBar" style="transform:scaleX(${st.totalItems ? st.doneItems / st.totalItems : 0})"></i></div>
 
       <div class="toolbar" style="margin-bottom:0">
         <div class="search-box">
           ${ICONS.search}
           <input id="colSearch" class="input" type="search" value="${esc(itemQuery)}" placeholder="${esc(isCooking ? t("searchCooking") : t("searchCollections"))}">
         </div>
+        ${isCooking ? `<select id="cookSortSelect" class="select" aria-label="Sort">
+          <option value="default" ${cookSort === "default" ? "selected" : ""}>${esc(t("cookSortSets"))}</option>
+          <option value="lvAsc" ${cookSort === "lvAsc" ? "selected" : ""}>${esc(t("cookSortAsc"))}</option>
+          <option value="lvDesc" ${cookSort === "lvDesc" ? "selected" : ""}>${esc(t("cookSortDesc"))}</option>
+        </select>` : ""}
         <select id="colStatusFilter" class="select" aria-label="Status">
           <option value="all" ${colStatus === "all" ? "selected" : ""}>${esc(t("filterAll"))}</option>
           <option value="todo" ${colStatus === "todo" ? "selected" : ""}>${esc(t("filterTodo"))}</option>
@@ -3738,10 +4001,23 @@ function renderOmnidexCategoryView(c, sets) {
     bindOmnidexEvents(c.id, sets);
   };
   if (isCooking) {
+    document.getElementById("cookSortSelect").onchange = e => {
+      cookSort = e.target.value;
+      document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(c.id, sets);
+      bindOmnidexEvents(c.id, sets);
+    };
     document.querySelectorAll("[data-tool]").forEach(btn => {
       btn.onclick = () => {
         cookTool = btn.dataset.tool;
         document.querySelectorAll("[data-tool]").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(c.id, sets);
+        bindOmnidexEvents(c.id, sets);
+      };
+    });
+    document.querySelectorAll("[data-cook-lv]").forEach(btn => {
+      btn.onclick = () => {
+        cookLevel = btn.dataset.cookLv;
+        document.querySelectorAll("[data-cook-lv]").forEach(b => b.classList.toggle("active", b === btn));
         document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(c.id, sets);
         bindOmnidexEvents(c.id, sets);
       };
@@ -3970,7 +4246,7 @@ let activeModalCtx = null;
 function openItemModal(catId, setId, key) {
   const sets = getOmnidexSets(catId);
   if (!sets) return;
-  const setObj = sets.find(s => s.id === setId);
+  const setObj = sets.find(s => s.id === setId) || sets.find(s => s.items.some(it => it[0] === key));
   const item = setObj ? setObj.items.find(it => it[0] === key) : null;
   if (!item) return;
 
@@ -4094,7 +4370,7 @@ function openItemModal(catId, setId, key) {
       const inp = el.querySelector("input");
       if (inp) inp.checked = next;
     });
-    for (const s of sets) {
+    for (const s of getEffectiveSets(catId, sets)) {
       if (s.items.some(it => it[0] === key)) updateSetCardUi(s);
     }
     updateOmnidexKpis(sets);
