@@ -1690,7 +1690,13 @@ const I18N = {
     allTools:"Вся утварь",
     searchCooking:"Поиск блюда, ингредиента или утвари",
     staminaShort:"Сила",
-    levelShort:"Ур."
+    levelShort:"Ур.",
+    clothAll:"Вся одежда",
+    clothSets:"Комплекты",
+    clothGlenn:"Магазин Гленна",
+    clothDorjelang:"Шапки Дорджеланга",
+    clothOther:"Прочее",
+    clothInfo:"Комплекты Универсопедии ({sets}) и отдельные вещи (Гленн, Дорджеланг и др.) · всего {items} предм."
   },
   en: {
     brandSub:"Encyclopedia & tracker",
@@ -1783,7 +1789,13 @@ const I18N = {
     allTools:"All utensils",
     searchCooking:"Search dish, ingredient, or utensil",
     staminaShort:"Stamina",
-    levelShort:"Lv."
+    levelShort:"Lv.",
+    clothAll:"All clothing",
+    clothSets:"Sets",
+    clothGlenn:"Glenn's Goods",
+    clothDorjelang:"Dorjelang's Hats",
+    clothOther:"Other",
+    clothInfo:"Omnidex sets ({sets}) plus standalone items (Glenn, Dorjelang, and more) · {items} items total"
   }
 };
 
@@ -1876,6 +1888,7 @@ let itemQuery = "";
 let itemSub = "";
 let colStatus = "all";
 let cookTool = "";
+let clothGroup = "";
 
 let currentUser = null;
 let saveTimer = null;
@@ -2106,6 +2119,7 @@ function renderTabs() {
       itemSub = "";
       colStatus = "all";
       cookTool = "";
+      clothGroup = "";
       localStorage.setItem("ppt_state", JSON.stringify(state));
       renderContent();
       renderTabs();
@@ -2419,6 +2433,7 @@ function renderOmnidexSetsHtml(catId, sets) {
   const blocks = [];
 
   for (const s of sets) {
+    if (catId === "clothing" && clothGroup && (s.grp || "sets") !== clothGroup) continue;
     const setMatches = !q ||
       s.ru.toLowerCase().includes(q) ||
       s.en.toLowerCase().includes(q) ||
@@ -2624,6 +2639,7 @@ function bindOmnidexEvents(catId, sets) {
 function renderOmnidexCategoryView(c, sets) {
   const st = getOmnidexCatStats(sets);
   const isCooking = c.id === "cooking" && !!window.COOKING_RECIPES;
+  const isClothing = c.id === "clothing";
   const legacyList = state.custom[c.id] || [];
   const legacyHtml = legacyList.length ? `
     <details class="rules" style="margin-top:16px">
@@ -2632,14 +2648,14 @@ function renderOmnidexCategoryView(c, sets) {
     </details>
   ` : "";
 
-  let toolBarHtml = "";
+  let subBarHtml = "";
   if (isCooking) {
     const toolMap = new Map();
     for (const r of Object.values(window.COOKING_RECIPES)) {
       if (r.toolRu && !toolMap.has(r.toolRu)) toolMap.set(r.toolRu, r.toolEn || r.toolRu);
     }
     const tools = [...toolMap.entries()].sort((a, b) => a[0].localeCompare(b[0], "ru"));
-    toolBarHtml = `
+    subBarHtml = `
       <div class="toolbar" style="margin-top:12px;margin-bottom:0">
         <div class="filters" id="toolFilters">
           <button type="button" class="filter-btn ${cookTool === "" ? "active" : ""}" data-tool="">${esc(t("allTools"))}</button>
@@ -2647,7 +2663,31 @@ function renderOmnidexCategoryView(c, sets) {
         </div>
       </div>
     `;
+  } else if (isClothing) {
+    const grpCounts = { sets: 0, glenn: 0, dorjelang: 0, other: 0 };
+    for (const s of sets) {
+      const g = s.grp || "sets";
+      grpCounts[g] = (grpCounts[g] || 0) + s.items.length;
+    }
+    const grpBtns = [
+      ["", t("clothAll"), st.totalItems],
+      ["sets", t("clothSets"), grpCounts.sets],
+      ["glenn", t("clothGlenn"), grpCounts.glenn],
+      ["dorjelang", t("clothDorjelang"), grpCounts.dorjelang],
+      ["other", t("clothOther"), grpCounts.other]
+    ].filter(([k, , cnt]) => k === "" || cnt > 0);
+    subBarHtml = `
+      <div class="toolbar" style="margin-top:12px;margin-bottom:0">
+        <div class="filters" id="clothFilters">
+          ${grpBtns.map(([k, label, cnt]) => `<button type="button" class="filter-btn ${clothGroup === k ? "active" : ""}" data-cloth-grp="${esc(k)}">${esc(label)} <span class="tab-count num">${cnt}</span></button>`).join("")}
+        </div>
+      </div>
+    `;
   }
+
+  const infoText = isClothing
+    ? t("clothInfo", { sets: sets.filter(s => (s.grp || "sets") === "sets").length, items: st.totalItems })
+    : t("colInfo", { sets: st.totalSets, items: st.totalItems });
 
   document.getElementById("content").innerHTML = `
     <div class="card">
@@ -2663,7 +2703,7 @@ function renderOmnidexCategoryView(c, sets) {
 
       <div class="info-line">
         ${ICONS.info}
-        <span>${esc(t("colInfo", { sets: st.totalSets, items: st.totalItems }))}</span>
+        <span>${esc(infoText)}</span>
       </div>
 
       <div class="cat-stats">
@@ -2683,7 +2723,7 @@ function renderOmnidexCategoryView(c, sets) {
           <option value="done" ${colStatus === "done" ? "selected" : ""}>${esc(t("filterDone"))}</option>
         </select>
       </div>
-      ${toolBarHtml}
+      ${subBarHtml}
     </div>
 
     <div id="colList">${renderOmnidexSetsHtml(c.id, sets)}</div>
@@ -2705,6 +2745,16 @@ function renderOmnidexCategoryView(c, sets) {
       btn.onclick = () => {
         cookTool = btn.dataset.tool;
         document.querySelectorAll("[data-tool]").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(c.id, sets);
+        bindOmnidexEvents(c.id, sets);
+      };
+    });
+  }
+  if (isClothing) {
+    document.querySelectorAll("[data-cloth-grp]").forEach(btn => {
+      btn.onclick = () => {
+        clothGroup = btn.dataset.clothGrp;
+        document.querySelectorAll("[data-cloth-grp]").forEach(b => b.classList.toggle("active", b === btn));
         document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(c.id, sets);
         bindOmnidexEvents(c.id, sets);
       };
