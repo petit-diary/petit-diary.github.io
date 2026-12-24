@@ -2270,9 +2270,16 @@ footer{
 .col-tag.t-night{color:#c084fc;border-color:rgba(167,139,250,0.35);background-color:rgba(167,139,250,0.1)}
 .col-tag.t-day{color:#eab308;border-color:rgba(234,179,8,0.35);background-color:rgba(234,179,8,0.1)}
 .col-tag.t-weather{color:#60a5fa;border-color:rgba(96,165,250,0.35);background-color:rgba(96,165,250,0.1)}
+.col-tag.t-event{color:#f59e0b;border-color:rgba(245,158,11,0.38);background-color:rgba(245,158,11,0.1)}
+.col-tag.t-gacha{color:#a78bfa;border-color:rgba(167,139,250,0.38);background-color:rgba(167,139,250,0.12)}
+.col-tag.t-price{color:var(--ink-secondary);border-color:var(--border-strong);background-color:var(--surface)}
 :root[data-theme="light"] .col-tag.t-night{color:#7c3aed}
 :root[data-theme="light"] .col-tag.t-day{color:#a16207}
 :root[data-theme="light"] .col-tag.t-weather{color:#2563eb}
+:root[data-theme="light"] .col-tag.t-event{color:#b45309}
+:root[data-theme="light"] .col-tag.t-gacha{color:#6d28d9}
+.toolbar-sub{margin-top:10px;margin-bottom:0;gap:8px;flex-wrap:wrap}
+.toolbar-sub .select,.toolbar .select{max-width:100%}
 .catch-now-btn{
   display:inline-flex;
   align-items:center;
@@ -3102,10 +3109,59 @@ const I18N = {
     levelShort:"Ур.",
     clothAll:"Вся одежда",
     clothSets:"Комплекты",
+    clothEvent:"Ивентовые",
+    clothGacha:"Баннеры (Гача)",
     clothGlenn:"Магазин Гленна",
     clothDorjelang:"Шапки Дорджеланга",
     clothOther:"Прочее",
-    clothInfo:"Комплекты Универсопедии ({sets}) и отдельные вещи (Гленн, Дорджеланг и др.) · всего {items} предм.",
+    clothInfo:"Комплекты Универсопедии ({sets}), баннеры, ивентовые и отдельные вещи (Гленн, Дорджеланг и др.) · всего {items} предм.",
+    allClothSlots:"Все типы одежды",
+    allClothStyles:"Все стили",
+    furnAll:"Вся мебель",
+    furnSets:"Комплекты",
+    furnEvent:"Ивентовая мебель",
+    furnGacha:"Баннеры (Гача)",
+    furnGlenn:"Магазин Гленна",
+    furnDiy:"Крафт (DIY)",
+    furnNeighbors:"Соседи",
+    furnOther:"Люмикс-стор и прочее",
+    furnInfo:"Комплекты Универсопедии ({sets}), ивентовая, баннерная и отдельная мебель (Гленн, крафт, соседи и др.) · всего {items} предм.",
+    allFurnTypes:"Все типы мебели",
+    allHabitats:"Все места обитания",
+    allBuffs:"Все баффы",
+    plantAll:"Все растения",
+    plantCrops:"Урожай",
+    plantFlowers:"Цветы",
+    sortBySets:"По комплектам",
+    sortAZ:"По алфавиту А→Я",
+    sortZA:"По алфавиту Я→А",
+    sortTodoFirst:"Сначала несобранные",
+    sortDoneFirst:"Сначала собранные",
+    sortByBanner:"По баннерам",
+    sortByClothSlot:"По типу одежды",
+    sortByClothStyle:"По стилю",
+    sortByFurnType:"По типу мебели",
+    sortPriceDesc:"Сначала дорогие",
+    sortPriceAsc:"Сначала дешёвые",
+    sortCookLvAsc:"Сначала простые",
+    sortCookLvDesc:"Сначала чудесные",
+    sortCookPwrDesc:"По силе ↓",
+    sortCookClAsc:"По уровню готовки ↑",
+    sortCreaRegion:"По регионам",
+    sortPlantKind:"Урожай / Цветы",
+    flSortAZ:"По алфавиту А→Я",
+    flSortTodo:"Сначала несобранные",
+    flSortDone:"Сначала собранные",
+    tagEvent:"Ивент",
+    tagGacha:"Баннер",
+    bannerLabel:"Баннер",
+    eventStatusLabel:"Статус",
+    eventOnlyLabel:"Только событие",
+    resetFilters:"Сбросить",
+    bannerGroupOther:"Вне баннеров",
+    slotOther:"Прочее",
+    noStyle:"Без стиля",
+    allItemsGroup:"Все предметы",
     whereToFind:"Где найти",
     region:"Регион",
     habitat:"Место обитания",
@@ -3330,10 +3386,59 @@ const I18N = {
     levelShort:"Lv.",
     clothAll:"All clothing",
     clothSets:"Sets",
+    clothEvent:"Event",
+    clothGacha:"Banners (Gacha)",
     clothGlenn:"Glenn's Goods",
     clothDorjelang:"Dorjelang's Hats",
     clothOther:"Other",
-    clothInfo:"Omnidex sets ({sets}) plus standalone items (Glenn, Dorjelang, and more) · {items} items total",
+    clothInfo:"Omnidex sets ({sets}), banners, event and standalone items (Glenn, Dorjelang, and more) · {items} items total",
+    allClothSlots:"All types",
+    allClothStyles:"All styles",
+    furnAll:"All furniture",
+    furnSets:"Sets",
+    furnEvent:"Event furniture",
+    furnGacha:"Banners (Gacha)",
+    furnGlenn:"Glenn's Goods",
+    furnDiy:"Craftable (DIY)",
+    furnNeighbors:"Neighbors",
+    furnOther:"Lumix-Store & other",
+    furnInfo:"Omnidex sets ({sets}), event, banner and standalone furniture (Glenn, DIY, neighbors, and more) · {items} items total",
+    allFurnTypes:"All furniture types",
+    allHabitats:"All habitats",
+    allBuffs:"All buffs",
+    plantAll:"All plants",
+    plantCrops:"Crops",
+    plantFlowers:"Flowers",
+    sortBySets:"By sets",
+    sortAZ:"Alphabetical A→Z",
+    sortZA:"Alphabetical Z→A",
+    sortTodoFirst:"Missing first",
+    sortDoneFirst:"Collected first",
+    sortByBanner:"By banners",
+    sortByClothSlot:"By slot / type",
+    sortByClothStyle:"By style",
+    sortByFurnType:"By furniture type",
+    sortPriceDesc:"Price: high → low",
+    sortPriceAsc:"Price: low → high",
+    sortCookLvAsc:"Simple → Miracle",
+    sortCookLvDesc:"Miracle → Simple",
+    sortCookPwrDesc:"Stamina ↓",
+    sortCookClAsc:"Cooking lv. ↑",
+    sortCreaRegion:"By region",
+    sortPlantKind:"Crops / Flowers",
+    flSortAZ:"Alphabetical A→Z",
+    flSortTodo:"Missing first",
+    flSortDone:"Collected first",
+    tagEvent:"Event",
+    tagGacha:"Banner",
+    bannerLabel:"Banner",
+    eventStatusLabel:"Status",
+    eventOnlyLabel:"Event only",
+    resetFilters:"Reset",
+    bannerGroupOther:"Non-banner items",
+    slotOther:"Other",
+    noStyle:"No style",
+    allItemsGroup:"All items",
     whereToFind:"Where to find",
     region:"Region",
     habitat:"Habitat",
@@ -3634,13 +3739,53 @@ let itemSub = "";
 let colStatus = "all";
 let cookTool = "";
 let cookLevel = "";
-let cookSort = "default";
+let cookBuff = "";
+const colSortByCat = {};
+const getColSort = catId => colSortByCat[catId] || "default";
+const setColSort = (catId, v) => { colSortByCat[catId] = v || "default"; };
 let clothGroup = "";
+let clothSlot = "";
+let clothStyle = "";
+let furnGroup = "";
+let furnType = "";
 let creaNow = false;
 let creaTime = "";
 let creaWeather = "";
 let creaSeason = "";
+let creaRegion = "";
+let creaHabitat = "";
+let plantKind = "";
 let neighborQuery = "";
+
+const CLOTH_SLOTS = [
+  { id: "eyes", ru: "Глаза", en: "Eyes" },
+  { id: "hair", ru: "Причёска", en: "Hairstyles" },
+  { id: "makeup", ru: "Макияж", en: "Makeup" },
+  { id: "head", ru: "Головные уборы", en: "Headwear" },
+  { id: "top", ru: "Верх", en: "Tops" },
+  { id: "bottom", ru: "Низ", en: "Bottoms" },
+  { id: "onepiece", ru: "Слитная одежда", en: "One-Pieces" },
+  { id: "shoes", ru: "Обувь", en: "Footwear" },
+  { id: "socks", ru: "Носки", en: "Socks" },
+  { id: "gloves", ru: "Перчатки", en: "Gloves" },
+  { id: "handheld", ru: "В руках", en: "Handhelds" },
+  { id: "back", ru: "На спину", en: "Back Accessories" },
+  { id: "face", ru: "Лицо и очки", en: "Face & Glasses" },
+  { id: "tool", ru: "Облики инструмента", en: "Tool Skins" }
+];
+
+const FURN_GROUPS = [
+  { id: "seating", ru: "Сиденья", en: "Seating" },
+  { id: "tables", ru: "Столы и шкафы", en: "Tables & Storage" },
+  { id: "bedbath", ru: "Кровати и ванная", en: "Bed & Bath" },
+  { id: "lighting", ru: "Освещение", en: "Lighting" },
+  { id: "appliances", ru: "Техника и устройства", en: "Appliances" },
+  { id: "decor", ru: "Декор", en: "Decor" },
+  { id: "walls", ru: "Стены и полы", en: "Walls & Floors" },
+  { id: "plants", ru: "Растения", en: "Plants" },
+  { id: "outdoor", ru: "Для улицы", en: "Outdoor" },
+  { id: "other", ru: "Прочее", en: "Other" }
+];
 let activeNeighborId = "";
 let serverId = localStorage.getItem("ppt_server") || "eu";
 if (!["eu", "asia", "na"].includes(serverId)) serverId = "eu";
@@ -4023,12 +4168,19 @@ function switchActiveTab(tabId) {
   colStatus = "all";
   cookTool = "";
   cookLevel = "";
-  cookSort = "default";
+  cookBuff = "";
   clothGroup = "";
+  clothSlot = "";
+  clothStyle = "";
+  furnGroup = "";
+  furnType = "";
   creaNow = false;
   creaTime = "";
   creaWeather = "";
   creaSeason = "";
+  creaRegion = "";
+  creaHabitat = "";
+  plantKind = "";
   if (tabId !== "neighbors") activeNeighborId = "";
   localStorage.setItem("ppt_state", JSON.stringify(state));
   closeMobileSidebar();
@@ -4246,6 +4398,65 @@ function renderFlowerCardHtml({ i, j, r, step, slug, displayName, region, colorG
 function renderFlowerListHtml() {
   const q = flowerQuery.trim().toLowerCase();
   const blocks = [];
+
+  if (flowerSort === "az" || flowerSort === "todoFirst" || flowerSort === "doneFirst") {
+    const flatItems = [];
+    flowerData.forEach((f, i) => {
+      const [ruName, enName, region, recipes] = f;
+      const [slug] = FLOWER_META[i];
+      if (flowerRegion && region !== flowerRegion) return;
+      const displayName = language === "en" ? enName : ruName;
+      const speciesMatches = !q ||
+        ruName.toLowerCase().includes(q) ||
+        enName.toLowerCase().includes(q) ||
+        region.toLowerCase().includes(q) ||
+        tr(region).toLowerCase().includes(q);
+      const { steps: recipeSteps, colorGen } = getRecipeSteps(recipes);
+
+      recipes.forEach((r, j) => {
+        const tier = Math.min(recipeSteps[j], 3);
+        const done = !!state.owned[`fl-${i}-${j}`];
+        if (flowerTier && tier !== flowerTier) return;
+        if (flowerStatus === "todo" && done) return;
+        if (flowerStatus === "done" && !done) return;
+        if (!speciesMatches && !r.some(c => c.toLowerCase().includes(q) || trColor(slug, c).toLowerCase().includes(q))) return;
+        flatItems.push({ i, j, r, step: recipeSteps[j], slug, displayName, region, colorGen, done, resName: trColor(slug, r[2]) });
+      });
+    });
+    const loc = language === "en" ? "en" : "ru";
+    flatItems.sort((a, b) => {
+      if (flowerSort === "todoFirst" && a.done !== b.done) return a.done ? 1 : -1;
+      if (flowerSort === "doneFirst" && a.done !== b.done) return a.done ? -1 : 1;
+      const sc = a.displayName.localeCompare(b.displayName, loc);
+      if (sc !== 0) return sc;
+      return a.resName.localeCompare(b.resName, loc);
+    });
+    if (!flatItems.length) {
+      return `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("nothingFound"))}</div></div>`;
+    }
+    const doneCnt = flatItems.filter(x => x.done).length;
+    const ratio = flatItems.length ? doneCnt / flatItems.length : 0;
+    const title = flowerSort === "az" ? t("flSortAZ") : (flowerSort === "todoFirst" ? t("flSortTodo") : t("flSortDone"));
+    return `
+      <article class="species-card">
+        <div class="species-head">
+          <div class="species-id">
+            <div>
+              <h3 class="species-name">${esc(title)}</h3>
+              <div class="species-meta"><span class="num">${flatItems.length} ${esc(t("combinations"))}</span></div>
+            </div>
+          </div>
+          <div class="species-prog">
+            <div class="mini-bar"><i style="transform:scaleX(${ratio})"></i></div>
+            <span class="species-count num ${doneCnt === flatItems.length ? "complete" : ""}">${doneCnt} / ${flatItems.length}</span>
+          </div>
+        </div>
+        <div class="recipe-grid">
+          ${flatItems.map(item => renderFlowerCardHtml(item, true)).join("")}
+        </div>
+      </article>
+    `;
+  }
 
   if (flowerSort === "tierAsc" || flowerSort === "tierDesc") {
     const tierBuckets = new Map([[1, []], [2, []], [3, []]]);
@@ -4493,6 +4704,9 @@ function renderFlowerView() {
           <option value="species" ${flowerSort === "species" ? "selected" : ""}>${esc(t("flowerSortSpecies"))}</option>
           <option value="tierAsc" ${flowerSort === "tierAsc" ? "selected" : ""}>${esc(t("flowerSortTierAsc"))}</option>
           <option value="tierDesc" ${flowerSort === "tierDesc" ? "selected" : ""}>${esc(t("flowerSortTierDesc"))}</option>
+          <option value="az" ${flowerSort === "az" ? "selected" : ""}>${esc(t("flSortAZ"))}</option>
+          <option value="todoFirst" ${flowerSort === "todoFirst" ? "selected" : ""}>${esc(t("flSortTodo"))}</option>
+          <option value="doneFirst" ${flowerSort === "doneFirst" ? "selected" : ""}>${esc(t("flSortDone"))}</option>
         </select>
         <select id="statusFilter" class="select" aria-label="Status">
           <option value="all" ${flowerStatus === "all" ? "selected" : ""}>${esc(t("filterAll"))}</option>
@@ -4659,44 +4873,332 @@ function updateOmnidexKpis(sets) {
   if (barEl) barEl.style.transform = `scaleX(${st.totalItems ? st.doneItems / st.totalItems : 0})`;
 }
 
-function getEffectiveSets(catId, sets) {
-  if (catId !== "cooking" || !window.COOKING_RECIPES || cookSort === "default") return sets;
-  const recs = window.COOKING_RECIPES;
+function getItemOrigGrpMap(sets) {
+  const m = new Map();
+  for (const s of sets) {
+    const g = s.grp || "sets";
+    for (const it of s.items) {
+      if (!m.has(it[0])) m.set(it[0], g);
+    }
+  }
+  return m;
+}
+
+function getAllUniqueItems(sets) {
   const seen = new Set();
-  const buckets = new Map(COOK_LEVELS.map(lv => [lv.ru, []]));
+  const out = [];
   for (const s of sets) {
     for (const it of s.items) {
-      const k = it[0];
-      if (seen.has(k)) continue;
-      seen.add(k);
-      const lvRu = recs[k] && recs[k].lvRu ? recs[k].lvRu : "";
+      if (seen.has(it[0])) continue;
+      seen.add(it[0]);
+      out.push(it);
+    }
+  }
+  return out;
+}
+
+function getItemPrice(catId, key) {
+  if (catId === "creatures" && window.ITEM_DETAILS) return (window.ITEM_DETAILS[key] && window.ITEM_DETAILS[key].pr) || 0;
+  if ((catId === "furniture" || catId === "clothing") && window.ITEM_META) return (window.ITEM_META[key] && window.ITEM_META[key].pr) || 0;
+  return 0;
+}
+
+function sortItemsArray(arr, mode, catId) {
+  const loc = language === "en" ? "en" : "ru";
+  const recs = window.COOKING_RECIPES || {};
+  const nameOf = it => (language === "en" ? it[2] : it[1]) || "";
+  arr.sort((a, b) => {
+    if (mode === "za") return nameOf(b).localeCompare(nameOf(a), loc);
+    if (mode === "todoFirst") {
+      const da = !!state.owned[`col-${a[0]}`];
+      const db = !!state.owned[`col-${b[0]}`];
+      if (da !== db) return da ? 1 : -1;
+    } else if (mode === "doneFirst") {
+      const da = !!state.owned[`col-${a[0]}`];
+      const db = !!state.owned[`col-${b[0]}`];
+      if (da !== db) return da ? -1 : 1;
+    } else if (mode === "priceDesc") {
+      const pa = getItemPrice(catId, a[0]);
+      const pb = getItemPrice(catId, b[0]);
+      if (pa !== pb) return pb - pa;
+    } else if (mode === "priceAsc") {
+      const pa = getItemPrice(catId, a[0]) || 999999999;
+      const pb = getItemPrice(catId, b[0]) || 999999999;
+      if (pa !== pb) return pa - pb;
+    } else if (mode === "pwrDesc" && catId === "cooking") {
+      const pa = (recs[a[0]] && recs[a[0]].pwr) || 0;
+      const pb = (recs[b[0]] && recs[b[0]].pwr) || 0;
+      if (pa !== pb) return pb - pa;
+    } else if (mode === "clAsc" && catId === "cooking") {
+      const ca = (recs[a[0]] && recs[a[0]].cl) || 99;
+      const cb = (recs[b[0]] && recs[b[0]].cl) || 99;
+      if (ca !== cb) return ca - cb;
+    }
+    return nameOf(a).localeCompare(nameOf(b), loc);
+  });
+  return arr;
+}
+
+function getEffectiveSets(catId, sets) {
+  let sort = getColSort(catId);
+  if (sort === "default") {
+    if (catId === "clothing" && clothGroup === "gacha") sort = "byBanner";
+    else if (catId === "furniture" && furnGroup === "gacha") sort = "byBanner";
+    else return sets;
+  }
+
+  const isEn = language === "en";
+  const loc = isEn ? "en" : "ru";
+  const allItems = getAllUniqueItems(sets);
+  const metaMap = window.ITEM_META || {};
+  const banners = window.GACHA_BANNERS || {};
+
+  // Keep sets intact but reorder sets & items for todoFirst / doneFirst
+  if (sort === "todoFirst" || sort === "doneFirst") {
+    const out = sets.map(s => ({
+      ...s,
+      items: sortItemsArray([...s.items], sort, catId)
+    }));
+    out.sort((a, b) => {
+      const da = a.items.filter(it => !!state.owned[`col-${it[0]}`]).length;
+      const db = b.items.filter(it => !!state.owned[`col-${it[0]}`]).length;
+      const ra = a.items.length ? da / a.items.length : 0;
+      const rb = b.items.length ? db / b.items.length : 0;
+      if (sort === "todoFirst") {
+        const aFull = a.items.length > 0 && da === a.items.length;
+        const bFull = b.items.length > 0 && db === b.items.length;
+        if (aFull !== bFull) return aFull ? 1 : -1;
+        if (ra !== rb) return ra - rb;
+      } else {
+        if (ra !== rb) return rb - ra;
+      }
+      return (isEn ? a.en : a.ru).localeCompare(isEn ? b.en : b.ru, loc);
+    });
+    return out;
+  }
+
+  // Flat sorted single group
+  if (sort === "az" || sort === "za" || sort === "priceDesc" || sort === "priceAsc" || sort === "pwrDesc" || sort === "clAsc") {
+    const titleKey = sort === "az" ? "sortAZ"
+      : sort === "za" ? "sortZA"
+      : sort === "priceDesc" ? "sortPriceDesc"
+      : sort === "priceAsc" ? "sortPriceAsc"
+      : sort === "pwrDesc" ? "sortCookPwrDesc"
+      : "sortCookClAsc";
+    return [{
+      id: `flat-${catId}-${sort}`,
+      ru: t(titleKey),
+      en: t(titleKey),
+      rwRu: "",
+      rwEn: "",
+      items: sortItemsArray([...allItems], sort, catId)
+    }];
+  }
+
+  // Gacha banners grouping (clothing & furniture)
+  if (sort === "byBanner" && (catId === "clothing" || catId === "furniture")) {
+    const kind = catId === "clothing" ? "o" : "f";
+    const poolIds = Object.keys(banners).filter(k => banners[k].kind === kind);
+    const buckets = new Map(poolIds.map(k => [k, []]));
+    const other = [];
+    for (const it of allItems) {
+      const m = metaMap[it[0]];
+      if (m && m.bn && buckets.has(m.bn)) buckets.get(m.bn).push(it);
+      else other.push(it);
+    }
+    const out = [];
+    for (const poolId of poolIds) {
+      const arr = buckets.get(poolId);
+      if (!arr.length) continue;
+      const b = banners[poolId];
+      out.push({
+        id: `banner-${poolId}`,
+        ru: b.ru,
+        en: b.en,
+        rwRu: b.modeRu || "",
+        rwEn: b.modeEn || "",
+        isBanner: true,
+        items: sortItemsArray(arr, "az", catId)
+      });
+    }
+    if (other.length) {
+      out.push({
+        id: `banner-${catId}-other`,
+        ru: t("bannerGroupOther"),
+        en: t("bannerGroupOther"),
+        rwRu: "",
+        rwEn: "",
+        items: sortItemsArray(other, "az", catId)
+      });
+    }
+    return out;
+  }
+
+  // Clothing slot grouping
+  if (catId === "clothing" && sort === "bySlot") {
+    const buckets = new Map(CLOTH_SLOTS.map(sl => [sl.id, []]));
+    const other = [];
+    for (const it of allItems) {
+      const m = metaMap[it[0]];
+      if (m && m.sl && buckets.has(m.sl)) buckets.get(m.sl).push(it);
+      else other.push(it);
+    }
+    const out = [];
+    for (const sl of CLOTH_SLOTS) {
+      const arr = buckets.get(sl.id);
+      if (!arr.length) continue;
+      out.push({
+        id: `cloth-slot-${sl.id}`,
+        ru: sl.ru,
+        en: sl.en,
+        rwRu: "",
+        rwEn: "",
+        items: sortItemsArray(arr, "az", catId)
+      });
+    }
+    if (other.length) {
+      out.push({
+        id: "cloth-slot-other",
+        ru: t("slotOther"),
+        en: t("slotOther"),
+        rwRu: "",
+        rwEn: "",
+        items: sortItemsArray(other, "az", catId)
+      });
+    }
+    return out;
+  }
+
+  // Clothing style grouping
+  if (catId === "clothing" && sort === "byStyle") {
+    const buckets = new Map();
+    const noStyle = [];
+    for (const it of allItems) {
+      const m = metaMap[it[0]];
+      if (m && m.stRu) {
+        if (!buckets.has(m.stRu)) buckets.set(m.stRu, { ru: m.stRu, en: m.stEn || m.stRu, items: [] });
+        buckets.get(m.stRu).items.push(it);
+      } else {
+        noStyle.push(it);
+      }
+    }
+    const out = [...buckets.values()]
+      .sort((a, b) => (isEn ? a.en : a.ru).localeCompare(isEn ? b.en : b.ru, loc))
+      .map(b => ({
+        id: `cloth-style-${b.en.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+        ru: b.ru,
+        en: b.en,
+        rwRu: "",
+        rwEn: "",
+        items: sortItemsArray(b.items, "az", catId)
+      }));
+    if (noStyle.length) {
+      out.push({
+        id: "cloth-style-none",
+        ru: t("noStyle"),
+        en: t("noStyle"),
+        rwRu: "",
+        rwEn: "",
+        items: sortItemsArray(noStyle, "az", catId)
+      });
+    }
+    return out;
+  }
+
+  // Furniture type grouping
+  if (catId === "furniture" && sort === "byType") {
+    const buckets = new Map(FURN_GROUPS.map(fg => [fg.id, []]));
+    for (const it of allItems) {
+      const m = metaMap[it[0]];
+      const fgId = (m && m.fg && buckets.has(m.fg)) ? m.fg : "other";
+      buckets.get(fgId).push(it);
+    }
+    const out = [];
+    for (const fg of FURN_GROUPS) {
+      const arr = buckets.get(fg.id);
+      if (!arr.length) continue;
+      out.push({
+        id: `furn-type-${fg.id}`,
+        ru: fg.ru,
+        en: fg.en,
+        rwRu: "",
+        rwEn: "",
+        items: sortItemsArray(arr, "az", catId)
+      });
+    }
+    return out;
+  }
+
+  // Cooking level grouping
+  if (catId === "cooking" && window.COOKING_RECIPES && (sort === "lvAsc" || sort === "lvDesc")) {
+    const recs = window.COOKING_RECIPES;
+    const buckets = new Map(COOK_LEVELS.map(lv => [lv.ru, []]));
+    for (const it of allItems) {
+      const lvRu = recs[it[0]] && recs[it[0]].lvRu ? recs[it[0]].lvRu : "";
       if (!buckets.has(lvRu)) buckets.set(lvRu, []);
       buckets.get(lvRu).push(it);
     }
+    const ordered = sort === "lvDesc" ? [...COOK_LEVELS].reverse() : COOK_LEVELS;
+    const out = [];
+    for (const lv of ordered) {
+      const arr = buckets.get(lv.ru) || [];
+      if (!arr.length) continue;
+      arr.sort((a, b) => {
+        const ca = (recs[a[0]] && recs[a[0]].cl) || 0;
+        const cb = (recs[b[0]] && recs[b[0]].cl) || 0;
+        if (ca !== cb) return ca - cb;
+        return (isEn ? a[2] : a[1]).localeCompare(isEn ? b[2] : b[1], loc);
+      });
+      out.push({
+        id: `cook-lv-${lv.en.toLowerCase()}`,
+        ru: lv.ru,
+        en: lv.en,
+        rwRu: "",
+        rwEn: "",
+        items: arr
+      });
+    }
+    return out;
   }
-  const ordered = cookSort === "lvDesc" ? [...COOK_LEVELS].reverse() : COOK_LEVELS;
-  const out = [];
-  for (const lv of ordered) {
-    const arr = buckets.get(lv.ru) || [];
-    if (!arr.length) continue;
-    arr.sort((a, b) => {
-      const ca = (recs[a[0]] && recs[a[0]].cl) || 0;
-      const cb = (recs[b[0]] && recs[b[0]].cl) || 0;
-      if (ca !== cb) return ca - cb;
-      const na = language === "en" ? a[2] : a[1];
-      const nb = language === "en" ? b[2] : b[1];
-      return na.localeCompare(nb, language === "en" ? "en" : "ru");
-    });
-    out.push({
-      id: `cook-lv-${lv.en.toLowerCase()}`,
-      ru: lv.ru,
-      en: lv.en,
-      rwRu: "",
-      rwEn: "",
-      items: arr
-    });
+
+  // Creatures region grouping
+  if (catId === "creatures" && sort === "byRegion" && window.ITEM_DETAILS) {
+    const buckets = new Map();
+    for (const it of allItems) {
+      const det = window.ITEM_DETAILS[it[0]];
+      const rRu = (det && det.t === "c" && det.ru[0]) || t("slotOther");
+      const rEn = (det && det.t === "c" && det.en[0]) || rRu;
+      if (!buckets.has(rRu)) buckets.set(rRu, { ru: rRu, en: rEn, items: [] });
+      buckets.get(rRu).items.push(it);
+    }
+    return [...buckets.values()]
+      .sort((a, b) => (isEn ? a.en : a.ru).localeCompare(isEn ? b.en : b.ru, loc))
+      .map((b, idx) => ({
+        id: `crea-reg-${idx}`,
+        ru: b.ru,
+        en: b.en,
+        rwRu: "",
+        rwEn: "",
+        items: sortItemsArray(b.items, "az", catId)
+      }));
   }
-  return out;
+
+  // Plants kind grouping
+  if (catId === "plants" && sort === "byKind") {
+    const crops = [];
+    const flowers = [];
+    for (const it of allItems) {
+      const det = window.ITEM_DETAILS && window.ITEM_DETAILS[it[0]];
+      if (det && det.t === "fl") flowers.push(it);
+      else crops.push(it);
+    }
+    const out = [];
+    if (crops.length) out.push({ id: "plant-kind-crop", ru: t("plantCrops"), en: t("plantCrops"), rwRu: "", rwEn: "", items: sortItemsArray(crops, "az", catId) });
+    if (flowers.length) out.push({ id: "plant-kind-flower", ru: t("plantFlowers"), en: t("plantFlowers"), rwRu: "", rwEn: "", items: sortItemsArray(flowers, "az", catId) });
+    return out;
+  }
+
+  return sets;
 }
 
 function resolveImg(path) {
@@ -4768,13 +5270,22 @@ function renderOmnidexSetsHtml(catId, sets) {
   const q = itemQuery.trim().toLowerCase();
   const isCooking = catId === "cooking" && !!window.COOKING_RECIPES;
   const isCreatures = catId === "creatures" && !!window.ITEM_DETAILS;
+  const isClothing = catId === "clothing";
+  const isFurniture = catId === "furniture";
+  const isPlants = catId === "plants";
+  const isEn = language === "en";
+  const colSort = getColSort(catId);
+  const showPriceBadge = colSort === "priceDesc" || colSort === "priceAsc";
+  const hideBannerTag = colSort === "byBanner" || (isClothing && clothGroup === "gacha") || (isFurniture && furnGroup === "gacha");
   const recs = isCooking ? window.COOKING_RECIPES : null;
   const clk = isCreatures ? getServerClock() : null;
+  const metaMap = window.ITEM_META || {};
+  const banners = window.GACHA_BANNERS || {};
+  const origGrpMap = (isClothing || isFurniture) ? getItemOrigGrpMap(sets) : null;
   const viewSets = getEffectiveSets(catId, sets);
   const blocks = [];
 
   for (const s of viewSets) {
-    if (catId === "clothing" && clothGroup && (s.grp || "sets") !== clothGroup) continue;
     const setMatches = !q ||
       s.ru.toLowerCase().includes(q) ||
       s.en.toLowerCase().includes(q) ||
@@ -4787,11 +5298,38 @@ function renderOmnidexSetsHtml(catId, sets) {
       if (colStatus === "todo" && done) return false;
       if (colStatus === "done" && !done) return false;
       const rec = recs ? recs[key] : null;
-      if (isCooking && cookTool && (!rec || rec.toolRu !== cookTool)) return false;
-      if (isCooking && cookLevel && (!rec || rec.lvRu !== cookLevel)) return false;
+      const meta = (isClothing || isFurniture) ? metaMap[key] : null;
+
+      if (isClothing) {
+        if (clothGroup === "event" && (!meta || meta.cx !== "event")) return false;
+        else if (clothGroup === "gacha" && (!meta || (!meta.bn && meta.cx !== "gacha"))) return false;
+        else if (clothGroup && clothGroup !== "event" && clothGroup !== "gacha" && origGrpMap.get(key) !== clothGroup) return false;
+        if (clothSlot && (!meta || meta.sl !== clothSlot)) return false;
+        if (clothStyle && (!meta || meta.stRu !== clothStyle)) return false;
+      }
+      if (isFurniture) {
+        if (furnGroup === "event" && (!meta || meta.cx !== "event")) return false;
+        else if (furnGroup === "gacha" && (!meta || (!meta.bn && meta.cx !== "gacha"))) return false;
+        else if (furnGroup === "diy" && (!meta || !meta.diy)) return false;
+        else if (furnGroup && furnGroup !== "event" && furnGroup !== "gacha" && furnGroup !== "diy" && origGrpMap.get(key) !== furnGroup) return false;
+        if (furnType && (!meta || meta.fg !== furnType)) return false;
+      }
+      if (isCooking) {
+        if (cookTool && (!rec || rec.toolRu !== cookTool)) return false;
+        if (cookLevel && (!rec || rec.lvRu !== cookLevel)) return false;
+        if (cookBuff && (!rec || rec.buffRu !== cookBuff)) return false;
+      }
+      if (isPlants && plantKind) {
+        const det = window.ITEM_DETAILS && window.ITEM_DETAILS[key];
+        const isFl = det && det.t === "fl";
+        if (plantKind === "flower" && !isFl) return false;
+        if (plantKind === "crop" && isFl) return false;
+      }
       if (isCreatures) {
         const det = window.ITEM_DETAILS[key];
         if (det && det.t === "c") {
+          if (creaRegion && det.ru[0] !== creaRegion) return false;
+          if (creaHabitat && det.ru[1] !== creaHabitat) return false;
           const seasonRu = (det.ru[2] || "").toLowerCase();
           const timeRu = det.ru[3] || "";
           const weatherRu = det.ru[4] || "";
@@ -4815,6 +5353,10 @@ function renderOmnidexSetsHtml(catId, sets) {
       }
       if (setMatches) return true;
       if (ruName.toLowerCase().includes(q) || enName.toLowerCase().includes(q)) return true;
+      if (meta && meta.bn && banners[meta.bn]) {
+        const b = banners[meta.bn];
+        if (b.ru.toLowerCase().includes(q) || b.en.toLowerCase().includes(q)) return true;
+      }
       if (rec) {
         if ((rec.toolRu && rec.toolRu.toLowerCase().includes(q)) || (rec.toolEn && rec.toolEn.toLowerCase().includes(q))) return true;
         if ((rec.buffRu && rec.buffRu.toLowerCase().includes(q)) || (rec.buffEn && rec.buffEn.toLowerCase().includes(q))) return true;
@@ -4834,24 +5376,25 @@ function renderOmnidexSetsHtml(catId, sets) {
     const doneCount = s.items.filter(it => !!state.owned[`col-${it[0]}`]).length;
     const allDone = s.items.length > 0 && doneCount === s.items.length;
     const ratio = s.items.length ? doneCount / s.items.length : 0;
-    const setTitle = language === "en" ? s.en : s.ru;
-    const setSub = language === "en" ? s.ru : s.en;
-    const reward = language === "en" ? s.rwEn : s.rwRu;
+    const setTitle = isEn ? s.en : s.ru;
+    const setSub = isEn ? s.ru : s.en;
+    const reward = isEn ? s.rwEn : s.rwRu;
+    const metaLabel = s.isBanner ? t("bannerLabel") : t("rewardLabel");
 
     const gridHtml = isCooking
       ? `<div class="dish-grid">
           ${visibleItems.map(it => {
             const [key, ruName, enName, imgPath] = it;
             const done = !!state.owned[`col-${key}`];
-            const name = language === "en" ? enName : ruName;
+            const name = isEn ? enName : ruName;
             const rec = recs[key];
-            const tool = rec ? (language === "en" ? rec.toolEn : rec.toolRu) : "";
-            const lv = rec ? (language === "en" ? rec.lvEn : rec.lvRu) : "";
+            const tool = rec ? (isEn ? rec.toolEn : rec.toolRu) : "";
+            const lv = rec ? (isEn ? rec.lvEn : rec.lvRu) : "";
             const isRareLv = rec && (rec.lvRu === "Секретные" || rec.lvRu === "Чудесное");
-            const buff = rec ? (language === "en" ? rec.buffEn : rec.buffRu) : "";
-            const note = rec ? (language === "en" ? rec.noteEn : rec.noteRu) : "";
+            const buff = rec ? (isEn ? rec.buffEn : rec.buffRu) : "";
+            const note = rec ? (isEn ? rec.noteEn : rec.noteRu) : "";
             const ingsHtml = rec && rec.ings && rec.ings.length
-              ? `<div class="dish-ings">${rec.ings.map(ig => renderIngChip(ig, language === "en")).join("")}</div>`
+              ? `<div class="dish-ings">${rec.ings.map(ig => renderIngChip(ig, isEn)).join("")}</div>`
               : (note ? `<div class="dish-note">${esc(note)}</div>` : "");
             const metaParts = [];
             if (rec && rec.pwr) metaParts.push(`<span class="num">${esc(t("staminaShort"))}: ${rec.pwr}</span>`);
@@ -4884,26 +5427,35 @@ function renderOmnidexSetsHtml(catId, sets) {
           ${visibleItems.map(it => {
             const [key, ruName, enName, imgPath] = it;
             const done = !!state.owned[`col-${key}`];
-            const name = language === "en" ? enName : ruName;
+            const name = isEn ? enName : ruName;
             const achDet = (catId === "achievements" && window.ITEM_DETAILS) ? window.ITEM_DETAILS[key] : null;
-            const achSub = (achDet && achDet.t === "a") ? ((language === "en" ? achDet.en[0] : achDet.ru[0]) || "") : "";
-            let creaTagsHtml = "";
+            const achSub = (achDet && achDet.t === "a") ? ((isEn ? achDet.en[0] : achDet.ru[0]) || "") : "";
+            const tags = [];
             if (isCreatures && window.ITEM_DETAILS && window.ITEM_DETAILS[key]?.t === "c") {
               const cd = window.ITEM_DETAILS[key];
               const sRu = cd.ru[2] || "";
               const tRu = cd.ru[3] || "";
               const wRu = cd.ru[4] || "";
-              const tags = [];
               if (tRu === "Ночь") tags.push(`<span class="col-tag t-night">${esc(t("timeNight"))}</span>`);
               else if (tRu === "День") tags.push(`<span class="col-tag t-day">${esc(t("timeDay"))}</span>`);
               if (wRu === "Дождь") tags.push(`<span class="col-tag t-weather">${esc(t("weatherRain"))}</span>`);
               else if (wRu === "Снег") tags.push(`<span class="col-tag t-weather">${esc(t("weatherSnow"))}</span>`);
               if (sRu && sRu !== "Весь год" && sRu !== "Нет данных") {
-                const sTxt = language === "en" ? (cd.en[2] || sRu) : sRu;
+                const sTxt = isEn ? (cd.en[2] || sRu) : sRu;
                 tags.push(`<span class="col-tag">${esc(sTxt)}</span>`);
               }
-              if (tags.length) creaTagsHtml = `<span class="col-tags">${tags.join("")}</span>`;
+              if (showPriceBadge && cd.pr) tags.push(`<span class="col-tag t-price num">${cd.pr}</span>`);
             }
+            if ((isClothing || isFurniture) && metaMap[key]) {
+              const m = metaMap[key];
+              if (m.cx === "event") tags.push(`<span class="col-tag t-event">${esc(t("tagEvent"))}</span>`);
+              if (!hideBannerTag && m.bn && banners[m.bn]) {
+                const bnName = isEn ? banners[m.bn].en : banners[m.bn].ru;
+                tags.push(`<span class="col-tag t-gacha">${esc(bnName)}</span>`);
+              }
+              if (showPriceBadge && m.pr) tags.push(`<span class="col-tag t-price num">${m.pr}</span>`);
+            }
+            const tagsHtml = tags.length ? `<span class="col-tags">${tags.join("")}</span>` : "";
             return `
               <div class="col-item ${done ? "done" : ""}" data-col-item="${esc(key)}" data-open-cat="${esc(catId)}" data-open-set="${esc(s.id)}" data-open-key="${esc(key)}" role="button" tabindex="0">
                 <span class="check-hit" onclick="event.stopPropagation()">
@@ -4915,7 +5467,7 @@ function renderOmnidexSetsHtml(catId, sets) {
                 <span class="col-text">
                   <span class="col-name">${esc(name)}</span>
                   ${achSub ? `<span class="col-sub">${esc(achSub)}</span>` : ""}
-                  ${creaTagsHtml}
+                  ${tagsHtml}
                 </span>
               </div>
             `;
@@ -4929,7 +5481,7 @@ function renderOmnidexSetsHtml(catId, sets) {
             <h3 class="set-title">${esc(setTitle)}</h3>
             <div class="set-meta">
               ${setSub && setSub !== setTitle ? `<span>${esc(setSub)}</span><span>·</span>` : ""}
-              ${reward ? `<span class="set-reward">${esc(t("rewardLabel"))}: ${esc(reward)}</span>` : ""}
+              ${reward ? `<span class="set-reward">${esc(metaLabel)}: ${esc(reward)}</span>` : ""}
             </div>
           </div>
           <div class="set-actions">
@@ -5036,11 +5588,70 @@ function bindOmnidexEvents(catId, sets) {
   });
 }
 
+function getSortOptionsForCat(catId) {
+  const opts = [
+    ["default", t("sortBySets")],
+    ["az", t("sortAZ")],
+    ["za", t("sortZA")],
+    ["todoFirst", t("sortTodoFirst")],
+    ["doneFirst", t("sortDoneFirst")]
+  ];
+  if (catId === "clothing") {
+    opts.splice(1, 0,
+      ["byBanner", t("sortByBanner")],
+      ["bySlot", t("sortByClothSlot")],
+      ["byStyle", t("sortByClothStyle")]
+    );
+  } else if (catId === "furniture") {
+    opts.splice(1, 0,
+      ["byBanner", t("sortByBanner")],
+      ["byType", t("sortByFurnType")],
+      ["priceDesc", t("sortPriceDesc")],
+      ["priceAsc", t("sortPriceAsc")]
+    );
+  } else if (catId === "cooking") {
+    opts.splice(1, 0,
+      ["lvAsc", t("sortCookLvAsc")],
+      ["lvDesc", t("sortCookLvDesc")],
+      ["pwrDesc", t("sortCookPwrDesc")],
+      ["clAsc", t("sortCookClAsc")]
+    );
+  } else if (catId === "creatures") {
+    opts.splice(1, 0,
+      ["byRegion", t("sortCreaRegion")],
+      ["priceDesc", t("sortPriceDesc")],
+      ["priceAsc", t("sortPriceAsc")]
+    );
+  } else if (catId === "plants") {
+    opts.splice(1, 0, ["byKind", t("sortPlantKind")]);
+  }
+  return opts;
+}
+
+function hasActiveCatFilters(catId) {
+  if (itemQuery.trim() || colStatus !== "all" || getColSort(catId) !== "default") return true;
+  if (catId === "clothing") return !!(clothGroup || clothSlot || clothStyle);
+  if (catId === "furniture") return !!(furnGroup || furnType);
+  if (catId === "cooking") return !!(cookTool || cookLevel || cookBuff);
+  if (catId === "creatures") return !!(creaNow || creaTime || creaWeather || creaSeason || creaRegion || creaHabitat);
+  if (catId === "plants") return !!plantKind;
+  return false;
+}
+
 function renderOmnidexCategoryView(c, sets) {
   const st = getOmnidexCatStats(sets);
+  const isEn = language === "en";
+  const loc = isEn ? "en" : "ru";
   const isCooking = c.id === "cooking" && !!window.COOKING_RECIPES;
   const isClothing = c.id === "clothing";
+  const isFurniture = c.id === "furniture";
   const isCreatures = c.id === "creatures" && !!window.ITEM_DETAILS;
+  const isPlants = c.id === "plants";
+  const metaMap = window.ITEM_META || {};
+  const colSort = getColSort(c.id);
+  const sortOpts = getSortOptionsForCat(c.id);
+  const allItems = getAllUniqueItems(sets);
+  const origGrpMap = (isClothing || isFurniture) ? getItemOrigGrpMap(sets) : null;
   const legacyList = state.custom[c.id] || [];
   const legacyHtml = legacyList.length ? `
     <details class="rules" style="margin-top:16px">
@@ -5052,23 +5663,33 @@ function renderOmnidexCategoryView(c, sets) {
   let subBarHtml = "";
   if (isCooking) {
     const toolMap = new Map();
+    const buffMap = new Map();
     const lvCounts = new Map(COOK_LEVELS.map(lv => [lv.ru, 0]));
     for (const r of Object.values(window.COOKING_RECIPES)) {
       if (r.toolRu && !toolMap.has(r.toolRu)) toolMap.set(r.toolRu, r.toolEn || r.toolRu);
+      if (r.buffRu) {
+        if (!buffMap.has(r.buffRu)) buffMap.set(r.buffRu, { en: r.buffEn || r.buffRu, count: 0 });
+        buffMap.get(r.buffRu).count++;
+      }
       if (r.lvRu && lvCounts.has(r.lvRu)) lvCounts.set(r.lvRu, lvCounts.get(r.lvRu) + 1);
     }
     const tools = [...toolMap.entries()].sort((a, b) => a[0].localeCompare(b[0], "ru"));
+    const buffs = [...buffMap.entries()].sort((a, b) => (isEn ? a[1].en : a[0]).localeCompare(isEn ? b[1].en : b[0], loc));
     subBarHtml = `
-      <div class="toolbar" style="margin-top:12px;margin-bottom:0">
+      <div class="toolbar toolbar-sub">
         <div class="filters" id="toolFilters">
           <button type="button" class="filter-btn ${cookTool === "" ? "active" : ""}" data-tool="">${esc(t("allTools"))}</button>
-          ${tools.map(([ruT, enT]) => `<button type="button" class="filter-btn ${cookTool === ruT ? "active" : ""}" data-tool="${esc(ruT)}">${esc(language === "en" ? enT : ruT)}</button>`).join("")}
+          ${tools.map(([ruT, enT]) => `<button type="button" class="filter-btn ${cookTool === ruT ? "active" : ""}" data-tool="${esc(ruT)}">${esc(isEn ? enT : ruT)}</button>`).join("")}
         </div>
+        ${buffs.length ? `<select id="cookBuffSelect" class="select" aria-label="Buff">
+          <option value="" ${cookBuff === "" ? "selected" : ""}>${esc(t("allBuffs"))}</option>
+          ${buffs.map(([ruB, info]) => `<option value="${esc(ruB)}" ${cookBuff === ruB ? "selected" : ""}>${esc(isEn ? info.en : ruB)} (${info.count})</option>`).join("")}
+        </select>` : ""}
       </div>
-      <div class="toolbar" style="margin-top:8px;margin-bottom:0">
+      <div class="toolbar toolbar-sub">
         <div class="filters" id="levelFilters">
           <button type="button" class="filter-btn ${cookLevel === "" ? "active" : ""}" data-cook-lv="">${esc(t("allLevels"))} <span class="tab-count num">${st.totalItems}</span></button>
-          ${COOK_LEVELS.map(lv => `<button type="button" class="filter-btn ${cookLevel === lv.ru ? "active" : ""}" data-cook-lv="${esc(lv.ru)}">${esc(language === "en" ? lv.en : lv.ru)} <span class="tab-count num">${lvCounts.get(lv.ru) || 0}</span></button>`).join("")}
+          ${COOK_LEVELS.map(lv => `<button type="button" class="filter-btn ${cookLevel === lv.ru ? "active" : ""}" data-cook-lv="${esc(lv.ru)}">${esc(isEn ? lv.en : lv.ru)} <span class="tab-count num">${lvCounts.get(lv.ru) || 0}</span></button>`).join("")}
         </div>
       </div>
     `;
@@ -5076,8 +5697,24 @@ function renderOmnidexCategoryView(c, sets) {
     const clk = getServerClock();
     const curS = clk.season === "winter" ? t("seasonWinter") : (clk.season === "summer" ? t("seasonSummer") : t("seasonSpring"));
     const curP = clk.isDay ? t("phaseDay") : t("phaseNight");
+    const regMap = new Map();
+    const habMap = new Map();
+    for (const it of allItems) {
+      const det = window.ITEM_DETAILS[it[0]];
+      if (!det || det.t !== "c") continue;
+      if (det.ru[0]) {
+        if (!regMap.has(det.ru[0])) regMap.set(det.ru[0], { en: det.en[0] || det.ru[0], count: 0 });
+        regMap.get(det.ru[0]).count++;
+      }
+      if (det.ru[1]) {
+        if (!habMap.has(det.ru[1])) habMap.set(det.ru[1], { en: det.en[1] || det.ru[1], count: 0 });
+        habMap.get(det.ru[1]).count++;
+      }
+    }
+    const regs = [...regMap.entries()].sort((a, b) => (isEn ? a[1].en : a[0]).localeCompare(isEn ? b[1].en : b[0], loc));
+    const habs = [...habMap.entries()].sort((a, b) => (isEn ? a[1].en : a[0]).localeCompare(isEn ? b[1].en : b[0], loc));
     subBarHtml = `
-      <div class="toolbar" style="margin-top:12px;margin-bottom:0;flex-wrap:wrap">
+      <div class="toolbar toolbar-sub">
         <button type="button" class="btn catch-now-btn${creaNow ? " active" : ""}" id="catchNowBtn">
           <span>${esc(t("catchNowBtn"))}</span>
           <span class="tab-count" style="opacity:0.8">· ${esc(curP)}, ${esc(curS)}</span>
@@ -5100,33 +5737,120 @@ function renderOmnidexCategoryView(c, sets) {
           <option value="summer" ${creaSeason === "summer" ? "selected" : ""}>${esc(t("seasonSummer"))}</option>
           <option value="winter" ${creaSeason === "winter" ? "selected" : ""}>${esc(t("seasonWinter"))}</option>
         </select>
+        <select id="creaRegionSelect" class="select" aria-label="Region">
+          <option value="" ${creaRegion === "" ? "selected" : ""}>${esc(t("allRegions"))}</option>
+          ${regs.map(([ruR, info]) => `<option value="${esc(ruR)}" ${creaRegion === ruR ? "selected" : ""}>${esc(isEn ? info.en : ruR)} (${info.count})</option>`).join("")}
+        </select>
+        <select id="creaHabitatSelect" class="select" aria-label="Habitat">
+          <option value="" ${creaHabitat === "" ? "selected" : ""}>${esc(t("allHabitats"))}</option>
+          ${habs.map(([ruH, info]) => `<option value="${esc(ruH)}" ${creaHabitat === ruH ? "selected" : ""}>${esc(isEn ? info.en : ruH)} (${info.count})</option>`).join("")}
+        </select>
       </div>
     `;
   } else if (isClothing) {
-    const grpCounts = { sets: 0, glenn: 0, dorjelang: 0, other: 0 };
-    for (const s of sets) {
-      const g = s.grp || "sets";
-      grpCounts[g] = (grpCounts[g] || 0) + s.items.length;
+    const grpCounts = { sets: 0, event: 0, gacha: 0, glenn: 0, dorjelang: 0, other: 0 };
+    const slotCounts = new Map();
+    const styleMap = new Map();
+    for (const it of allItems) {
+      const k = it[0];
+      const g = origGrpMap.get(k) || "sets";
+      if (g === "sets" || g === "glenn" || g === "dorjelang" || g === "other") grpCounts[g]++;
+      const m = metaMap[k];
+      if (!m) continue;
+      if (m.cx === "event") grpCounts.event++;
+      if (m.bn || m.cx === "gacha") grpCounts.gacha++;
+      if (m.sl) slotCounts.set(m.sl, (slotCounts.get(m.sl) || 0) + 1);
+      if (m.stRu) {
+        if (!styleMap.has(m.stRu)) styleMap.set(m.stRu, { en: m.stEn || m.stRu, count: 0 });
+        styleMap.get(m.stRu).count++;
+      }
     }
-    const grpBtns = [
-      ["", t("clothAll"), st.totalItems],
+    const grpOpts = [
+      ["", t("clothAll"), allItems.length],
       ["sets", t("clothSets"), grpCounts.sets],
+      ["event", t("clothEvent"), grpCounts.event],
+      ["gacha", t("clothGacha"), grpCounts.gacha],
       ["glenn", t("clothGlenn"), grpCounts.glenn],
       ["dorjelang", t("clothDorjelang"), grpCounts.dorjelang],
       ["other", t("clothOther"), grpCounts.other]
     ].filter(([k, , cnt]) => k === "" || cnt > 0);
+    const styles = [...styleMap.entries()].sort((a, b) => (isEn ? a[1].en : a[0]).localeCompare(isEn ? b[1].en : b[0], loc));
     subBarHtml = `
-      <div class="toolbar" style="margin-top:12px;margin-bottom:0">
-        <div class="filters" id="clothFilters">
-          ${grpBtns.map(([k, label, cnt]) => `<button type="button" class="filter-btn ${clothGroup === k ? "active" : ""}" data-cloth-grp="${esc(k)}">${esc(label)} <span class="tab-count num">${cnt}</span></button>`).join("")}
-        </div>
+      <div class="toolbar toolbar-sub">
+        <select id="clothGrpSelect" class="select" aria-label="Clothing section">
+          ${grpOpts.map(([k, label, cnt]) => `<option value="${esc(k)}" ${clothGroup === k ? "selected" : ""}>${esc(label)} (${cnt})</option>`).join("")}
+        </select>
+        <select id="clothSlotSelect" class="select" aria-label="Clothing type">
+          <option value="" ${clothSlot === "" ? "selected" : ""}>${esc(t("allClothSlots"))} (${allItems.length})</option>
+          ${CLOTH_SLOTS.filter(sl => slotCounts.get(sl.id) > 0).map(sl => `<option value="${esc(sl.id)}" ${clothSlot === sl.id ? "selected" : ""}>${esc(isEn ? sl.en : sl.ru)} (${slotCounts.get(sl.id)})</option>`).join("")}
+        </select>
+        <select id="clothStyleSelect" class="select" aria-label="Clothing style">
+          <option value="" ${clothStyle === "" ? "selected" : ""}>${esc(t("allClothStyles"))}</option>
+          ${styles.map(([ruS, info]) => `<option value="${esc(ruS)}" ${clothStyle === ruS ? "selected" : ""}>${esc(isEn ? info.en : ruS)} (${info.count})</option>`).join("")}
+        </select>
+      </div>
+    `;
+  } else if (isFurniture) {
+    const grpCounts = { sets: 0, event: 0, gacha: 0, glenn: 0, diy: 0, neighbors: 0, other: 0 };
+    const typeCounts = new Map();
+    for (const it of allItems) {
+      const k = it[0];
+      const g = origGrpMap.get(k) || "sets";
+      if (g === "sets" || g === "glenn" || g === "neighbors" || g === "other") grpCounts[g]++;
+      const m = metaMap[k];
+      if (!m) continue;
+      if (m.cx === "event") grpCounts.event++;
+      if (m.bn || m.cx === "gacha") grpCounts.gacha++;
+      if (m.diy) grpCounts.diy++;
+      if (m.fg) typeCounts.set(m.fg, (typeCounts.get(m.fg) || 0) + 1);
+    }
+    const grpOpts = [
+      ["", t("furnAll"), allItems.length],
+      ["sets", t("furnSets"), grpCounts.sets],
+      ["event", t("furnEvent"), grpCounts.event],
+      ["gacha", t("furnGacha"), grpCounts.gacha],
+      ["glenn", t("furnGlenn"), grpCounts.glenn],
+      ["diy", t("furnDiy"), grpCounts.diy],
+      ["neighbors", t("furnNeighbors"), grpCounts.neighbors],
+      ["other", t("furnOther"), grpCounts.other]
+    ].filter(([k, , cnt]) => k === "" || cnt > 0);
+    subBarHtml = `
+      <div class="toolbar toolbar-sub">
+        <select id="furnGrpSelect" class="select" aria-label="Furniture section">
+          ${grpOpts.map(([k, label, cnt]) => `<option value="${esc(k)}" ${furnGroup === k ? "selected" : ""}>${esc(label)} (${cnt})</option>`).join("")}
+        </select>
+        <select id="furnTypeSelect" class="select" aria-label="Furniture type">
+          <option value="" ${furnType === "" ? "selected" : ""}>${esc(t("allFurnTypes"))} (${allItems.length})</option>
+          ${FURN_GROUPS.filter(fg => typeCounts.get(fg.id) > 0).map(fg => `<option value="${esc(fg.id)}" ${furnType === fg.id ? "selected" : ""}>${esc(isEn ? fg.en : fg.ru)} (${typeCounts.get(fg.id)})</option>`).join("")}
+        </select>
+      </div>
+    `;
+  } else if (isPlants) {
+    let cropCnt = 0;
+    let flCnt = 0;
+    for (const it of allItems) {
+      const det = window.ITEM_DETAILS && window.ITEM_DETAILS[it[0]];
+      if (det && det.t === "fl") flCnt++;
+      else cropCnt++;
+    }
+    subBarHtml = `
+      <div class="toolbar toolbar-sub">
+        <select id="plantKindSelect" class="select" aria-label="Plant kind">
+          <option value="" ${plantKind === "" ? "selected" : ""}>${esc(t("plantAll"))} (${allItems.length})</option>
+          <option value="crop" ${plantKind === "crop" ? "selected" : ""}>${esc(t("plantCrops"))} (${cropCnt})</option>
+          <option value="flower" ${plantKind === "flower" ? "selected" : ""}>${esc(t("plantFlowers"))} (${flCnt})</option>
+        </select>
       </div>
     `;
   }
 
   const infoText = isClothing
     ? t("clothInfo", { sets: sets.filter(s => (s.grp || "sets") === "sets").length, items: st.totalItems })
-    : t("colInfo", { sets: st.totalSets, items: st.totalItems });
+    : (isFurniture
+      ? t("furnInfo", { sets: sets.filter(s => (s.grp || "sets") === "sets").length, items: st.totalItems })
+      : t("colInfo", { sets: st.totalSets, items: st.totalItems }));
+
+  const showReset = hasActiveCatFilters(c.id);
 
   document.getElementById("content").innerHTML = `
     <div class="card">
@@ -5157,16 +5881,15 @@ function renderOmnidexCategoryView(c, sets) {
           ${ICONS.search}
           <input id="colSearch" class="input" type="search" value="${esc(itemQuery)}" placeholder="${esc(isCooking ? t("searchCooking") : t("searchCollections"))}">
         </div>
-        ${isCooking ? `<select id="cookSortSelect" class="select" aria-label="Sort">
-          <option value="default" ${cookSort === "default" ? "selected" : ""}>${esc(t("cookSortSets"))}</option>
-          <option value="lvAsc" ${cookSort === "lvAsc" ? "selected" : ""}>${esc(t("cookSortAsc"))}</option>
-          <option value="lvDesc" ${cookSort === "lvDesc" ? "selected" : ""}>${esc(t("cookSortDesc"))}</option>
-        </select>` : ""}
+        <select id="colSortSelect" class="select" aria-label="Sort">
+          ${sortOpts.map(([v, label]) => `<option value="${esc(v)}" ${colSort === v ? "selected" : ""}>${esc(label)}</option>`).join("")}
+        </select>
         <select id="colStatusFilter" class="select" aria-label="Status">
           <option value="all" ${colStatus === "all" ? "selected" : ""}>${esc(t("filterAll"))}</option>
           <option value="todo" ${colStatus === "todo" ? "selected" : ""}>${esc(t("filterTodo"))}</option>
           <option value="done" ${colStatus === "done" ? "selected" : ""}>${esc(t("filterDone"))}</option>
         </select>
+        <button type="button" class="btn btn-sm${showReset ? "" : " hidden"}" id="colResetFilters">${esc(t("resetFilters"))}</button>
       </div>
       ${subBarHtml}
     </div>
@@ -5175,69 +5898,77 @@ function renderOmnidexCategoryView(c, sets) {
     ${legacyHtml}
   `;
 
-  document.getElementById("colSearch").oninput = e => {
-    itemQuery = e.target.value;
+  const refreshList = () => {
     document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(c.id, sets);
     bindOmnidexEvents(c.id, sets);
+    const rb = document.getElementById("colResetFilters");
+    if (rb) rb.classList.toggle("hidden", !hasActiveCatFilters(c.id));
+  };
+
+  document.getElementById("colSearch").oninput = e => {
+    itemQuery = e.target.value;
+    refreshList();
+  };
+  document.getElementById("colSortSelect").onchange = e => {
+    setColSort(c.id, e.target.value);
+    refreshList();
   };
   document.getElementById("colStatusFilter").onchange = e => {
     colStatus = e.target.value;
-    document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(c.id, sets);
-    bindOmnidexEvents(c.id, sets);
+    refreshList();
   };
+  document.getElementById("colResetFilters").onclick = () => {
+    itemQuery = "";
+    colStatus = "all";
+    setColSort(c.id, "default");
+    if (isCooking) { cookTool = ""; cookLevel = ""; cookBuff = ""; }
+    if (isClothing) { clothGroup = ""; clothSlot = ""; clothStyle = ""; }
+    if (isFurniture) { furnGroup = ""; furnType = ""; }
+    if (isCreatures) { creaNow = false; creaTime = ""; creaWeather = ""; creaSeason = ""; creaRegion = ""; creaHabitat = ""; }
+    if (isPlants) { plantKind = ""; }
+    renderOmnidexCategoryView(c, sets);
+  };
+
   if (isCooking) {
-    document.getElementById("cookSortSelect").onchange = e => {
-      cookSort = e.target.value;
-      document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(c.id, sets);
-      bindOmnidexEvents(c.id, sets);
-    };
     document.querySelectorAll("[data-tool]").forEach(btn => {
       btn.onclick = () => {
         cookTool = btn.dataset.tool;
         document.querySelectorAll("[data-tool]").forEach(b => b.classList.toggle("active", b === btn));
-        document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(c.id, sets);
-        bindOmnidexEvents(c.id, sets);
+        refreshList();
       };
     });
     document.querySelectorAll("[data-cook-lv]").forEach(btn => {
       btn.onclick = () => {
         cookLevel = btn.dataset.cookLv;
         document.querySelectorAll("[data-cook-lv]").forEach(b => b.classList.toggle("active", b === btn));
-        document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(c.id, sets);
-        bindOmnidexEvents(c.id, sets);
+        refreshList();
       };
     });
+    const buffSel = document.getElementById("cookBuffSelect");
+    if (buffSel) buffSel.onchange = e => { cookBuff = e.target.value; refreshList(); };
   }
   if (isCreatures) {
     document.getElementById("catchNowBtn").onclick = () => {
       creaNow = !creaNow;
       renderOmnidexCategoryView(c, sets);
     };
-    document.getElementById("creaTimeSelect").onchange = e => {
-      creaTime = e.target.value;
-      document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(c.id, sets);
-      bindOmnidexEvents(c.id, sets);
-    };
-    document.getElementById("creaWeatherSelect").onchange = e => {
-      creaWeather = e.target.value;
-      document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(c.id, sets);
-      bindOmnidexEvents(c.id, sets);
-    };
-    document.getElementById("creaSeasonSelect").onchange = e => {
-      creaSeason = e.target.value;
-      document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(c.id, sets);
-      bindOmnidexEvents(c.id, sets);
-    };
+    document.getElementById("creaTimeSelect").onchange = e => { creaTime = e.target.value; refreshList(); };
+    document.getElementById("creaWeatherSelect").onchange = e => { creaWeather = e.target.value; refreshList(); };
+    document.getElementById("creaSeasonSelect").onchange = e => { creaSeason = e.target.value; refreshList(); };
+    document.getElementById("creaRegionSelect").onchange = e => { creaRegion = e.target.value; refreshList(); };
+    document.getElementById("creaHabitatSelect").onchange = e => { creaHabitat = e.target.value; refreshList(); };
   }
   if (isClothing) {
-    document.querySelectorAll("[data-cloth-grp]").forEach(btn => {
-      btn.onclick = () => {
-        clothGroup = btn.dataset.clothGrp;
-        document.querySelectorAll("[data-cloth-grp]").forEach(b => b.classList.toggle("active", b === btn));
-        document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(c.id, sets);
-        bindOmnidexEvents(c.id, sets);
-      };
-    });
+    document.getElementById("clothGrpSelect").onchange = e => { clothGroup = e.target.value; refreshList(); };
+    document.getElementById("clothSlotSelect").onchange = e => { clothSlot = e.target.value; refreshList(); };
+    document.getElementById("clothStyleSelect").onchange = e => { clothStyle = e.target.value; refreshList(); };
+  }
+  if (isFurniture) {
+    document.getElementById("furnGrpSelect").onchange = e => { furnGroup = e.target.value; refreshList(); };
+    document.getElementById("furnTypeSelect").onchange = e => { furnType = e.target.value; refreshList(); };
+  }
+  if (isPlants) {
+    document.getElementById("plantKindSelect").onchange = e => { plantKind = e.target.value; refreshList(); };
   }
 
   bindOmnidexEvents(c.id, sets);
@@ -5868,6 +6599,13 @@ function openItemModal(catId, setId, key) {
       if (det.pr) addRow(t("sellPrice"), `${det.pr} ${t("doughUnit")}`);
     } else if (det && det.t === "f") {
       const arr = isEn ? det.en : det.ru;
+      const meta = window.ITEM_META && window.ITEM_META[key];
+      if (meta && meta.cx === "event") addRow(t("eventStatusLabel"), t("eventOnlyLabel"));
+      if (meta && meta.bn && window.GACHA_BANNERS && window.GACHA_BANNERS[meta.bn]) {
+        const b = window.GACHA_BANNERS[meta.bn];
+        const bTxt = (isEn ? b.en : b.ru) + ((isEn ? b.modeEn : b.modeRu) ? ` (${isEn ? b.modeEn : b.modeRu})` : "");
+        addRow(t("bannerLabel"), bTxt);
+      }
       addRow(t("whereToFind"), arr[0]);
       addRow(t("itemType"), arr[1]);
       if (det.diy) addRow(t("craftable"), t("yes"));
@@ -5875,6 +6613,13 @@ function openItemModal(catId, setId, key) {
       addRow(t("sellPrice"), arr[3]);
     } else if (det && det.t === "o") {
       const arr = isEn ? det.en : det.ru;
+      const meta = window.ITEM_META && window.ITEM_META[key];
+      if (meta && meta.cx === "event") addRow(t("eventStatusLabel"), t("eventOnlyLabel"));
+      if (meta && meta.bn && window.GACHA_BANNERS && window.GACHA_BANNERS[meta.bn]) {
+        const b = window.GACHA_BANNERS[meta.bn];
+        const bTxt = (isEn ? b.en : b.ru) + ((isEn ? b.modeEn : b.modeRu) ? ` (${isEn ? b.modeEn : b.modeRu})` : "");
+        addRow(t("bannerLabel"), bTxt);
+      }
       addRow(t("whereToFind"), arr[0]);
       addRow(t("itemType"), arr[1]);
       addRow(t("buyPrice"), arr[2]);
