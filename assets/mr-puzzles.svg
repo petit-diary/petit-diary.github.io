@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Mr. Puzzles">
+  <defs>
+    <radialGradient id="mp-bg" cx="50%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#2f1f4d"/>
+      <stop offset="65%" stop-color="#1b1826"/>
+      <stop offset="100%" stop-color="#12111a"/>
+    </radialGradient>
+    <linearGradient id="mp-case" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#525663"/>
+      <stop offset="30%" stop-color="#3a3d46"/>
+      <stop offset="100%" stop-color="#2b2d36"/>
+    </linearGradient>
+    <linearGradient id="mp-screen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f2fbff"/>
+      <stop offset="100%" stop-color="#d7ebf5"/>
+    </linearGradient>
+    <linearGradient id="mp-bowtie" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#7e22ce"/>
+    </linearGradient>
+    <pattern id="mp-scan" width="4" height="6" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#93c5fd" fill-opacity="0.16"/>
+    </pattern>
+    <clipPath id="mp-screen-clip">
+      <rect x="48" y="88" width="128" height="94" rx="18"/>
+    </clipPath>
+    <clipPath id="mp-round">
+      <rect width="256" height="256" rx="44"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#mp-round)">
+    <!-- Backdrop -->
+    <rect width="256" height="256" fill="url(#mp-bg)"/>
+
+    <!-- Subtle signal arcs behind antennas -->
+    <path d="M52 46 Q40 28 54 16" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+    <path d="M40 50 Q24 26 42 8" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" opacity="0.32"/>
+    <path d="M204 46 Q216 28 202 16" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+    <path d="M216 50 Q232 26 214 8" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" opacity="0.32"/>
+
+    <!-- Gold sparkles -->
+    <path d="M36 92 l3 7 7 3 -7 3 -3 7 -3-7 -7-3 7-3 z" fill="#eab308" opacity="0.88"/>
+    <path d="M222 68 l2.5 5.5 5.5 2.5 -5.5 2.5 -2.5 5.5 -2.5-5.5 -5.5-2.5 5.5-2.5 z" fill="#facc15" opacity="0.85"/>
+    <circle cx="228" cy="112" r="2.5" fill="#c084fc" opacity="0.7"/>
+    <circle cx="28" cy="146" r="2.5" fill="#c084fc" opacity="0.7"/>
+
+    <!-- Rabbit-ear antennas -->
+    <line x1="112" y1="74" x2="68" y2="32" stroke="#a1a1aa" stroke-width="5.5" stroke-linecap="round"/>
+    <line x1="144" y1="74" x2="188" y2="32" stroke="#a1a1aa" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="66" cy="30" r="6" fill="#d4d4d8" stroke="#52525b" stroke-width="2"/>
+    <circle cx="190" cy="30" r="6" fill="#d4d4d8" stroke="#52525b" stroke-width="2"/>
+    <!-- Antenna base dome -->
+    <path d="M98 76 Q128 58 158 76 Z" fill="#27272a" stroke="#525663" stroke-width="2"/>
+
+    <!-- Tuxedo shoulders -->
+    <path d="M34 256 C38 214 68 200 128 200 C188 200 218 214 222 256 Z" fill="#141418" stroke="#2e2e36" stroke-width="2"/>
+    <!-- White shirt V-collar -->
+    <path d="M100 202 L128 256 L156 202 Z" fill="#f4f4f5"/>
+    <!-- Left & right lapels -->
+    <path d="M88 204 L100 202 L126 256 L104 256 L82 222 Z" fill="#202026"/>
+    <path d="M168 204 L156 202 L130 256 L152 256 L174 222 Z" fill="#202026"/>
+    <!-- Neck -->
+    <rect x="116" y="190" width="24" height="22" rx="4" fill="#18181b"/>
+
+    <!-- Purple bow tie -->
+    <path d="M128 216 L100 202 C96 211 96 221 100 230 Z" fill="url(#mp-bowtie)" stroke="#4c1d95" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M128 216 L156 202 C160 211 160 221 156 230 Z" fill="url(#mp-bowtie)" stroke="#4c1d95" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="121" y="208" width="14" height="16" rx="5" fill="#c084fc" stroke="#4c1d95" stroke-width="2"/>
+
+    <!-- Retro CRT TV Head -->
+    <rect x="34" y="72" width="188" height="126" rx="22" fill="url(#mp-case)" stroke="#17181f" stroke-width="4"/>
+    <!-- Top highlight rim -->
+    <path d="M56 76 H200" stroke="#717684" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- Dark inner bezel around screen -->
+    <rect x="44" y="84" width="136" height="102" rx="20" fill="#17181f"/>
+
+    <!-- Glowing CRT screen -->
+    <rect x="48" y="88" width="128" height="94" rx="18" fill="url(#mp-screen)"/>
+    <g clip-path="url(#mp-screen-clip)">
+      <!-- Scanlines -->
+      <rect x="48" y="88" width="128" height="94" fill="url(#mp-scan)"/>
+      <!-- Glass reflection -->
+      <path d="M50 100 Q92 92 174 96 L174 88 L50 88 Z" fill="#ffffff" opacity="0.45"/>
+
+      <!-- Mischievous brows -->
+      <path d="M68 109 Q82 100 96 108" fill="none" stroke="#18181b" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M128 108 Q142 100 156 109" fill="none" stroke="#18181b" stroke-width="4.5" stroke-linecap="round"/>
+
+      <!-- Expressive cartoon eyes -->
+      <ellipse cx="83" cy="122" rx="12.5" ry="11.5" fill="#ffffff" stroke="#18181b" stroke-width="3.8"/>
+      <ellipse cx="141" cy="122" rx="12.5" ry="11.5" fill="#ffffff" stroke="#18181b" stroke-width="3.8"/>
+      <circle cx="86" cy="122" r="4.8" fill="#18181b"/>
+      <circle cx="138" cy="122" r="4.8" fill="#18181b"/>
+      <circle cx="88" cy="119.5" r="1.7" fill="#ffffff"/>
+      <circle cx="140" cy="119.5" r="1.7" fill="#ffffff"/>
+
+      <!-- Wide theatrical toothy grin -->
+      <path d="M64 143 Q112 152 160 143 C158 168 138 175 112 175 C86 175 66 168 64 143 Z" fill="#18181b" stroke="#18181b" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- Teeth row -->
+      <path d="M69 146 Q112 154 155 146 L152 160 Q112 167 72 160 Z" fill="#ffffff"/>
+      <!-- Teeth dividers -->
+      <line x1="84" y1="149" x2="84" y2="162" stroke="#18181b" stroke-width="2.2"/>
+      <line x1="98" y1="151" x2="98" y2="164" stroke="#18181b" stroke-width="2.2"/>
+      <line x1="112" y1="151" x2="112" y2="165" stroke="#18181b" stroke-width="2.2"/>
+      <line x1="126" y1="151" x2="126" y2="164" stroke="#18181b" stroke-width="2.2"/>
+      <line x1="140" y1="149" x2="140" y2="162" stroke="#18181b" stroke-width="2.2"/>
+    </g>
+
+    <!-- Inner screen vignette border -->
+    <rect x="48" y="88" width="128" height="94" rx="18" fill="none" stroke="#0f172a" stroke-opacity="0.28" stroke-width="3"/>
+
+    <!-- Right-side TV control panel -->
+    <circle cx="199" cy="106" r="11" fill="#636775" stroke="#17181f" stroke-width="2.5"/>
+    <line x1="199" y1="106" x2="205" y2="100" stroke="#e4e4e7" stroke-width="2.5" stroke-linecap="round"/>
+
+    <circle cx="199" cy="134" r="11" fill="#636775" stroke="#17181f" stroke-width="2.5"/>
+    <line x1="199" y1="134" x2="194" y2="127" stroke="#e4e4e7" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Speaker vents -->
+    <line x1="189" y1="156" x2="209" y2="156" stroke="#17181f" stroke-width="3" stroke-linecap="round"/>
+    <line x1="189" y1="163" x2="209" y2="163" stroke="#17181f" stroke-width="3" stroke-linecap="round"/>
+    <line x1="189" y1="170" x2="209" y2="170" stroke="#17181f" stroke-width="3" stroke-linecap="round"/>
+    <line x1="189" y1="177" x2="209" y2="177" stroke="#17181f" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Power LED -->
+    <circle cx="209" cy="187" r="3" fill="#f43f5e"/>
+    <circle cx="209" cy="187" r="5" fill="#f43f5e" opacity="0.25"/>
+  </g>
+</svg>

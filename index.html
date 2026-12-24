@@ -123,6 +123,19 @@ a:hover{text-decoration:underline}
   align-items:center;
   gap:12px;
   min-width:0;
+  cursor:pointer;
+  user-select:none;
+}
+@keyframes tvShake{
+  0%,100%{transform:translate(0,0) rotate(0deg)}
+  25%{transform:translate(-2px,1px) rotate(-3deg)}
+  50%{transform:translate(2px,-1px) rotate(3deg)}
+  75%{transform:translate(-1px,-1px) rotate(-2deg)}
+}
+.brand.glitch .brand-mark{
+  animation:tvShake 260ms var(--ease);
+  border-color:#a855f7;
+  color:#c084fc;
 }
 .brand-mark{
   width:32px;
@@ -222,6 +235,22 @@ a:hover{text-decoration:underline}
 }
 .account-btn:hover{border-color:var(--border-strong);background-color:var(--surface-raised);color:var(--ink)}
 .account-btn:active{transform:scale(0.98)}
+.account-avatar{
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  object-fit:cover;
+  border:1px solid var(--border-strong);
+  flex-shrink:0;
+  display:block;
+  background-color:var(--surface-raised);
+}
+.account-label{
+  max-width:140px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
 .status-dot{
   width:6px;
   height:6px;
@@ -1323,6 +1352,253 @@ footer{
   font-size:13px;
   color:var(--ink);
 }
+#accountModal .modal{
+  max-width:480px;
+  max-height:90vh;
+  overflow-y:auto;
+}
+.profile-sec-title{
+  font-size:12px;
+  font-weight:500;
+  color:var(--ink-muted);
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  margin-bottom:10px;
+}
+.profile-box{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.profile-preview{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  border:1px solid var(--border-strong);
+  background-color:var(--surface-raised);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  flex-shrink:0;
+  color:var(--ink-muted);
+}
+.profile-preview img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.profile-fields{
+  flex:1;
+  min-width:0;
+  display:flex;
+  gap:8px;
+}
+.profile-fields .input{
+  flex:1;
+  min-width:0;
+}
+.profile-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+}
+.profile-hint{
+  font-size:12px;
+  color:var(--ink-muted);
+}
+.profile-sub{
+  font-size:12px;
+  color:var(--ink-secondary);
+  margin-top:14px;
+}
+.avatar-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(44px,1fr));
+  gap:8px;
+  margin-top:10px;
+}
+.avatar-opt{
+  position:relative;
+  width:44px;
+  height:44px;
+  padding:0;
+  border-radius:50%;
+  border:2px solid var(--border);
+  background-color:var(--surface-raised);
+  overflow:hidden;
+  cursor:pointer;
+  transition:border-color 150ms var(--ease),transform 120ms var(--ease),box-shadow 150ms var(--ease);
+}
+.avatar-opt img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.avatar-opt:hover{
+  border-color:var(--border-strong);
+  transform:scale(1.06);
+}
+.avatar-opt.active{
+  border-color:var(--accent);
+  box-shadow:0 0 0 2px var(--accent-soft);
+}
+.avatar-opt.is-easter{
+  border-color:#9333ea;
+}
+.avatar-opt.is-easter.active{
+  border-color:#c084fc;
+  box-shadow:0 0 0 2px rgba(168,85,247,0.32);
+}
+.avatar-opt.is-easter::after{
+  content:"★";
+  position:absolute;
+  right:-1px;
+  bottom:-2px;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background-color:#9333ea;
+  color:#fef08a;
+  font-size:9px;
+  line-height:15px;
+  text-align:center;
+  border:1px solid var(--surface);
+}
+.profile-divider{
+  border-top:1px solid var(--border);
+  margin:16px 0;
+}
+.footer-right{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.puzzles-trigger{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:24px;
+  height:24px;
+  padding:0;
+  border:none;
+  background:transparent;
+  color:var(--ink-muted);
+  opacity:0.35;
+  cursor:pointer;
+  border-radius:var(--radius-xs);
+  transition:opacity 150ms var(--ease),color 150ms var(--ease),transform 120ms var(--ease);
+}
+.puzzles-trigger:hover{
+  opacity:1;
+  color:#a855f7;
+  transform:scale(1.1);
+}
+.modal-puzzles{
+  max-width:420px;
+  border-color:rgba(168,85,247,0.45);
+  text-align:center;
+}
+.puzzles-badge{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:999px;
+  background-color:rgba(168,85,247,0.14);
+  border:1px solid rgba(168,85,247,0.3);
+  color:#c084fc;
+  font-family:var(--font-mono);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+@keyframes puzzlesFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+.puzzles-stage{
+  position:relative;
+  width:136px;
+  height:136px;
+  margin:0 auto 14px;
+  border-radius:26px;
+  overflow:hidden;
+  border:1px solid rgba(168,85,247,0.45);
+  box-shadow:0 8px 28px rgba(147,51,234,0.22);
+  cursor:pointer;
+  animation:puzzlesFloat 3.4s ease-in-out infinite;
+}
+.puzzles-stage::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(255,255,255,0.04) 3px,
+    rgba(255,255,255,0.04) 4px
+  );
+}
+.puzzles-stage img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.puzzles-title{
+  margin:0 0 8px;
+  font-size:20px;
+  font-weight:600;
+  color:var(--ink);
+}
+.puzzles-quote{
+  margin:0 0 14px;
+  padding:10px 14px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+  font-size:13px;
+  font-style:italic;
+  line-height:1.5;
+  color:var(--ink-secondary);
+}
+.puzzles-stars{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-bottom:6px;
+}
+.puzzles-star{
+  width:32px;
+  height:32px;
+  padding:0;
+  border:1px solid var(--border);
+  border-radius:var(--radius-xs);
+  background-color:var(--surface-raised);
+  color:var(--ink-muted);
+  font-size:18px;
+  line-height:1;
+  cursor:pointer;
+  transition:color 150ms var(--ease),border-color 150ms var(--ease),transform 120ms var(--ease);
+}
+.puzzles-star:hover{transform:scale(1.1);border-color:#eab308}
+.puzzles-star.lit{
+  color:#eab308;
+  border-color:rgba(234,179,8,0.55);
+  background-color:rgba(234,179,8,0.12);
+}
+.puzzles-rate-msg{
+  min-height:18px;
+  font-size:12px;
+  color:var(--ink-muted);
+  margin-bottom:14px;
+}
 
 /* Item Detail Modal */
 .modal-detail{max-width:480px;max-height:calc(100vh - 32px);overflow-y:auto}
@@ -1467,9 +1743,11 @@ footer{
 
       <button type="button" class="account-btn" id="openAccountBtn">
         <span class="status-dot" id="headerDot"></span>
-        <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17.5 19H7a4.5 4.5 0 0 1-.4-8.98A6 6 0 0 1 18.2 9.4 4.8 4.8 0 0 1 17.5 19Z"></path>
-        </svg>
+        <span id="headerAvatarWrap" style="display:inline-flex;align-items:center">
+          <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.5 19H7a4.5 4.5 0 0 1-.4-8.98A6 6 0 0 1 18.2 9.4 4.8 4.8 0 0 1 17.5 19Z"></path>
+          </svg>
+        </span>
         <span class="account-label" id="headerAccountText">Аккаунт</span>
       </button>
     </div>
@@ -1510,7 +1788,18 @@ footer{
 
   <footer>
     <span id="footerNote">База скрещивания цветов: версия 1.0 (проверено в декабре 2026). Прогресс хранится локально и в облаке.</span>
-    <span id="footerCloudMini"></span>
+    <span class="footer-right">
+      <span id="footerCloudMini"></span>
+      <button type="button" class="puzzles-trigger" id="puzzlesSecretBtn" title="???" aria-label="???">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="7" width="18" height="13" rx="2.5"></rect>
+          <path d="M8 3l4 4 4-4"></path>
+          <circle cx="17.5" cy="11.5" r="0.8" fill="currentColor"></circle>
+          <circle cx="17.5" cy="15" r="0.8" fill="currentColor"></circle>
+          <rect x="6" y="10" width="8.5" height="7" rx="1"></rect>
+        </svg>
+      </button>
+    </span>
   </footer>
 </main>
 
@@ -1540,6 +1829,26 @@ footer{
         </svg>
       </button>
     </div>
+
+    <div class="profile-sec-title" id="profileSecTitle">Профиль</div>
+    <div class="profile-box">
+      <div class="profile-preview" id="profilePreview"></div>
+      <div class="profile-fields">
+        <input id="profileNickInput" class="input" type="text" maxlength="24" placeholder="Ваш никнейм">
+        <button type="button" class="btn btn-primary" id="saveNickBtn">Сохранить</button>
+      </div>
+    </div>
+    <div class="profile-actions">
+      <input type="file" id="avatarFileInput" accept="image/*" class="hidden">
+      <button type="button" class="btn" id="uploadAvatarBtn">Загрузить свою</button>
+      <button type="button" class="btn hidden" id="resetAvatarBtn">Сбросить</button>
+      <span class="profile-hint" id="profileMsg"></span>
+    </div>
+    <div class="profile-sub" id="presetAvatarsLabel">Или выберите персонажа</div>
+    <div class="avatar-grid" id="avatarPresetGrid"></div>
+
+    <div class="profile-divider"></div>
+
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
       <span class="tag" id="accountBadge">Не выполнен вход</span>
       <span style="font-size:12px;color:var(--ink-muted)" id="cloudStatus">Подключение</span>
@@ -1568,6 +1877,38 @@ footer{
         <button type="button" class="btn btn-primary" id="syncNow">Синхронизировать</button>
         <button type="button" class="btn btn-danger" id="signOut">Выйти</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mr. Puzzles Easter Egg Modal -->
+<div class="modal-backdrop hidden" id="puzzlesModal" role="dialog" aria-modal="true" aria-labelledby="puzzlesTitle">
+  <div class="modal modal-puzzles">
+    <div class="modal-head" style="justify-content:flex-end;margin-bottom:4px">
+      <button type="button" class="btn btn-icon" id="closePuzzlesBtn" aria-label="Close">
+        <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="puzzles-badge" id="puzzlesBadge">КАНАЛ ПЕРЕХВАЧЕН · ЗЛОДЕИ: ОБЩИЙ СБОР</div>
+    <div class="puzzles-stage">
+      <img src="assets/mr-puzzles.svg" alt="Mr. Puzzles" id="puzzlesPortrait">
+    </div>
+    <h3 class="puzzles-title" id="puzzlesTitle">Мистер Паззлс</h3>
+    <p class="puzzles-quote" id="puzzlesQuote"></p>
+    <div class="puzzles-stars" id="puzzlesStars" role="group" aria-label="Rating">
+      <button type="button" class="puzzles-star" data-star="1">★</button>
+      <button type="button" class="puzzles-star" data-star="2">★</button>
+      <button type="button" class="puzzles-star" data-star="3">★</button>
+      <button type="button" class="puzzles-star" data-star="4">★</button>
+      <button type="button" class="puzzles-star" data-star="5">★</button>
+    </div>
+    <div class="puzzles-rate-msg" id="puzzlesRateMsg"></div>
+    <div class="actions" style="justify-content:center">
+      <button type="button" class="btn btn-primary" id="puzzlesEquipBtn">Поставить на аватарку</button>
+      <button type="button" class="btn" id="puzzlesNextQuoteBtn">Ещё реплику</button>
+      <button type="button" class="btn" id="puzzlesCloseFooterBtn">Выключить ТВ</button>
     </div>
   </div>
 </div>
@@ -1890,7 +2231,24 @@ const I18N = {
     formDream:"Редчайшая форма (сказочный плод)",
     taskLabel:"Условие",
     milestonesLabel:"Этапы и вехи",
-    descLabel:"Описание"
+    descLabel:"Описание",
+    profileTitle:"Профиль",
+    nickPlaceholder:"Ваш никнейм",
+    saveNick:"Сохранить",
+    uploadAvatar:"Загрузить свою",
+    resetAvatar:"Сбросить",
+    presetAvatars:"Или выберите персонажа",
+    profileSaved:"Сохранено",
+    avatarTooLarge:"Картинка слишком большая",
+    avatarErr:"Не удалось загрузить изображение",
+    puzzlesBadge:"КАНАЛ ПЕРЕХВАЧЕН · ЗЛОДЕИ: ОБЩИЙ СБОР",
+    puzzlesTitle:"Мистер Паззлс",
+    puzzlesEquip:"Поставить на аватарку",
+    puzzlesEquipped:"Уже на аватарке ★",
+    puzzlesNext:"Ещё реплику",
+    puzzlesClose:"Выключить ТВ",
+    puzzlesFiveStar:"ПЯТЬ ЗВЁЗД! Рейтинги пробили потолок!",
+    puzzlesRateHint:"Оцените трансляцию (ну же, все 5!)"
   },
   en: {
     brandSub:"Encyclopedia & tracker",
@@ -2022,7 +2380,24 @@ const I18N = {
     formDream:"Rarest Dreamcrown form",
     taskLabel:"Task",
     milestonesLabel:"Milestones",
-    descLabel:"Description"
+    descLabel:"Description",
+    profileTitle:"Profile",
+    nickPlaceholder:"Your nickname",
+    saveNick:"Save",
+    uploadAvatar:"Upload custom",
+    resetAvatar:"Reset",
+    presetAvatars:"Or pick a character",
+    profileSaved:"Saved",
+    avatarTooLarge:"Image is too large",
+    avatarErr:"Could not load the image",
+    puzzlesBadge:"SIGNAL HIJACKED · CALLING ALL VILLAINS",
+    puzzlesTitle:"Mr. Puzzles",
+    puzzlesEquip:"Set as avatar",
+    puzzlesEquipped:"Equipped ★",
+    puzzlesNext:"Next line",
+    puzzlesClose:"Turn off TV",
+    puzzlesFiveStar:"FIVE STARS! Ratings are off the charts!",
+    puzzlesRateHint:"Rate the broadcast (go on, all 5!)"
   }
 };
 
@@ -2096,14 +2471,81 @@ function flowerFallbackSvg(shape, stroke) {
 /* ----------------------------------------------------------
    State & Filters
 ---------------------------------------------------------- */
+const AVATAR_PRESETS = [
+  { id: "yunguo", ru: "Юньго", en: "Yunguo", img: "/img/neighbors/yunguo.webp?v=ea26138135" },
+  { id: "izochi", ru: "Исаки", en: "Isaki", img: "/img/neighbors/izochi.webp?v=abf817effb" },
+  { id: "hapeno", ru: "Харпено", en: "Harpeno", img: "/img/neighbors/hapeno.webp?v=9f09c34abe" },
+  { id: "dorje", ru: "Дорджеланг", en: "Dorjelang", img: "/img/neighbors/dorje.webp?v=5ebc494752" },
+  { id: "rebella", ru: "Ребелла", en: "Rebella", img: "/img/neighbors/rebella.webp?v=c66785838e" },
+  { id: "medowlyn", ru: "Мэдоулин", en: "Medowlyn", img: "/img/neighbors/medowlyn.webp?v=dc2bfe05ea" },
+  { id: "tika", ru: "Тика", en: "Tika", img: "/img/neighbors/tika.webp?v=748e49359f" },
+  { id: "safiri", ru: "Мсафири", en: "Msafiri", img: "/img/neighbors/safiri.webp?v=bfdc8b2544" },
+  { id: "manman", ru: "Манна", en: "Manna", img: "/img/neighbors/manman.webp?v=54e6ffa439" },
+  { id: "heyu", ru: "Хэюй", en: "Heyu", img: "/img/neighbors/heyu.webp?v=32b8af60ce" },
+  { id: "frostia", ru: "Фростия", en: "Frostia", img: "/img/neighbors/frostia.webp?v=89aa7e7d80" },
+  { id: "nerina", ru: "Нерина", en: "Nerina", img: "/img/neighbors/nerina.webp?v=7d0ce17c54" },
+  { id: "mors", ru: "Морз", en: "Mors", img: "/img/neighbors/mors.webp?v=327c65b9c7" },
+  { id: "glenn", ru: "Гленн", en: "Glenn", img: "/img/neighbors/glenn.webp?v=faef87c2f4" },
+  { id: "elsasani", ru: "Эльзасани", en: "Elsasani", img: "/img/neighbors/elsasani.webp?v=361838ffb1" },
+  { id: "mobai", ru: "Мобай", en: "Mobai", img: "/img/neighbors/mobai.webp?v=d6c9dae18c" },
+  { id: "puzzles", ru: "Мистер Паззлс ★", en: "Mr. Puzzles ★", img: "assets/mr-puzzles.svg", local: true, easter: true }
+];
+
+const PUZZLES_QUOTES = {
+  ru: [
+    "«Тише! Не переключайте канал — даже на Petit Planet сегодня внеочередной выпуск “Злодеи: Общий сбор”!»",
+    "«Пять звёзд за коллекцию! Ну ладно, пока четыре с половиной — найдите ещё пару редких гибридов для идеального финала!»",
+    "«Злодеус Злей звал на общий сбор, а я заглянул сюда проверить ваши рейтинги… и, честно говоря, неплохой шоураннинг!»",
+    "«Какой уютный трекер! Прямо как декорации для моего следующего телешедевра. Не забудьте настроить антенны!»"
+  ],
+  en: [
+    "\"Quiet on set! Do not change the channel — even Petit Planet is airing a special episode of Calling All Villains!\"",
+    "\"Five stars for this collection! Alright, four and a half for now — grab a few more rare hybrids for a flawless finale!\"",
+    "\"They called all villains together, and I popped in to check your ratings… honestly, solid showrunning!\"",
+    "\"Such a cozy tracker! Just like the set for my next television masterpiece. Keep those antennas tuned!\""
+  ]
+};
+
+const DEFAULT_CLOUD_ICON_SVG = `<svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H7a4.5 4.5 0 0 1-.4-8.98A6 6 0 0 1 18.2 9.4 4.8 4.8 0 0 1 17.5 19Z"></path></svg>`;
+const DEFAULT_PROFILE_ICON_SVG = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"></circle><path d="M5 19.5c1.5-3.5 4.2-5 7-5s5.5 1.5 7 5"></path></svg>`;
+
+function sanitizeProfile(raw) {
+  const p = (raw && typeof raw === "object") ? raw : {};
+  const nick = typeof p.nick === "string" ? p.nick.trim().slice(0, 24) : "";
+  let avatar = "";
+  if (typeof p.avatar === "string") {
+    const av = p.avatar.trim();
+    if (av.startsWith("preset:")) {
+      const pid = av.slice(7);
+      if (AVATAR_PRESETS.some(x => x.id === pid)) avatar = av;
+    } else if (av.startsWith("data:image/") && av.length <= 50000) {
+      avatar = av;
+    }
+  }
+  return { nick, avatar };
+}
+
 function normalizeState(raw) {
   const s = (raw && typeof raw === "object") ? raw : {};
   return {
     owned: (s.owned && typeof s.owned === "object") ? s.owned : {},
     custom: (s.custom && typeof s.custom === "object") ? s.custom : {},
     tab: typeof s.tab === "string" ? s.tab : "flowers",
-    harvests: (s.harvests && typeof s.harvests === "object") ? s.harvests : {}
+    harvests: (s.harvests && typeof s.harvests === "object") ? s.harvests : {},
+    profile: sanitizeProfile(s.profile)
   };
+}
+
+function resolveAvatarSrc(av) {
+  if (!av) return "";
+  if (av.startsWith("preset:")) {
+    const pid = av.slice(7);
+    const p = AVATAR_PRESETS.find(x => x.id === pid);
+    if (!p) return "";
+    return p.local ? p.img : resolveImg(p.img);
+  }
+  if (av.startsWith("data:image/")) return av;
+  return "";
 }
 
 let state = normalizeState(JSON.parse(localStorage.getItem("ppt_state") || "{}"));
@@ -2149,11 +2591,109 @@ function setAuthMessage(msg) {
   if (el) el.textContent = msg;
 }
 
+function setProfileMessage(msg) {
+  const el = document.getElementById("profileMsg");
+  if (el) el.textContent = msg;
+}
+
+function updateProfileUI() {
+  const prof = state.profile || { nick: "", avatar: "" };
+  const avSrc = resolveAvatarSrc(prof.avatar);
+
+  const headerWrap = document.getElementById("headerAvatarWrap");
+  if (headerWrap) {
+    headerWrap.innerHTML = avSrc
+      ? `<img class="account-avatar" src="${esc(avSrc)}" alt="" decoding="async" referrerpolicy="no-referrer">`
+      : DEFAULT_CLOUD_ICON_SVG;
+  }
+
+  const headerText = document.getElementById("headerAccountText");
+  if (headerText) {
+    headerText.textContent = prof.nick ? prof.nick : (currentUser ? t("connected") : t("account"));
+  }
+
+  const preview = document.getElementById("profilePreview");
+  if (preview) {
+    preview.innerHTML = avSrc
+      ? `<img src="${esc(avSrc)}" alt="" decoding="async" referrerpolicy="no-referrer">`
+      : DEFAULT_PROFILE_ICON_SVG;
+  }
+
+  const nickInput = document.getElementById("profileNickInput");
+  if (nickInput && document.activeElement !== nickInput) {
+    nickInput.value = prof.nick;
+  }
+
+  const resetBtn = document.getElementById("resetAvatarBtn");
+  if (resetBtn) resetBtn.classList.toggle("hidden", !prof.avatar);
+
+  const grid = document.getElementById("avatarPresetGrid");
+  if (grid) {
+    grid.innerHTML = AVATAR_PRESETS.map(p => {
+      const src = p.local ? p.img : resolveImg(p.img);
+      const label = language === "en" ? p.en : p.ru;
+      const isActive = prof.avatar === `preset:${p.id}`;
+      return `<button type="button" class="avatar-opt${p.easter ? " is-easter" : ""}${isActive ? " active" : ""}" data-preset-av="${esc(p.id)}" title="${esc(label)}" aria-label="${esc(label)}"><img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>`;
+    }).join("");
+    grid.querySelectorAll("[data-preset-av]").forEach(btn => {
+      btn.onclick = () => {
+        state.profile = { ...state.profile, avatar: `preset:${btn.dataset.presetAv}` };
+        save();
+        updateProfileUI();
+        setProfileMessage(t("profileSaved"));
+        setTimeout(() => setProfileMessage(""), 1800);
+      };
+    });
+  }
+}
+
+function handleAvatarFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const size = 128;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        const side = Math.min(img.width, img.height);
+        const sx = (img.width - side) / 2;
+        const sy = (img.height - side) / 2;
+        ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+        let dataUrl = canvas.toDataURL("image/webp", 0.82);
+        if (!dataUrl.startsWith("data:image/webp")) {
+          dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+        }
+        if (dataUrl.length > 40000) {
+          dataUrl = canvas.toDataURL("image/jpeg", 0.65);
+        }
+        if (dataUrl.length > 50000) {
+          setProfileMessage(t("avatarTooLarge"));
+          return;
+        }
+        state.profile = { ...state.profile, avatar: dataUrl };
+        save();
+        updateProfileUI();
+        setProfileMessage(t("profileSaved"));
+        setTimeout(() => setProfileMessage(""), 1800);
+      } catch {
+        setProfileMessage(t("avatarErr"));
+      }
+    };
+    img.onerror = () => setProfileMessage(t("avatarErr"));
+    img.src = reader.result;
+  };
+  reader.onerror = () => setProfileMessage(t("avatarErr"));
+  reader.readAsDataURL(file);
+}
+
 function updateAccountUI() {
   const forms = document.getElementById("authForms");
   const signed = document.getElementById("signedIn");
   const badge = document.getElementById("accountBadge");
-  const headerText = document.getElementById("headerAccountText");
 
   if (currentUser) {
     forms.classList.add("hidden");
@@ -2161,14 +2701,13 @@ function updateAccountUI() {
     badge.textContent = t("signedInBadge");
     badge.classList.add("tag-accent");
     document.getElementById("signedEmail").textContent = t("signedInAs", { email: currentUser.email });
-    headerText.textContent = t("connected");
   } else {
     forms.classList.remove("hidden");
     signed.classList.add("hidden");
     badge.textContent = t("notSignedIn");
     badge.classList.remove("tag-accent");
-    headerText.textContent = t("account");
   }
+  updateProfileUI();
 }
 
 async function syncFromCloud() {
@@ -2266,6 +2805,12 @@ function applyChromeText() {
   document.getElementById("kpiPercentLabel").textContent = t("kpiPercent");
   document.getElementById("kpiHybridsLabel").textContent = t("kpiHybrids");
   document.getElementById("accountModalTitle").textContent = t("modalTitle");
+  document.getElementById("profileSecTitle").textContent = t("profileTitle");
+  document.getElementById("profileNickInput").placeholder = t("nickPlaceholder");
+  document.getElementById("saveNickBtn").textContent = t("saveNick");
+  document.getElementById("uploadAvatarBtn").textContent = t("uploadAvatar");
+  document.getElementById("resetAvatarBtn").textContent = t("resetAvatar");
+  document.getElementById("presetAvatarsLabel").textContent = t("presetAvatars");
   document.getElementById("authIntro").textContent = t("authIntro");
   document.getElementById("emailLabel").textContent = t("email");
   document.getElementById("passwordLabel").textContent = t("password");
@@ -3180,7 +3725,7 @@ function renderSourcesView() {
   };
   document.getElementById("reset").onclick = () => {
     if (confirm(t("resetConfirm"))) {
-      state = { owned: {}, custom: {}, tab: "flowers", harvests: {} };
+      state = normalizeState({ profile: state.profile });
       active = "flowers";
       save();
       render();
@@ -3386,13 +3931,127 @@ document.getElementById("closeItemBtn").onclick = () => itemModal.classList.add(
 itemModal.addEventListener("click", e => { if (e.target === itemModal) itemModal.classList.add("hidden"); });
 
 const modal = document.getElementById("accountModal");
-document.getElementById("openAccountBtn").onclick = () => modal.classList.remove("hidden");
+document.getElementById("openAccountBtn").onclick = () => {
+  updateProfileUI();
+  modal.classList.remove("hidden");
+};
 document.getElementById("closeAccountBtn").onclick = () => modal.classList.add("hidden");
 modal.addEventListener("click", e => { if (e.target === modal) modal.classList.add("hidden"); });
+
+const saveNick = () => {
+  const inp = document.getElementById("profileNickInput");
+  state.profile = { ...state.profile, nick: (inp.value || "").trim().slice(0, 24) };
+  inp.value = state.profile.nick;
+  save();
+  updateProfileUI();
+  setProfileMessage(t("profileSaved"));
+  setTimeout(() => setProfileMessage(""), 1800);
+};
+document.getElementById("saveNickBtn").onclick = saveNick;
+document.getElementById("profileNickInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); saveNick(); }
+});
+document.getElementById("uploadAvatarBtn").onclick = () => document.getElementById("avatarFileInput").click();
+document.getElementById("avatarFileInput").onchange = e => {
+  const file = e.target.files?.[0];
+  e.target.value = "";
+  if (file) handleAvatarFile(file);
+};
+document.getElementById("resetAvatarBtn").onclick = () => {
+  state.profile = { ...state.profile, avatar: "" };
+  save();
+  updateProfileUI();
+  setProfileMessage(t("profileSaved"));
+  setTimeout(() => setProfileMessage(""), 1800);
+};
+
+// Mr. Puzzles Easter Egg
+const puzzlesModal = document.getElementById("puzzlesModal");
+let puzzlesQuoteIdx = 0;
+let puzzlesStarRating = 0;
+let brandClicks = 0;
+let brandClickTimer = null;
+
+function renderPuzzlesStars() {
+  document.querySelectorAll("#puzzlesStars .puzzles-star").forEach(btn => {
+    btn.classList.toggle("lit", Number(btn.dataset.star) <= puzzlesStarRating);
+  });
+  const msgEl = document.getElementById("puzzlesRateMsg");
+  if (msgEl) {
+    if (puzzlesStarRating === 5) msgEl.textContent = t("puzzlesFiveStar");
+    else if (puzzlesStarRating > 0) msgEl.textContent = `${puzzlesStarRating}/5 · ${t("puzzlesRateHint")}`;
+    else msgEl.textContent = t("puzzlesRateHint");
+  }
+}
+
+function renderPuzzlesModal() {
+  const quotes = PUZZLES_QUOTES[language === "en" ? "en" : "ru"];
+  document.getElementById("puzzlesBadge").textContent = t("puzzlesBadge");
+  document.getElementById("puzzlesTitle").textContent = t("puzzlesTitle");
+  document.getElementById("puzzlesQuote").textContent = quotes[puzzlesQuoteIdx % quotes.length];
+  document.getElementById("puzzlesEquipBtn").textContent = (state.profile?.avatar === "preset:puzzles") ? t("puzzlesEquipped") : t("puzzlesEquip");
+  document.getElementById("puzzlesNextQuoteBtn").textContent = t("puzzlesNext");
+  document.getElementById("puzzlesCloseFooterBtn").textContent = t("puzzlesClose");
+  renderPuzzlesStars();
+}
+
+function openPuzzlesModal() {
+  puzzlesQuoteIdx = Math.floor(Math.random() * PUZZLES_QUOTES.ru.length);
+  puzzlesStarRating = 0;
+  renderPuzzlesModal();
+  puzzlesModal.classList.remove("hidden");
+}
+
+document.getElementById("closePuzzlesBtn").onclick = () => puzzlesModal.classList.add("hidden");
+document.getElementById("puzzlesCloseFooterBtn").onclick = () => puzzlesModal.classList.add("hidden");
+puzzlesModal.addEventListener("click", e => { if (e.target === puzzlesModal) puzzlesModal.classList.add("hidden"); });
+
+document.getElementById("puzzlesNextQuoteBtn").onclick = () => {
+  puzzlesQuoteIdx = (puzzlesQuoteIdx + 1) % PUZZLES_QUOTES.ru.length;
+  renderPuzzlesModal();
+};
+document.getElementById("puzzlesPortrait").onclick = () => {
+  puzzlesQuoteIdx = (puzzlesQuoteIdx + 1) % PUZZLES_QUOTES.ru.length;
+  renderPuzzlesModal();
+};
+document.getElementById("puzzlesEquipBtn").onclick = () => {
+  state.profile = { ...state.profile, avatar: "preset:puzzles" };
+  save();
+  updateProfileUI();
+  renderPuzzlesModal();
+};
+document.querySelectorAll("#puzzlesStars .puzzles-star").forEach(btn => {
+  btn.onclick = () => {
+    puzzlesStarRating = Number(btn.dataset.star);
+    renderPuzzlesStars();
+  };
+});
+
+document.getElementById("puzzlesSecretBtn").onclick = openPuzzlesModal;
+const brandEl = document.querySelector(".brand");
+if (brandEl) {
+  brandEl.addEventListener("click", () => {
+    brandClicks++;
+    clearTimeout(brandClickTimer);
+    brandClickTimer = setTimeout(() => { brandClicks = 0; }, 3000);
+    if (brandClicks >= 3 && brandClicks < 5) {
+      brandEl.classList.remove("glitch");
+      void brandEl.offsetWidth;
+      brandEl.classList.add("glitch");
+      setTimeout(() => brandEl.classList.remove("glitch"), 260);
+    }
+    if (brandClicks >= 5) {
+      brandClicks = 0;
+      openPuzzlesModal();
+    }
+  });
+}
+
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
     modal.classList.add("hidden");
     itemModal.classList.add("hidden");
+    puzzlesModal.classList.add("hidden");
   }
 });
 
