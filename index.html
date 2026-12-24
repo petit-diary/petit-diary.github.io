@@ -7486,11 +7486,12 @@ function renderNeighborDetailView(nbId) {
       ${quote ? `<blockquote class="nb-quote">${esc(quote)}</blockquote>` : ""}
     </div>
 
-    ${bondHtml ? `
     <div class="card" style="margin-top:14px">
-      <h3 style="margin:0 0 12px;font-size:15px;font-weight:500">${esc(t("nbBondTitle"))}</h3>
-      <div class="nb-ladder-list">${bondHtml}</div>
-    </div>` : ""}
+      <h3 style="margin:0 0 12px;font-size:15px;font-weight:500">${esc(t("lovedLabel"))} &amp; ${esc(t("likedLabel"))}</h3>
+      <div style="margin-bottom:12px"><div class="nb-sec-lbl">${esc(t("lovedLabel"))}</div><div class="nb-gifts">${lovedHtml}</div></div>
+      ${likedHtml ? `<div style="margin-bottom:12px"><div class="nb-sec-lbl">${esc(t("likedLabel"))}</div><div class="nb-gifts">${likedHtml}</div></div>` : ""}
+      ${(disItemsHtml || disTagsHtml) ? `<div><div class="nb-sec-lbl">${esc(t("dislikedLabel"))}</div><div class="nb-gifts">${disItemsHtml}${disTagsHtml}</div></div>` : ""}
+    </div>
 
     ${(helpsHtml || skillsHtml || weakHtml || meetTxt) ? `
     <div class="card" style="margin-top:14px">
@@ -7503,12 +7504,11 @@ function renderNeighborDetailView(nbId) {
       ` : ""}
     </div>` : ""}
 
+    ${bondHtml ? `
     <div class="card" style="margin-top:14px">
-      <h3 style="margin:0 0 12px;font-size:15px;font-weight:500">${esc(t("lovedLabel"))} &amp; ${esc(t("likedLabel"))}</h3>
-      <div style="margin-bottom:12px"><div class="nb-sec-lbl">${esc(t("lovedLabel"))}</div><div class="nb-gifts">${lovedHtml}</div></div>
-      ${likedHtml ? `<div style="margin-bottom:12px"><div class="nb-sec-lbl">${esc(t("likedLabel"))}</div><div class="nb-gifts">${likedHtml}</div></div>` : ""}
-      ${(disItemsHtml || disTagsHtml) ? `<div><div class="nb-sec-lbl">${esc(t("dislikedLabel"))}</div><div class="nb-gifts">${disItemsHtml}${disTagsHtml}</div></div>` : ""}
-    </div>
+      <h3 style="margin:0 0 12px;font-size:15px;font-weight:500">${esc(t("nbBondTitle"))}</h3>
+      <div class="nb-ladder-list">${bondHtml}</div>
+    </div>` : ""}
   `;
 
   document.getElementById("nbBackBtn").onclick = () => { activeNeighborId = ""; renderNeighborsView(); };
