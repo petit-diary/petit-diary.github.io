@@ -2498,7 +2498,11 @@ const I18N = {
     allLevels:"Все уровни",
     cookSortSets:"По комплектам",
     cookSortAsc:"Сначала простые",
-    cookSortDesc:"Сначала чудесные"
+    cookSortDesc:"Сначала чудесные",
+    allTiers:"Все тиры",
+    flowerSortSpecies:"По видам",
+    flowerSortTierAsc:"Сначала 2-е пок.",
+    flowerSortTierDesc:"Сначала супер редкие"
   },
   en: {
     brandSub:"Encyclopedia & tracker",
@@ -2662,7 +2666,11 @@ const I18N = {
     allLevels:"All levels",
     cookSortSets:"By sets",
     cookSortAsc:"Simple → Miracle",
-    cookSortDesc:"Miracle → Simple"
+    cookSortDesc:"Miracle → Simple",
+    allTiers:"All tiers",
+    flowerSortSpecies:"By species",
+    flowerSortTierAsc:"2nd Gen → Stellar",
+    flowerSortTierDesc:"Stellar → 2nd Gen"
   }
 };
 
@@ -2818,6 +2826,8 @@ let active = state.tab || "flowers";
 let flowerQuery = "";
 let flowerRegion = "";
 let flowerStatus = "all";
+let flowerTier = 0;
+let flowerSort = "species";
 let itemQuery = "";
 let itemSub = "";
 let colStatus = "all";
@@ -3277,9 +3287,112 @@ function getRecipeSteps(recipes) {
   return { steps, colorGen };
 }
 
+function renderFlowerCardHtml({ i, j, r, step, slug, displayName, region, colorGen }, showSpecies) {
+  const id = `fl-${i}-${j}`;
+  const done = !!state.owned[id];
+  const g1 = colorGen.has(r[0]) ? colorGen.get(r[0]) : 0;
+  const g2 = colorGen.has(r[1]) ? colorGen.get(r[1]) : 0;
+  const gRes = Math.min(step, 3);
+  const stepTag = step === 1 ? t("step1Tag") : (step === 2 ? t("step2Tag") : t("step3Tag"));
+  const stepTagCls = step === 1 ? "tag-step-1" : (step === 2 ? "tag-step-2" : "tag-step-3");
+  return `
+    <label class="recipe-card ${done ? "done" : ""}" data-recipe-card="${id}">
+      <div class="recipe-top">
+        <span class="recipe-check">
+          <input type="checkbox" data-fl-id="${id}" data-species-idx="${i}" data-tier-idx="${Math.min(step, 3)}" ${done ? "checked" : ""}>
+          <span>${esc(t("obtained"))}</span>
+        </span>
+        <span class="tag ${stepTagCls}">${esc(stepTag)}</span>
+      </div>
+      <div class="recipe-parents">
+        <span class="color-chip" title="${esc(trColor(slug, r[0]))}">${variantIconHtml(slug, r[0], false, g1)}<span class="color-chip-text">${esc(trColor(slug, r[0]))}</span></span>
+        <span class="op">×</span>
+        <span class="color-chip" title="${esc(trColor(slug, r[1]))}">${variantIconHtml(slug, r[1], false, g2)}<span class="color-chip-text">${esc(trColor(slug, r[1]))}</span></span>
+      </div>
+      <div class="recipe-result">
+        <span class="recipe-arrow" aria-hidden="true">→</span>
+        ${variantIconHtml(slug, r[2], true, gRes)}
+        <div style="min-width:0">
+          <div class="recipe-result-name">${esc(trColor(slug, r[2]))}</div>
+          ${showSpecies ? `<div class="recipe-result-sub">${esc(displayName)} · ${esc(tr(region))}</div>` : ""}
+        </div>
+      </div>
+    </label>
+  `;
+}
+
 function renderFlowerListHtml() {
   const q = flowerQuery.trim().toLowerCase();
   const blocks = [];
+
+  if (flowerSort === "tierAsc" || flowerSort === "tierDesc") {
+    const tierBuckets = new Map([[1, []], [2, []], [3, []]]);
+    const tierTotals = new Map([[1, { done: 0, total: 0 }], [2, { done: 0, total: 0 }], [3, { done: 0, total: 0 }]]);
+
+    flowerData.forEach((f, i) => {
+      const [ruName, enName, region, recipes] = f;
+      const [slug] = FLOWER_META[i];
+      if (flowerRegion && region !== flowerRegion) return;
+      const displayName = language === "en" ? enName : ruName;
+      const speciesMatches = !q ||
+        ruName.toLowerCase().includes(q) ||
+        enName.toLowerCase().includes(q) ||
+        region.toLowerCase().includes(q) ||
+        tr(region).toLowerCase().includes(q);
+      const { steps: recipeSteps, colorGen } = getRecipeSteps(recipes);
+
+      recipes.forEach((r, j) => {
+        const tier = Math.min(recipeSteps[j], 3);
+        const done = !!state.owned[`fl-${i}-${j}`];
+        const tt = tierTotals.get(tier);
+        if (tt) {
+          tt.total++;
+          if (done) tt.done++;
+        }
+        if (flowerTier && tier !== flowerTier) return;
+        if (flowerStatus === "todo" && done) return;
+        if (flowerStatus === "done" && !done) return;
+        if (!speciesMatches && !r.some(c => c.toLowerCase().includes(q) || trColor(slug, c).toLowerCase().includes(q))) return;
+        tierBuckets.get(tier).push({ i, j, r, step: recipeSteps[j], slug, displayName, region, colorGen });
+      });
+    });
+
+    const tierOrder = flowerSort === "tierDesc" ? [3, 2, 1] : [1, 2, 3];
+    for (const tier of tierOrder) {
+      const items = tierBuckets.get(tier);
+      if (!items.length) continue;
+      const tt = tierTotals.get(tier);
+      const ratio = tt.total ? tt.done / tt.total : 0;
+      const stepTitle = tier === 1 ? t("step1Title") : (tier === 2 ? t("step2Title") : t("step3Title"));
+      const reverts = tier === 1 ? 7 : (tier === 2 ? 6 : 5);
+      blocks.push(`
+        <article class="species-card" data-tier-card="${tier}">
+          <div class="species-head">
+            <div class="species-id">
+              <span class="breed-legend-dot gen-${tier}" style="width:18px;height:18px" aria-hidden="true"></span>
+              <div>
+                <h3 class="species-name">${esc(stepTitle)}</h3>
+                <div class="species-meta">
+                  <span class="num">${items.length} ${esc(t("combinations"))}</span>
+                  <span>·</span>
+                  <span class="num">${esc(t("revertHint", { n: reverts }))}</span>
+                </div>
+              </div>
+            </div>
+            <div class="species-prog">
+              <div class="mini-bar"><i style="transform:scaleX(${ratio})"></i></div>
+              <span class="species-count num ${tt.done === tt.total && tt.total > 0 ? "complete" : ""}" data-tier-badge="${tier}">${tt.done} / ${tt.total}</span>
+            </div>
+          </div>
+          <div class="recipe-grid">
+            ${items.map(item => renderFlowerCardHtml(item, true)).join("")}
+          </div>
+        </article>
+      `);
+    }
+
+    return blocks.join("") || `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("nothingFound"))}</div></div>`;
+  }
 
   flowerData.forEach((f, i) => {
     const [ruName, enName, region, recipes] = f;
@@ -3293,9 +3406,10 @@ function renderFlowerListHtml() {
       tr(region).toLowerCase().includes(q);
 
     const { steps: recipeSteps, colorGen } = getRecipeSteps(recipes);
-    const visibleRecipes = recipes.map((r, j) => ({ r, j, step: recipeSteps[j] })).filter(({ r, j }) => {
+    const visibleRecipes = recipes.map((r, j) => ({ r, j, step: recipeSteps[j] })).filter(({ r, j, step }) => {
       const id = `fl-${i}-${j}`;
       const done = !!state.owned[id];
+      if (flowerTier && Math.min(step, 3) !== flowerTier) return false;
       if (flowerStatus === "todo" && done) return false;
       if (flowerStatus === "done" && !done) return false;
       if (speciesMatches) return true;
@@ -3319,8 +3433,6 @@ function renderFlowerListHtml() {
     const stepsHtml = sortedSteps.map(step => {
       const stepItems = byStep.get(step);
       const stepTitle = step === 1 ? t("step1Title") : (step === 2 ? t("step2Title") : t("step3Title"));
-      const stepTag = step === 1 ? t("step1Tag") : (step === 2 ? t("step2Tag") : t("step3Tag"));
-      const stepTagCls = step === 1 ? "tag-step-1" : (step === 2 ? "tag-step-2" : "tag-step-3");
       const reverts = step === 1 ? 7 : (step === 2 ? 6 : 5);
       return `
         <div class="breed-step step-${Math.min(step, 3)}">
@@ -3332,34 +3444,7 @@ function renderFlowerListHtml() {
             <span class="breed-step-meta">${esc(t("revertHint", { n: reverts }))}</span>
           </div>
           <div class="recipe-grid">
-            ${stepItems.map(({ r, j }) => {
-              const id = `fl-${i}-${j}`;
-              const done = !!state.owned[id];
-              const g1 = colorGen.has(r[0]) ? colorGen.get(r[0]) : 0;
-              const g2 = colorGen.has(r[1]) ? colorGen.get(r[1]) : 0;
-              const gRes = Math.min(step, 3);
-              return `
-                <label class="recipe-card ${done ? "done" : ""}" data-recipe-card="${id}">
-                  <div class="recipe-top">
-                    <span class="recipe-check">
-                      <input type="checkbox" data-fl-id="${id}" data-species-idx="${i}" ${done ? "checked" : ""}>
-                      <span>${esc(t("obtained"))}</span>
-                    </span>
-                    <span class="tag ${stepTagCls}">${esc(stepTag)}</span>
-                  </div>
-                  <div class="recipe-parents">
-                    <span class="color-chip" title="${esc(trColor(slug, r[0]))}">${variantIconHtml(slug, r[0], false, g1)}<span class="color-chip-text">${esc(trColor(slug, r[0]))}</span></span>
-                    <span class="op">×</span>
-                    <span class="color-chip" title="${esc(trColor(slug, r[1]))}">${variantIconHtml(slug, r[1], false, g2)}<span class="color-chip-text">${esc(trColor(slug, r[1]))}</span></span>
-                  </div>
-                  <div class="recipe-result">
-                    <span class="recipe-arrow" aria-hidden="true">→</span>
-                    ${variantIconHtml(slug, r[2], true, gRes)}
-                    <div class="recipe-result-name">${esc(trColor(slug, r[2]))}</div>
-                  </div>
-                </label>
-              `;
-            }).join("")}
+            ${stepItems.map(({ r, j }) => renderFlowerCardHtml({ i, j, r, step, slug, displayName, region, colorGen }, false)).join("")}
           </div>
         </div>
       `;
@@ -3405,6 +3490,7 @@ function bindFlowerCards() {
     el.onchange = () => {
       const id = el.dataset.flId;
       const si = Number(el.dataset.speciesIdx);
+      const ti = Number(el.dataset.tierIdx);
       state.owned[id] = el.checked;
       save();
 
@@ -3421,6 +3507,26 @@ function bindFlowerCards() {
       const bar = document.querySelector(`[data-species="${si}"] .mini-bar i`);
       if (bar) bar.style.transform = `scaleX(${recipes.length ? doneCount / recipes.length : 0})`;
 
+      const tierBadge = document.querySelector(`[data-tier-badge="${ti}"]`);
+      if (tierBadge) {
+        let tDone = 0;
+        let tTotal = 0;
+        flowerData.forEach((f, fi) => {
+          if (flowerRegion && f[2] !== flowerRegion) return;
+          const { steps } = getRecipeSteps(f[3]);
+          f[3].forEach((_, fj) => {
+            if (Math.min(steps[fj], 3) === ti) {
+              tTotal++;
+              if (state.owned[`fl-${fi}-${fj}`]) tDone++;
+            }
+          });
+        });
+        tierBadge.textContent = `${tDone} / ${tTotal}`;
+        tierBadge.classList.toggle("complete", tTotal > 0 && tDone === tTotal);
+        const tBar = document.querySelector(`[data-tier-card="${ti}"] .mini-bar i`);
+        if (tBar) tBar.style.transform = `scaleX(${tTotal ? tDone / tTotal : 0})`;
+      }
+
       if (flowerStatus !== "all") {
         document.getElementById("flowerList").innerHTML = renderFlowerListHtml();
         bindFlowerCards();
@@ -3435,6 +3541,12 @@ function renderFlowerView() {
   const flowerDone = flowerData.reduce((n, f, i) => n + f[3].filter((_, j) => !!state.owned[`fl-${i}-${j}`]).length, 0);
   const flowerRatio = flowerTotal ? flowerDone / flowerTotal : 0;
   const flowerPct = Math.round(flowerRatio * 100);
+  const tierCounts = { 1: 0, 2: 0, 3: 0 };
+  flowerData.forEach(f => {
+    const { steps } = getRecipeSteps(f[3]);
+    steps.forEach(st => { const tNum = Math.min(st, 3); tierCounts[tNum] = (tierCounts[tNum] || 0) + 1; });
+  });
+
   document.getElementById("content").innerHTML = `
     <div class="card">
       <div class="section-head">
@@ -3455,6 +3567,11 @@ function renderFlowerView() {
           ${ICONS.search}
           <input id="flowerSearch" class="input" type="search" value="${esc(flowerQuery)}" placeholder="${esc(t("searchFlowers"))}">
         </div>
+        <select id="flowerSortSelect" class="select" aria-label="Sort">
+          <option value="species" ${flowerSort === "species" ? "selected" : ""}>${esc(t("flowerSortSpecies"))}</option>
+          <option value="tierAsc" ${flowerSort === "tierAsc" ? "selected" : ""}>${esc(t("flowerSortTierAsc"))}</option>
+          <option value="tierDesc" ${flowerSort === "tierDesc" ? "selected" : ""}>${esc(t("flowerSortTierDesc"))}</option>
+        </select>
         <select id="statusFilter" class="select" aria-label="Status">
           <option value="all" ${flowerStatus === "all" ? "selected" : ""}>${esc(t("filterAll"))}</option>
           <option value="todo" ${flowerStatus === "todo" ? "selected" : ""}>${esc(t("filterTodo"))}</option>
@@ -3466,6 +3583,15 @@ function renderFlowerView() {
         <div class="filters" id="regionPills">
           <button type="button" class="filter-btn ${flowerRegion === "" ? "active" : ""}" data-region="">${esc(t("allRegions"))}</button>
           ${regions.map(r => `<button type="button" class="filter-btn ${flowerRegion === r ? "active" : ""}" data-region="${esc(r)}">${esc(tr(r))}</button>`).join("")}
+        </div>
+      </div>
+
+      <div class="toolbar" style="margin-bottom:0">
+        <div class="filters" id="flowerTierPills">
+          <button type="button" class="filter-btn ${flowerTier === 0 ? "active" : ""}" data-fl-tier="0">${esc(t("allTiers"))} <span class="tab-count num">${flowerTotal}</span></button>
+          <button type="button" class="filter-btn ${flowerTier === 1 ? "active" : ""}" data-fl-tier="1"><span class="breed-legend-dot gen-1" style="width:10px;height:10px" aria-hidden="true"></span>${esc(t("legendGen2"))} <span class="tab-count num">${tierCounts[1]}</span></button>
+          <button type="button" class="filter-btn ${flowerTier === 2 ? "active" : ""}" data-fl-tier="2"><span class="breed-legend-dot gen-2" style="width:10px;height:10px" aria-hidden="true"></span>${esc(t("legendRare"))} <span class="tab-count num">${tierCounts[2]}</span></button>
+          <button type="button" class="filter-btn ${flowerTier === 3 ? "active" : ""}" data-fl-tier="3"><span class="breed-legend-dot gen-3" style="width:10px;height:10px" aria-hidden="true"></span>${esc(t("legendSuper"))} <span class="tab-count num">${tierCounts[3]}</span></button>
         </div>
       </div>
 
@@ -3490,6 +3616,11 @@ function renderFlowerView() {
     document.getElementById("flowerList").innerHTML = renderFlowerListHtml();
     bindFlowerCards();
   };
+  document.getElementById("flowerSortSelect").onchange = e => {
+    flowerSort = e.target.value;
+    document.getElementById("flowerList").innerHTML = renderFlowerListHtml();
+    bindFlowerCards();
+  };
   document.getElementById("statusFilter").onchange = e => {
     flowerStatus = e.target.value;
     document.getElementById("flowerList").innerHTML = renderFlowerListHtml();
@@ -3499,6 +3630,14 @@ function renderFlowerView() {
     btn.onclick = () => {
       flowerRegion = btn.dataset.region;
       document.querySelectorAll("[data-region]").forEach(b => b.classList.toggle("active", b === btn));
+      document.getElementById("flowerList").innerHTML = renderFlowerListHtml();
+      bindFlowerCards();
+    };
+  });
+  document.querySelectorAll("[data-fl-tier]").forEach(btn => {
+    btn.onclick = () => {
+      flowerTier = Number(btn.dataset.flTier);
+      document.querySelectorAll("[data-fl-tier]").forEach(b => b.classList.toggle("active", b === btn));
       document.getElementById("flowerList").innerHTML = renderFlowerListHtml();
       bindFlowerCards();
     };
