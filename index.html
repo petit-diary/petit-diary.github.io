@@ -963,32 +963,6 @@ a:hover{text-decoration:underline}
   display:block;
   border-radius:13px;
 }
-.phone-app-badge{
-  position:absolute;
-  right:-4px;
-  bottom:-4px;
-  min-width:24px;
-  height:16px;
-  padding:0 4px;
-  border-radius:99px;
-  border:1px solid var(--border-strong);
-  background-color:var(--surface);
-  color:var(--ink);
-  font-family:var(--font-mono);
-  font-variant-numeric:tabular-nums;
-  font-size:9px;
-  font-weight:600;
-  line-height:1;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  box-shadow:0 1px 4px rgba(0,0,0,0.24);
-}
-.phone-app-badge.complete{
-  background-color:var(--accent);
-  border-color:var(--accent);
-  color:#0b1410;
-}
 .phone-app-lbl{
   font-size:10.5px;
   font-weight:500;
@@ -5382,18 +5356,18 @@ function renderStats() {
 }
 
 const PHONE_ICONS = {
-  home: "assets/phone/home.svg?v=2",
-  flowers: "assets/phone/flowers.svg?v=2",
-  creatures: "assets/phone/creatures.svg?v=2",
-  plants: "assets/phone/plants.svg?v=2",
-  cooking: "assets/phone/cooking.svg?v=2",
-  furniture: "assets/phone/furniture.svg?v=2",
-  clothing: "assets/phone/clothing.svg?v=2",
-  neighbors: "assets/phone/neighbors.svg?v=2",
-  other: "assets/phone/other.svg?v=2",
-  achievements: "assets/phone/achievements.svg?v=2",
-  sources: "assets/phone/sources.svg?v=2",
-  share: "assets/phone/share.svg?v=2"
+  home: "assets/phone/home.svg?v=3",
+  flowers: "assets/phone/flowers.svg?v=3",
+  creatures: "assets/phone/creatures.svg?v=3",
+  plants: "assets/phone/plants.svg?v=3",
+  cooking: "assets/phone/cooking.svg?v=3",
+  furniture: "assets/phone/furniture.svg?v=3",
+  clothing: "assets/phone/clothing.svg?v=3",
+  neighbors: "assets/phone/neighbors.svg?v=3",
+  other: "assets/phone/other.svg?v=3",
+  achievements: "assets/phone/achievements.svg?v=3",
+  sources: "assets/phone/sources.svg?v=3",
+  share: "assets/phone/share.svg?v=3"
 };
 
 function renderTabs() {
@@ -5418,17 +5392,12 @@ function renderTabs() {
   updatePhoneNavButtons();
 
   nav.innerHTML = `<div class="phone-grid">${apps.map(app => {
-    const complete = app.showBadge && app.total > 0 && app.done === app.total;
     const isActive = !app.isAction && active === app.id;
     const tip = app.showBadge ? `${app.label} · ${app.done} / ${app.total} (${app.pct}%)` : app.label;
-    const badgeHtml = app.showBadge
-      ? `<span class="phone-app-badge${complete ? " complete" : ""}">${complete ? "✓" : `${app.pct}%`}</span>`
-      : "";
     return `
       <button type="button" class="phone-app${isActive ? " active" : ""}" data-tab="${esc(app.id)}" title="${esc(tip)}" aria-label="${esc(tip)}">
         <span class="phone-app-ico">
           <img src="${esc(PHONE_ICONS[app.id] || PHONE_ICONS.other)}" alt="" loading="lazy" decoding="async">
-          ${badgeHtml}
         </span>
         <span class="phone-app-lbl">${esc(app.label)}</span>
       </button>
