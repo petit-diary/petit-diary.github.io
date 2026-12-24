@@ -1267,6 +1267,76 @@ footer{
   color:var(--ink);
 }
 
+/* Item Detail Modal */
+.modal-detail{max-width:480px;max-height:calc(100vh - 32px);overflow-y:auto}
+.detail-hero{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-top:8px;
+}
+.detail-icon{
+  width:80px;
+  height:80px;
+  border-radius:var(--radius-md);
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  flex-shrink:0;
+}
+.detail-icon img{
+  width:72px;
+  height:72px;
+  object-fit:contain;
+  display:block;
+}
+.detail-titles{min-width:0}
+.detail-sub{
+  font-size:13px;
+  color:var(--ink-secondary);
+  line-height:1.4;
+}
+.detail-set{
+  font-size:12px;
+  color:var(--ink-muted);
+  margin-top:4px;
+}
+.detail-list{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:8px 16px;
+  padding:16px 0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  margin:16px 0;
+  font-size:13px;
+}
+.detail-k{
+  color:var(--ink-muted);
+  white-space:nowrap;
+}
+.detail-v{
+  color:var(--ink);
+  word-break:break-word;
+  line-height:1.45;
+}
+.detail-ings{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.check-hit{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:4px;
+  margin:-4px;
+  cursor:pointer;
+  flex-shrink:0;
+}
+
 @media(max-width:900px){
   .overview{grid-template-columns:1fr;gap:16px}
 }
@@ -1369,6 +1439,21 @@ footer{
   </footer>
 </main>
 
+<!-- Item Detail Modal -->
+<div class="modal-backdrop hidden" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle">
+  <div class="modal modal-detail">
+    <div class="modal-head">
+      <h3 id="itemModalTitle"></h3>
+      <button type="button" class="btn btn-icon" id="closeItemBtn" aria-label="Close">
+        <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+    <div id="itemModalBody"></div>
+  </div>
+</div>
+
 <!-- Auth & Cloud Modal -->
 <div class="modal-backdrop hidden" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
   <div class="modal">
@@ -1414,6 +1499,7 @@ footer{
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="data/collections.js"></script>
+<script src="data/details.js"></script>
 <script>
 const SUPABASE_URL = "https://rcryjeoxfbxkltwglzyq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_d3oEXZo2OyTSxrhsubwZIA_q6am6aX2";
@@ -1696,7 +1782,37 @@ const I18N = {
     clothGlenn:"Магазин Гленна",
     clothDorjelang:"Шапки Дорджеланга",
     clothOther:"Прочее",
-    clothInfo:"Комплекты Универсопедии ({sets}) и отдельные вещи (Гленн, Дорджеланг и др.) · всего {items} предм."
+    clothInfo:"Комплекты Универсопедии ({sets}) и отдельные вещи (Гленн, Дорджеланг и др.) · всего {items} предм.",
+    whereToFind:"Где найти",
+    region:"Регион",
+    habitat:"Место обитания",
+    season:"Сезон",
+    time:"Время суток",
+    weather:"Погода",
+    sellPrice:"Цена продажи",
+    buyPrice:"Цена покупки",
+    itemType:"Тип",
+    itemStyle:"Стиль",
+    craftable:"Можно скрафтить",
+    yes:"Да",
+    seeds:"Семена",
+    seedPrice:"Цена семян",
+    farmLevel:"Уровень фермерства",
+    growth:"Созревание",
+    quality:"Качество",
+    utensil:"Утварь",
+    ingredients:"Ингредиенты",
+    breeding:"Скрещивание",
+    markCollected:"Отметить как собранное",
+    unmarkCollected:"Убрать из собранного",
+    inSet:"Раздел",
+    doughUnit:"монеток",
+    formLabel:"Форма",
+    formStunted:"Часто вырастает таким без полива или из-за вредителей",
+    formNormal:"Вырастает при обычном поливе",
+    formStrange:"Редкая форма при выращивании с хорошим уходом",
+    formPlump:"Крупная форма при хорошем уходе и поливе",
+    formDream:"Редчайшая форма (сказочный плод)"
   },
   en: {
     brandSub:"Encyclopedia & tracker",
@@ -1795,7 +1911,37 @@ const I18N = {
     clothGlenn:"Glenn's Goods",
     clothDorjelang:"Dorjelang's Hats",
     clothOther:"Other",
-    clothInfo:"Omnidex sets ({sets}) plus standalone items (Glenn, Dorjelang, and more) · {items} items total"
+    clothInfo:"Omnidex sets ({sets}) plus standalone items (Glenn, Dorjelang, and more) · {items} items total",
+    whereToFind:"Where to find",
+    region:"Region",
+    habitat:"Habitat",
+    season:"Season",
+    time:"Time",
+    weather:"Weather",
+    sellPrice:"Sell price",
+    buyPrice:"Buy price",
+    itemType:"Type",
+    itemStyle:"Style",
+    craftable:"Craftable (DIY)",
+    yes:"Yes",
+    seeds:"Seeds",
+    seedPrice:"Seed price",
+    farmLevel:"Farming level",
+    growth:"Growth",
+    quality:"Quality",
+    utensil:"Utensil",
+    ingredients:"Ingredients",
+    breeding:"Breeding",
+    markCollected:"Mark as collected",
+    unmarkCollected:"Remove from collected",
+    inSet:"Group",
+    doughUnit:"Dough",
+    formLabel:"Form",
+    formStunted:"Often grows without watering or due to pests",
+    formNormal:"Grows with regular watering",
+    formStrange:"Special form from attentive care",
+    formPlump:"Plump form from regular watering and care",
+    formDream:"Rarest Dreamcrown form"
   }
 };
 
@@ -2497,9 +2643,11 @@ function renderOmnidexSetsHtml(catId, sets) {
             if (rec && rec.cl) metaParts.push(`<span class="num">${esc(t("levelShort"))} ${rec.cl}</span>`);
             if (buff) metaParts.push(`<span class="dish-buff">${esc(buff)}</span>`);
             return `
-              <label class="dish-card ${done ? "done" : ""}" data-col-item="${esc(key)}">
+              <div class="dish-card ${done ? "done" : ""}" data-col-item="${esc(key)}" data-open-cat="${esc(catId)}" data-open-set="${esc(s.id)}" data-open-key="${esc(key)}" role="button" tabindex="0">
                 <div class="dish-top">
-                  <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
+                  <span class="check-hit" onclick="event.stopPropagation()">
+                    <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
+                  </span>
                   <span class="dish-icon" aria-hidden="true">
                     <img src="${esc(base + imgPath)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
                   </span>
@@ -2513,7 +2661,7 @@ function renderOmnidexSetsHtml(catId, sets) {
                 </div>
                 ${ingsHtml}
                 ${metaParts.length ? `<div class="dish-meta">${metaParts.join("")}</div>` : ""}
-              </label>
+              </div>
             `;
           }).join("")}
         </div>`
@@ -2523,13 +2671,15 @@ function renderOmnidexSetsHtml(catId, sets) {
             const done = !!state.owned[`col-${key}`];
             const name = language === "en" ? enName : ruName;
             return `
-              <label class="col-item ${done ? "done" : ""}" data-col-item="${esc(key)}">
-                <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
+              <div class="col-item ${done ? "done" : ""}" data-col-item="${esc(key)}" data-open-cat="${esc(catId)}" data-open-set="${esc(s.id)}" data-open-key="${esc(key)}" role="button" tabindex="0">
+                <span class="check-hit" onclick="event.stopPropagation()">
+                  <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
+                </span>
                 <span class="col-icon" aria-hidden="true">
                   <img src="${esc(base + imgPath)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
                 </span>
                 <span class="col-name">${esc(name)}</span>
-              </label>
+              </div>
             `;
           }).join("")}
         </div>`;
@@ -2577,6 +2727,17 @@ function updateSetCardUi(setObj) {
 
 function bindOmnidexEvents(catId, sets) {
   const byId = new Map(sets.map(s => [s.id, s]));
+
+  document.querySelectorAll("[data-open-key]").forEach(card => {
+    card.onclick = () => openItemModal(card.dataset.openCat, card.dataset.openSet, card.dataset.openKey);
+    card.onkeydown = e => {
+      if (e.key === "Enter" || e.key === " ") {
+        if (e.target.tagName === "INPUT") return;
+        e.preventDefault();
+        openItemModal(card.dataset.openCat, card.dataset.openSet, card.dataset.openKey);
+      }
+    };
+  });
 
   document.querySelectorAll("[data-col-key]").forEach(el => {
     el.onchange = () => {
@@ -2951,11 +3112,178 @@ document.getElementById("languageSelect").addEventListener("change", e => {
   render();
 });
 
+function findFlowerRecipeByEn(enName) {
+  const low = (enName || "").toLowerCase();
+  for (let i = 0; i < flowerData.length; i++) {
+    const [, spEn, , recipes] = flowerData[i];
+    const [slug] = FLOWER_META[i];
+    if (!low.endsWith(spEn.toLowerCase())) continue;
+    for (const r of recipes) {
+      const resEn = (slug === "purple-stock" && r[2] === "Звёздный") ? "Nightstar" : (TERMS_EN[r[2]] || r[2]);
+      if (low === `${resEn.toLowerCase()} ${spEn.toLowerCase()}`) {
+        const p0 = language === "en" ? trColor(slug, r[0]) : r[0];
+        const p1 = language === "en" ? trColor(slug, r[1]) : r[1];
+        return `${p0} × ${p1}`;
+      }
+    }
+  }
+  return "";
+}
+
+let activeModalCtx = null;
+function openItemModal(catId, setId, key) {
+  const sets = getOmnidexSets(catId);
+  if (!sets) return;
+  const setObj = sets.find(s => s.id === setId);
+  const item = setObj ? setObj.items.find(it => it[0] === key) : null;
+  if (!item) return;
+
+  const [, ruName, enName, imgPath] = item;
+  const base = window.OMNIDEX_BASE || "https://mumu-petitplanet.com";
+  const isEn = language === "en";
+  const title = isEn ? enName : ruName;
+  const altTitle = isEn ? ruName : enName;
+  const setTitle = isEn ? setObj.en : setObj.ru;
+  const done = !!state.owned[`col-${key}`];
+  const rows = [];
+
+  const addRow = (label, value, isHtml) => {
+    if (!value) return;
+    rows.push(`<span class="detail-k">${esc(label)}</span><span class="detail-v">${isHtml ? value : esc(value)}</span>`);
+  };
+
+  if (catId === "cooking" && window.COOKING_RECIPES && window.COOKING_RECIPES[key]) {
+    const rec = window.COOKING_RECIPES[key];
+    addRow(t("utensil"), isEn ? rec.toolEn : rec.toolRu);
+    addRow(t("quality"), isEn ? rec.lvEn : rec.lvRu);
+    if (rec.ings && rec.ings.length) {
+      const chips = rec.ings.map(ig => {
+        const igName = isEn ? ig[1] : ig[0];
+        const igQual = isEn ? ig[3] : ig[2];
+        const igImg = ig[4] ? `<img src="${esc(base + ig[4])}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+        return `<span class="ing-chip">${igImg}<span>${esc(igName)}</span>${igQual ? `<span class="ing-qual">${esc(igQual)}</span>` : ""}</span>`;
+      }).join("");
+      addRow(t("ingredients"), `<div class="detail-ings">${chips}</div>`, true);
+    } else if (rec.noteRu || rec.noteEn) {
+      addRow(t("whereToFind"), isEn ? rec.noteEn : rec.noteRu);
+    }
+    if (rec.pwr) addRow(t("staminaShort"), String(rec.pwr));
+    if (rec.cl) addRow(t("levelShort"), String(rec.cl));
+    if (rec.buffRu || rec.buffEn) addRow(isEn ? "Buff" : "Бафф", isEn ? rec.buffEn : rec.buffRu);
+  } else {
+    const det = window.ITEM_DETAILS ? window.ITEM_DETAILS[key] : null;
+    const prefix = key.split(":")[0];
+
+    if (catId === "plants" && prefix.startsWith("p") && window.CROP_DETAILS && window.CROP_DETAILS[prefix]) {
+      const cd = window.CROP_DETAILS[prefix];
+      const arr = isEn ? cd.en : cd.ru;
+      addRow(t("seeds"), arr[0]);
+      addRow(t("seedPrice"), arr[1]);
+      addRow(t("farmLevel"), arr[2]);
+      addRow(t("growth"), arr[3]);
+      if (key.includes(":瘦小")) addRow(t("formLabel"), t("formStunted"));
+      else if (key.includes(":奇异")) addRow(t("formLabel"), t("formStrange"));
+      else if (key.includes(":丰硕")) addRow(t("formLabel"), t("formPlump"));
+      else if (key.includes(":梦幻果王")) addRow(t("formLabel"), t("formDream"));
+      else if (key.includes(":")) addRow(t("formLabel"), t("formNormal"));
+    } else if (det && det.t === "c") {
+      const arr = isEn ? det.en : det.ru;
+      addRow(t("region"), arr[0]);
+      addRow(t("habitat"), arr[1]);
+      addRow(t("season"), arr[2]);
+      addRow(t("time"), arr[3]);
+      addRow(t("weather"), arr[4]);
+      if (det.pr) addRow(t("sellPrice"), `${det.pr} ${t("doughUnit")}`);
+    } else if (det && det.t === "f") {
+      const arr = isEn ? det.en : det.ru;
+      addRow(t("whereToFind"), arr[0]);
+      addRow(t("itemType"), arr[1]);
+      if (det.diy) addRow(t("craftable"), t("yes"));
+      addRow(t("buyPrice"), arr[2]);
+      addRow(t("sellPrice"), arr[3]);
+    } else if (det && det.t === "o") {
+      const arr = isEn ? det.en : det.ru;
+      addRow(t("whereToFind"), arr[0]);
+      addRow(t("itemType"), arr[1]);
+      addRow(t("buyPrice"), arr[2]);
+      addRow(t("itemStyle"), arr[3]);
+    } else if (det && det.t === "fl") {
+      const arr = isEn ? det.en : det.ru;
+      const fd = window.FLOWER_PLANT_DETAILS ? window.FLOWER_PLANT_DETAILS[det.fid] : null;
+      if (fd) {
+        const hints = isEn ? fd.en : fd.ru;
+        if (hints && hints.length) addRow(t("whereToFind"), hints.join(" "));
+      }
+      const recipe = findFlowerRecipeByEn(enName);
+      if (recipe) addRow(t("breeding"), recipe);
+      addRow(t("quality"), arr[0]);
+      addRow(t("sellPrice"), arr[1]);
+    }
+  }
+
+  addRow(t("inSet"), setTitle);
+
+  document.getElementById("itemModalTitle").textContent = title;
+  document.getElementById("itemModalBody").innerHTML = `
+    <div class="detail-hero">
+      <div class="detail-icon">
+        <img src="${esc(base + imgPath)}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+      </div>
+      <div class="detail-titles">
+        ${altTitle && altTitle !== title ? `<div class="detail-sub">${esc(altTitle)}</div>` : ""}
+        <div class="detail-set">${esc(setTitle)}</div>
+      </div>
+    </div>
+    <div class="detail-list">${rows.join("")}</div>
+    <div class="actions">
+      <button type="button" class="btn ${done ? "" : "btn-primary"}" style="flex:1" id="itemModalToggle">
+        ${esc(done ? t("unmarkCollected") : t("markCollected"))}
+      </button>
+    </div>
+  `;
+
+  activeModalCtx = { catId, sets, key };
+  document.getElementById("itemModalToggle").onclick = () => {
+    const next = !state.owned[`col-${key}`];
+    state.owned[`col-${key}`] = next;
+    save();
+    document.querySelectorAll(`[data-col-item="${key}"]`).forEach(el => {
+      el.classList.toggle("done", next);
+      const inp = el.querySelector("input");
+      if (inp) inp.checked = next;
+    });
+    for (const s of sets) {
+      if (s.items.some(it => it[0] === key)) updateSetCardUi(s);
+    }
+    updateOmnidexKpis(sets);
+    if (colStatus !== "all") {
+      document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(catId, sets);
+      bindOmnidexEvents(catId, sets);
+    }
+    const btn = document.getElementById("itemModalToggle");
+    if (btn) {
+      btn.textContent = next ? t("unmarkCollected") : t("markCollected");
+      btn.classList.toggle("btn-primary", !next);
+    }
+  };
+
+  itemModal.classList.remove("hidden");
+}
+
+const itemModal = document.getElementById("itemModal");
+document.getElementById("closeItemBtn").onclick = () => itemModal.classList.add("hidden");
+itemModal.addEventListener("click", e => { if (e.target === itemModal) itemModal.classList.add("hidden"); });
+
 const modal = document.getElementById("accountModal");
 document.getElementById("openAccountBtn").onclick = () => modal.classList.remove("hidden");
 document.getElementById("closeAccountBtn").onclick = () => modal.classList.add("hidden");
 modal.addEventListener("click", e => { if (e.target === modal) modal.classList.add("hidden"); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") modal.classList.add("hidden"); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    modal.classList.add("hidden");
+    itemModal.classList.add("hidden");
+  }
+});
 
 render();
 initCloud();
