@@ -428,7 +428,8 @@ a:hover{text-decoration:underline}
 :root[data-theme="dynamic"] .card,
 :root[data-theme="dynamic"] .set-card,
 :root[data-theme="dynamic"] .species-card,
-:root[data-theme="dynamic"] .sidebar,
+:root[data-theme="dynamic"] .phone-shell,
+:root[data-theme="dynamic"] .sidebar-credits,
 :root[data-theme="dynamic"] .modal,
 :root[data-theme="dynamic"] .global-search-drop{
   backdrop-filter:blur(12px);
@@ -855,6 +856,12 @@ a:hover{text-decoration:underline}
   z-index:10;
   max-height:calc(100vh - 96px);
   overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  scrollbar-width:thin;
+}
+.phone-shell{
   background-color:var(--surface);
   border:2px solid var(--border-strong);
   border-radius:26px;
@@ -863,7 +870,78 @@ a:hover{text-decoration:underline}
   display:flex;
   flex-direction:column;
   gap:10px;
-  scrollbar-width:thin;
+  flex-shrink:0;
+}
+.sidebar-credits{
+  background-color:var(--surface);
+  border:1px solid var(--border-strong);
+  border-radius:18px;
+  padding:10px 12px;
+  box-shadow:var(--highlight),var(--shadow-sm);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  flex-shrink:0;
+}
+.credits-sec{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.credits-lbl{
+  font-size:10px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  color:var(--ink-muted);
+}
+.credits-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.credit-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:3px 9px 3px 3px;
+  border-radius:99px;
+  background-color:var(--surface-deep);
+  border:1px solid var(--border);
+  min-width:0;
+  max-width:100%;
+}
+.credit-chip.is-creator{
+  align-self:flex-start;
+  padding:3px 10px 3px 3px;
+  border-color:var(--accent-border);
+  background-color:var(--accent-soft);
+}
+.credit-ava{
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  object-fit:cover;
+  border:1px solid var(--border-strong);
+  background-color:var(--surface-raised);
+  flex-shrink:0;
+}
+.credit-chip.is-creator .credit-ava{
+  width:26px;
+  height:26px;
+  border-color:var(--accent-border);
+}
+.credit-name{
+  font-size:12px;
+  font-weight:500;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.credit-chip.is-creator .credit-name{
+  font-size:12.5px;
+  font-weight:600;
 }
 .phone-statusbar{
   display:flex;
@@ -1133,17 +1211,17 @@ a:hover{text-decoration:underline}
     top:10px;
     left:auto;
     right:10px;
-    bottom:10px;
+    bottom:auto;
     width:276px;
     max-width:calc(100vw - 20px);
     max-height:calc(100vh - 20px);
     z-index:95;
-    padding:12px 12px 10px;
-    border-radius:28px;
-    border:2px solid var(--border-strong);
+    overflow-y:auto;
     transform:translateX(calc(100% + 24px));
     transition:transform 220ms var(--ease);
-    box-shadow:var(--highlight),var(--shadow-float);
+  }
+  .phone-shell{
+    border-radius:28px;
   }
   .sidebar.open{transform:translateX(0)}
 }
@@ -3498,26 +3576,54 @@ footer{
   </main>
 
   <aside class="sidebar" id="sidebar" aria-label="Navigation">
-    <div class="phone-statusbar">
-      <span class="phone-clock num" id="phoneClock">--:--</span>
-      <span class="phone-notch" aria-hidden="true"></span>
-      <span class="phone-sys">
-        <svg viewBox="0 0 20 14" width="16" height="11" fill="currentColor" aria-hidden="true"><rect x="1" y="9" width="2.5" height="4" rx="1" opacity="0.5"/><rect x="5" y="6.5" width="2.5" height="6.5" rx="1" opacity="0.7"/><rect x="9" y="4" width="2.5" height="9" rx="1" opacity="0.85"/><rect x="13" y="1.5" width="2.5" height="11.5" rx="1"/></svg>
-        <svg viewBox="0 0 22 12" width="18" height="10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1" y="1.5" width="17" height="9" rx="2.2"/><rect x="3" y="3.5" width="11" height="5" rx="1" fill="currentColor" stroke="none"/><path d="M20 4.2v3.6" stroke-linecap="round"/></svg>
-        <button type="button" class="phone-close-btn" id="closeSidebarBtn" aria-label="Close">×</button>
-      </span>
+    <div class="phone-shell">
+      <div class="phone-statusbar">
+        <span class="phone-clock num" id="phoneClock">--:--</span>
+        <span class="phone-notch" aria-hidden="true"></span>
+        <span class="phone-sys">
+          <svg viewBox="0 0 20 14" width="16" height="11" fill="currentColor" aria-hidden="true"><rect x="1" y="9" width="2.5" height="4" rx="1" opacity="0.5"/><rect x="5" y="6.5" width="2.5" height="6.5" rx="1" opacity="0.7"/><rect x="9" y="4" width="2.5" height="9" rx="1" opacity="0.85"/><rect x="13" y="1.5" width="2.5" height="11.5" rx="1"/></svg>
+          <svg viewBox="0 0 22 12" width="18" height="10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1" y="1.5" width="17" height="9" rx="2.2"/><rect x="3" y="3.5" width="11" height="5" rx="1" fill="currentColor" stroke="none"/><path d="M20 4.2v3.6" stroke-linecap="round"/></svg>
+          <button type="button" class="phone-close-btn" id="closeSidebarBtn" aria-label="Close">×</button>
+        </span>
+      </div>
+      <div class="sky-widget" id="skyWidget"></div>
+      <nav id="sidebarNav"></nav>
+      <div class="phone-nav-dock" role="navigation" aria-label="Phone navigation">
+        <button type="button" class="phone-touch-btn" id="phoneBackBtn" title="Назад" aria-label="Назад">
+          <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+          <span id="phoneBackLbl">Назад</span>
+        </button>
+        <button type="button" class="phone-touch-btn" id="phoneHomeBtn" title="Главное меню" aria-label="Главное меню">
+          <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/></svg>
+          <span id="phoneHomeLbl">Главная</span>
+        </button>
+      </div>
     </div>
-    <div class="sky-widget" id="skyWidget"></div>
-    <nav id="sidebarNav"></nav>
-    <div class="phone-nav-dock" role="navigation" aria-label="Phone navigation">
-      <button type="button" class="phone-touch-btn" id="phoneBackBtn" title="Назад" aria-label="Назад">
-        <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
-        <span id="phoneBackLbl">Назад</span>
-      </button>
-      <button type="button" class="phone-touch-btn" id="phoneHomeBtn" title="Главное меню" aria-label="Главное меню">
-        <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/></svg>
-        <span id="phoneHomeLbl">Главная</span>
-      </button>
+    <div class="sidebar-credits" id="sidebarCredits" aria-label="Авторы">
+      <div class="credits-sec">
+        <div class="credits-lbl" id="creditsCreatorLbl">Создатель</div>
+        <div class="credit-chip is-creator">
+          <img class="credit-ava" src="assets/neighbors/izochi.webp" alt="Исаки" data-alt-ru="Исаки" data-alt-en="Isaki" loading="lazy" decoding="async">
+          <span class="credit-name">true_pick</span>
+        </div>
+      </div>
+      <div class="credits-sec">
+        <div class="credits-lbl" id="creditsThanksLbl">Особая благодарность</div>
+        <div class="credits-list">
+          <span class="credit-chip">
+            <img class="credit-ava" src="assets/neighbors/medowlyn.webp" alt="Мэдоулин" data-alt-ru="Мэдоулин" data-alt-en="Medowlyn" loading="lazy" decoding="async">
+            <span class="credit-name">Miki</span>
+          </span>
+          <span class="credit-chip">
+            <img class="credit-ava" src="assets/neighbors/safiri.webp" alt="Мсафири" data-alt-ru="Мсафири" data-alt-en="Msafiri" loading="lazy" decoding="async">
+            <span class="credit-name" data-name-ru="Лиман" data-name-en="Liman">Лиман</span>
+          </span>
+          <span class="credit-chip">
+            <img class="credit-ava" src="assets/neighbors/heyu.webp" alt="Хэюй" data-alt-ru="Хэюй" data-alt-en="Heyu" loading="lazy" decoding="async">
+            <span class="credit-name" data-name-ru="Вета" data-name-en="Veta">Вета</span>
+          </span>
+        </div>
+      </div>
     </div>
   </aside>
 </div>
@@ -3957,6 +4063,9 @@ const I18N = {
     phoneBack:"Назад",
     phoneHomeMenu:"Главная",
     phoneHomeTitle:"Главное меню",
+    creditsCreator:"Создатель",
+    creditsAria:"Авторы",
+    creditsThanks:"Особая благодарность",
     setsLabel:"Комплекты",
     itemsLabel:"Предметы",
     searchCollections:"Поиск комплекта или предмета",
@@ -4255,6 +4364,9 @@ const I18N = {
     phoneBack:"Back",
     phoneHomeMenu:"Home",
     phoneHomeTitle:"Main menu",
+    creditsCreator:"Creator",
+    creditsAria:"Credits",
+    creditsThanks:"Special thanks to",
     setsLabel:"Sets",
     itemsLabel:"Items",
     searchCollections:"Search set or item",
@@ -5246,8 +5358,22 @@ function updatePhoneNavButtons() {
   const homeBtn = document.getElementById("phoneHomeBtn");
   const backLbl = document.getElementById("phoneBackLbl");
   const homeLbl = document.getElementById("phoneHomeLbl");
+  const crLbl = document.getElementById("creditsCreatorLbl");
+  const thLbl = document.getElementById("creditsThanksLbl");
+  const crBox = document.getElementById("sidebarCredits");
   if (backLbl) backLbl.textContent = t("phoneBack");
   if (homeLbl) homeLbl.textContent = t("phoneHomeMenu");
+  if (crLbl) crLbl.textContent = t("creditsCreator");
+  if (thLbl) thLbl.textContent = t("creditsThanks");
+  if (crBox) {
+    crBox.setAttribute("aria-label", t("creditsAria"));
+    crBox.querySelectorAll("[data-name-ru]").forEach(el => {
+      el.textContent = language === "en" ? el.dataset.nameEn : el.dataset.nameRu;
+    });
+    crBox.querySelectorAll("[data-alt-ru]").forEach(el => {
+      el.alt = language === "en" ? el.dataset.altEn : el.dataset.altRu;
+    });
+  }
   if (backBtn) {
     backBtn.title = t("phoneBack");
     backBtn.setAttribute("aria-label", t("phoneBack"));
