@@ -410,47 +410,6 @@ a:hover{text-decoration:underline}
 .theme-btn:hover{border-color:var(--border-strong);background-color:var(--surface-raised);color:var(--ink)}
 .theme-btn:active{transform:scale(0.98)}
 
-/* 3-Mode Segmented Theme Switcher */
-.theme-seg{
-  display:inline-flex;
-  align-items:center;
-  gap:2px;
-  height:36px;
-  padding:3px;
-  border:1px solid var(--border);
-  border-radius:var(--radius-sm);
-  background-color:var(--surface);
-  box-shadow:var(--shadow-sm);
-  flex-shrink:0;
-}
-.theme-seg-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:28px;
-  height:28px;
-  padding:0;
-  border:1px solid transparent;
-  border-radius:6px;
-  background:transparent;
-  color:var(--ink-muted);
-  cursor:pointer;
-  transition:background-color 140ms var(--ease),color 140ms var(--ease),border-color 140ms var(--ease);
-}
-.theme-seg-btn:hover{color:var(--ink);background-color:var(--surface-raised)}
-.theme-seg-btn.active{
-  color:var(--ink);
-  background-color:var(--surface-raised);
-  border-color:var(--border-strong);
-  box-shadow:var(--highlight);
-}
-.theme-seg-btn[data-theme-mode="dynamic"].active{
-  color:var(--accent);
-  border-color:var(--accent-border);
-  background-color:var(--accent-soft);
-}
-.theme-seg-btn .icon{width:15px;height:15px;flex-basis:15px}
-
 /* Living Dynamic Sky Scene */
 #skyScene{
   position:fixed;
@@ -465,7 +424,7 @@ a:hover{text-decoration:underline}
   --cel-y:20%;
 }
 :root[data-theme="dynamic"] #skyScene{display:block}
-:root[data-theme="dynamic"] .app-shell{position:relative;z-index:2}
+:root[data-theme="dynamic"] .main-col{position:relative;z-index:2}
 :root[data-theme="dynamic"] .card,
 :root[data-theme="dynamic"] .set-card,
 :root[data-theme="dynamic"] .species-card,
@@ -702,79 +661,138 @@ a:hover{text-decoration:underline}
   #skyScene *{animation:none!important}
 }
 
-/* Sidebar Dynamic Sky Widget */
+/* Sidebar Phone Brightness / Theme Control */
 .sky-widget{
-  margin-top:12px;
-  padding-top:12px;
-  border-top:1px solid var(--border);
+  padding-bottom:10px;
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
 }
-.sky-dome{
-  position:relative;
-  height:66px;
-  border-radius:var(--radius-sm);
-  border:1px solid var(--border-strong);
-  overflow:hidden;
-  background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 58%,var(--sky-bot) 100%);
-  padding:8px 10px;
+.bright-card{
+  border-radius:14px;
+  padding:9px 10px 8px;
+  background-color:var(--surface-raised);
+  border:1px solid var(--border);
   display:flex;
   flex-direction:column;
-  justify-content:space-between;
+  gap:8px;
+  transition:border-color 180ms var(--ease),background-color 180ms var(--ease);
 }
-.sky-dome-arc{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  pointer-events:none;
+.bright-card.is-dynamic{
+  border-color:var(--accent-border);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--sky-mid) 30%,var(--surface-raised)) 0%,var(--surface-raised) 100%);
 }
-.sky-dome-top{
-  position:relative;
-  z-index:1;
+.bright-head{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:6px;
+}
+.bright-label{
   font-size:11px;
   font-weight:600;
   color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
-.sky-dome-time{
-  font-family:var(--font-mono);
-  font-variant-numeric:tabular-nums;
-  font-size:11px;
+.bright-auto-btn{
+  height:22px;
+  padding:0 9px;
+  border:1px solid var(--border-strong);
+  border-radius:99px;
+  background:var(--surface);
   color:var(--ink-secondary);
-}
-.sky-dome-sub{
-  position:relative;
-  z-index:1;
   font-size:10px;
-  color:var(--ink-muted);
+  font-weight:600;
+  cursor:pointer;
+  flex-shrink:0;
+  transition:background-color 140ms var(--ease),color 140ms var(--ease),border-color 140ms var(--ease);
 }
-.sky-phase-grid{
+.bright-auto-btn:hover{color:var(--ink)}
+.bright-auto-btn.active{
+  color:var(--accent);
+  border-color:var(--accent-border);
+  background-color:var(--accent-soft);
+}
+.bright-slider-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.bright-icon-btn{
+  width:20px;
+  height:20px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:var(--ink-secondary);
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:4px;
-  margin-top:8px;
+  place-items:center;
+  cursor:pointer;
+  flex-shrink:0;
+  transition:color 140ms var(--ease);
 }
-.sky-phase-btn{
-  height:24px;
-  padding:0 4px;
-  border:1px solid var(--border);
-  border-radius:6px;
+.bright-icon-btn:hover{color:var(--ink)}
+.bright-icon-btn .icon{width:14px;height:14px;flex-basis:14px}
+.bright-range{
+  -webkit-appearance:none;
+  appearance:none;
+  flex:1;
+  min-width:0;
+  height:10px;
+  border-radius:99px;
+  border:1px solid var(--border-strong);
+  background:linear-gradient(90deg,#1f2026 0%,#23355c 20%,#c96b59 42%,#78bdf2 64%,#b8e4f9 82%,#f5f5f5 100%);
+  outline:none;
+  cursor:pointer;
+  margin:0;
+}
+.bright-range::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:#ffffff;
+  border:2px solid rgba(20,20,24,0.22);
+  box-shadow:0 2px 6px rgba(0,0,0,0.34);
+  cursor:pointer;
+  transition:transform 120ms var(--ease);
+}
+.bright-range::-webkit-slider-thumb:hover{transform:scale(1.1)}
+.bright-range::-moz-range-thumb{
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:#ffffff;
+  border:2px solid rgba(20,20,24,0.22);
+  box-shadow:0 2px 6px rgba(0,0,0,0.34);
+  cursor:pointer;
+}
+.bright-ticks{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:2px;
+}
+.bright-tick{
+  padding:2px 0;
+  border:0;
+  border-radius:5px;
   background:transparent;
   color:var(--ink-muted);
-  font-size:10px;
+  font-size:9px;
   font-weight:500;
+  text-align:center;
   cursor:pointer;
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
-  transition:background-color 120ms var(--ease),color 120ms var(--ease),border-color 120ms var(--ease);
+  transition:color 120ms var(--ease),background-color 120ms var(--ease);
 }
-.sky-phase-btn:hover{color:var(--ink);background-color:var(--surface-raised)}
-.sky-phase-btn.active{
+.bright-tick:hover{color:var(--ink);background-color:var(--surface)}
+.bright-tick.active{
   color:var(--accent);
-  border-color:var(--accent-border);
+  font-weight:600;
   background-color:var(--accent-soft);
 }
 .account-btn{
@@ -827,20 +845,200 @@ a:hover{text-decoration:underline}
   margin:0 auto;
   padding:20px 24px 56px;
   display:grid;
-  grid-template-columns:minmax(0,1fr) 236px;
+  grid-template-columns:minmax(0,1fr) 268px;
   gap:24px;
   align-items:start;
 }
 .sidebar{
   position:sticky;
   top:76px;
+  z-index:10;
   max-height:calc(100vh - 96px);
   overflow-y:auto;
   background-color:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius-lg);
-  padding:10px;
+  border:2px solid var(--border-strong);
+  border-radius:26px;
+  padding:12px 12px 10px;
+  box-shadow:var(--highlight),var(--shadow-float);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
   scrollbar-width:thin;
+}
+.phone-statusbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  padding:2px 4px 8px;
+  border-bottom:1px solid var(--border);
+  font-size:11px;
+  color:var(--ink-secondary);
+  flex-shrink:0;
+}
+.phone-clock{
+  font-weight:600;
+  color:var(--ink);
+  min-width:36px;
+}
+.phone-notch{
+  width:42px;
+  height:5px;
+  border-radius:99px;
+  background-color:var(--border-strong);
+  flex-shrink:0;
+}
+.phone-sys{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  color:var(--ink-secondary);
+}
+.phone-close-btn{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  width:22px;
+  height:22px;
+  margin-left:4px;
+  padding:0;
+  border:1px solid var(--border);
+  border-radius:50%;
+  background:var(--surface-raised);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1;
+  cursor:pointer;
+}
+.phone-close-btn:hover{border-color:var(--border-strong)}
+.phone-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px 6px;
+  padding:2px 0;
+}
+.phone-app{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  padding:6px 2px 5px;
+  border:1px solid transparent;
+  border-radius:14px;
+  background:transparent;
+  color:var(--ink-secondary);
+  cursor:pointer;
+  min-width:0;
+  transition:background-color 140ms var(--ease),border-color 140ms var(--ease),color 140ms var(--ease);
+}
+.phone-app:hover{background-color:var(--surface-raised)}
+.phone-app.active{
+  background-color:var(--accent-soft);
+  border-color:var(--accent-border);
+}
+.phone-app-ico{
+  position:relative;
+  width:52px;
+  height:52px;
+  border-radius:14px;
+  background-color:var(--surface-raised);
+  border:1px solid var(--border);
+  box-shadow:0 3px 10px rgba(0,0,0,0.18);
+  display:grid;
+  place-items:center;
+  transition:transform 150ms var(--ease),border-color 150ms var(--ease),box-shadow 150ms var(--ease);
+}
+.phone-app:hover .phone-app-ico{
+  transform:translateY(-2px) scale(1.04);
+  border-color:var(--border-strong);
+}
+.phone-app.active .phone-app-ico{
+  border-color:var(--accent);
+  box-shadow:0 0 0 2px var(--accent-soft),0 4px 12px rgba(0,0,0,0.22);
+}
+.phone-app-ico img{
+  width:50px;
+  height:50px;
+  object-fit:cover;
+  display:block;
+  border-radius:13px;
+}
+.phone-app-badge{
+  position:absolute;
+  right:-4px;
+  bottom:-4px;
+  min-width:24px;
+  height:16px;
+  padding:0 4px;
+  border-radius:99px;
+  border:1px solid var(--border-strong);
+  background-color:var(--surface);
+  color:var(--ink);
+  font-family:var(--font-mono);
+  font-variant-numeric:tabular-nums;
+  font-size:9px;
+  font-weight:600;
+  line-height:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 1px 4px rgba(0,0,0,0.24);
+}
+.phone-app-badge.complete{
+  background-color:var(--accent);
+  border-color:var(--accent);
+  color:#0b1410;
+}
+.phone-app-lbl{
+  font-size:10.5px;
+  font-weight:500;
+  color:var(--ink-secondary);
+  line-height:1.2;
+  text-align:center;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  padding:0 2px;
+}
+.phone-app.active .phone-app-lbl{
+  color:var(--ink);
+  font-weight:600;
+}
+.phone-nav-dock{
+  margin-top:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  padding:5px;
+  border-radius:99px;
+  background-color:var(--surface-deep);
+  border:1px solid var(--border-strong);
+  flex-shrink:0;
+}
+.phone-touch-btn{
+  height:34px;
+  padding:0 10px;
+  border-radius:99px;
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  font-size:11.5px;
+  font-weight:500;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  cursor:pointer;
+  transition:background-color 140ms var(--ease),color 140ms var(--ease),transform 100ms var(--ease),opacity 140ms var(--ease);
+}
+.phone-touch-btn .icon{width:15px;height:15px;flex-basis:15px}
+.phone-touch-btn:hover:not(:disabled){background-color:var(--surface-raised)}
+.phone-touch-btn:active:not(:disabled){transform:scale(0.96)}
+.phone-touch-btn:disabled{opacity:0.35;cursor:default}
+.phone-touch-btn.is-active{
+  background-color:var(--accent-soft);
+  color:var(--accent);
 }
 .sidebar-sec{
   font-size:10px;
@@ -953,27 +1151,25 @@ a:hover{text-decoration:underline}
 }
 @media (max-width:900px){
   .mobile-nav-btn{display:inline-flex}
+  .phone-close-btn{display:inline-flex}
   .sidebar-backdrop{inset:0;z-index:90}
   .app-shell{grid-template-columns:1fr;padding:16px 16px 48px}
   .sidebar{
     position:fixed;
-    top:0;
+    top:10px;
     left:auto;
-    right:0;
-    bottom:0;
-    width:268px;
-    max-width:82vw;
-    max-height:none;
+    right:10px;
+    bottom:10px;
+    width:276px;
+    max-width:calc(100vw - 20px);
+    max-height:calc(100vh - 20px);
     z-index:95;
-    padding-top:14px;
-    border-radius:0;
-    border-right:0;
-    border-left:1px solid var(--border);
-    border-top:0;
-    border-bottom:0;
-    transform:translateX(105%);
-    transition:transform 200ms var(--ease);
-    box-shadow:var(--shadow-float);
+    padding:12px 12px 10px;
+    border-radius:28px;
+    border:2px solid var(--border-strong);
+    transform:translateX(calc(100% + 24px));
+    transition:transform 220ms var(--ease);
+    box-shadow:var(--highlight),var(--shadow-float);
   }
   .sidebar.open{transform:translateX(0)}
 }
@@ -3137,8 +3333,6 @@ footer{
   .lang-wrap{height:32px;padding:0 6px;gap:4px}
   .lang-wrap .icon{display:none}
   .lang-wrap select{font-size:12px}
-  .theme-seg{height:32px;padding:2px}
-  .theme-seg-btn{width:25px;height:26px}
   .account-btn{height:32px;padding:0 7px;gap:5px}
   .account-avatar{width:20px;height:20px}
   .mobile-nav-btn{width:32px;height:32px}
@@ -3290,12 +3484,6 @@ footer{
         </select>
       </label>
 
-      <div class="theme-seg" id="themeSeg" role="group" aria-label="Theme">
-        <button type="button" class="theme-seg-btn" data-theme-mode="dark" aria-label="Тёмная тема" title="Тёмная тема"></button>
-        <button type="button" class="theme-seg-btn" data-theme-mode="light" aria-label="Светлая тема" title="Светлая тема"></button>
-        <button type="button" class="theme-seg-btn" data-theme-mode="dynamic" aria-label="Динамическая тема" title="Динамическая тема"></button>
-      </div>
-
       <button type="button" class="account-btn" id="openAccountBtn">
         <span class="status-dot" id="headerDot"></span>
         <span id="headerAvatarWrap" style="display:inline-flex;align-items:center">
@@ -3336,8 +3524,27 @@ footer{
   </main>
 
   <aside class="sidebar" id="sidebar" aria-label="Navigation">
+    <div class="phone-statusbar">
+      <span class="phone-clock num" id="phoneClock">--:--</span>
+      <span class="phone-notch" aria-hidden="true"></span>
+      <span class="phone-sys">
+        <svg viewBox="0 0 20 14" width="16" height="11" fill="currentColor" aria-hidden="true"><rect x="1" y="9" width="2.5" height="4" rx="1" opacity="0.5"/><rect x="5" y="6.5" width="2.5" height="6.5" rx="1" opacity="0.7"/><rect x="9" y="4" width="2.5" height="9" rx="1" opacity="0.85"/><rect x="13" y="1.5" width="2.5" height="11.5" rx="1"/></svg>
+        <svg viewBox="0 0 22 12" width="18" height="10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1" y="1.5" width="17" height="9" rx="2.2"/><rect x="3" y="3.5" width="11" height="5" rx="1" fill="currentColor" stroke="none"/><path d="M20 4.2v3.6" stroke-linecap="round"/></svg>
+        <button type="button" class="phone-close-btn" id="closeSidebarBtn" aria-label="Close">×</button>
+      </span>
+    </div>
+    <div class="sky-widget" id="skyWidget"></div>
     <nav id="sidebarNav"></nav>
-    <div class="sky-widget hidden" id="skyWidget"></div>
+    <div class="phone-nav-dock" role="navigation" aria-label="Phone navigation">
+      <button type="button" class="phone-touch-btn" id="phoneBackBtn" title="Назад" aria-label="Назад">
+        <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+        <span id="phoneBackLbl">Назад</span>
+      </button>
+      <button type="button" class="phone-touch-btn" id="phoneHomeBtn" title="Главное меню" aria-label="Главное меню">
+        <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/></svg>
+        <span id="phoneHomeLbl">Главная</span>
+      </button>
+    </div>
   </aside>
 </div>
 
@@ -3766,6 +3973,16 @@ const I18N = {
     phaseNightSky:"Ночь",
     skyLiveHint:"По времени суток",
     skyPreviewHint:"Предпросмотр фазы",
+    phaseEvening:"Вечер",
+    tickDark:"Тёмн",
+    tickNight:"Ночь",
+    tickEvening:"Вечер",
+    tickDay:"День",
+    tickMorning:"Утро",
+    tickLight:"Светл",
+    phoneBack:"Назад",
+    phoneHomeMenu:"Главная",
+    phoneHomeTitle:"Главное меню",
     setsLabel:"Комплекты",
     itemsLabel:"Предметы",
     searchCollections:"Поиск комплекта или предмета",
@@ -4054,6 +4271,16 @@ const I18N = {
     phaseNightSky:"Night",
     skyLiveHint:"Follows local time",
     skyPreviewHint:"Phase preview",
+    phaseEvening:"Evening",
+    tickDark:"Dark",
+    tickNight:"Night",
+    tickEvening:"Eve",
+    tickDay:"Day",
+    tickMorning:"Morn",
+    tickLight:"Light",
+    phoneBack:"Back",
+    phoneHomeMenu:"Home",
+    phoneHomeTitle:"Main menu",
     setsLabel:"Sets",
     itemsLabel:"Items",
     searchCollections:"Search set or item",
@@ -4798,49 +5025,98 @@ function getDynamicSkyState() {
   return { phase, tone, hour, minute, celX, celY, arcPct, isPreview };
 }
 
+function getSliderStopFromState(sky) {
+  if (theme === "dark") return 0;
+  if (theme === "light") return 5;
+  const p = sky ? sky.phase : "night";
+  if (p === "night") return 1;
+  if (p === "sunset") return 2;
+  if (p === "day") return 3;
+  return 4;
+}
+
+function applySliderStop(val) {
+  const stop = Number(val);
+  if (stop <= 0) {
+    theme = "dark";
+    dynPreview = "";
+  } else if (stop === 1) {
+    theme = "dynamic";
+    dynPreview = "night";
+  } else if (stop === 2) {
+    theme = "dynamic";
+    dynPreview = "sunset";
+  } else if (stop === 3) {
+    theme = "dynamic";
+    dynPreview = "day";
+  } else if (stop === 4) {
+    theme = "dynamic";
+    dynPreview = "morning";
+  } else {
+    theme = "light";
+    dynPreview = "";
+  }
+  localStorage.setItem("ppt_theme", theme);
+  if (dynPreview) localStorage.setItem("ppt_dyn_preview", dynPreview);
+  else localStorage.removeItem("ppt_dyn_preview");
+  applyTheme();
+  tickServerTimer();
+}
+
 function renderSkyWidget(sky) {
   const el = document.getElementById("skyWidget");
   if (!el) return;
-  if (theme !== "dynamic") {
-    el.classList.add("hidden");
-    return;
-  }
   el.classList.remove("hidden");
-  const hm = `${String(sky.hour).padStart(2, "0")}:${String(sky.minute).padStart(2, "0")}`;
-  const phaseLabel = t(PHASE_LABEL_KEYS[sky.phase]);
-  const hint = sky.isPreview ? t("skyPreviewHint") : t("skyLiveHint");
-  // Dome arc indicator SVG coords (viewBox 200x66)
-  const dx = 18 + sky.arcPct * 164;
-  const dy = 56 - Math.sin(sky.arcPct * Math.PI) * 32;
-  const dotColor = sky.phase === "night" ? "#eef3ff" : "#ffd27a";
-  const btns = [
-    ["", t("skyAuto")],
-    ...VALID_PHASES.map(p => [p, t(PHASE_LABEL_KEYS[p])])
+  const isAuto = theme === "dynamic" && !dynPreview;
+  const stop = getSliderStopFromState(sky);
+  let modeTitle = t("themeDark");
+  if (theme === "light") modeTitle = t("themeLight");
+  else if (theme === "dynamic" && sky) {
+    const hm = `${String(sky.hour).padStart(2, "0")}:${String(sky.minute).padStart(2, "0")}`;
+    const phTxt = sky.phase === "sunset" ? t("phaseEvening") : t(PHASE_LABEL_KEYS[sky.phase]);
+    modeTitle = `${phTxt} · ${hm}`;
+  }
+  const ticks = [
+    [0, t("tickDark"), t("themeDark")],
+    [1, t("tickNight"), t("phaseNightSky")],
+    [2, t("tickEvening"), t("phaseEvening")],
+    [3, t("tickDay"), t("phaseDaySky")],
+    [4, t("tickMorning"), t("phaseMorning")],
+    [5, t("tickLight"), t("themeLight")]
   ];
   el.innerHTML = `
-    <div class="sky-dome">
-      <svg class="sky-dome-arc" viewBox="0 0 200 66" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M18 56 Q100 -8 182 56" fill="none" stroke="currentColor" stroke-opacity="0.20" stroke-dasharray="3 4" stroke-width="1.2"/>
-        <circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="6" fill="${dotColor}" fill-opacity="0.28"/>
-        <circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="3.2" fill="${dotColor}"/>
-      </svg>
-      <div class="sky-dome-top">
-        <span>${esc(phaseLabel)}</span>
-        <span class="sky-dome-time">${hm}</span>
+    <div class="bright-card${theme === "dynamic" ? " is-dynamic" : ""}">
+      <div class="bright-head">
+        <span class="bright-label">${esc(modeTitle)}</span>
+        <button type="button" class="bright-auto-btn${isAuto ? " active" : ""}" id="themeAutoBtn">${esc(t("skyAuto"))}</button>
       </div>
-      <div class="sky-dome-sub">${esc(hint)}</div>
-    </div>
-    <div class="sky-phase-grid">
-      ${btns.map(([val, label]) => `<button type="button" class="sky-phase-btn${dynPreview === val ? " active" : ""}" data-sky-phase="${esc(val)}">${esc(label)}</button>`).join("")}
+      <div class="bright-slider-row">
+        <button type="button" class="bright-icon-btn" id="themeMinBtn" title="${esc(t("themeDark"))}" aria-label="${esc(t("themeDark"))}">${ICONS.moon}</button>
+        <input type="range" id="themeBrightness" class="bright-range" min="0" max="5" step="1" value="${stop}" aria-label="${esc(t("themeDynamic"))}">
+        <button type="button" class="bright-icon-btn" id="themeMaxBtn" title="${esc(t("themeLight"))}" aria-label="${esc(t("themeLight"))}">${ICONS.sun}</button>
+      </div>
+      <div class="bright-ticks">
+        ${ticks.map(([v, lbl, full]) => `<button type="button" class="bright-tick${stop === v ? " active" : ""}" data-theme-stop="${v}" title="${esc(full)}">${esc(lbl)}</button>`).join("")}
+      </div>
     </div>
   `;
-  el.querySelectorAll("[data-sky-phase]").forEach(btn => {
-    btn.onclick = () => {
-      dynPreview = btn.dataset.skyPhase;
-      if (dynPreview) localStorage.setItem("ppt_dyn_preview", dynPreview);
-      else localStorage.removeItem("ppt_dyn_preview");
-      applyTheme();
-    };
+  const rangeEl = document.getElementById("themeBrightness");
+  if (rangeEl) rangeEl.oninput = e => applySliderStop(e.target.value);
+  const autoBtn = document.getElementById("themeAutoBtn");
+  if (autoBtn) autoBtn.onclick = () => {
+    theme = "dynamic";
+    dynPreview = "";
+    localStorage.setItem("ppt_theme", "dynamic");
+    localStorage.removeItem("ppt_dyn_preview");
+    applyTheme();
+    tickServerTimer();
+  };
+  const minBtn = document.getElementById("themeMinBtn");
+  if (minBtn) minBtn.onclick = () => applySliderStop(0);
+  const maxBtn = document.getElementById("themeMaxBtn");
+  if (maxBtn) maxBtn.onclick = () => applySliderStop(5);
+  el.querySelectorAll("[data-theme-stop]").forEach(btn => {
+    btn.onclick = () => applySliderStop(btn.dataset.themeStop);
   });
 }
 
@@ -4870,24 +5146,6 @@ function applyTheme() {
     lastAppliedPhase = "";
   }
 
-  const seg = document.getElementById("themeSeg");
-  if (seg) {
-    const meta = {
-      dark: { icon: ICONS.moon, label: t("themeDark") },
-      light: { icon: ICONS.sun, label: t("themeLight") },
-      dynamic: { icon: ICONS.dynamic, label: sky ? `${t("themeDynamic")} · ${t(PHASE_LABEL_KEYS[sky.phase])}` : t("themeDynamic") }
-    };
-    seg.querySelectorAll("[data-theme-mode]").forEach(btn => {
-      const m = btn.dataset.themeMode;
-      const cfg = meta[m];
-      if (!cfg) return;
-      btn.innerHTML = cfg.icon;
-      btn.title = cfg.label;
-      btn.setAttribute("aria-label", cfg.label);
-      btn.setAttribute("aria-pressed", theme === m ? "true" : "false");
-      btn.classList.toggle("active", theme === m);
-    });
-  }
   renderSkyWidget(sky);
 }
 
@@ -5007,7 +5265,51 @@ function closeMobileSidebar() {
   if (bd) bd.classList.add("hidden");
 }
 
-function switchActiveTab(tabId) {
+const tabHistory = [];
+
+function updatePhoneNavButtons() {
+  const backBtn = document.getElementById("phoneBackBtn");
+  const homeBtn = document.getElementById("phoneHomeBtn");
+  const backLbl = document.getElementById("phoneBackLbl");
+  const homeLbl = document.getElementById("phoneHomeLbl");
+  if (backLbl) backLbl.textContent = t("phoneBack");
+  if (homeLbl) homeLbl.textContent = t("phoneHomeMenu");
+  if (backBtn) {
+    backBtn.title = t("phoneBack");
+    backBtn.setAttribute("aria-label", t("phoneBack"));
+    backBtn.disabled = tabHistory.length === 0 && active === "home" && !activeNeighborId;
+  }
+  if (homeBtn) {
+    homeBtn.title = t("phoneHomeTitle");
+    homeBtn.setAttribute("aria-label", t("phoneHomeTitle"));
+    homeBtn.classList.toggle("is-active", active === "home");
+  }
+}
+
+function goBackPhone() {
+  if (active === "neighbors" && activeNeighborId) {
+    activeNeighborId = "";
+    renderContent();
+    updatePhoneNavButtons();
+    window.scrollTo({ top: 0, behavior: "instant" });
+    return;
+  }
+  while (tabHistory.length) {
+    const prev = tabHistory.pop();
+    if (prev.tab !== active || prev.neighborId !== activeNeighborId) {
+      activeNeighborId = prev.neighborId || "";
+      switchActiveTab(prev.tab, true);
+      return;
+    }
+  }
+  if (active !== "home") switchActiveTab("home", true);
+}
+
+function switchActiveTab(tabId, skipHistory) {
+  if (!skipHistory && tabId !== active) {
+    tabHistory.push({ tab: active, neighborId: activeNeighborId });
+    if (tabHistory.length > 25) tabHistory.shift();
+  }
   active = tabId;
   state.tab = active;
   itemQuery = "";
@@ -5034,6 +5336,7 @@ function switchActiveTab(tabId) {
   renderContent();
   renderTabs();
   renderCategoryProgressGrid();
+  updatePhoneNavButtons();
   window.scrollTo({ top: 0, behavior: "instant" });
   queueCloudSave();
 }
@@ -5078,36 +5381,71 @@ function renderStats() {
   if (flPct) flPct.textContent = `${flowerTotal ? Math.round((flowerDone / flowerTotal) * 100) : 0}%`;
 }
 
+const PHONE_ICONS = {
+  home: "assets/phone/home.svg",
+  flowers: "assets/phone/flowers.svg",
+  creatures: "assets/phone/creatures.svg",
+  plants: "assets/phone/plants.svg",
+  cooking: "assets/phone/cooking.svg",
+  furniture: "assets/phone/furniture.svg",
+  clothing: "assets/phone/clothing.svg",
+  neighbors: "assets/phone/neighbors.svg",
+  other: "assets/phone/other.svg",
+  achievements: "assets/phone/achievements.svg",
+  sources: "assets/phone/sources.svg",
+  share: "assets/phone/share.svg"
+};
+
 function renderTabs() {
   const nav = document.getElementById("sidebarNav");
   if (!nav) return;
   const ov = getOverallStats();
   const catList = getHomeCategoryCards();
+  const byId = new Map(catList.map(it => [it.id, it]));
 
-  const renderNavBtn = (id, label, icon, rightText, ratio, complete) => `
-    <button type="button" class="nav-item${active === id ? " active" : ""}${complete ? " complete" : ""}" data-tab="${esc(id)}">
-      <span class="nav-item-row">
-        <span class="nav-item-left">${icon}<span>${esc(label)}</span></span>
-        ${rightText !== null ? `<span class="nav-item-count">${esc(rightText)}</span>` : ""}
-      </span>
-      ${ratio !== null ? `<span class="nav-mini-bar"><i style="transform:scaleX(${ratio})"></i></span>` : ""}
-    </button>
-  `;
+  const apps = [
+    { id: "home", label: t("tabHome"), done: ov.collected, total: ov.tracked, pct: ov.pct, showBadge: true },
+    ...["flowers", "creatures", "plants", "cooking", "furniture", "clothing", "neighbors", "other", "achievements"].map(id => {
+      const it = byId.get(id);
+      if (!it) return null;
+      const pct = it.total ? Math.round((it.done / it.total) * 100) : 0;
+      return { id, label: it.label, done: it.done, total: it.total, pct, showBadge: true };
+    }).filter(Boolean),
+    { id: "sources", label: t("tabSources"), showBadge: false },
+    { id: "share", label: t("shareCardBtn"), showBadge: false, isAction: true }
+  ];
 
-  nav.innerHTML = `
-    ${renderNavBtn("home", t("tabHome"), ICONS.home, `${ov.pct}%`, ov.ratio, ov.tracked > 0 && ov.collected === ov.tracked)}
-    <div class="sidebar-sec">${esc(t("navCollection"))}</div>
-    ${catList.map(it => {
-      const ratio = it.total ? it.done / it.total : 0;
-      const complete = it.total > 0 && it.done === it.total;
-      return renderNavBtn(it.id, it.label, it.icon, `${it.done}/${it.total}`, ratio, complete);
-    }).join("")}
-    <div class="sidebar-sec">${esc(t("navOther"))}</div>
-    ${renderNavBtn("sources", t("tabSources"), ICONS.sources, null, null, false)}
-  `;
+  updatePhoneNavButtons();
+
+  nav.innerHTML = `<div class="phone-grid">${apps.map(app => {
+    const complete = app.showBadge && app.total > 0 && app.done === app.total;
+    const isActive = !app.isAction && active === app.id;
+    const tip = app.showBadge ? `${app.label} · ${app.done} / ${app.total} (${app.pct}%)` : app.label;
+    const badgeHtml = app.showBadge
+      ? `<span class="phone-app-badge${complete ? " complete" : ""}">${complete ? "✓" : `${app.pct}%`}</span>`
+      : "";
+    return `
+      <button type="button" class="phone-app${isActive ? " active" : ""}" data-tab="${esc(app.id)}" title="${esc(tip)}" aria-label="${esc(tip)}">
+        <span class="phone-app-ico">
+          <img src="${esc(PHONE_ICONS[app.id] || PHONE_ICONS.other)}" alt="" loading="lazy" decoding="async">
+          ${badgeHtml}
+        </span>
+        <span class="phone-app-lbl">${esc(app.label)}</span>
+      </button>
+    `;
+  }).join("")}</div>`;
 
   nav.querySelectorAll("[data-tab]").forEach(btn => {
-    btn.onclick = () => switchActiveTab(btn.dataset.tab);
+    btn.onclick = () => {
+      const id = btn.dataset.tab;
+      if (id === "share") {
+        closeMobileSidebar();
+        const shareBtn = document.getElementById("openShareCardBtn");
+        if (shareBtn) shareBtn.click();
+        return;
+      }
+      switchActiveTab(id);
+    };
   });
 }
 
@@ -6110,6 +6448,16 @@ function tickServerTimer() {
     const hm = `${String(clk.hour).padStart(2, "0")}:${String(clk.minute).padStart(2, "0")}`;
     const phaseTxt = clk.isDay ? t("phaseDay") : t("phaseNight");
     badgeEl.textContent = `${phaseTxt} · ${hm}`;
+  }
+  const phoneClock = document.getElementById("phoneClock");
+  if (phoneClock) {
+    if (theme === "dynamic" && dynPreview && PHASE_PREVIEW_TIMES[dynPreview]) {
+      const [ph, pm] = PHASE_PREVIEW_TIMES[dynPreview];
+      phoneClock.textContent = `${String(ph).padStart(2, "0")}:${String(pm).padStart(2, "0")}`;
+    } else {
+      const now = new Date();
+      phoneClock.textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+    }
   }
 }
 
@@ -7355,15 +7703,6 @@ function render() {
 /* ----------------------------------------------------------
    Global Events
 ---------------------------------------------------------- */
-document.querySelectorAll("#themeSeg [data-theme-mode]").forEach(btn => {
-  btn.onclick = () => {
-    const next = btn.dataset.themeMode;
-    if (!VALID_THEMES.includes(next)) return;
-    theme = next;
-    localStorage.setItem("ppt_theme", theme);
-    applyTheme();
-  };
-});
 setInterval(() => {
   if (theme === "dynamic" && !dynPreview) applyTheme();
 }, 30000);
@@ -8017,6 +8356,12 @@ document.getElementById("mobileNavBtn").onclick = () => {
   bd.classList.toggle("hidden", !open);
 };
 document.getElementById("sidebarBackdrop").onclick = closeMobileSidebar;
+const closeSidebarBtn = document.getElementById("closeSidebarBtn");
+if (closeSidebarBtn) closeSidebarBtn.onclick = closeMobileSidebar;
+const phoneBackBtn = document.getElementById("phoneBackBtn");
+if (phoneBackBtn) phoneBackBtn.onclick = goBackPhone;
+const phoneHomeBtn = document.getElementById("phoneHomeBtn");
+if (phoneHomeBtn) phoneHomeBtn.onclick = () => switchActiveTab("home");
 
 document.addEventListener("keydown", e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
