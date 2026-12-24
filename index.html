@@ -1903,6 +1903,366 @@ footer{
   flex-shrink:0;
 }
 
+/* Global Search (compact topbar) */
+.global-search{
+  position:relative;
+  width:196px;
+  transition:width 180ms var(--ease);
+}
+.global-search:focus-within{width:248px}
+.global-search .gs-ico{
+  position:absolute;
+  left:10px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--ink-muted);
+  pointer-events:none;
+  display:flex;
+}
+.global-search input{
+  width:100%;
+  height:36px;
+  padding-left:32px;
+  padding-right:10px;
+  font-size:13px;
+}
+.global-search-drop{
+  position:absolute;
+  top:calc(100% + 6px);
+  right:0;
+  width:340px;
+  max-width:92vw;
+  max-height:420px;
+  overflow-y:auto;
+  z-index:90;
+  background-color:var(--surface);
+  border:1px solid var(--border-strong);
+  border-radius:var(--radius-md);
+  box-shadow:var(--shadow-float);
+  padding:6px;
+}
+.gs-item{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 10px;
+  border:0;
+  border-radius:var(--radius-sm);
+  background:transparent;
+  color:var(--ink);
+  text-align:left;
+  cursor:pointer;
+  transition:background-color 120ms var(--ease);
+}
+.gs-item:hover{background-color:var(--surface-raised)}
+.gs-thumb{
+  width:30px;
+  height:30px;
+  border-radius:var(--radius-xs);
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+  object-fit:contain;
+  flex-shrink:0;
+  display:block;
+}
+.gs-thumb.is-round{border-radius:50%;object-fit:cover}
+.gs-body{min-width:0;flex:1}
+.gs-name{
+  font-size:13px;
+  font-weight:500;
+  color:var(--ink);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.gs-meta{
+  font-size:11px;
+  color:var(--ink-muted);
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-top:1px;
+}
+.gs-done{
+  color:var(--accent);
+  font-size:12px;
+  font-weight:600;
+  flex-shrink:0;
+}
+.gs-empty{
+  padding:16px 12px;
+  text-align:center;
+  font-size:12px;
+  color:var(--ink-muted);
+}
+
+/* Server Reset Bar */
+.server-bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:10px;
+  font-size:12px;
+  color:var(--ink-secondary);
+}
+.server-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:30px;
+  padding:0 10px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background-color:var(--surface);
+}
+.server-pill .icon{width:14px;height:14px;color:var(--ink-muted)}
+.server-timer{
+  font-family:var(--font-mono);
+  font-weight:500;
+  color:var(--ink);
+}
+.server-select{
+  height:30px;
+  padding:0 8px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background-color:var(--surface);
+  color:var(--ink);
+  font-size:12px;
+  font-family:var(--font-sans);
+  cursor:pointer;
+}
+.server-select:focus-visible{outline:none;border-color:var(--border-strong)}
+
+/* Creature Spawn Badges & Catch Now */
+.col-tags{
+  display:flex;
+  gap:4px;
+  flex-wrap:wrap;
+  margin-top:4px;
+}
+.col-tag{
+  font-size:10px;
+  padding:1px 5px;
+  border-radius:4px;
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+  color:var(--ink-secondary);
+  line-height:1.35;
+}
+.col-tag.t-night{color:#c084fc;border-color:rgba(167,139,250,0.35);background-color:rgba(167,139,250,0.1)}
+.col-tag.t-day{color:#eab308;border-color:rgba(234,179,8,0.35);background-color:rgba(234,179,8,0.1)}
+.col-tag.t-weather{color:#60a5fa;border-color:rgba(96,165,250,0.35);background-color:rgba(96,165,250,0.1)}
+:root[data-theme="light"] .col-tag.t-night{color:#7c3aed}
+:root[data-theme="light"] .col-tag.t-day{color:#a16207}
+:root[data-theme="light"] .col-tag.t-weather{color:#2563eb}
+.catch-now-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.catch-now-btn.active{
+  background-color:var(--accent-soft);
+  border-color:var(--accent-border);
+  color:var(--accent);
+  font-weight:500;
+}
+
+/* Neighbors & Gifts */
+.bday-banner{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+  margin-top:12px;
+  font-size:13px;
+  color:var(--ink);
+}
+.bday-banner img{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  object-fit:cover;
+  border:1px solid var(--border-strong);
+  flex-shrink:0;
+}
+.bday-banner small{color:var(--ink-muted);margin-left:auto;font-family:var(--font-mono);font-size:11px}
+.neighbor-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));
+  gap:12px;
+}
+.neighbor-card{
+  background-color:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.neighbor-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.neighbor-avatar{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  object-fit:cover;
+  border:1px solid var(--border-strong);
+  background-color:var(--surface-raised);
+  flex-shrink:0;
+}
+.neighbor-title{min-width:0;flex:1}
+.neighbor-name{
+  font-size:15px;
+  font-weight:500;
+  color:var(--ink);
+  margin:0;
+}
+.neighbor-meta{
+  font-size:12px;
+  color:var(--ink-muted);
+  margin-top:2px;
+}
+.trust-ctrl{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  background-color:var(--surface-raised);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:2px;
+  flex-shrink:0;
+}
+.trust-btn{
+  width:24px;
+  height:24px;
+  padding:0;
+  border:0;
+  border-radius:var(--radius-xs);
+  background:transparent;
+  color:var(--ink);
+  font-size:14px;
+  line-height:1;
+  cursor:pointer;
+}
+.trust-btn:hover{background-color:var(--surface)}
+.trust-val{
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:500;
+  color:var(--ink);
+  min-width:34px;
+  text-align:center;
+}
+.trust-val.max{color:var(--accent)}
+.nb-sec-lbl{
+  font-size:11px;
+  font-weight:500;
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+  color:var(--ink-muted);
+  margin-bottom:6px;
+}
+.nb-gifts{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.nb-gift{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:3px 8px 3px 4px;
+  border-radius:var(--radius-xs);
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+  font-size:12px;
+  color:var(--ink);
+}
+.nb-gift.is-link{cursor:pointer}
+.nb-gift.is-link:hover{border-color:var(--border-strong)}
+.nb-gift img{
+  width:26px;
+  height:26px;
+  object-fit:contain;
+  flex-shrink:0;
+}
+.nb-tag-good{
+  font-size:11px;
+  padding:2px 7px;
+  border-radius:var(--radius-xs);
+  border:1px solid var(--accent-border);
+  background-color:var(--accent-soft);
+  color:var(--accent);
+}
+.nb-tag-bad{
+  font-size:11px;
+  padding:2px 7px;
+  border-radius:var(--radius-xs);
+  border:1px solid var(--danger-border);
+  background-color:var(--danger-soft);
+  color:var(--danger);
+}
+.nb-helps{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding-top:8px;
+  border-top:1px solid var(--border);
+}
+.nb-help-row{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  font-size:12px;
+  color:var(--ink-secondary);
+  line-height:1.4;
+}
+.nb-help-row b{color:var(--ink);font-weight:500}
+.nb-help-row.unlocked b{color:var(--accent)}
+.npc-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:10px;
+}
+.npc-card{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px;
+  border-radius:var(--radius-md);
+  border:1px solid var(--border);
+  background-color:var(--surface);
+}
+.npc-card img{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  object-fit:cover;
+  border:1px solid var(--border-strong);
+  flex-shrink:0;
+}
+.npc-name{font-size:13px;font-weight:500;color:var(--ink)}
+.npc-role{font-size:11.5px;color:var(--ink-secondary);margin-top:1px}
+.npc-bday{font-size:11px;color:var(--ink-muted);font-family:var(--font-mono);margin-top:2px}
+
+/* Share Card Modal */
+.modal-share{max-width:680px;width:96%}
+
+@media(max-width:720px){
+  .global-search{width:136px}
+  .global-search:focus-within{width:176px}
+}
+
 @media(max-width:900px){
   .overview{grid-template-columns:1fr;gap:16px}
 }
@@ -1959,6 +2319,14 @@ footer{
     </div>
 
     <div class="topbar-controls">
+      <div class="global-search" id="globalSearchWrap">
+        <span class="gs-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </span>
+        <input id="globalSearchInput" class="input" type="search" autocomplete="off" placeholder="Поиск… (Ctrl+K)">
+        <div id="globalSearchResults" class="global-search-drop hidden"></div>
+      </div>
+
       <label class="lang-wrap" id="langLabel" aria-label="Language">
         <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="9"></circle>
@@ -1992,6 +2360,19 @@ footer{
     <div>
       <h1 id="pageTitle">Коллекция Petit Planet</h1>
       <p id="pageSub">Справочник гибридов цветов и предметов с сохранением в браузере и облаке</p>
+      <div class="server-bar">
+        <span class="server-pill">
+          <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span id="resetLabel">До сброса</span>
+          <span class="server-timer" id="resetTimerVal">--:--:--</span>
+        </span>
+        <span class="tag" id="serverPhaseBadge">--</span>
+        <select id="serverSelect" class="server-select" aria-label="Server">
+          <option value="eu">Европа (UTC+1)</option>
+          <option value="asia">Азия (UTC+8)</option>
+          <option value="na">Америка (UTC-5)</option>
+        </select>
+      </div>
     </div>
     <div class="kpi-strip">
       <div class="kpi">
@@ -2074,6 +2455,10 @@ footer{
       </div>
     </div>
     <div class="profile-actions">
+      <input id="profileStarInput" class="input" type="text" maxlength="24" placeholder="Star Code (необязательно)" style="flex:1;min-width:160px;height:36px">
+      <button type="button" class="btn" id="openShareCardBtn">Визитка</button>
+    </div>
+    <div class="profile-actions">
       <input type="file" id="avatarFileInput" accept="image/*" class="hidden">
       <button type="button" class="btn" id="uploadAvatarBtn">Загрузить свою</button>
       <button type="button" class="btn hidden" id="resetAvatarBtn">Сбросить</button>
@@ -2148,9 +2533,30 @@ footer{
   </div>
 </div>
 
+<!-- Share Card Modal -->
+<div class="modal-backdrop hidden" id="shareCardModal" role="dialog" aria-modal="true" aria-labelledby="shareCardTitle">
+  <div class="modal modal-share">
+    <div class="modal-head">
+      <h3 id="shareCardTitle">Визитка игрока</h3>
+      <button type="button" class="btn btn-icon" id="closeShareCardBtn" aria-label="Close">
+        <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+    <canvas id="shareCardCanvas" width="960" height="540" style="width:100%;height:auto;border-radius:var(--radius-md);border:1px solid var(--border-strong);display:block"></canvas>
+    <div class="actions" style="margin-top:14px">
+      <button type="button" class="btn btn-primary" id="downloadCardBtn">Скачать PNG</button>
+      <button type="button" class="btn" id="copyCardTextBtn">Скопировать текст</button>
+      <span class="profile-hint" id="shareCardMsg"></span>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="data/collections.js"></script>
 <script src="data/details.js"></script>
+<script src="data/neighbors.js"></script>
 <script>
 const SUPABASE_URL = "https://rcryjeoxfbxkltwglzyq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_d3oEXZo2OyTSxrhsubwZIA_q6am6aX2";
@@ -2502,7 +2908,48 @@ const I18N = {
     allTiers:"Все тиры",
     flowerSortSpecies:"По видам",
     flowerSortTierAsc:"Сначала 2-е пок.",
-    flowerSortTierDesc:"Сначала супер редкие"
+    flowerSortTierDesc:"Сначала супер редкие",
+    tabNeighbors:"Соседи",
+    searchGlobalPlaceholder:"Поиск… (Ctrl+K)",
+    resetIn:"До сброса",
+    serverEu:"Европа (UTC+1)",
+    serverAsia:"Азия (UTC+8)",
+    serverNa:"Америка (UTC-5)",
+    phaseDay:"День",
+    phaseNight:"Ночь",
+    starCodePlaceholder:"Star Code (необязательно)",
+    shareCardBtn:"Визитка",
+    shareCardTitle:"Визитка игрока",
+    downloadPng:"Скачать PNG",
+    copyText:"Скопировать текст",
+    copiedOk:"Скопировано!",
+    catchNowBtn:"Поймать сейчас",
+    catchNowInfo:"По времени и сезону сервера",
+    allTimes:"Любое время",
+    timeDay:"День",
+    timeNight:"Ночь",
+    timeAllDay:"Круглосуточно",
+    allWeathers:"Любая погода",
+    weatherClear:"Ясно / любая",
+    weatherRain:"Дождь",
+    weatherSnow:"Снег",
+    allSeasons:"Все сезоны",
+    seasonSpring:"Весна",
+    seasonSummer:"Лето",
+    seasonWinter:"Зима",
+    seasonYear:"Весь год",
+    neighborsTitle:"Соседи и подарки",
+    neighborsSub:"Любимые и нелюбимые подарки, дни рождения, бонусы и трекер доверия",
+    neighborsSearch:"Поиск соседа или подарка",
+    nextBirthday:"Ближайший ДР",
+    todayBirthday:"Сегодня ДР!",
+    trustLevel:"Доверие",
+    lovedLabel:"Любит",
+    likedLabel:"Нравится (категории)",
+    dislikedLabel:"Не нравится",
+    helpsLabel:"Помощь на планете",
+    npcsTitle:"Другие персонажи (без подарков)",
+    noGlobalResults:"Ничего не найдено"
   },
   en: {
     brandSub:"Encyclopedia & tracker",
@@ -2670,7 +3117,48 @@ const I18N = {
     allTiers:"All tiers",
     flowerSortSpecies:"By species",
     flowerSortTierAsc:"2nd Gen → Stellar",
-    flowerSortTierDesc:"Stellar → 2nd Gen"
+    flowerSortTierDesc:"Stellar → 2nd Gen",
+    tabNeighbors:"Neighbors",
+    searchGlobalPlaceholder:"Search… (Ctrl+K)",
+    resetIn:"Reset in",
+    serverEu:"Europe (UTC+1)",
+    serverAsia:"Asia (UTC+8)",
+    serverNa:"America (UTC-5)",
+    phaseDay:"Day",
+    phaseNight:"Night",
+    starCodePlaceholder:"Star Code (optional)",
+    shareCardBtn:"Player card",
+    shareCardTitle:"Player card",
+    downloadPng:"Download PNG",
+    copyText:"Copy text",
+    copiedOk:"Copied!",
+    catchNowBtn:"Catch now",
+    catchNowInfo:"By current server time & season",
+    allTimes:"Any time",
+    timeDay:"Day",
+    timeNight:"Night",
+    timeAllDay:"All Day",
+    allWeathers:"Any weather",
+    weatherClear:"Clear / any",
+    weatherRain:"Rain",
+    weatherSnow:"Snow",
+    allSeasons:"All seasons",
+    seasonSpring:"Spring",
+    seasonSummer:"Summer",
+    seasonWinter:"Winter",
+    seasonYear:"Year-Round",
+    neighborsTitle:"Neighbors & gifts",
+    neighborsSub:"Loved & disliked gifts, birthdays, help perks, and trust tracker",
+    neighborsSearch:"Search neighbor or gift",
+    nextBirthday:"Next birthday",
+    todayBirthday:"Birthday today!",
+    trustLevel:"Trust",
+    lovedLabel:"Loves",
+    likedLabel:"Likes (tags)",
+    dislikedLabel:"Dislikes",
+    helpsLabel:"Planet help",
+    npcsTitle:"Town NPCs (no gifts)",
+    noGlobalResults:"No matches found"
   }
 };
 
@@ -2745,22 +3233,22 @@ function flowerFallbackSvg(shape, stroke) {
    State & Filters
 ---------------------------------------------------------- */
 const AVATAR_PRESETS = [
-  { id: "yunguo", ru: "Юньго", en: "Yunguo", img: "/img/neighbors/yunguo.webp?v=ea26138135" },
-  { id: "izochi", ru: "Исаки", en: "Isaki", img: "/img/neighbors/izochi.webp?v=abf817effb" },
-  { id: "hapeno", ru: "Харпено", en: "Harpeno", img: "/img/neighbors/hapeno.webp?v=9f09c34abe" },
-  { id: "dorje", ru: "Дорджеланг", en: "Dorjelang", img: "/img/neighbors/dorje.webp?v=5ebc494752" },
-  { id: "rebella", ru: "Ребелла", en: "Rebella", img: "/img/neighbors/rebella.webp?v=c66785838e" },
-  { id: "medowlyn", ru: "Мэдоулин", en: "Medowlyn", img: "/img/neighbors/medowlyn.webp?v=dc2bfe05ea" },
-  { id: "tika", ru: "Тика", en: "Tika", img: "/img/neighbors/tika.webp?v=748e49359f" },
-  { id: "safiri", ru: "Мсафири", en: "Msafiri", img: "/img/neighbors/safiri.webp?v=bfdc8b2544" },
-  { id: "manman", ru: "Манна", en: "Manna", img: "/img/neighbors/manman.webp?v=54e6ffa439" },
-  { id: "heyu", ru: "Хэюй", en: "Heyu", img: "/img/neighbors/heyu.webp?v=32b8af60ce" },
-  { id: "frostia", ru: "Фростия", en: "Frostia", img: "/img/neighbors/frostia.webp?v=89aa7e7d80" },
-  { id: "nerina", ru: "Нерина", en: "Nerina", img: "/img/neighbors/nerina.webp?v=7d0ce17c54" },
-  { id: "mors", ru: "Морз", en: "Mors", img: "/img/neighbors/mors.webp?v=327c65b9c7" },
-  { id: "glenn", ru: "Гленн", en: "Glenn", img: "/img/neighbors/glenn.webp?v=faef87c2f4" },
-  { id: "elsasani", ru: "Эльзасани", en: "Elsasani", img: "/img/neighbors/elsasani.webp?v=361838ffb1" },
-  { id: "mobai", ru: "Мобай", en: "Mobai", img: "/img/neighbors/mobai.webp?v=d6c9dae18c" },
+  { id: "yunguo", ru: "Юньго", en: "Yunguo", img: "assets/neighbors/yunguo.webp", local: true },
+  { id: "izochi", ru: "Исаки", en: "Isaki", img: "assets/neighbors/izochi.webp", local: true },
+  { id: "hapeno", ru: "Харпено", en: "Harpeno", img: "assets/neighbors/hapeno.webp", local: true },
+  { id: "dorje", ru: "Дорджеланг", en: "Dorjelang", img: "assets/neighbors/dorje.webp", local: true },
+  { id: "rebella", ru: "Ребелла", en: "Rebella", img: "assets/neighbors/rebella.webp", local: true },
+  { id: "medowlyn", ru: "Мэдоулин", en: "Medowlyn", img: "assets/neighbors/medowlyn.webp", local: true },
+  { id: "tika", ru: "Тика", en: "Tika", img: "assets/neighbors/tika.webp", local: true },
+  { id: "safiri", ru: "Мсафири", en: "Msafiri", img: "assets/neighbors/safiri.webp", local: true },
+  { id: "manman", ru: "Манна", en: "Manna", img: "assets/neighbors/manman.webp", local: true },
+  { id: "heyu", ru: "Хэюй", en: "Heyu", img: "assets/neighbors/heyu.webp", local: true },
+  { id: "frostia", ru: "Фростия", en: "Frostia", img: "assets/neighbors/frostia.webp", local: true },
+  { id: "nerina", ru: "Нерина", en: "Nerina", img: "assets/neighbors/nerina.webp", local: true },
+  { id: "mors", ru: "Морз", en: "Mors", img: "assets/neighbors/mors.webp", local: true },
+  { id: "glenn", ru: "Гленн", en: "Glenn", img: "assets/neighbors/glenn.webp", local: true },
+  { id: "elsasani", ru: "Эльзасани", en: "Elsasani", img: "assets/neighbors/elsasani.webp", local: true },
+  { id: "mobai", ru: "Мобай", en: "Mobai", img: "assets/neighbors/mobai.webp", local: true },
   { id: "puzzles", ru: "Мистер Паззлс ★", en: "Mr. Puzzles ★", img: "assets/mr-puzzles.png", local: true, easter: true }
 ];
 
@@ -2785,6 +3273,7 @@ const DEFAULT_PROFILE_ICON_SVG = `<svg viewBox="0 0 24 24" width="24" height="24
 function sanitizeProfile(raw) {
   const p = (raw && typeof raw === "object") ? raw : {};
   const nick = typeof p.nick === "string" ? p.nick.trim().slice(0, 24) : "";
+  const starCode = typeof p.starCode === "string" ? p.starCode.trim().slice(0, 24) : "";
   let avatar = "";
   if (typeof p.avatar === "string") {
     const av = p.avatar.trim();
@@ -2795,16 +3284,24 @@ function sanitizeProfile(raw) {
       avatar = av;
     }
   }
-  return { nick, avatar };
+  return { nick, avatar, starCode };
 }
 
 function normalizeState(raw) {
   const s = (raw && typeof raw === "object") ? raw : {};
+  const nb = {};
+  if (s.neighbors && typeof s.neighbors === "object") {
+    for (const [k, v] of Object.entries(s.neighbors)) {
+      const n = Math.max(0, Math.min(8, Math.round(Number(v) || 0)));
+      if (n > 0) nb[k] = n;
+    }
+  }
   return {
     owned: (s.owned && typeof s.owned === "object") ? s.owned : {},
     custom: (s.custom && typeof s.custom === "object") ? s.custom : {},
     tab: typeof s.tab === "string" ? s.tab : "flowers",
     harvests: (s.harvests && typeof s.harvests === "object") ? s.harvests : {},
+    neighbors: nb,
     profile: sanitizeProfile(s.profile)
   };
 }
@@ -2835,6 +3332,18 @@ let cookTool = "";
 let cookLevel = "";
 let cookSort = "default";
 let clothGroup = "";
+let creaNow = false;
+let creaTime = "";
+let creaWeather = "";
+let creaSeason = "";
+let neighborQuery = "";
+let serverId = localStorage.getItem("ppt_server") || "eu";
+if (!["eu", "asia", "na"].includes(serverId)) serverId = "eu";
+const SERVERS = {
+  eu: { offset: 1, labelKey: "serverEu" },
+  asia: { offset: 8, labelKey: "serverAsia" },
+  na: { offset: -5, labelKey: "serverNa" }
+};
 
 const COOK_LEVELS = [
   { ru: "Простые", en: "Simple", order: 1 },
@@ -2907,6 +3416,11 @@ function updateProfileUI() {
   const nickInput = document.getElementById("profileNickInput");
   if (nickInput && document.activeElement !== nickInput) {
     nickInput.value = prof.nick;
+  }
+
+  const starInput = document.getElementById("profileStarInput");
+  if (starInput && document.activeElement !== starInput) {
+    starInput.value = prof.starCode || "";
   }
 
   const resetBtn = document.getElementById("resetAvatarBtn");
@@ -3092,6 +3606,20 @@ function applyChromeText() {
   document.getElementById("accountModalTitle").textContent = t("modalTitle");
   document.getElementById("profileSecTitle").textContent = t("profileTitle");
   document.getElementById("profileNickInput").placeholder = t("nickPlaceholder");
+  document.getElementById("profileStarInput").placeholder = t("starCodePlaceholder");
+  document.getElementById("openShareCardBtn").textContent = t("shareCardBtn");
+  document.getElementById("globalSearchInput").placeholder = t("searchGlobalPlaceholder");
+  document.getElementById("resetLabel").textContent = t("resetIn");
+  const srvSel = document.getElementById("serverSelect");
+  if (srvSel) {
+    srvSel.value = serverId;
+    srvSel.options[0].textContent = t("serverEu");
+    srvSel.options[1].textContent = t("serverAsia");
+    srvSel.options[2].textContent = t("serverNa");
+  }
+  document.getElementById("shareCardTitle").textContent = t("shareCardTitle");
+  document.getElementById("downloadCardBtn").textContent = t("downloadPng");
+  document.getElementById("copyCardTextBtn").textContent = t("copyText");
   document.getElementById("saveNickBtn").textContent = t("saveNick");
   document.getElementById("uploadAvatarBtn").textContent = t("uploadAvatar");
   document.getElementById("resetAvatarBtn").textContent = t("resetAvatar");
@@ -3157,6 +3685,10 @@ function switchActiveTab(tabId) {
   cookLevel = "";
   cookSort = "default";
   clothGroup = "";
+  creaNow = false;
+  creaTime = "";
+  creaWeather = "";
+  creaSeason = "";
   localStorage.setItem("ppt_state", JSON.stringify(state));
   renderContent();
   renderTabs();
@@ -3228,6 +3760,7 @@ function renderTabs() {
         : (state.custom[c.id] || []).length;
       return [c.id, tr(c.name), ICONS[c.id] || ICONS.other, count];
     }),
+    ["neighbors", t("tabNeighbors"), '<svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c1-3 3.2-4.5 5.5-4.5s4.5 1.5 5.5 4.5"/><circle cx="17" cy="9.5" r="2.2"/><path d="M16 14.8c2 .2 3.7 1.4 4.5 3.7"/></svg>', window.NEIGHBORS_DATA ? window.NEIGHBORS_DATA.neighbors.length : 12],
     ["sources", t("tabSources"), ICONS.sources, null]
   ];
   document.getElementById("tabs").innerHTML = items.map(([id, label, icon, count]) => `
@@ -3802,10 +4335,52 @@ function renderIngChip(ig, isEn) {
   return `<span class="ing-chip">${igVisual}<span>${esc(igName)}</span>${igQual ? `<span class="ing-qual">${esc(igQual)}</span>` : ""}</span>`;
 }
 
+function getServerClock() {
+  const srv = SERVERS[serverId] || SERVERS.eu;
+  const now = new Date();
+  const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+  const sDate = new Date(utcMs + srv.offset * 3600000);
+  const hour = sDate.getHours();
+  const minute = sDate.getMinutes();
+  const second = sDate.getSeconds();
+  const month = sDate.getMonth() + 1;
+  const day = sDate.getDate();
+  const isDay = hour >= 6 && hour < 19;
+  const season = (month === 12 || month <= 2) ? "winter" : ((month <= 5) ? "spring" : ((month <= 8) ? "summer" : "spring"));
+  const seasonRu = season === "winter" ? "зима" : (season === "summer" ? "лето" : "весна");
+  const nextReset = new Date(sDate);
+  nextReset.setHours(6, 0, 0, 0);
+  if (sDate.getTime() >= nextReset.getTime()) nextReset.setDate(nextReset.getDate() + 1);
+  const msToReset = Math.max(0, nextReset.getTime() - sDate.getTime());
+  return { hour, minute, second, month, day, isDay, season, seasonRu, msToReset, date: sDate };
+}
+
+function fmtCountdown(ms) {
+  const totalSec = Math.floor(ms / 1000);
+  const hh = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+  const mm = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+  const ss = String(totalSec % 60).padStart(2, "0");
+  return `${hh}:${mm}:${ss}`;
+}
+
+function tickServerTimer() {
+  const clk = getServerClock();
+  const timerEl = document.getElementById("resetTimerVal");
+  if (timerEl) timerEl.textContent = fmtCountdown(clk.msToReset);
+  const badgeEl = document.getElementById("serverPhaseBadge");
+  if (badgeEl) {
+    const hm = `${String(clk.hour).padStart(2, "0")}:${String(clk.minute).padStart(2, "0")}`;
+    const phaseTxt = clk.isDay ? t("phaseDay") : t("phaseNight");
+    badgeEl.textContent = `${phaseTxt} · ${hm}`;
+  }
+}
+
 function renderOmnidexSetsHtml(catId, sets) {
   const q = itemQuery.trim().toLowerCase();
   const isCooking = catId === "cooking" && !!window.COOKING_RECIPES;
+  const isCreatures = catId === "creatures" && !!window.ITEM_DETAILS;
   const recs = isCooking ? window.COOKING_RECIPES : null;
+  const clk = isCreatures ? getServerClock() : null;
   const viewSets = getEffectiveSets(catId, sets);
   const blocks = [];
 
@@ -3825,6 +4400,30 @@ function renderOmnidexSetsHtml(catId, sets) {
       const rec = recs ? recs[key] : null;
       if (isCooking && cookTool && (!rec || rec.toolRu !== cookTool)) return false;
       if (isCooking && cookLevel && (!rec || rec.lvRu !== cookLevel)) return false;
+      if (isCreatures) {
+        const det = window.ITEM_DETAILS[key];
+        if (det && det.t === "c") {
+          const seasonRu = (det.ru[2] || "").toLowerCase();
+          const timeRu = det.ru[3] || "";
+          const weatherRu = det.ru[4] || "";
+          if (creaNow) {
+            const okTime = timeRu === "Круглосуточно" || !timeRu || timeRu === (clk.isDay ? "День" : "Ночь");
+            const okSeason = !seasonRu || seasonRu.includes("весь год") || seasonRu.includes("нет данных") || seasonRu.includes(clk.seasonRu);
+            const okWeather = !weatherRu || weatherRu === "Любая" || (creaWeather === "rain" && weatherRu === "Дождь") || (creaWeather === "snow" && weatherRu === "Снег");
+            if (!okTime || !okSeason || !okWeather) return false;
+          } else {
+            if (creaTime === "day" && timeRu !== "День") return false;
+            if (creaTime === "night" && timeRu !== "Ночь") return false;
+            if (creaTime === "24h" && timeRu !== "Круглосуточно") return false;
+            if (creaWeather === "rain" && weatherRu !== "Дождь") return false;
+            if (creaWeather === "snow" && weatherRu !== "Снег") return false;
+            if (creaWeather === "clear" && weatherRu !== "Любая") return false;
+            if (creaSeason === "spring" && !seasonRu.includes("весна")) return false;
+            if (creaSeason === "summer" && !seasonRu.includes("лето")) return false;
+            if (creaSeason === "winter" && !seasonRu.includes("зима")) return false;
+          }
+        }
+      }
       if (setMatches) return true;
       if (ruName.toLowerCase().includes(q) || enName.toLowerCase().includes(q)) return true;
       if (rec) {
@@ -3899,6 +4498,23 @@ function renderOmnidexSetsHtml(catId, sets) {
             const name = language === "en" ? enName : ruName;
             const achDet = (catId === "achievements" && window.ITEM_DETAILS) ? window.ITEM_DETAILS[key] : null;
             const achSub = (achDet && achDet.t === "a") ? ((language === "en" ? achDet.en[0] : achDet.ru[0]) || "") : "";
+            let creaTagsHtml = "";
+            if (isCreatures && window.ITEM_DETAILS && window.ITEM_DETAILS[key]?.t === "c") {
+              const cd = window.ITEM_DETAILS[key];
+              const sRu = cd.ru[2] || "";
+              const tRu = cd.ru[3] || "";
+              const wRu = cd.ru[4] || "";
+              const tags = [];
+              if (tRu === "Ночь") tags.push(`<span class="col-tag t-night">${esc(t("timeNight"))}</span>`);
+              else if (tRu === "День") tags.push(`<span class="col-tag t-day">${esc(t("timeDay"))}</span>`);
+              if (wRu === "Дождь") tags.push(`<span class="col-tag t-weather">${esc(t("weatherRain"))}</span>`);
+              else if (wRu === "Снег") tags.push(`<span class="col-tag t-weather">${esc(t("weatherSnow"))}</span>`);
+              if (sRu && sRu !== "Весь год" && sRu !== "Нет данных") {
+                const sTxt = language === "en" ? (cd.en[2] || sRu) : sRu;
+                tags.push(`<span class="col-tag">${esc(sTxt)}</span>`);
+              }
+              if (tags.length) creaTagsHtml = `<span class="col-tags">${tags.join("")}</span>`;
+            }
             return `
               <div class="col-item ${done ? "done" : ""}" data-col-item="${esc(key)}" data-open-cat="${esc(catId)}" data-open-set="${esc(s.id)}" data-open-key="${esc(key)}" role="button" tabindex="0">
                 <span class="check-hit" onclick="event.stopPropagation()">
@@ -3910,6 +4526,7 @@ function renderOmnidexSetsHtml(catId, sets) {
                 <span class="col-text">
                   <span class="col-name">${esc(name)}</span>
                   ${achSub ? `<span class="col-sub">${esc(achSub)}</span>` : ""}
+                  ${creaTagsHtml}
                 </span>
               </div>
             `;
@@ -4034,6 +4651,7 @@ function renderOmnidexCategoryView(c, sets) {
   const st = getOmnidexCatStats(sets);
   const isCooking = c.id === "cooking" && !!window.COOKING_RECIPES;
   const isClothing = c.id === "clothing";
+  const isCreatures = c.id === "creatures" && !!window.ITEM_DETAILS;
   const legacyList = state.custom[c.id] || [];
   const legacyHtml = legacyList.length ? `
     <details class="rules" style="margin-top:16px">
@@ -4063,6 +4681,36 @@ function renderOmnidexCategoryView(c, sets) {
           <button type="button" class="filter-btn ${cookLevel === "" ? "active" : ""}" data-cook-lv="">${esc(t("allLevels"))} <span class="tab-count num">${st.totalItems}</span></button>
           ${COOK_LEVELS.map(lv => `<button type="button" class="filter-btn ${cookLevel === lv.ru ? "active" : ""}" data-cook-lv="${esc(lv.ru)}">${esc(language === "en" ? lv.en : lv.ru)} <span class="tab-count num">${lvCounts.get(lv.ru) || 0}</span></button>`).join("")}
         </div>
+      </div>
+    `;
+  } else if (isCreatures) {
+    const clk = getServerClock();
+    const curS = clk.season === "winter" ? t("seasonWinter") : (clk.season === "summer" ? t("seasonSummer") : t("seasonSpring"));
+    const curP = clk.isDay ? t("phaseDay") : t("phaseNight");
+    subBarHtml = `
+      <div class="toolbar" style="margin-top:12px;margin-bottom:0;flex-wrap:wrap">
+        <button type="button" class="btn catch-now-btn${creaNow ? " active" : ""}" id="catchNowBtn">
+          <span>${esc(t("catchNowBtn"))}</span>
+          <span class="tab-count" style="opacity:0.8">· ${esc(curP)}, ${esc(curS)}</span>
+        </button>
+        <select id="creaTimeSelect" class="select" aria-label="Time" ${creaNow ? "disabled" : ""}>
+          <option value="" ${creaTime === "" ? "selected" : ""}>${esc(t("allTimes"))}</option>
+          <option value="day" ${creaTime === "day" ? "selected" : ""}>${esc(t("timeDay"))}</option>
+          <option value="night" ${creaTime === "night" ? "selected" : ""}>${esc(t("timeNight"))}</option>
+          <option value="24h" ${creaTime === "24h" ? "selected" : ""}>${esc(t("timeAllDay"))}</option>
+        </select>
+        <select id="creaWeatherSelect" class="select" aria-label="Weather">
+          <option value="" ${creaWeather === "" ? "selected" : ""}>${esc(t("allWeathers"))}</option>
+          <option value="clear" ${creaWeather === "clear" ? "selected" : ""}>${esc(t("weatherClear"))}</option>
+          <option value="rain" ${creaWeather === "rain" ? "selected" : ""}>${esc(t("weatherRain"))}</option>
+          <option value="snow" ${creaWeather === "snow" ? "selected" : ""}>${esc(t("weatherSnow"))}</option>
+        </select>
+        <select id="creaSeasonSelect" class="select" aria-label="Season" ${creaNow ? "disabled" : ""}>
+          <option value="" ${creaSeason === "" ? "selected" : ""}>${esc(t("allSeasons"))}</option>
+          <option value="spring" ${creaSeason === "spring" ? "selected" : ""}>${esc(t("seasonSpring"))}</option>
+          <option value="summer" ${creaSeason === "summer" ? "selected" : ""}>${esc(t("seasonSummer"))}</option>
+          <option value="winter" ${creaSeason === "winter" ? "selected" : ""}>${esc(t("seasonWinter"))}</option>
+        </select>
       </div>
     `;
   } else if (isClothing) {
@@ -4170,6 +4818,27 @@ function renderOmnidexCategoryView(c, sets) {
         bindOmnidexEvents(c.id, sets);
       };
     });
+  }
+  if (isCreatures) {
+    document.getElementById("catchNowBtn").onclick = () => {
+      creaNow = !creaNow;
+      renderOmnidexCategoryView(c, sets);
+    };
+    document.getElementById("creaTimeSelect").onchange = e => {
+      creaTime = e.target.value;
+      document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(c.id, sets);
+      bindOmnidexEvents(c.id, sets);
+    };
+    document.getElementById("creaWeatherSelect").onchange = e => {
+      creaWeather = e.target.value;
+      document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(c.id, sets);
+      bindOmnidexEvents(c.id, sets);
+    };
+    document.getElementById("creaSeasonSelect").onchange = e => {
+      creaSeason = e.target.value;
+      document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(c.id, sets);
+      bindOmnidexEvents(c.id, sets);
+    };
   }
   if (isClothing) {
     document.querySelectorAll("[data-cloth-grp]").forEach(btn => {
@@ -4343,9 +5012,239 @@ function renderSourcesView() {
   };
 }
 
+function getNearestBirthday() {
+  const data = window.NEIGHBORS_DATA;
+  if (!data) return null;
+  const clk = getServerClock();
+  const curY = clk.date.getFullYear();
+  const today = new Date(curY, clk.month - 1, clk.day);
+  const all = [...data.neighbors, ...data.npcs].filter(x => x.bday);
+  let best = null;
+  let bestDays = 999;
+  for (const person of all) {
+    const [m, d] = person.bday.split("-").map(Number);
+    let target = new Date(curY, m - 1, d);
+    if (target < today) target = new Date(curY + 1, m - 1, d);
+    const diff = Math.round((target - today) / 86400000);
+    if (diff < bestDays) {
+      bestDays = diff;
+      best = { person, days: diff, m, d };
+    }
+  }
+  return best;
+}
+
+function findOmnidexItemLoc(key) {
+  if (!key || !window.OMNIDEX_DATA) return null;
+  for (const [catId, sets] of Object.entries(window.OMNIDEX_DATA)) {
+    if (!Array.isArray(sets)) continue;
+    for (const s of sets) {
+      if (s.items.some(it => it[0] === key)) return { catId, setId: s.id };
+    }
+  }
+  return null;
+}
+
+function renderNeighborsListHtml() {
+  const data = window.NEIGHBORS_DATA;
+  if (!data) return `<div class="card"><div class="empty">${esc(t("nothingFound"))}</div></div>`;
+  const isEn = language === "en";
+  const q = neighborQuery.trim().toLowerCase();
+
+  const filtered = data.neighbors.filter(n => {
+    if (!q) return true;
+    if (n.ru.toLowerCase().includes(q) || n.en.toLowerCase().includes(q)) return true;
+    if (n.loved.some(g => g.ru.toLowerCase().includes(q) || g.en.toLowerCase().includes(q))) return true;
+    if (n.likedRu.some(x => x.toLowerCase().includes(q)) || n.likedEn.some(x => x.toLowerCase().includes(q))) return true;
+    return false;
+  });
+
+  if (!filtered.length) return `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("nothingFound"))}</div></div>`;
+
+  return `<div class="neighbor-grid">${filtered.map(n => {
+    const name = isEn ? n.en : n.ru;
+    const altName = isEn ? n.ru : n.en;
+    const [bm, bd] = (n.bday || "").split("-");
+    const bdayFmt = (bm && bd) ? (isEn ? `${bm}/${bd}` : `${bd}.${bm}`) : "";
+    const lv = state.neighbors?.[n.id] || 0;
+    const lovedHtml = n.loved.map(g => {
+      const gName = isEn ? g.en : g.ru;
+      const gLoc = findOmnidexItemLoc(g.key);
+      const attrs = gLoc ? ` data-nb-open-cat="${esc(gLoc.catId)}" data-nb-open-set="${esc(gLoc.setId)}" data-nb-open-key="${esc(g.key)}"` : "";
+      const img = g.img ? `<img src="${esc(resolveImg(g.img))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+      return `<span class="nb-gift${gLoc ? " is-link" : ""}"${attrs}>${img}<span>${esc(gName)}</span></span>`;
+    }).join("");
+    const likedArr = isEn ? n.likedEn : n.likedRu;
+    const likedHtml = likedArr.map(x => `<span class="nb-tag-good">${esc(x)}</span>`).join("");
+    const disItemsHtml = n.disItems.map(g => {
+      const gName = isEn ? g.en : g.ru;
+      const img = g.img ? `<img src="${esc(resolveImg(g.img))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+      return `<span class="nb-gift" style="border-color:var(--danger-border)">${img}<span>${esc(gName)}</span></span>`;
+    }).join("");
+    const disTagsArr = isEn ? n.disTagsEn : n.disTagsRu;
+    const disTagsHtml = disTagsArr.map(x => `<span class="nb-tag-bad">${esc(x)}</span>`).join("");
+    const helpsHtml = n.helps.length ? `
+      <div class="nb-helps">
+        <div class="nb-sec-lbl">${esc(t("helpsLabel"))}</div>
+        ${n.helps.map(h => `
+          <div class="nb-help-row${lv >= h.lv ? " unlocked" : ""}">
+            <span class="tag${lv >= h.lv ? " tag-accent" : ""}" style="flex-shrink:0">${esc(t("levelShort"))} ${h.lv}</span>
+            <span><b>${esc(isEn ? h.titleEn : h.titleRu)}</b> — ${esc(isEn ? h.descEn : h.descRu)}</span>
+          </div>
+        `).join("")}
+      </div>
+    ` : "";
+
+    return `
+      <article class="neighbor-card" data-nb-card="${esc(n.id)}">
+        <div class="neighbor-head">
+          <img class="neighbor-avatar" src="${esc(n.img)}" alt="${esc(name)}" loading="lazy">
+          <div class="neighbor-title">
+            <h3 class="neighbor-name">${esc(name)}</h3>
+            <div class="neighbor-meta">${esc(altName)}${bdayFmt ? ` · ${isEn ? "Birthday" : "ДР"}: ${bdayFmt}` : ""}</div>
+          </div>
+          <div class="trust-ctrl" aria-label="${esc(t("trustLevel"))}">
+            <button type="button" class="trust-btn" data-trust-id="${esc(n.id)}" data-trust-delta="-1" aria-label="-">−</button>
+            <span class="trust-val${lv >= 8 ? " max" : ""}" data-trust-val="${esc(n.id)}">${lv}/8</span>
+            <button type="button" class="trust-btn" data-trust-id="${esc(n.id)}" data-trust-delta="1" aria-label="+">+</button>
+          </div>
+        </div>
+        <div>
+          <div class="nb-sec-lbl">${esc(t("lovedLabel"))}</div>
+          <div class="nb-gifts">${lovedHtml}</div>
+        </div>
+        ${likedHtml ? `<div><div class="nb-sec-lbl">${esc(t("likedLabel"))}</div><div class="nb-gifts">${likedHtml}</div></div>` : ""}
+        ${(disItemsHtml || disTagsHtml) ? `<div><div class="nb-sec-lbl">${esc(t("dislikedLabel"))}</div><div class="nb-gifts">${disItemsHtml}${disTagsHtml}</div></div>` : ""}
+        ${helpsHtml}
+      </article>
+    `;
+  }).join("")}</div>`;
+}
+
+function bindNeighborEvents() {
+  document.querySelectorAll("[data-trust-id]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.trustId;
+      const delta = Number(btn.dataset.trustDelta);
+      const cur = state.neighbors?.[id] || 0;
+      const next = Math.max(0, Math.min(8, cur + delta));
+      if (!state.neighbors) state.neighbors = {};
+      if (next > 0) state.neighbors[id] = next;
+      else delete state.neighbors[id];
+      save();
+      const valEl = document.querySelector(`[data-trust-val="${id}"]`);
+      if (valEl) {
+        valEl.textContent = `${next}/8`;
+        valEl.classList.toggle("max", next >= 8);
+      }
+      const card = document.querySelector(`[data-nb-card="${id}"]`);
+      if (card && window.NEIGHBORS_DATA) {
+        const nb = window.NEIGHBORS_DATA.neighbors.find(x => x.id === id);
+        if (nb) {
+          card.querySelectorAll(".nb-help-row").forEach((row, idx) => {
+            const h = nb.helps[idx];
+            if (!h) return;
+            const ok = next >= h.lv;
+            row.classList.toggle("unlocked", ok);
+            const tag = row.querySelector(".tag");
+            if (tag) tag.classList.toggle("tag-accent", ok);
+          });
+        }
+      }
+      updateNeighborStats();
+    };
+  });
+  document.querySelectorAll("[data-nb-open-key]").forEach(el => {
+    el.onclick = () => openItemModal(el.dataset.nbOpenCat, el.dataset.nbOpenSet, el.dataset.nbOpenKey);
+  });
+}
+
+function updateNeighborStats() {
+  const data = window.NEIGHBORS_DATA;
+  if (!data) return;
+  const maxTotal = data.neighbors.length * 8;
+  const curTotal = data.neighbors.reduce((sum, n) => sum + (state.neighbors?.[n.id] || 0), 0);
+  const bar = document.getElementById("nbProgBar");
+  const txt = document.getElementById("nbProgText");
+  const pct = document.getElementById("nbProgPct");
+  if (bar) bar.style.transform = `scaleX(${maxTotal ? curTotal / maxTotal : 0})`;
+  if (txt) txt.textContent = `${curTotal} / ${maxTotal}`;
+  if (pct) pct.textContent = `${maxTotal ? Math.round((curTotal / maxTotal) * 100) : 0}%`;
+}
+
+function renderNeighborsView() {
+  const data = window.NEIGHBORS_DATA;
+  if (!data) {
+    document.getElementById("content").innerHTML = `<div class="card"><div class="empty">${esc(t("nothingFound"))}</div></div>`;
+    return;
+  }
+  const isEn = language === "en";
+  const maxTotal = data.neighbors.length * 8;
+  const curTotal = data.neighbors.reduce((sum, n) => sum + (state.neighbors?.[n.id] || 0), 0);
+  const nbRatio = maxTotal ? curTotal / maxTotal : 0;
+  const nbPct = Math.round(nbRatio * 100);
+  const nearest = getNearestBirthday();
+  const bdayBanner = nearest ? `
+    <div class="bday-banner">
+      <img src="${esc(nearest.person.img)}" alt="">
+      <span>${esc(nearest.days === 0 ? t("todayBirthday") : t("nextBirthday"))}: <b>${esc(isEn ? nearest.person.en : nearest.person.ru)}</b></span>
+      <small>${isEn ? `${nearest.m}/${nearest.d}` : `${nearest.d}.${nearest.m}`}${nearest.days > 0 ? ` · ${nearest.days}d` : ""}</small>
+    </div>
+  ` : "";
+
+  const npcsHtml = data.npcs.map(np => `
+    <div class="npc-card">
+      <img src="${esc(np.img)}" alt="" loading="lazy">
+      <div>
+        <div class="npc-name">${esc(isEn ? np.en : np.ru)}</div>
+        <div class="npc-role">${esc(isEn ? np.roleEn : np.roleRu)}</div>
+        ${np.bday ? `<div class="npc-bday">${isEn ? np.bday.replace("-", "/") : np.bday.split("-").reverse().join(".")}</div>` : ""}
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("content").innerHTML = `
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <h2>${esc(t("neighborsTitle"))}</h2>
+          <p>${esc(t("neighborsSub"))}</p>
+        </div>
+      </div>
+      <div class="cat-view-prog-row">
+        <b class="num" id="nbProgText">${curTotal} / ${maxTotal}</b>
+        <div class="cat-view-progress" aria-hidden="true"><i id="nbProgBar" style="transform:scaleX(${nbRatio})"></i></div>
+        <span class="num" id="nbProgPct">${nbPct}%</span>
+      </div>
+      ${bdayBanner}
+      <div class="toolbar" style="margin-top:12px;margin-bottom:0">
+        <div class="search-box">
+          ${ICONS.search}
+          <input id="neighborSearch" class="input" type="search" value="${esc(neighborQuery)}" placeholder="${esc(t("neighborsSearch"))}">
+        </div>
+      </div>
+    </div>
+
+    <div id="neighborsList">${renderNeighborsListHtml()}</div>
+
+    <div class="card" style="margin-top:16px">
+      <h3 style="margin:0 0 12px;font-size:15px;font-weight:500">${esc(t("npcsTitle"))}</h3>
+      <div class="npc-grid">${npcsHtml}</div>
+    </div>
+  `;
+
+  document.getElementById("neighborSearch").oninput = e => {
+    neighborQuery = e.target.value;
+    document.getElementById("neighborsList").innerHTML = renderNeighborsListHtml();
+    bindNeighborEvents();
+  };
+  bindNeighborEvents();
+}
+
 function renderContent() {
   const cat = categories.find(c => c.id === active);
   if (active === "flowers") renderFlowerView();
+  else if (active === "neighbors") renderNeighborsView();
   else if (cat) renderCategoryView(cat);
   else renderSourcesView();
 }
@@ -4550,8 +5449,14 @@ modal.addEventListener("click", e => { if (e.target === modal) modal.classList.a
 
 const saveNick = () => {
   const inp = document.getElementById("profileNickInput");
-  state.profile = { ...state.profile, nick: (inp.value || "").trim().slice(0, 24) };
+  const starInp = document.getElementById("profileStarInput");
+  state.profile = {
+    ...state.profile,
+    nick: (inp.value || "").trim().slice(0, 24),
+    starCode: starInp ? (starInp.value || "").trim().slice(0, 24) : (state.profile?.starCode || "")
+  };
   inp.value = state.profile.nick;
+  if (starInp) starInp.value = state.profile.starCode;
   save();
   updateProfileUI();
   setProfileMessage(t("profileSaved"));
@@ -4560,6 +5465,333 @@ const saveNick = () => {
 document.getElementById("saveNickBtn").onclick = saveNick;
 document.getElementById("profileNickInput").addEventListener("keydown", e => {
   if (e.key === "Enter") { e.preventDefault(); saveNick(); }
+});
+document.getElementById("profileStarInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); saveNick(); }
+});
+
+// Shareable Player Card
+const shareCardModal = document.getElementById("shareCardModal");
+async function drawShareCardCanvas() {
+  const canvas = document.getElementById("shareCardCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const isEn = language === "en";
+  const prof = state.profile || { nick: "", avatar: "", starCode: "" };
+  const nick = prof.nick || (isEn ? "Traveler" : "Путешественник");
+  const starCode = prof.starCode || "";
+  const list = getCategoryProgressList();
+  const totalDone = list.reduce((n, x) => n + x.done, 0);
+  const totalAll = list.reduce((n, x) => n + x.total, 0);
+  const totalPct = totalAll ? Math.round((totalDone / totalAll) * 100) : 0;
+
+  // Background
+  ctx.fillStyle = "#141415";
+  ctx.fillRect(0, 0, W, H);
+  const glow = ctx.createRadialGradient(W * 0.85, H * 0.1, 20, W * 0.85, H * 0.1, 460);
+  glow.addColorStop(0, "rgba(76, 195, 138, 0.22)");
+  glow.addColorStop(1, "rgba(76, 195, 138, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+
+  // Outer panel
+  const roundRect = (x, y, w, h, r) => {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  };
+  roundRect(28, 28, W - 56, H - 56, 22);
+  ctx.fillStyle = "#19191b";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(237, 237, 237, 0.12)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Avatar circle
+  const avX = 64, avY = 64, avS = 96;
+  const avSrc = resolveAvatarSrc(prof.avatar);
+  let drewImg = false;
+  if (avSrc) {
+    try {
+      const img = await new Promise((res, rej) => {
+        const im = new Image();
+        im.onload = () => res(im);
+        im.onerror = rej;
+        im.src = avSrc;
+      });
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(avX + avS / 2, avY + avS / 2, avS / 2, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(img, avX, avY, avS, avS);
+      ctx.restore();
+      drewImg = true;
+    } catch {}
+  }
+  if (!drewImg) {
+    ctx.beginPath();
+    ctx.arc(avX + avS / 2, avY + avS / 2, avS / 2, 0, Math.PI * 2);
+    ctx.fillStyle = "#232325";
+    ctx.fill();
+    ctx.fillStyle = "#ededed";
+    ctx.font = "600 40px 'IBM Plex Sans', system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(nick.slice(0, 1).toUpperCase(), avX + avS / 2, avY + avS / 2 + 2);
+  }
+  ctx.beginPath();
+  ctx.arc(avX + avS / 2, avY + avS / 2, avS / 2, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(76, 195, 138, 0.65)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Nickname & Star Code
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
+  ctx.fillStyle = "#ededed";
+  ctx.font = "600 34px 'IBM Plex Sans', system-ui, sans-serif";
+  ctx.fillText(nick, 184, 72);
+  ctx.fillStyle = "#a1a1a6";
+  ctx.font = "400 18px 'IBM Plex Mono', monospace";
+  ctx.fillText(starCode ? `Star Code: ${starCode}` : "Petit Planet Tracker", 184, 118);
+
+  // Total KPI
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#4cc38a";
+  ctx.font = "600 52px 'IBM Plex Mono', monospace";
+  ctx.fillText(`${totalPct}%`, W - 64, 68);
+  ctx.fillStyle = "#a1a1a6";
+  ctx.font = "400 18px 'IBM Plex Mono', monospace";
+  ctx.fillText(`${totalDone} / ${totalAll}`, W - 64, 128);
+
+  // Overall bar
+  roundRect(64, 190, W - 128, 10, 5);
+  ctx.fillStyle = "rgba(237,237,237,0.08)";
+  ctx.fill();
+  if (totalDone > 0) {
+    roundRect(64, 190, Math.max(10, (W - 128) * (totalDone / totalAll)), 10, 5);
+    ctx.fillStyle = "#4cc38a";
+    ctx.fill();
+  }
+
+  // 4x2 Category Grid
+  const colW = (W - 128 - 36) / 4;
+  const rowH = 104;
+  list.forEach((it, idx) => {
+    const col = idx % 4;
+    const row = Math.floor(idx / 4);
+    const x = 64 + col * (colW + 12);
+    const y = 230 + row * (rowH + 12);
+    roundRect(x, y, colW, rowH, 12);
+    ctx.fillStyle = "#232325";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(237,237,237,0.08)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    const pct = it.total ? Math.round((it.done / it.total) * 100) : 0;
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ededed";
+    ctx.font = "500 16px 'IBM Plex Sans', system-ui, sans-serif";
+    ctx.fillText(it.label, x + 16, y + 18);
+    ctx.textAlign = "right";
+    ctx.fillStyle = it.total && it.done === it.total ? "#4cc38a" : "#a1a1a6";
+    ctx.font = "500 15px 'IBM Plex Mono', monospace";
+    ctx.fillText(`${pct}%`, x + colW - 16, y + 19);
+
+    roundRect(x + 16, y + 54, colW - 32, 6, 3);
+    ctx.fillStyle = "rgba(237,237,237,0.08)";
+    ctx.fill();
+    if (it.done > 0 && it.total > 0) {
+      roundRect(x + 16, y + 54, Math.max(6, (colW - 32) * (it.done / it.total)), 6, 3);
+      ctx.fillStyle = "#4cc38a";
+      ctx.fill();
+    }
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#85858b";
+    ctx.font = "400 14px 'IBM Plex Mono', monospace";
+    ctx.fillText(`${it.done} / ${it.total}`, x + 16, y + 72);
+  });
+
+  // Footer
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#85858b";
+  ctx.font = "400 14px 'IBM Plex Mono', monospace";
+  ctx.fillText("truepickptpl.github.io/petit-planet-tracker", W / 2, H - 56);
+}
+
+document.getElementById("openShareCardBtn").onclick = async () => {
+  document.getElementById("shareCardMsg").textContent = "";
+  shareCardModal.classList.remove("hidden");
+  await drawShareCardCanvas();
+};
+document.getElementById("closeShareCardBtn").onclick = () => shareCardModal.classList.add("hidden");
+shareCardModal.addEventListener("click", e => { if (e.target === shareCardModal) shareCardModal.classList.add("hidden"); });
+document.getElementById("downloadCardBtn").onclick = () => {
+  const canvas = document.getElementById("shareCardCanvas");
+  const a = document.createElement("a");
+  a.href = canvas.toDataURL("image/png");
+  a.download = "petit-planet-card.png";
+  a.click();
+};
+document.getElementById("copyCardTextBtn").onclick = async () => {
+  const prof = state.profile || { nick: "", starCode: "" };
+  const list = getCategoryProgressList();
+  const totalDone = list.reduce((n, x) => n + x.done, 0);
+  const totalAll = list.reduce((n, x) => n + x.total, 0);
+  const pct = totalAll ? Math.round((totalDone / totalAll) * 100) : 0;
+  const lines = [
+    `Petit Planet — ${prof.nick || "Player"}${prof.starCode ? ` (${prof.starCode})` : ""}`,
+    `Total: ${totalDone} / ${totalAll} (${pct}%)`,
+    ...list.map(x => `• ${x.label}: ${x.done}/${x.total}`),
+    "https://truepickptpl.github.io/petit-planet-tracker/"
+  ];
+  try {
+    await navigator.clipboard.writeText(lines.join("\n"));
+    document.getElementById("shareCardMsg").textContent = t("copiedOk");
+    setTimeout(() => { document.getElementById("shareCardMsg").textContent = ""; }, 2000);
+  } catch {}
+};
+
+// Server selector & timer
+document.getElementById("serverSelect").onchange = e => {
+  serverId = e.target.value;
+  localStorage.setItem("ppt_server", serverId);
+  tickServerTimer();
+  if (active === "creatures" && creaNow) renderContent();
+};
+setInterval(tickServerTimer, 1000);
+
+// Global Search (compact topbar)
+function runGlobalSearch(qRaw) {
+  const drop = document.getElementById("globalSearchResults");
+  const q = (qRaw || "").trim().toLowerCase();
+  if (!q) {
+    drop.classList.add("hidden");
+    drop.innerHTML = "";
+    return;
+  }
+  const isEn = language === "en";
+  const hits = [];
+
+  // Flowers
+  flowerData.forEach((f, i) => {
+    const [spRu, spEn, , recipes] = f;
+    const [slug] = FLOWER_META[i];
+    recipes.forEach((r, j) => {
+      if (hits.length >= 14) return;
+      const resRu = r[2];
+      const resEn = trColor(slug, resRu);
+      if (spRu.toLowerCase().includes(q) || spEn.toLowerCase().includes(q) || resRu.toLowerCase().includes(q) || resEn.toLowerCase().includes(q)) {
+        hits.push({
+          type: "flower",
+          name: isEn ? `${resEn} ${spEn}` : `${resRu} · ${spRu}`,
+          sub: t("tabFlowers"),
+          img: flowerIconUrl(slug, resRu),
+          done: !!state.owned[`fl-${i}-${j}`],
+          query: isEn ? spEn : spRu
+        });
+      }
+    });
+  });
+
+  // Neighbors & NPCs
+  if (window.NEIGHBORS_DATA) {
+    for (const n of [...window.NEIGHBORS_DATA.neighbors, ...window.NEIGHBORS_DATA.npcs]) {
+      if (hits.length >= 14) break;
+      const lovedHit = n.loved && n.loved.some(g => g.ru.toLowerCase().includes(q) || g.en.toLowerCase().includes(q));
+      if (n.ru.toLowerCase().includes(q) || n.en.toLowerCase().includes(q) || lovedHit) {
+        hits.push({
+          type: "neighbor",
+          name: isEn ? n.en : n.ru,
+          sub: t("tabNeighbors"),
+          img: n.img,
+          round: true,
+          done: false,
+          query: isEn ? n.en : n.ru
+        });
+      }
+    }
+  }
+
+  // Omnidex items
+  if (window.OMNIDEX_DATA) {
+    const seen = new Set();
+    for (const [catId, sets] of Object.entries(window.OMNIDEX_DATA)) {
+      if (!Array.isArray(sets) || hits.length >= 14) continue;
+      const catObj = categories.find(c => c.id === catId);
+      const catLbl = catObj ? tr(catObj.name) : catId;
+      for (const s of sets) {
+        if (hits.length >= 14) break;
+        for (const it of s.items) {
+          if (hits.length >= 14) break;
+          const [key, ruName, enName, imgPath] = it;
+          if (seen.has(key)) continue;
+          if (ruName.toLowerCase().includes(q) || enName.toLowerCase().includes(q)) {
+            seen.add(key);
+            hits.push({
+              type: "item",
+              catId,
+              setId: s.id,
+              key,
+              name: isEn ? enName : ruName,
+              sub: catLbl,
+              img: resolveImg(imgPath),
+              done: !!state.owned[`col-${key}`]
+            });
+          }
+        }
+      }
+    }
+  }
+
+  if (!hits.length) {
+    drop.innerHTML = `<div class="gs-empty">${esc(t("noGlobalResults"))}</div>`;
+  } else {
+    drop.innerHTML = hits.map((h, idx) => `
+      <button type="button" class="gs-item" data-gs-idx="${idx}">
+        <img class="gs-thumb${h.round ? " is-round" : ""}" src="${esc(h.img)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+        <div class="gs-body">
+          <div class="gs-name">${esc(h.name)}</div>
+          <div class="gs-meta"><span>${esc(h.sub)}</span></div>
+        </div>
+        ${h.done ? `<span class="gs-done">✓</span>` : ""}
+      </button>
+    `).join("");
+    drop.querySelectorAll("[data-gs-idx]").forEach(btn => {
+      btn.onclick = () => {
+        const h = hits[Number(btn.dataset.gsIdx)];
+        drop.classList.add("hidden");
+        document.getElementById("globalSearchInput").value = "";
+        if (h.type === "item") {
+          switchActiveTab(h.catId);
+          openItemModal(h.catId, h.setId, h.key);
+        } else if (h.type === "flower") {
+          flowerQuery = h.query;
+          switchActiveTab("flowers");
+        } else if (h.type === "neighbor") {
+          neighborQuery = h.query;
+          switchActiveTab("neighbors");
+        }
+      };
+    });
+  }
+  drop.classList.remove("hidden");
+}
+
+const gsInput = document.getElementById("globalSearchInput");
+gsInput.addEventListener("input", e => runGlobalSearch(e.target.value));
+gsInput.addEventListener("focus", e => { if (e.target.value.trim()) runGlobalSearch(e.target.value); });
+document.addEventListener("click", e => {
+  if (!e.target.closest("#globalSearchWrap")) {
+    document.getElementById("globalSearchResults").classList.add("hidden");
+  }
 });
 document.getElementById("uploadAvatarBtn").onclick = () => document.getElementById("avatarFileInput").click();
 document.getElementById("avatarFileInput").onchange = e => {
@@ -4658,14 +5890,28 @@ if (brandEl) {
 }
 
 document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    gsInput.focus();
+    gsInput.select();
+    return;
+  }
+  if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+    e.preventDefault();
+    gsInput.focus();
+    return;
+  }
   if (e.key === "Escape") {
     modal.classList.add("hidden");
     itemModal.classList.add("hidden");
     puzzlesModal.classList.add("hidden");
+    shareCardModal.classList.add("hidden");
+    document.getElementById("globalSearchResults").classList.add("hidden");
   }
 });
 
 render();
+tickServerTimer();
 initCloud();
 </script>
 </body>
