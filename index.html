@@ -984,6 +984,72 @@ a:hover{text-decoration:underline}
 }
 
 /* Recipe Cards */
+.breed-steps{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.breed-step{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.breed-step + .breed-step{
+  padding-top:14px;
+  border-top:1px dashed var(--border);
+}
+.breed-step-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.breed-step-title{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:11px;
+  font-weight:500;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  color:var(--ink-secondary);
+}
+.breed-step-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  flex-shrink:0;
+}
+.breed-step.step-1 .breed-step-dot{background-color:#60a5fa}
+.breed-step.step-2 .breed-step-dot{background-color:#a78bfa}
+.breed-step.step-3 .breed-step-dot{background-color:#eab308}
+.breed-step-meta{
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--ink-muted);
+}
+.breed-step.step-1 .recipe-card:not(.done){border-left:2px solid rgba(96,165,250,0.45)}
+.breed-step.step-2 .recipe-card:not(.done){border-left:2px solid rgba(167,139,250,0.55)}
+.breed-step.step-3 .recipe-card:not(.done){border-left:2px solid rgba(234,179,8,0.6)}
+.tag-step-1{
+  color:#60a5fa;
+  border-color:rgba(96,165,250,0.3);
+  background-color:rgba(96,165,250,0.1);
+}
+.tag-step-2{
+  color:#c084fc;
+  border-color:rgba(167,139,250,0.35);
+  background-color:rgba(167,139,250,0.12);
+}
+.tag-step-3{
+  color:#eab308;
+  border-color:rgba(234,179,8,0.38);
+  background-color:rgba(234,179,8,0.12);
+}
+:root[data-theme="light"] .tag-step-1{color:#2563eb}
+:root[data-theme="light"] .tag-step-2{color:#7c3aed}
+:root[data-theme="light"] .tag-step-3{color:#a16207}
 .recipe-grid{
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(288px,1fr));
@@ -2248,7 +2314,14 @@ const I18N = {
     puzzlesNext:"Ещё реплику",
     puzzlesClose:"Выключить ТВ",
     puzzlesFiveStar:"ПЯТЬ ЗВЁЗД! Рейтинги пробили потолок!",
-    puzzlesRateHint:"Оцените трансляцию (ну же, все 5!)"
+    puzzlesRateHint:"Оцените трансляцию (ну же, все 5!)",
+    step1Title:"Шаг 1 · Из базовых",
+    step2Title:"Шаг 2 · Редкие",
+    step3Title:"Шаг 3 · Особые",
+    step1Tag:"2-е пок.",
+    step2Tag:"Редкий",
+    step3Tag:"Особый",
+    revertHint:"откат: {n}×"
   },
   en: {
     brandSub:"Encyclopedia & tracker",
@@ -2397,7 +2470,14 @@ const I18N = {
     puzzlesNext:"Next line",
     puzzlesClose:"Turn off TV",
     puzzlesFiveStar:"FIVE STARS! Ratings are off the charts!",
-    puzzlesRateHint:"Rate the broadcast (go on, all 5!)"
+    puzzlesRateHint:"Rate the broadcast (go on, all 5!)",
+    step1Title:"Step 1 · From base",
+    step2Title:"Step 2 · Rare",
+    step3Title:"Step 3 · Stellar",
+    step1Tag:"2nd Gen",
+    step2Tag:"Rare",
+    step3Tag:"Stellar",
+    revertHint:"reverts: {n}×"
   }
 };
 
@@ -2920,6 +3000,30 @@ function variantIconHtml(slug, colorName, large) {
   return `<span class="${cls}" aria-hidden="true">${swatchHtml(colorName, large, slug)}${img}</span>`;
 }
 
+function getRecipeSteps(recipes) {
+  const produced = new Set(recipes.map(r => r[2]));
+  const colorGen = new Map();
+  for (const [p1, p2] of recipes) {
+    if (!produced.has(p1)) colorGen.set(p1, 0);
+    if (!produced.has(p2)) colorGen.set(p2, 0);
+  }
+  const steps = new Array(recipes.length).fill(1);
+  for (let pass = 0; pass < recipes.length + 1; pass++) {
+    let changed = false;
+    for (let j = 0; j < recipes.length; j++) {
+      const [p1, p2, res] = recipes[j];
+      const g1 = colorGen.has(p1) ? colorGen.get(p1) : 0;
+      const g2 = colorGen.has(p2) ? colorGen.get(p2) : 0;
+      const st = Math.max(g1, g2) + 1;
+      if (steps[j] !== st) { steps[j] = st; changed = true; }
+      const prev = colorGen.get(res);
+      if (prev === undefined || st < prev) { colorGen.set(res, st); changed = true; }
+    }
+    if (!changed) break;
+  }
+  return steps;
+}
+
 function renderFlowerListHtml() {
   const q = flowerQuery.trim().toLowerCase();
   const blocks = [];
@@ -2935,7 +3039,8 @@ function renderFlowerListHtml() {
       region.toLowerCase().includes(q) ||
       tr(region).toLowerCase().includes(q);
 
-    const visibleRecipes = recipes.map((r, j) => ({ r, j })).filter(({ r, j }) => {
+    const recipeSteps = getRecipeSteps(recipes);
+    const visibleRecipes = recipes.map((r, j) => ({ r, j, step: recipeSteps[j] })).filter(({ r, j }) => {
       const id = `fl-${i}-${j}`;
       const done = !!state.owned[id];
       if (flowerStatus === "todo" && done) return false;
@@ -2950,6 +3055,62 @@ function renderFlowerListHtml() {
     const ratio = recipes.length ? doneCount / recipes.length : 0;
     const displayName = language === "en" ? enName : ruName;
     const subName = language === "en" ? ruName : enName;
+
+    const byStep = new Map();
+    for (const item of visibleRecipes) {
+      if (!byStep.has(item.step)) byStep.set(item.step, []);
+      byStep.get(item.step).push(item);
+    }
+    const sortedSteps = [...byStep.keys()].sort((a, b) => a - b);
+
+    const stepsHtml = sortedSteps.map(step => {
+      const stepItems = byStep.get(step);
+      const stepTitle = step === 1 ? t("step1Title") : (step === 2 ? t("step2Title") : t("step3Title"));
+      const stepTag = step === 1 ? t("step1Tag") : (step === 2 ? t("step2Tag") : t("step3Tag"));
+      const stepTagCls = step === 1 ? "tag-step-1" : (step === 2 ? "tag-step-2" : "tag-step-3");
+      const reverts = step === 1 ? 7 : (step === 2 ? 6 : 5);
+      return `
+        <div class="breed-step step-${Math.min(step, 3)}">
+          <div class="breed-step-head">
+            <span class="breed-step-title">
+              <span class="breed-step-dot" aria-hidden="true"></span>
+              ${esc(stepTitle)}
+            </span>
+            <span class="breed-step-meta">${esc(t("revertHint", { n: reverts }))}</span>
+          </div>
+          <div class="recipe-grid">
+            ${stepItems.map(({ r, j }) => {
+              const id = `fl-${i}-${j}`;
+              const done = !!state.owned[id];
+              return `
+                <label class="recipe-card ${done ? "done" : ""}" data-recipe-card="${id}">
+                  <div class="recipe-top">
+                    <span class="recipe-check">
+                      <input type="checkbox" data-fl-id="${id}" data-species-idx="${i}" ${done ? "checked" : ""}>
+                      <span>${esc(t("obtained"))}</span>
+                    </span>
+                    <span class="tag ${stepTagCls}">${esc(stepTag)}</span>
+                  </div>
+                  <div class="recipe-parents">
+                    <span class="color-chip">${variantIconHtml(slug, r[0], false)}${esc(trColor(slug, r[0]))}</span>
+                    <span class="op">×</span>
+                    <span class="color-chip">${variantIconHtml(slug, r[1], false)}${esc(trColor(slug, r[1]))}</span>
+                  </div>
+                  <div class="recipe-result">
+                    <span class="recipe-arrow" aria-hidden="true">→</span>
+                    ${variantIconHtml(slug, r[2], true)}
+                    <div>
+                      <div class="recipe-result-name">${esc(trColor(slug, r[2]))}</div>
+                      <div class="recipe-result-sub">${esc(displayName)}</div>
+                    </div>
+                  </div>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }).join("");
 
     blocks.push(`
       <article class="species-card" data-species="${i}">
@@ -2978,39 +3139,7 @@ function renderFlowerListHtml() {
           </div>
         </div>
 
-        <div class="recipe-grid">
-          ${visibleRecipes.map(({ r, j }) => {
-            const id = `fl-${i}-${j}`;
-            const done = !!state.owned[id];
-            const isRare = j === recipes.length - 1;
-            return `
-              <label class="recipe-card ${done ? "done" : ""}" data-recipe-card="${id}">
-                <div class="recipe-top">
-                  <span class="recipe-check">
-                    <input type="checkbox" data-fl-id="${id}" data-species-idx="${i}" ${done ? "checked" : ""}>
-                    <span>${esc(t("obtained"))}</span>
-                  </span>
-                  ${isRare
-                    ? `<span class="tag tag-rare">${esc(t("rare"))}</span>`
-                    : `<span class="tag-quiet">${esc(t("hybrid"))}</span>`}
-                </div>
-                <div class="recipe-parents">
-                  <span class="color-chip">${variantIconHtml(slug, r[0], false)}${esc(trColor(slug, r[0]))}</span>
-                  <span class="op">×</span>
-                  <span class="color-chip">${variantIconHtml(slug, r[1], false)}${esc(trColor(slug, r[1]))}</span>
-                </div>
-                <div class="recipe-result">
-                  <span class="recipe-arrow" aria-hidden="true">→</span>
-                  ${variantIconHtml(slug, r[2], true)}
-                  <div>
-                    <div class="recipe-result-name">${esc(trColor(slug, r[2]))}</div>
-                    <div class="recipe-result-sub">${esc(displayName)}</div>
-                  </div>
-                </div>
-              </label>
-            `;
-          }).join("")}
-        </div>
+        <div class="breed-steps">${stepsHtml}</div>
       </article>
     `);
   });
