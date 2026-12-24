@@ -3616,11 +3616,11 @@ footer{
           </span>
           <span class="credit-chip">
             <img class="credit-ava" src="assets/neighbors/safiri.webp" alt="Мсафири" data-alt-ru="Мсафири" data-alt-en="Msafiri" loading="lazy" decoding="async">
-            <span class="credit-name" data-name-ru="Лиман" data-name-en="Liman">Лиман</span>
+            <span class="credit-name">Лиман</span>
           </span>
           <span class="credit-chip">
             <img class="credit-ava" src="assets/neighbors/heyu.webp" alt="Хэюй" data-alt-ru="Хэюй" data-alt-en="Heyu" loading="lazy" decoding="async">
-            <span class="credit-name" data-name-ru="Вета" data-name-en="Veta">Вета</span>
+            <span class="credit-name">Вета</span>
           </span>
         </div>
       </div>
@@ -5367,9 +5367,6 @@ function updatePhoneNavButtons() {
   if (thLbl) thLbl.textContent = t("creditsThanks");
   if (crBox) {
     crBox.setAttribute("aria-label", t("creditsAria"));
-    crBox.querySelectorAll("[data-name-ru]").forEach(el => {
-      el.textContent = language === "en" ? el.dataset.nameEn : el.dataset.nameRu;
-    });
     crBox.querySelectorAll("[data-alt-ru]").forEach(el => {
       el.alt = language === "en" ? el.dataset.altEn : el.dataset.altRu;
     });
