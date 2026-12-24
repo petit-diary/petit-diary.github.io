@@ -325,13 +325,19 @@ a:hover{text-decoration:underline}
   font-size:13px;
 }
 .nav-item-left{
-  display:inline-flex;
+  display:flex;
   align-items:center;
   gap:8px;
+  min-width:0;
+  flex:1;
+}
+.nav-item-left > span{
+  display:block;
   min-width:0;
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
+  padding-right:2px;
 }
 .nav-item-left .icon{
   width:15px;
@@ -412,9 +418,34 @@ a:hover{text-decoration:underline}
 .topbar-timer{
   display:inline-flex;
   align-items:center;
-  gap:6px;
-  font-size:12px;
+  gap:8px;
+  font-size:13px;
   color:var(--ink-secondary);
+  flex-shrink:0;
+  white-space:nowrap;
+}
+.topbar-timer .server-pill{
+  height:36px;
+  padding:0 12px;
+  gap:7px;
+  font-size:13px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.topbar-timer #resetLabel{white-space:nowrap}
+.topbar-timer .server-timer{
+  font-size:15px;
+  font-weight:600;
+  white-space:nowrap;
+}
+.topbar-timer #serverPhaseBadge{
+  height:36px;
+  padding:0 11px;
+  font-size:13px;
+  font-weight:500;
+  display:inline-flex;
+  align-items:center;
+  white-space:nowrap;
   flex-shrink:0;
 }
 .profile-server-row{
@@ -426,13 +457,20 @@ a:hover{text-decoration:underline}
   font-size:12px;
   color:var(--ink-secondary);
 }
-@media (max-width:1020px){
-  #resetLabel{display:none}
+.profile-server-row .server-select{
+  height:36px;
+  padding:0 10px;
+  font-size:13px;
+  flex:1;
+  max-width:220px;
 }
-@media (max-width:780px){
+@media (max-width:1120px){
+  .topbar-timer #resetLabel{display:none}
+}
+@media (max-width:860px){
   .topbar-timer #serverPhaseBadge{display:none}
 }
-@media (max-width:600px){
+@media (max-width:640px){
   .topbar-timer{display:none}
 }
 
@@ -516,7 +554,7 @@ a:hover{text-decoration:underline}
   display:flex;
   flex-direction:column;
   gap:6px;
-  padding:10px 12px;
+  padding:12px 14px;
   border:1px solid var(--border);
   border-radius:var(--radius-sm);
   background-color:var(--surface);
@@ -537,19 +575,25 @@ a:hover{text-decoration:underline}
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:6px;
-  font-size:12px;
+  gap:8px;
+  font-size:13px;
 }
 .cat-prog-name{
-  display:inline-flex;
+  display:flex;
   align-items:center;
   gap:6px;
   font-weight:500;
   color:var(--ink);
   min-width:0;
+  flex:1;
+}
+.cat-prog-name > span{
+  display:block;
+  min-width:0;
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
+  padding-right:2px;
 }
 .cat-prog-name .icon{
   width:14px;
@@ -2426,6 +2470,71 @@ footer{
 .npc-role{font-size:11.5px;color:var(--ink-secondary);margin-top:1px}
 .npc-bday{font-size:11px;color:var(--ink-muted);font-family:var(--font-mono);margin-top:2px}
 
+/* Individual Neighbor Page */
+.neighbor-card.is-clickable{cursor:pointer;transition:border-color 150ms var(--ease),background-color 150ms var(--ease)}
+.neighbor-card.is-clickable:hover{border-color:var(--border-strong);background-color:var(--surface-raised)}
+.nb-card-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:12px;
+  color:var(--accent);
+  font-weight:500;
+  padding-top:8px;
+  border-top:1px solid var(--border);
+  margin-top:auto;
+}
+.nb-special-pills{display:flex;flex-wrap:wrap;gap:6px}
+.nb-loved-thumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nb-loved-thumb{
+  width:32px;height:32px;border-radius:var(--radius-xs);
+  border:1px solid var(--border);background-color:var(--surface-raised);
+  object-fit:contain;padding:2px;display:block;
+}
+.nb-detail-nav{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;
+}
+.nb-hero{
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+}
+.nb-hero-avatar{
+  width:84px;height:84px;border-radius:50%;object-fit:cover;
+  border:2px solid var(--border-strong);background-color:var(--surface-raised);flex-shrink:0;
+}
+.nb-hero-info{min-width:0;flex:1}
+.nb-hero-info h2{margin:0;font-size:22px;font-weight:600;color:var(--ink)}
+.nb-hero-sub{font-size:13px;color:var(--ink-secondary);margin-top:2px}
+.nb-quote{
+  margin:12px 0 0;padding:10px 14px;border-left:2px solid var(--accent-border);
+  background-color:var(--surface-raised);border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  font-size:13px;font-style:italic;color:var(--ink-secondary);line-height:1.5;
+}
+.nb-facts-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.nb-fact-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;
+  border-radius:var(--radius-xs);border:1px solid var(--border);background-color:var(--surface-raised);
+  font-size:12px;color:var(--ink);
+}
+.nb-fact-pill small{color:var(--ink-muted)}
+.nb-ladder-list{display:flex;flex-direction:column;gap:8px}
+.nb-lv-card{
+  display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:start;
+  padding:12px 14px;border-radius:var(--radius-sm);border:1px solid var(--border);
+  background-color:var(--surface-raised);
+}
+.nb-lv-card.unlocked{border-color:var(--accent-border);background-color:var(--accent-soft)}
+.nb-lv-card.special:not(.unlocked){border-color:rgba(234,179,8,0.38)}
+.nb-lv-num{font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--ink)}
+.nb-lv-card.unlocked .nb-lv-num{color:var(--accent)}
+.nb-lv-rank{font-size:11px;color:var(--ink-muted);margin-top:2px}
+.nb-lv-rewards{display:flex;flex-direction:column;gap:6px}
+.nb-rw-item{font-size:12.5px;color:var(--ink-secondary);line-height:1.4}
+.nb-rw-item b{color:var(--ink);font-weight:500}
+.nb-rw-quest{font-size:11.5px;color:var(--ink-muted);margin-top:4px}
+@media(max-width:600px){
+  .nb-lv-card{grid-template-columns:1fr;gap:6px}
+}
+
 /* Share Card Modal */
 .modal-share{max-width:680px;width:96%}
 
@@ -3067,6 +3176,19 @@ const I18N = {
     flowerSortTierAsc:"Сначала 2-е пок.",
     flowerSortTierDesc:"Сначала супер редкие",
     tabNeighbors:"Соседи",
+    nbUniversal:"Есть у всех",
+    nbBack:"← Все соседи",
+    nbOpenProfile:"Подробнее →",
+    nbBondTitle:"Награды и бафы по уровням доверия",
+    nbSpecial:"Особое",
+    nbBeforeLv:"Перед ур. {n}",
+    nbTravelTitle:"Вместе в Астровояж",
+    nbStrongAt:"Силён в",
+    nbWeakAt:"Не умеет",
+    nbFirstMeet:"Первая встреча",
+    nbGalaxy:"Галактика",
+    nbJob:"Занятие",
+    nbBday:"День рождения",
     tabHome:"Главная",
     navCollection:"Коллекция",
     navOther:"Прочее",
@@ -3282,6 +3404,19 @@ const I18N = {
     flowerSortTierAsc:"2nd Gen → Stellar",
     flowerSortTierDesc:"Stellar → 2nd Gen",
     tabNeighbors:"Neighbors",
+    nbUniversal:"All neighbors",
+    nbBack:"← All neighbors",
+    nbOpenProfile:"Details →",
+    nbBondTitle:"Trust level rewards & buffs",
+    nbSpecial:"Special",
+    nbBeforeLv:"Before Lv. {n}",
+    nbTravelTitle:"Starsea companion skills",
+    nbStrongAt:"Good at",
+    nbWeakAt:"Cannot do",
+    nbFirstMeet:"First met",
+    nbGalaxy:"Galaxy",
+    nbJob:"Role",
+    nbBday:"Birthday",
     tabHome:"Overview",
     navCollection:"Collection",
     navOther:"More",
@@ -3506,6 +3641,7 @@ let creaTime = "";
 let creaWeather = "";
 let creaSeason = "";
 let neighborQuery = "";
+let activeNeighborId = "";
 let serverId = localStorage.getItem("ppt_server") || "eu";
 if (!["eu", "asia", "na"].includes(serverId)) serverId = "eu";
 const SERVERS = {
@@ -3893,6 +4029,7 @@ function switchActiveTab(tabId) {
   creaTime = "";
   creaWeather = "";
   creaSeason = "";
+  if (tabId !== "neighbors") activeNeighborId = "";
   localStorage.setItem("ppt_state", JSON.stringify(state));
   closeMobileSidebar();
   renderContent();
@@ -5319,61 +5456,189 @@ function renderNeighborsListHtml() {
     const [bm, bd] = (n.bday || "").split("-");
     const bdayFmt = (bm && bd) ? (isEn ? `${bm}/${bd}` : `${bd}.${bm}`) : "";
     const lv = state.neighbors?.[n.id] || 0;
-    const lovedHtml = n.loved.map(g => {
+    const specialHelps = (n.helps || []).filter(h => h.own && h.lv > 0 && h.titleRu);
+    const specialHtml = specialHelps.length
+      ? `<div class="nb-special-pills">${specialHelps.map(h => `<span class="tag${lv >= h.lv ? " tag-accent" : " tag-rare"}">${esc(t("levelShort"))} ${h.lv} · ${esc(isEn ? h.titleEn : h.titleRu)}</span>`).join("")}</div>`
+      : "";
+    const lovedThumbs = n.loved.map(g => {
       const gName = isEn ? g.en : g.ru;
-      const gLoc = findOmnidexItemLoc(g.key);
-      const attrs = gLoc ? ` data-nb-open-cat="${esc(gLoc.catId)}" data-nb-open-set="${esc(gLoc.setId)}" data-nb-open-key="${esc(g.key)}"` : "";
-      const img = g.img ? `<img src="${esc(resolveImg(g.img))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
-      return `<span class="nb-gift${gLoc ? " is-link" : ""}"${attrs}>${img}<span>${esc(gName)}</span></span>`;
+      return g.img ? `<img class="nb-loved-thumb" src="${esc(resolveImg(g.img))}" alt="${esc(gName)}" title="${esc(gName)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
     }).join("");
-    const likedArr = isEn ? n.likedEn : n.likedRu;
-    const likedHtml = likedArr.map(x => `<span class="nb-tag-good">${esc(x)}</span>`).join("");
-    const disItemsHtml = n.disItems.map(g => {
-      const gName = isEn ? g.en : g.ru;
-      const img = g.img ? `<img src="${esc(resolveImg(g.img))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
-      return `<span class="nb-gift" style="border-color:var(--danger-border)">${img}<span>${esc(gName)}</span></span>`;
-    }).join("");
-    const disTagsArr = isEn ? n.disTagsEn : n.disTagsRu;
-    const disTagsHtml = disTagsArr.map(x => `<span class="nb-tag-bad">${esc(x)}</span>`).join("");
-    const helpsHtml = n.helps.length ? `
-      <div class="nb-helps">
-        <div class="nb-sec-lbl">${esc(t("helpsLabel"))}</div>
-        ${n.helps.map(h => `
-          <div class="nb-help-row${lv >= h.lv ? " unlocked" : ""}">
-            <span class="tag${lv >= h.lv ? " tag-accent" : ""}" style="flex-shrink:0">${esc(t("levelShort"))} ${h.lv}</span>
-            <span><b>${esc(isEn ? h.titleEn : h.titleRu)}</b> — ${esc(isEn ? h.descEn : h.descRu)}</span>
-          </div>
-        `).join("")}
-      </div>
-    ` : "";
 
     return `
-      <article class="neighbor-card" data-nb-card="${esc(n.id)}">
+      <article class="neighbor-card is-clickable" data-nb-card="${esc(n.id)}" data-open-nb="${esc(n.id)}" role="button" tabindex="0">
         <div class="neighbor-head">
           <img class="neighbor-avatar" src="${esc(n.img)}" alt="${esc(name)}" loading="lazy">
           <div class="neighbor-title">
             <h3 class="neighbor-name">${esc(name)}</h3>
             <div class="neighbor-meta">${esc(altName)}${bdayFmt ? ` · ${isEn ? "Birthday" : "ДР"}: ${bdayFmt}` : ""}</div>
           </div>
-          <div class="trust-ctrl" aria-label="${esc(t("trustLevel"))}">
+          <div class="trust-ctrl" onclick="event.stopPropagation()" aria-label="${esc(t("trustLevel"))}">
             <button type="button" class="trust-btn" data-trust-id="${esc(n.id)}" data-trust-delta="-1" aria-label="-">−</button>
             <span class="trust-val${lv >= 8 ? " max" : ""}" data-trust-val="${esc(n.id)}">${lv}/8</span>
             <button type="button" class="trust-btn" data-trust-id="${esc(n.id)}" data-trust-delta="1" aria-label="+">+</button>
           </div>
         </div>
-        <div>
-          <div class="nb-sec-lbl">${esc(t("lovedLabel"))}</div>
-          <div class="nb-gifts">${lovedHtml}</div>
+        ${specialHtml}
+        <div class="nb-loved-thumbs">${lovedThumbs}</div>
+        <div class="nb-card-foot">
+          <span>${esc(isEn ? (n.jobEn || n.galaxyEn || "") : (n.jobRu || n.galaxyRu || ""))}</span>
+          <span>${esc(t("nbOpenProfile"))}</span>
         </div>
-        ${likedHtml ? `<div><div class="nb-sec-lbl">${esc(t("likedLabel"))}</div><div class="nb-gifts">${likedHtml}</div></div>` : ""}
-        ${(disItemsHtml || disTagsHtml) ? `<div><div class="nb-sec-lbl">${esc(t("dislikedLabel"))}</div><div class="nb-gifts">${disItemsHtml}${disTagsHtml}</div></div>` : ""}
-        ${helpsHtml}
       </article>
     `;
   }).join("")}</div>`;
 }
 
+function renderNeighborDetailView(nbId) {
+  const data = window.NEIGHBORS_DATA;
+  const idx = data ? data.neighbors.findIndex(x => x.id === nbId) : -1;
+  if (idx < 0) { activeNeighborId = ""; return renderNeighborsView(); }
+  const n = data.neighbors[idx];
+  const prevNb = data.neighbors[(idx - 1 + data.neighbors.length) % data.neighbors.length];
+  const nextNb = data.neighbors[(idx + 1) % data.neighbors.length];
+  const isEn = language === "en";
+  const name = isEn ? n.en : n.ru;
+  const altName = isEn ? n.ru : n.en;
+  const [bm, bd] = (n.bday || "").split("-");
+  const bdayFmt = (bm && bd) ? (isEn ? `${bm}/${bd}` : `${bd}.${bm}`) : "";
+  const lv = state.neighbors?.[n.id] || 0;
+  const ratio = lv / 8;
+  const quote = isEn ? n.quoteEn : n.quoteRu;
+  const galaxy = isEn ? n.galaxyEn : n.galaxyRu;
+  const job = isEn ? n.jobEn : n.jobRu;
+
+  const lovedHtml = n.loved.map(g => {
+    const gName = isEn ? g.en : g.ru;
+    const gLoc = findOmnidexItemLoc(g.key);
+    const attrs = gLoc ? ` data-nb-open-cat="${esc(gLoc.catId)}" data-nb-open-set="${esc(gLoc.setId)}" data-nb-open-key="${esc(g.key)}"` : "";
+    const img = g.img ? `<img src="${esc(resolveImg(g.img))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+    return `<span class="nb-gift${gLoc ? " is-link" : ""}"${attrs}>${img}<span>${esc(gName)}</span></span>`;
+  }).join("");
+  const likedHtml = (isEn ? n.likedEn : n.likedRu).map(x => `<span class="nb-tag-good">${esc(x)}</span>`).join("");
+  const disItemsHtml = n.disItems.map(g => {
+    const gName = isEn ? g.en : g.ru;
+    const img = g.img ? `<img src="${esc(resolveImg(g.img))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+    return `<span class="nb-gift" style="border-color:var(--danger-border)">${img}<span>${esc(gName)}</span></span>`;
+  }).join("");
+  const disTagsHtml = (isEn ? n.disTagsEn : n.disTagsRu).map(x => `<span class="nb-tag-bad">${esc(x)}</span>`).join("");
+
+  const bondHtml = (n.bond || []).map(b => {
+    const hasOwn = b.rewards.some(r => r.own);
+    const unlocked = lv >= b.lv;
+    const rws = b.rewards.map(r => `
+      <div class="nb-rw-item">
+        ${r.own ? `<span class="tag tag-rare" style="margin-right:6px">${esc(t("nbSpecial"))}</span>` : ""}
+        <b>${esc(isEn ? r.titleEn : r.titleRu)}</b>${(isEn ? r.descEn : r.descRu) ? ` — ${esc(isEn ? r.descEn : r.descRu)}` : ""}
+      </div>
+    `).join("");
+    const quest = isEn ? b.questEn : b.questRu;
+    return `
+      <div class="nb-lv-card${unlocked ? " unlocked" : ""}${hasOwn ? " special" : ""}" data-nb-lv-row="${b.lv}">
+        <div>
+          <div class="nb-lv-num">${esc(t("levelShort"))} ${b.lv}</div>
+          <div class="nb-lv-rank">${esc(isEn ? b.rankEn : b.rankRu)}</div>
+        </div>
+        <div class="nb-lv-rewards">
+          ${rws}
+          ${quest ? `<div class="nb-rw-quest">${esc(t("nbBeforeLv", { n: b.lv + 1 }))}: ${esc(quest)}</div>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const trData = n.travel || {};
+  const skillsHtml = (trData.skills || []).map(sk => `<span class="nb-tag-good">${sk.pro ? "★ " : ""}${esc(isEn ? sk.en : sk.ru)}</span>`).join("");
+  const weakHtml = (isEn ? (trData.weakEn || []) : (trData.weakRu || [])).map(x => `<span class="nb-tag-bad">${esc(x)}</span>`).join("");
+  const meetTxt = isEn ? (trData.meetEn || "") : (trData.meetRu || "");
+
+  const cleanHelps = (n.helps || []).filter(h => h.lv > 0 && (h.titleRu || h.titleEn));
+  const helpsHtml = cleanHelps.map(h => `
+    <div class="nb-help-row${lv >= h.lv ? " unlocked" : ""}" data-nb-help-lv="${h.lv}">
+      <span class="tag${lv >= h.lv ? " tag-accent" : ""}" style="flex-shrink:0">${esc(t("levelShort"))} ${h.lv}</span>
+      <span><b>${esc(isEn ? h.titleEn : h.titleRu)}</b>${!h.own ? ` <small class="tag">${esc(t("nbUniversal"))}</small>` : ""} — ${esc(isEn ? h.descEn : h.descRu)}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("content").innerHTML = `
+    <div class="nb-detail-nav">
+      <button type="button" class="btn" id="nbBackBtn">${esc(t("nbBack"))}</button>
+      <div class="actions">
+        <button type="button" class="btn btn-sm" id="nbPrevBtn">← ${esc(isEn ? prevNb.en : prevNb.ru)}</button>
+        <button type="button" class="btn btn-sm" id="nbNextBtn">${esc(isEn ? nextNb.en : nextNb.ru)} →</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="nb-hero">
+        <img class="nb-hero-avatar" src="${esc(n.img)}" alt="${esc(name)}">
+        <div class="nb-hero-info">
+          <h2>${esc(name)}</h2>
+          <div class="nb-hero-sub">${esc(altName)}</div>
+          <div class="nb-facts-row">
+            ${bdayFmt ? `<span class="nb-fact-pill"><small>${esc(t("nbBday"))}:</small> <b>${bdayFmt}</b></span>` : ""}
+            ${galaxy ? `<span class="nb-fact-pill"><small>${esc(t("nbGalaxy"))}:</small> <b>${esc(galaxy)}</b></span>` : ""}
+            ${job ? `<span class="nb-fact-pill"><small>${esc(t("nbJob"))}:</small> <b>${esc(job)}</b></span>` : ""}
+          </div>
+        </div>
+        <div class="trust-ctrl" aria-label="${esc(t("trustLevel"))}">
+          <button type="button" class="trust-btn" data-trust-id="${esc(n.id)}" data-trust-delta="-1" aria-label="-">−</button>
+          <span class="trust-val${lv >= 8 ? " max" : ""}" data-trust-val="${esc(n.id)}">${lv}/8</span>
+          <button type="button" class="trust-btn" data-trust-id="${esc(n.id)}" data-trust-delta="1" aria-label="+">+</button>
+        </div>
+      </div>
+      <div class="cat-view-progress" style="margin:14px 0 0" aria-hidden="true"><i id="nbDetailBar" style="transform:scaleX(${ratio})"></i></div>
+      ${quote ? `<blockquote class="nb-quote">${esc(quote)}</blockquote>` : ""}
+    </div>
+
+    ${bondHtml ? `
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 12px;font-size:15px;font-weight:500">${esc(t("nbBondTitle"))}</h3>
+      <div class="nb-ladder-list">${bondHtml}</div>
+    </div>` : ""}
+
+    ${(helpsHtml || skillsHtml || weakHtml || meetTxt) ? `
+    <div class="card" style="margin-top:14px">
+      ${helpsHtml ? `<h3 style="margin:0 0 10px;font-size:15px;font-weight:500">${esc(t("helpsLabel"))}</h3><div class="nb-helps" style="border-top:0;padding-top:0;margin-bottom:14px">${helpsHtml}</div>` : ""}
+      ${(skillsHtml || weakHtml || meetTxt) ? `
+        <h3 style="margin:0 0 10px;font-size:15px;font-weight:500">${esc(t("nbTravelTitle"))}</h3>
+        ${skillsHtml ? `<div style="margin-bottom:8px"><div class="nb-sec-lbl">${esc(t("nbStrongAt"))}</div><div class="nb-gifts">${skillsHtml}</div></div>` : ""}
+        ${weakHtml ? `<div style="margin-bottom:8px"><div class="nb-sec-lbl">${esc(t("nbWeakAt"))}</div><div class="nb-gifts">${weakHtml}</div></div>` : ""}
+        ${meetTxt ? `<div class="nb-facts-row" style="margin-top:6px"><span class="nb-fact-pill">${esc(meetTxt)}</span></div>` : ""}
+      ` : ""}
+    </div>` : ""}
+
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 12px;font-size:15px;font-weight:500">${esc(t("lovedLabel"))} &amp; ${esc(t("likedLabel"))}</h3>
+      <div style="margin-bottom:12px"><div class="nb-sec-lbl">${esc(t("lovedLabel"))}</div><div class="nb-gifts">${lovedHtml}</div></div>
+      ${likedHtml ? `<div style="margin-bottom:12px"><div class="nb-sec-lbl">${esc(t("likedLabel"))}</div><div class="nb-gifts">${likedHtml}</div></div>` : ""}
+      ${(disItemsHtml || disTagsHtml) ? `<div><div class="nb-sec-lbl">${esc(t("dislikedLabel"))}</div><div class="nb-gifts">${disItemsHtml}${disTagsHtml}</div></div>` : ""}
+    </div>
+  `;
+
+  document.getElementById("nbBackBtn").onclick = () => { activeNeighborId = ""; renderNeighborsView(); };
+  document.getElementById("nbPrevBtn").onclick = () => { activeNeighborId = prevNb.id; renderNeighborDetailView(prevNb.id); window.scrollTo({ top: 0, behavior: "instant" }); };
+  document.getElementById("nbNextBtn").onclick = () => { activeNeighborId = nextNb.id; renderNeighborDetailView(nextNb.id); window.scrollTo({ top: 0, behavior: "instant" }); };
+  bindNeighborEvents();
+}
+
 function bindNeighborEvents() {
+  document.querySelectorAll("[data-open-nb]").forEach(card => {
+    card.onclick = () => {
+      activeNeighborId = card.dataset.openNb;
+      renderNeighborDetailView(activeNeighborId);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+    card.onkeydown = e => {
+      if (e.key === "Enter" || e.key === " ") {
+        if (e.target.tagName === "BUTTON") return;
+        e.preventDefault();
+        activeNeighborId = card.dataset.openNb;
+        renderNeighborDetailView(activeNeighborId);
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    };
+  });
   document.querySelectorAll("[data-trust-id]").forEach(btn => {
     btn.onclick = () => {
       const id = btn.dataset.trustId;
@@ -5389,20 +5654,17 @@ function bindNeighborEvents() {
         valEl.textContent = `${next}/8`;
         valEl.classList.toggle("max", next >= 8);
       }
-      const card = document.querySelector(`[data-nb-card="${id}"]`);
-      if (card && window.NEIGHBORS_DATA) {
-        const nb = window.NEIGHBORS_DATA.neighbors.find(x => x.id === id);
-        if (nb) {
-          card.querySelectorAll(".nb-help-row").forEach((row, idx) => {
-            const h = nb.helps[idx];
-            if (!h) return;
-            const ok = next >= h.lv;
-            row.classList.toggle("unlocked", ok);
-            const tag = row.querySelector(".tag");
-            if (tag) tag.classList.toggle("tag-accent", ok);
-          });
-        }
-      }
+      const dBar = document.getElementById("nbDetailBar");
+      if (dBar) dBar.style.transform = `scaleX(${next / 8})`;
+      document.querySelectorAll("[data-nb-lv-row]").forEach(row => {
+        row.classList.toggle("unlocked", next >= Number(row.dataset.nbLvRow));
+      });
+      document.querySelectorAll("[data-nb-help-lv]").forEach(row => {
+        const ok = next >= Number(row.dataset.nbHelpLv);
+        row.classList.toggle("unlocked", ok);
+        const tag = row.querySelector(".tag");
+        if (tag) tag.classList.toggle("tag-accent", ok);
+      });
       updateNeighborStats();
     };
   });
@@ -5429,6 +5691,9 @@ function renderNeighborsView() {
   if (!data) {
     document.getElementById("content").innerHTML = `<div class="card"><div class="empty">${esc(t("nothingFound"))}</div></div>`;
     return;
+  }
+  if (activeNeighborId && data.neighbors.some(x => x.id === activeNeighborId)) {
+    return renderNeighborDetailView(activeNeighborId);
   }
   const isEn = language === "en";
   const maxTotal = data.neighbors.length * 8;
@@ -5962,6 +6227,8 @@ function runGlobalSearch(qRaw) {
       if (n.ru.toLowerCase().includes(q) || n.en.toLowerCase().includes(q) || lovedHit) {
         hits.push({
           type: "neighbor",
+          id: n.id,
+          isNpc: !n.bond,
           name: isEn ? n.en : n.ru,
           sub: t("tabNeighbors"),
           img: n.img,
@@ -6029,7 +6296,8 @@ function runGlobalSearch(qRaw) {
           flowerQuery = h.query;
           switchActiveTab("flowers");
         } else if (h.type === "neighbor") {
-          neighborQuery = h.query;
+          activeNeighborId = h.isNpc ? "" : h.id;
+          neighborQuery = h.isNpc ? h.query : "";
           switchActiveTab("neighbors");
         }
       };
