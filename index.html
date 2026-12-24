@@ -535,6 +535,13 @@ a:hover{text-decoration:underline}
   object-fit:contain;
   display:block;
 }
+.col-text{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  min-width:0;
+  flex:1;
+}
 .col-name{
   font-size:13px;
   font-weight:400;
@@ -542,6 +549,12 @@ a:hover{text-decoration:underline}
   line-height:1.3;
   word-break:break-word;
   min-width:0;
+}
+.col-sub{
+  font-size:12px;
+  color:var(--ink-muted);
+  line-height:1.35;
+  word-break:break-word;
 }
 .col-item.done .col-name{color:var(--ink-secondary)}
 
@@ -1812,7 +1825,10 @@ const I18N = {
     formNormal:"Вырастает при обычном поливе",
     formStrange:"Редкая форма при выращивании с хорошим уходом",
     formPlump:"Крупная форма при хорошем уходе и поливе",
-    formDream:"Редчайшая форма (сказочный плод)"
+    formDream:"Редчайшая форма (сказочный плод)",
+    taskLabel:"Условие",
+    milestonesLabel:"Этапы и вехи",
+    descLabel:"Описание"
   },
   en: {
     brandSub:"Encyclopedia & tracker",
@@ -1941,7 +1957,10 @@ const I18N = {
     formNormal:"Grows with regular watering",
     formStrange:"Special form from attentive care",
     formPlump:"Plump form from regular watering and care",
-    formDream:"Rarest Dreamcrown form"
+    formDream:"Rarest Dreamcrown form",
+    taskLabel:"Task",
+    milestonesLabel:"Milestones",
+    descLabel:"Description"
   }
 };
 
@@ -2571,9 +2590,13 @@ function updateOmnidexKpis(sets) {
   if (pEl) pEl.textContent = `${st.pct}%`;
 }
 
+function resolveImg(path) {
+  if (!path) return "";
+  return path.startsWith("http") ? path : (window.OMNIDEX_BASE || "https://mumu-petitplanet.com") + path;
+}
+
 function renderOmnidexSetsHtml(catId, sets) {
   const q = itemQuery.trim().toLowerCase();
-  const base = window.OMNIDEX_BASE || "https://mumu-petitplanet.com";
   const isCooking = catId === "cooking" && !!window.COOKING_RECIPES;
   const recs = isCooking ? window.COOKING_RECIPES : null;
   const blocks = [];
@@ -2634,7 +2657,7 @@ function renderOmnidexSetsHtml(catId, sets) {
               ? `<div class="dish-ings">${rec.ings.map(ig => {
                   const igName = language === "en" ? ig[1] : ig[0];
                   const igQual = language === "en" ? ig[3] : ig[2];
-                  const igImg = ig[4] ? `<img src="${esc(base + ig[4])}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+                  const igImg = ig[4] ? `<img src="${esc(resolveImg(ig[4]))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
                   return `<span class="ing-chip">${igImg}<span>${esc(igName)}</span>${igQual ? `<span class="ing-qual">${esc(igQual)}</span>` : ""}</span>`;
                 }).join("")}</div>`
               : (note ? `<div class="dish-note">${esc(note)}</div>` : "");
@@ -2649,7 +2672,7 @@ function renderOmnidexSetsHtml(catId, sets) {
                     <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
                   </span>
                   <span class="dish-icon" aria-hidden="true">
-                    <img src="${esc(base + imgPath)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+                    <img src="${esc(resolveImg(imgPath))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
                   </span>
                   <div class="dish-head-text">
                     <div class="dish-name">${esc(name)}</div>
@@ -2670,15 +2693,20 @@ function renderOmnidexSetsHtml(catId, sets) {
             const [key, ruName, enName, imgPath] = it;
             const done = !!state.owned[`col-${key}`];
             const name = language === "en" ? enName : ruName;
+            const achDet = (catId === "achievements" && window.ITEM_DETAILS) ? window.ITEM_DETAILS[key] : null;
+            const achSub = (achDet && achDet.t === "a") ? ((language === "en" ? achDet.en[0] : achDet.ru[0]) || "") : "";
             return `
               <div class="col-item ${done ? "done" : ""}" data-col-item="${esc(key)}" data-open-cat="${esc(catId)}" data-open-set="${esc(s.id)}" data-open-key="${esc(key)}" role="button" tabindex="0">
                 <span class="check-hit" onclick="event.stopPropagation()">
                   <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
                 </span>
                 <span class="col-icon" aria-hidden="true">
-                  <img src="${esc(base + imgPath)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+                  <img src="${esc(resolveImg(imgPath))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
                 </span>
-                <span class="col-name">${esc(name)}</span>
+                <span class="col-text">
+                  <span class="col-name">${esc(name)}</span>
+                  ${achSub ? `<span class="col-sub">${esc(achSub)}</span>` : ""}
+                </span>
               </div>
             `;
           }).join("")}
@@ -3160,7 +3188,7 @@ function openItemModal(catId, setId, key) {
       const chips = rec.ings.map(ig => {
         const igName = isEn ? ig[1] : ig[0];
         const igQual = isEn ? ig[3] : ig[2];
-        const igImg = ig[4] ? `<img src="${esc(base + ig[4])}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+        const igImg = ig[4] ? `<img src="${esc(resolveImg(ig[4]))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
         return `<span class="ing-chip">${igImg}<span>${esc(igName)}</span>${igQual ? `<span class="ing-qual">${esc(igQual)}</span>` : ""}</span>`;
       }).join("");
       addRow(t("ingredients"), `<div class="detail-ings">${chips}</div>`, true);
@@ -3218,6 +3246,17 @@ function openItemModal(catId, setId, key) {
       if (recipe) addRow(t("breeding"), recipe);
       addRow(t("quality"), arr[0]);
       addRow(t("sellPrice"), arr[1]);
+    } else if (det && det.t === "m") {
+      const kvs = isEn ? det.en : det.ru;
+      if (Array.isArray(kvs)) {
+        for (const pair of kvs) addRow(pair[0], pair[1]);
+      }
+      const desc = isEn ? det.descEn : det.descRu;
+      if (desc) addRow(t("descLabel"), desc);
+    } else if (det && det.t === "a") {
+      const arr = isEn ? det.en : det.ru;
+      addRow(t("taskLabel"), arr[0]);
+      addRow(t("milestonesLabel"), arr[1]);
     }
   }
 
@@ -3227,7 +3266,7 @@ function openItemModal(catId, setId, key) {
   document.getElementById("itemModalBody").innerHTML = `
     <div class="detail-hero">
       <div class="detail-icon">
-        <img src="${esc(base + imgPath)}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+        <img src="${esc(resolveImg(imgPath))}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
       </div>
       <div class="detail-titles">
         ${altTitle && altTitle !== title ? `<div class="detail-sub">${esc(altTitle)}</div>` : ""}
