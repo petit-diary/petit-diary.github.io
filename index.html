@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petit Planet Tracker</title>
+<style>
+:root{--bg:#f7f6f0;--card:#fffefa;--ink:#303a35;--muted:#7b877f;--line:#e5e8df;--green:#6f9d7b;--green2:#e6f1e5;--pink:#f7e5e9;--gold:#f5edcf;--shadow:0 8px 28px #394b3510}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:28px max(20px,calc((100vw - 1120px)/2));background:linear-gradient(120deg,#eaf3e7,#f8edf0);border-bottom:1px solid var(--line)}
+h1{font-size:clamp(26px,4vw,38px);margin:0 0 5px;letter-spacing:-1px}.sub{color:var(--muted)}main{max-width:1120px;margin:22px auto;padding:0 18px}
+.top{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px 16px;box-shadow:var(--shadow);min-width:145px}.stat b{font-size:22px;display:block}.bar{height:7px;background:#e9ece5;border-radius:20px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:var(--green);width:0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab,button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;border-radius:12px;cursor:pointer;font:inherit}.tab.active,button.primary{background:var(--green2);border-color:#c8ddc8;color:#315b3e}.tab:hover,button:hover{border-color:var(--green)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}.panel h2{margin:0 0 5px}.muted{color:var(--muted)}.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tools input,.tools select,.addrow input{border:1px solid var(--line);border-radius:10px;padding:10px;background:white;color:var(--ink);font:inherit}.tools input{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:12px}.item{border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;gap:10px;align-items:flex-start;background:#fff}.item input{accent-color:var(--green);width:18px;height:18px;margin-top:2px}.item.done{background:#f2f7f0}.item.done .name{text-decoration:line-through;color:var(--muted)}.name{font-weight:650}.tag{font-size:11px;color:#62786a;background:#edf3eb;border-radius:20px;padding:3px 7px;display:inline-block;margin-top:5px}
+.flower{border:1px solid var(--line);border-radius:15px;padding:14px;background:#fff}.recipe{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0}.chip{padding:6px 9px;border-radius:9px;background:#f1f2ed;font-size:13px}.arrow{color:var(--green);font-weight:800}.flower label{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}.flower input{accent-color:var(--green)}.flower .result{font-weight:700}.flower small{color:var(--muted)}
+.addrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.addrow input{flex:1;min-width:150px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.notice{padding:12px 14px;border-radius:12px;background:#fff7e5;border:1px solid #eee2bd;color:#6f5b2c;font-size:13px;margin:12px 0}.footer{font-size:12px;color:var(--muted);padding:12px 2px 35px}.hidden{display:none!important}
+@media(max-width:600px){header{padding:22px 18px}.panel{padding:15px}.stat{flex:1}.tab{padding:9px 11px}}
+</style></head>
+<body>
+<header><h1>🌷 Petit Planet Tracker</h1><div class="sub">Твоя личная энциклопедия коллекционера · прогресс сохраняется в этом браузере</div></header>
+<main>
+<section class="panel" id="accountPanel">
+ <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+  <div><h2>☁️ Облачный аккаунт</h2><div class="muted" id="cloudStatus">Подключение к облаку…</div></div>
+  <span class="tag" id="accountBadge">Не выполнен вход</span>
+ </div>
+ <div id="authForms">
+  <p class="muted">Войди или создай аккаунт. У каждого игрока будет собственная коллекция, а твой прогресс будет доступен на ПК и телефоне.</p>
+  <div class="addrow"><input id="authEmail" type="email" placeholder="Электронная почта" autocomplete="email"><input id="authPassword" type="password" placeholder="Пароль (не менее 6 символов)" autocomplete="current-password"><button class="primary" id="signIn">Войти</button><button id="signUp">Регистрация</button></div>
+  <div class="muted" id="authMessage" style="margin-top:8px;font-size:13px">После регистрации может потребоваться подтвердить почту.</div>
+ </div>
+ <div id="signedIn" class="hidden"><div class="muted" id="signedEmail"></div><div class="actions"><button id="syncNow">Синхронизировать сейчас</button><button id="signOut">Выйти</button></div></div>
+</section>
+<div class="top">
+ <div class="stat"><span class="muted">Собрано</span><b id="total">0 / 0</b><div class="bar"><i id="totalbar"></i></div></div>
+ <div class="stat"><span class="muted">Процент коллекции</span><b id="percent">0%</b></div>
+ <div class="stat"><span class="muted">Цветочные гибриды</span><b id="flowerstat">0 / 49</b></div>
+</div>
+<nav id="tabs"></nav>
+<section id="content"></section>
+<div class="footer">Данные о цветочных сочетаниях собраны по гайду версии 1.0 (проверка: декабрь 2026). Остальные каталоги можно пополнять вручную; ссылки на полные внешние базы находятся в разделе «Источники». Автосохранение работает локально в браузере. Экспортируй резервную копию, если переносишь данные на другой ПК.</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://rcryjeoxfbxkltwglzyq.supabase.co";
+const SUPABASE_KEY="sb_publishable_d3oEXZo2OyTSxrhsubwZIA_q6am6aX2";
+const cloud = window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null, cloudReady=false, saveTimer=null, applyingRemote=false;
+function cloudStatus(msg){const el=document.getElementById('cloudStatus');if(el)el.textContent=msg;}
+function authMessage(msg){const el=document.getElementById('authMessage');if(el)el.textContent=msg;}
+function showAccount(){
+ const forms=document.getElementById('authForms'), signed=document.getElementById('signedIn'), badge=document.getElementById('accountBadge');
+ if(currentUser){forms.classList.add('hidden');signed.classList.remove('hidden');document.getElementById('signedEmail').textContent='Выполнен вход: '+currentUser.email;badge.textContent='Аккаунт подключён';}
+ else {forms.classList.remove('hidden');signed.classList.add('hidden');badge.textContent='Не выполнен вход';}
+}
+async function syncFromCloud(){
+ if(!cloud||!currentUser)return;
+ cloudStatus('Загружаю твою коллекцию…');
+ const {data,error}=await cloud.from('tracker_data').select('data').eq('user_id',currentUser.id).maybeSingle();
+ if(error){cloudStatus('Ошибка загрузки: '+error.message);return;}
+ if(data?.data){applyingRemote=true;state=data.data;localStorage.setItem('ppt_state',JSON.stringify(state));active=state.tab||'flowers';render();applyingRemote=false;cloudStatus('☁️ Синхронизировано · '+new Date().toLocaleTimeString());}
+ else {await syncToCloud();cloudStatus('☁️ Аккаунт готов · прогресс сохранён');}
+}
+async function syncToCloud(){
+ if(!cloud||!currentUser)return;
+ const payload={user_id:currentUser.id,data:state,updated_at:new Date().toISOString()};
+ const {error}=await cloud.from('tracker_data').upsert(payload,{onConflict:'user_id'});
+ if(error)cloudStatus('Ошибка сохранения: '+error.message);else cloudStatus('☁️ Сохранено · '+new Date().toLocaleTimeString());
+}
+function queueCloudSave(){if(!currentUser||applyingRemote)return;clearTimeout(saveTimer);cloudStatus('Изменения ожидают синхронизации…');saveTimer=setTimeout(syncToCloud,700);}
+async function initCloud(){
+ if(!cloud){cloudStatus('Не удалось загрузить Supabase SDK. Проверь подключение к интернету.');return;}
+ cloudStatus('Подключено к Supabase. Войди в аккаунт.');
+ const {data:{session}}=await cloud.auth.getSession();currentUser=session?.user||null;showAccount();
+ if(currentUser)await syncFromCloud();
+ cloud.auth.onAuthStateChange(async(_event,session)=>{currentUser=session?.user||null;showAccount();if(currentUser)await syncFromCloud();else cloudStatus('Ты вышел из аккаунта. Локальная копия осталась в этом браузере.');});
+ document.getElementById('signIn').onclick=async()=>{const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;if(!email||!password)return authMessage('Введи почту и пароль.');authMessage('Выполняю вход…');const {error}=await cloud.auth.signInWithPassword({email,password});authMessage(error?error.message:'Вход выполнен.');};
+ document.getElementById('signUp').onclick=async()=>{const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;if(!email||password.length<6)return authMessage('Введи почту и пароль минимум из 6 символов.');authMessage('Создаю аккаунт…');const {data,error}=await cloud.auth.signUp({email,password});authMessage(error?error.message:(data.session?'Аккаунт создан!':'Аккаунт создан. Проверь почту и подтверди регистрацию, затем войди.'));};
+ document.getElementById('signOut').onclick=async()=>{await cloud.auth.signOut();};
+ document.getElementById('syncNow').onclick=syncToCloud;
+}
+const flowerData=[
+["Ромашка","Daisy","Гексия",[
+["Белый","Жёлтый","Пастельно-розовый"],["Бирюзовый","Бирюзовый","Лаймовый"],["Пастельно-розовый","Лаймовый","Фиолетовый"]]],
+["Подсолнух","Sunflower","Тафэ",[
+["Красный","Жёлтый","Мандариновый"],["Зелёный","Зелёный","Кремовый"],["Мандариновый","Кремовый","Пастельно-розовый"]]],
+["Лилия","Lily","Гексия",[
+["Белый","Жёлтый","Золотисто-жёлтый"],["Бирюзовый","Бирюзовый","Лиловый"],["Лиловый","Лиловый","Чёрный бархат"]]],
+["Королевская протея","King Protea","Тафэ",[
+["Белый","Фиолетовый","Румянец"],["Красный","Красный","Ржаво-красный"],["Ржаво-красный","Ржаво-красный","Закат"]]],
+["Лунная роза","Mooncycle Rose","Гексия",[
+["Бирюзовый","Бирюзовый","Кремовый"],["Синий","Розовый","Лиловый"],["Лиловый","Лиловый","Чёрный бархат"]]],
+["Амариллис","Amaryllis","Тафэ",[
+["Белый","Красный","Румянец"],["Оранжевый","Оранжевый","Канареечный"],["Канареечный","Канареечный","Лаймовый"]]],
+["Колокольчик","Bellflower","Островки",[
+["Белый","Белый","Коралловый"],["Жёлтый","Коралловый","Розовый"],["Жёлтый","Бирюзовый","Небесно-голубой"],["Розовый","Розовый","Звёздное кружево"],["Розовый","Небесно-голубой","Звёздное кружево"]]],
+["Карликовая георгина","Dwarf Dahlia","Островки",[
+["Жёлтый","Оранжевый","Пастельно-розовый"],["Жёлтый","Бирюзовый","Кремовый"],["Пастельно-розовый","Пастельно-розовый","Аметистовый"],["Кремовый","Пастельно-розовый","Румянец"]]],
+["Маттиола","Purple Stock","Островки",[
+["Фиолетовый","Розовый","Фуксия"],["Фиолетовый","Фуксия","Сумеречный"],["Розовый","Бирюзовый","Первоцвет"],["Сумеречный","Сумеречный","Пыльный"],["Сумеречный","Первоцвет","Ночная звезда"]]],
+["Канна","Canna","Островки",[
+["Красный","Оранжевый","Румянец"],["Жёлтый","Жёлтый","Шафрановый"],["Шафрановый","Шафрановый","Нефритово-золотой"],["Румянец","Нефритово-золотой","Шампань"]]],
+["Портулак (моховая роза)","Moss Rose","Островки",[
+["Белый","Фиолетовый","Фуксия"],["Белый","Фуксия","Румянец"],["Жёлтый","Фиолетовый","Мандариновый"],["Румянец","Румянец","Альпенглоу"],["Жёлтый","Румянец","Амберглоу"]]],
+["Агапантус","Agapanthus","Островки",[
+["Белый","Синий","Голубой лёд"],["Голубой лёд","Белый","Нежно-голубой"],["Белый","Фиолетовый","Румянец"],["Румянец","Фиолетовый","Чёрный бархат"]]],
+["Зимний адонис","Winter Adonis","Сезонный",[
+["Белый","Оранжевый","Кремовый"],["Белый","Кремовый","Небесно-голубой"],["Белый","Небесно-голубой","Морозно-белый"],["Белый","Красный","Румянец"]]]
+];
+const categories=[
+{id:"creatures",name:"🐟 Существа",desc:"Рыбы, наземные существа и обитатели побережья",count:317,sub:["Водные существа","Наземные существа","Обитатели побережья"]},
+{id:"plants",name:"🌱 Растения",desc:"Культуры, цветы, деревья и дикорастущие растения",count:222,sub:["Культуры","Цветы","Дикие растения","Собирательство"]},
+{id:"cooking",name:"🍲 Кулинария",desc:"Блюда, напитки и рецепты",count:118,sub:["Жареное","Рагу","Супы","Напитки","Десерты","Другое"]},
+{id:"furniture",name:"🪑 Мебель",desc:"Предметы интерьера, декор и наборы",count:889,sub:["Гостиная","Функциональная мебель","Интерьер","Декорации","Растения","Улица","Прочее"]},
+{id:"clothing",name:"👗 Одежда",desc:"Комплекты, верх, низ, обувь, причёски и аксессуары",count:332,sub:["Комплекты","Верх","Низ","Комбинезоны","Обувь","Носки","Аксессуары","Волосы","Инструменты"]},
+{id:"other",name:"🪨 Материалы",desc:"Материалы и прочие предметы",count:132,sub:["Материалы","Прочее"]},
+{id:"achievements",name:"🏆 Достижения",desc:"Постоянные задания и этапы прогресса",count:78,sub:["Следы / Footprints","Прочее"]}
+];
+const sources=[
+["Полная база предметов PetitPlanet.ink","https://petitplanet.ink/database/","2 245 записей: рыбы, насекомые, растения, рецепты, мебель, одежда, материалы и достижения."],
+["Каталог Petit Catalog","https://petitcatalog.com/","Каталог предметов, мебели, комплектов и рецептов."],
+["Скрещивание цветов — интерактивный гайд","https://petitplanet.guide/guides/flower-breeding","13 видов, 49 комбинаций; схема посадки и правила увядания."],
+["Коллекции и награды","https://mumu-petitplanet.com/en/tools/collections/","Наборы Универсопедии и награды за полные коллекции."]
+];
+let state=JSON.parse(localStorage.getItem("ppt_state")||'{"owned":{},"custom":{},"tab":"flowers","harvests":{}}');
+let active="flowers";
+function save(){localStorage.setItem("ppt_state",JSON.stringify(state));renderStats();queueCloudSave()}
+function renderStats(){
+ let ids=Object.keys(state.owned), done=ids.filter(x=>state.owned[x]).length;
+ let flowerTotal=flowerData.reduce((n,f)=>n+f[3].length,0), flowerDone=flowerData.reduce((n,f,i)=>n+f[3].filter((r,j)=>state.owned["fl-"+i+"-"+j]).length,0);
+ let customTotal=Object.values(state.custom).reduce((n,a)=>n+a.length,0);
+ let fixedTotal=categories.reduce((n,c)=>n+c.count,0)+flowerTotal+customTotal;
+ // Show actual tracked entries, not falsely imply all catalog entries are loaded.
+ let tracked=flowerTotal+customTotal, collected=flowerDone+Object.values(state.custom).flat().filter(x=>x.done).length;
+ document.getElementById("total").textContent=collected+" / "+tracked;
+ document.getElementById("percent").textContent=(tracked?Math.round(collected/tracked*100):0)+"%";
+ document.getElementById("totalbar").style.width=(tracked?collected/tracked*100:0)+"%";
+ document.getElementById("flowerstat").textContent=flowerDone+" / "+flowerTotal;
+}
+function nav(){let all=[["flowers","🌸 Цветы"],...categories.map(c=>[c.id,c.name]),["sources","📚 Источники"]];document.getElementById("tabs").innerHTML=all.map(([id,n])=>`<button class="tab ${active===id?'active':''}" data-tab="${id}">${n}</button>`).join("");document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{active=b.dataset.tab;render()})}
+function flowerView(){
+ let rows=flowerData.map((f,i)=>`<div class="panel"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h2>🌼 ${f[0]}</h2><div class="muted">${f[1]} · ${f[2]} · ${f[3].length} комбинаций</div></div><span class="tag">${f[3].filter((r,j)=>state.owned["fl-"+i+"-"+j]).length}/${f[3].length} гибридов</span></div><div class="grid" style="margin-top:12px">${f[3].map((r,j)=>{let id="fl-"+i+"-"+j,done=!!state.owned[id];return `<div class="flower"><label><input type="checkbox" data-id="${id}" ${done?"checked":""}> Получен гибрид</label><div class="recipe"><span class="chip">${r[0]}</span><b>+</b><span class="chip">${r[1]}</span><span class="arrow">→</span></div><div class="result">${r[2]}</div><small>${j===f[3].length-1?"Финальная / редкая расцветка":"Гибридная расцветка"} · ${f[1]}</small></div>`}).join("")}</div></div>`).join("");
+ return `<div class="panel"><h2>🌸 Скрещивание цветов</h2><p class="muted">Отмечай гибриды, которые уже вырастил. Сочетания показаны как «родитель 1 + родитель 2 → результат».</p><div class="notice">Правила: сажай два цветка одного вида рядом, оставляй свободные клетки рядом с парой и поливай ежедневно до сброса дня. Полив друзей повышает шанс. Редкие гибриды могут возвращаться к базовому цвету после примерно 6–7 сборов — береги материнские растения.</div><div class="tools"><input id="flowerSearch" placeholder="Найти цветок или расцветку…"></div></div><div id="flowerRows">${rows}</div>`;
+}
+function categoryView(c){
+ let list=state.custom[c.id]||[];
+ return `<div class="panel"><h2>${c.name}</h2><p class="muted">${c.desc}</p><div class="notice">Внешние справочники содержат полный список предметов, но здесь пока нет автоматически загруженных карточек всей этой категории. Добавляй найденные предметы вручную — они будут сохраняться. Ниже указано количество записей в справочнике, а не количество уже загруженных в этот чеклист.</div><div class="top"><div class="stat"><span class="muted">Записей в справочнике</span><b>${c.count}</b></div><div class="stat"><span class="muted">Добавлено тобой</span><b>${list.length}</b></div><div class="stat"><span class="muted">Отмечено</span><b>${list.filter(x=>x.done).length}</b></div></div><div class="tools"><input id="itemSearch" placeholder="Поиск по твоим записям…"><select id="subFilter"><option value="">Все подкатегории</option>${c.sub.map(s=>`<option>${s}</option>`).join("")}</select></div><div id="items" class="grid">${list.map((x,i)=>itemCard(c.id,x,i)).join("")||'<p class="muted">Пока пусто. Добавь первую запись ниже.</p>'}</div><div class="addrow"><input id="newItem" placeholder="Название предмета"><select id="newSub"><option value="">Подкатегория</option>${c.sub.map(s=>`<option>${s}</option>`).join("")}</select><button class="primary" id="addItem">＋ Добавить</button></div></div>`;
+}
+function itemCard(cat,x,i){return `<div class="item ${x.done?'done':''}" data-name="${esc(x.name.toLowerCase())}" data-sub="${esc(x.sub||"")}"><input type="checkbox" data-custom="${cat}" data-index="${i}" ${x.done?'checked':''}><div><div class="name">${esc(x.name)}</div><span class="tag">${esc(x.sub||"Без категории")}</span><button style="padding:3px 7px;margin-left:6px;font-size:11px" data-del="${cat}" data-index="${i}">Удалить</button></div></div>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function sourcesView(){return `<div class="panel"><h2>📚 Источники и справочники</h2><p class="muted">Используй эти базы, чтобы сверять и пополнять свою коллекцию.</p>${sources.map(s=>`<div class="item" style="margin:10px 0"><div><a href="${s[1]}" target="_blank" rel="noopener" style="color:#477956;font-weight:700">${s[0]} ↗</a><div class="muted">${s[2]}</div></div></div>`).join("")}<div class="notice">Числа в категориях взяты из внешнего справочника и могут меняться с обновлениями игры. Сам чеклист не скачивает обновления из интернета: новые записи можно добавить вручную, а прогресс хранится локально.</div><div class="actions"><button id="export">Экспортировать резервную копию</button><button id="import">Импортировать копию</button><input type="file" id="importFile" accept="application/json" class="hidden"><button id="reset" style="color:#a34b4b">Сбросить весь прогресс</button></div></div>`}
+function bind(){
+ document.querySelectorAll("[data-id]").forEach(el=>el.onchange=()=>{state.owned[el.dataset.id]=el.checked;save();render()});
+ document.querySelectorAll("[data-custom]").forEach(el=>el.onchange=()=>{let a=state.custom[el.dataset.custom];a[+el.dataset.index].done=el.checked;save();render()});
+ document.querySelectorAll("[data-del]").forEach(el=>el.onclick=()=>{let a=state.custom[el.dataset.del];a.splice(+el.dataset.index,1);save();render()});
+ let fs=document.getElementById("flowerSearch");if(fs)fs.oninput=()=>{let q=fs.value.toLowerCase();document.querySelectorAll("#flowerRows .panel").forEach(p=>p.classList.toggle("hidden",!p.innerText.toLowerCase().includes(q)))};
+ let add=document.getElementById("addItem");if(add)add.onclick=()=>{let name=document.getElementById("newItem").value.trim(),sub=document.getElementById("newSub").value;if(!name)return;(state.custom[active]??=[]).push({name,sub,done:false});save();render()};
+ let search=document.getElementById("itemSearch"),filter=document.getElementById("subFilter");function filt(){document.querySelectorAll("#items .item").forEach(el=>el.classList.toggle("hidden",!(el.dataset.name.includes((search?.value||"").toLowerCase())&&(!filter?.value||el.dataset.sub===filter.value))))}if(search)search.oninput=filt;if(filter)filter.onchange=filt;
+ let ex=document.getElementById("export");if(ex)ex.onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="petit-planet-tracker-backup.json";a.click();URL.revokeObjectURL(a.href)};
+ let im=document.getElementById("import");if(im)im.onclick=()=>document.getElementById("importFile").click();
+ let file=document.getElementById("importFile");if(file)file.onchange=async()=>{try{let x=JSON.parse(await file.files[0].text());if(!x||typeof x!=="object"||!x.owned||!x.custom)throw 0;state=x;save();render();alert("Резервная копия загружена")}catch(e){alert("Не удалось прочитать файл резервной копии")}};
+ let reset=document.getElementById("reset");if(reset)reset.onclick=()=>{if(confirm("Точно удалить весь сохранённый прогресс?")){state={owned:{},custom:{},tab:"flowers",harvests:{}};save();render()}};
+}
+function render(){state.tab=active;nav();let c=categories.find(x=>x.id===active);document.getElementById("content").innerHTML=active==="flowers"?flowerView():c?categoryView(c):sourcesView();bind();renderStats()}
+render();initCloud();
+</script></body></html>
