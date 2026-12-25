@@ -2389,6 +2389,672 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   transition:border-color 140ms var(--ease),background-color 140ms var(--ease);
 }
 .home-ext-btn:hover{border-color:var(--accent-border);background:var(--surface)}
+
+/* OAuth & Local-first Auth Note */
+.local-sync-hint{
+  margin-top:8px;
+  padding:8px 10px;
+  border-radius:var(--radius-sm);
+  border:1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+  background:color-mix(in srgb, var(--accent) 8%, var(--surface-raised));
+  font-size:11.5px;
+  line-height:1.4;
+  color:var(--ink-secondary);
+}
+.oauth-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:10px;
+}
+.oauth-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  height:38px;
+  padding:0 12px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border-strong);
+  background:var(--surface-raised);
+  color:var(--ink);
+  font:inherit;
+  font-size:13px;
+  font-weight:500;
+  cursor:pointer;
+  transition:border-color 140ms var(--ease),background-color 140ms var(--ease),transform 120ms var(--ease);
+}
+.oauth-btn:hover{
+  border-color:var(--accent-border);
+  background:var(--surface);
+  transform:translateY(-1px);
+}
+.oauth-btn svg{width:17px;height:17px;flex-shrink:0}
+.oauth-btn.discord svg{color:#5865F2}
+
+/* Redemption Codes */
+.codes-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+@media (max-width:720px){
+  .codes-grid{grid-template-columns:1fr}
+}
+.code-card{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:10px 12px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background:var(--surface);
+  transition:border-color 140ms var(--ease),opacity 140ms var(--ease);
+}
+.code-card:hover{border-color:var(--border-strong)}
+.code-card.used{opacity:.52}
+.code-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.code-str{
+  font-family:var(--font-mono);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.03em;
+  color:var(--ink);
+  user-select:all;
+}
+.code-badge{
+  font-size:10px;
+  font-weight:600;
+  padding:2px 6px;
+  border-radius:999px;
+  background:var(--accent-soft, var(--surface-raised));
+  color:var(--accent);
+  white-space:nowrap;
+}
+.code-badge.exp{
+  background:rgba(245,158,11,.16);
+  color:#d97706;
+}
+.code-rw{
+  font-size:12px;
+  color:var(--ink-secondary);
+  line-height:1.35;
+}
+.code-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-top:2px;
+  flex-wrap:wrap;
+}
+.code-copy-btn,.code-used-btn{
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+  color:var(--ink);
+  font:inherit;
+  font-size:11px;
+  font-weight:500;
+  padding:4px 9px;
+  border-radius:7px;
+  cursor:pointer;
+  transition:border-color 130ms var(--ease),color 130ms var(--ease),background-color 130ms var(--ease);
+}
+.code-copy-btn:hover,.code-used-btn:hover{border-color:var(--accent-border)}
+.code-copy-btn.copied{border-color:#22c55e;color:#16a34a}
+.code-used-btn.active{border-color:#22c55e;background:rgba(34,197,94,.14);color:#16a34a}
+.code-redeem-link{
+  font-size:11px;
+  font-weight:500;
+  color:var(--accent);
+  text-decoration:none;
+  margin-left:auto;
+}
+.code-redeem-link:hover{text-decoration:underline}
+
+/* Mini-Tools: Banner Calc & Gift Finder */
+.tools-controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+  margin-bottom:12px;
+}
+.tools-controls .select,.tools-controls .input{
+  height:36px;
+  font-size:12.5px;
+}
+.calc-summary{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin-bottom:10px;
+}
+@media (max-width:640px){
+  .calc-summary{grid-template-columns:1fr}
+}
+.calc-stat{
+  padding:11px 12px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+}
+.calc-stat span{
+  display:block;
+  font-size:11px;
+  color:var(--ink-muted);
+}
+.calc-stat b{
+  display:block;
+  margin-top:4px;
+  font-family:var(--font-mono);
+  font-size:18px;
+  color:var(--ink);
+}
+.calc-note{
+  margin:0;
+  font-size:12px;
+  color:var(--ink-muted);
+  line-height:1.45;
+}
+.gf-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:8px;
+}
+.gf-card{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 10px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--ink);
+  text-align:left;
+  cursor:pointer;
+  transition:border-color 140ms var(--ease);
+}
+.gf-card:hover{border-color:var(--accent-border)}
+.gf-ico{
+  width:38px;
+  height:38px;
+  border-radius:8px;
+  background:var(--surface-raised);
+  object-fit:contain;
+  flex-shrink:0;
+  padding:2px;
+}
+.gf-body{min-width:0;flex:1}
+.gf-name{
+  font-size:12.5px;
+  font-weight:500;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.gf-sub{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-size:11px;
+  color:var(--ink-muted);
+  margin-top:2px;
+}
+.gf-sub img{width:14px;height:14px;border-radius:50%;object-fit:cover}
+.gf-heart{color:#f43f5e;font-size:11px}
+
+/* Catalog View Toggle, Row Mode, Wishlist & Extended Badges */
+.view-toggle{
+  display:inline-flex;
+  align-items:center;
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  background:var(--surface-raised);
+  padding:2px;
+  gap:2px;
+}
+.view-btn{
+  border:0;
+  background:transparent;
+  color:var(--ink-muted);
+  width:30px;
+  height:28px;
+  border-radius:6px;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:background-color 130ms var(--ease),color 130ms var(--ease);
+}
+.view-btn:hover{color:var(--ink)}
+.view-btn.active{
+  background:var(--surface);
+  color:var(--ink);
+  box-shadow:0 1px 2px rgba(0,0,0,.12);
+}
+.view-btn svg{width:15px;height:15px}
+
+.col-grid.is-rows{
+  grid-template-columns:1fr !important;
+  gap:6px;
+}
+.col-grid.is-rows .col-item{
+  padding:7px 10px;
+  gap:10px;
+}
+.col-grid.is-rows .col-icon{
+  width:42px;
+  height:42px;
+  flex-basis:42px;
+}
+.col-grid.is-rows .col-text{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  flex:1;
+}
+.dish-grid.is-rows{
+  grid-template-columns:1fr !important;
+  gap:6px;
+}
+.dish-grid.is-rows .dish-card{
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 10px;
+  gap:10px;
+}
+.dish-grid.is-rows .dish-ings,.dish-grid.is-rows .dish-note{display:none}
+.wish-btn{
+  position:absolute;
+  top:6px;
+  right:6px;
+  z-index:2;
+  width:24px;
+  height:24px;
+  border:1px solid transparent;
+  border-radius:999px;
+  background:transparent;
+  color:var(--ink-muted);
+  font-size:13px;
+  line-height:1;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  opacity:.5;
+  transition:opacity 130ms var(--ease),color 130ms var(--ease),transform 130ms var(--ease),background-color 130ms var(--ease);
+}
+.col-item,.dish-card{position:relative}
+.col-item:hover .wish-btn,.dish-card:hover .wish-btn,.wish-btn.active{opacity:1}
+.wish-btn:hover{background:var(--surface-raised);transform:scale(1.08)}
+.wish-btn.active{color:#f43f5e}
+.col-grid.is-rows .wish-btn,.dish-grid.is-rows .wish-btn{
+  position:static;
+  flex-shrink:0;
+  margin-left:auto;
+}
+.col-icon{position:relative;overflow:hidden}
+.col-icon.accent-gacha::after,.col-icon.accent-event::after,.col-icon.accent-diy::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:0;
+  height:0;
+  border-style:solid;
+  border-width:12px 12px 0 0;
+  pointer-events:none;
+}
+.col-icon.accent-gacha::after{border-color:#a855f7 transparent transparent transparent}
+.col-icon.accent-event::after{border-color:#f59e0b transparent transparent transparent}
+.col-icon.accent-diy::after{border-color:#34d399 transparent transparent transparent}
+.col-tag.t-donated{background:rgba(56,189,248,.16);color:#0284c7;border-color:rgba(56,189,248,.3)}
+.col-tag.t-star{background:rgba(245,158,11,.18);color:#d97706;border-color:rgba(245,158,11,.35)}
+.col-tag.t-diy{background:rgba(52,211,153,.12);color:#059669;border-color:rgba(52,211,153,.28)}
+.col-tag.t-diy-ok{background:rgba(34,197,94,.2);color:#15803d;border-color:rgba(34,197,94,.4)}
+
+/* Modal Extended Tracking & Cross-Links */
+.modal-ext-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:10px;
+  padding:9px 10px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+}
+.star-picker{display:inline-flex;align-items:center;gap:4px}
+.star-btn{
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--ink-muted);
+  font:inherit;
+  font-size:11.5px;
+  font-weight:600;
+  padding:4px 8px;
+  border-radius:7px;
+  cursor:pointer;
+}
+.star-btn.active{
+  border-color:#f59e0b;
+  background:rgba(245,158,11,.18);
+  color:#d97706;
+}
+.modal-rel-sec{
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid var(--border);
+}
+.modal-rel-title{
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--ink-muted);
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  margin-bottom:7px;
+}
+.modal-rel-chips{display:flex;flex-wrap:wrap;gap:6px}
+.rel-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 8px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+  color:var(--ink);
+  font:inherit;
+  font-size:11.5px;
+  cursor:pointer;
+  transition:border-color 130ms var(--ease);
+}
+.rel-chip:hover{border-color:var(--accent-border)}
+.rel-chip img{width:18px;height:18px;border-radius:50%;object-fit:cover}
+.rel-chip.dish img{border-radius:5px;object-fit:contain}
+.rel-chip .lv-heart{color:#f43f5e}
+.modal-set-strip{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(42px,1fr));
+  gap:5px;
+}
+.set-strip-tile{
+  position:relative;
+  aspect-ratio:1/1;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+  padding:3px;
+  cursor:pointer;
+  overflow:hidden;
+}
+.set-strip-tile img{width:100%;height:100%;object-fit:contain}
+.set-strip-tile.current{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent)}
+.set-strip-tile.done::after{
+  content:"✓";
+  position:absolute;
+  top:2px;
+  right:2px;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:#16a34a;
+  color:#fff;
+  font-size:8px;
+  font-weight:700;
+  line-height:12px;
+  text-align:center;
+}
+
+/* Global Search Tabs & Highlight */
+.gs-tabs{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  padding:7px 8px;
+  border-bottom:1px solid var(--border);
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.gs-tabs::-webkit-scrollbar{display:none}
+.gs-tab{
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+  color:var(--ink-secondary);
+  font:inherit;
+  font-size:11px;
+  font-weight:500;
+  padding:3px 8px;
+  border-radius:999px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.gs-tab.active{
+  border-color:var(--accent-border);
+  background:var(--accent-soft, var(--surface));
+  color:var(--accent);
+}
+.gs-name mark{
+  background:rgba(245,158,11,.28);
+  color:inherit;
+  border-radius:3px;
+  padding:0 1px;
+}
+
+/* Home 1-line Quick Strip */
+.home-quick-strip{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-bottom:14px;
+}
+@media (max-width:720px){
+  .home-quick-strip{grid-template-columns:1fr}
+}
+.quick-strip-btn{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:11px 14px;
+  border-radius:var(--radius-md);
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--ink);
+  font:inherit;
+  font-size:13px;
+  font-weight:500;
+  cursor:pointer;
+  transition:border-color 140ms var(--ease),background-color 140ms var(--ease);
+}
+.quick-strip-btn:hover{border-color:var(--border-strong);background:var(--surface-raised)}
+.quick-strip-btn.open{border-color:var(--accent-border);background:var(--surface-raised)}
+.quick-strip-left{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+.quick-strip-title{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.quick-strip-badge{
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  font-weight:600;
+  padding:2px 7px;
+  border-radius:999px;
+  background:var(--accent-soft, var(--surface-raised));
+  color:var(--accent);
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.quick-strip-chev{
+  font-size:12px;
+  color:var(--ink-muted);
+  transition:transform 160ms var(--ease);
+  flex-shrink:0;
+}
+.quick-strip-btn.open .quick-strip-chev{transform:rotate(180deg);color:var(--ink)}
+#homeQuickPanel{margin-top:0;margin-bottom:16px}
+.gf-tag-strip{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-bottom:10px;
+  align-items:center;
+}
+.gf-tag-lbl{
+  font-size:11px;
+  font-weight:600;
+  color:var(--ink-muted);
+  margin-right:2px;
+}
+.gf-tag-pill{
+  font-size:11px;
+  padding:2px 8px;
+  border-radius:999px;
+  border:1px solid var(--accent-border);
+  background:var(--accent-soft);
+  color:var(--accent);
+}
+.gf-tag-pill.bad{
+  border-color:var(--danger-border);
+  background:var(--danger-soft);
+  color:var(--danger);
+}
+
+/* Streamlined Account Modal */
+.avatar-toggle-link{
+  border:0;
+  background:transparent;
+  color:var(--accent);
+  font:inherit;
+  font-size:12px;
+  font-weight:500;
+  padding:2px 0;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.avatar-toggle-link:hover{text-decoration:underline}
+.avatar-picker-drawer{
+  margin-top:8px;
+  padding:10px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+}
+.avatar-picker-drawer .profile-sub{margin-top:8px}
+.acc-srv-card{
+  margin-top:12px;
+  padding:11px 12px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+}
+.acc-srv-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.acc-srv-lbl{
+  font-size:12px;
+  font-weight:500;
+  color:var(--ink-secondary);
+}
+.acc-srv-clock{
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--accent);
+  white-space:nowrap;
+}
+.acc-srv-tabs{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:5px;
+}
+.acc-srv-btn{
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--ink-secondary);
+  font:inherit;
+  font-size:12px;
+  font-weight:500;
+  padding:7px 8px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:border-color 140ms var(--ease),color 140ms var(--ease),background-color 140ms var(--ease);
+}
+.acc-srv-btn:hover{color:var(--ink);border-color:var(--border-strong)}
+.acc-srv-btn.active{
+  border-color:var(--accent-border);
+  background:var(--accent-soft);
+  color:var(--accent);
+}
+.acc-signed-out-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:8px;
+  padding:10px 12px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+}
+.acc-signed-out-bar span{
+  font-size:12px;
+  line-height:1.35;
+  color:var(--ink-secondary);
+}
+.acc-back-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  border:0;
+  background:transparent;
+  color:var(--accent);
+  font:inherit;
+  font-size:12.5px;
+  font-weight:500;
+  padding:0 0 8px;
+  cursor:pointer;
+}
+.acc-back-btn:hover{text-decoration:underline}
+
+/* Neighbor Gift Match Chips */
+.rel-group-lbl{
+  font-size:10.5px;
+  font-weight:600;
+  color:var(--ink-muted);
+  margin:6px 0 4px;
+}
+.rel-group-lbl:first-child{margin-top:0}
+.rel-chip.loved{border-color:rgba(244,63,94,.38);background:rgba(244,63,94,.08)}
+.rel-chip.liked{border-color:var(--accent-border);background:var(--accent-soft)}
+.rel-chip.disliked{border-color:var(--danger-border);background:var(--danger-soft);opacity:.88}
+.rel-chip .rel-reason{
+  font-size:10px;
+  color:var(--ink-muted);
+  margin-left:1px;
+}
+.rel-chip .lv-bad{color:var(--danger)}
+.rel-chip .lv-ok{color:var(--accent)}
 .cat-view-progress{
   height:4px;
   width:100%;
@@ -5029,108 +5695,145 @@ footer{
       </button>
     </div>
 
-    <div class="profile-sec-title" id="profileSecTitle">Профиль</div>
-    <div class="profile-box">
-      <div class="profile-preview" id="profilePreview"></div>
-      <div class="profile-fields">
-        <input id="profileNickInput" class="input" type="text" maxlength="24" placeholder="Ваш никнейм">
-        <button type="button" class="btn btn-primary" id="saveNickBtn">Сохранить</button>
-      </div>
-    </div>
-    <div class="profile-actions">
-      <input id="profileStarInput" class="input" type="text" maxlength="24" placeholder="Star Code (необязательно)" style="flex:1;min-width:160px;height:36px">
-      <button type="button" class="btn" id="openShareCardBtn">Визитка</button>
-    </div>
-    <div class="profile-server-row">
-      <label for="serverSelect" id="serverLabel">Сервер</label>
-      <select id="serverSelect" class="server-select" aria-label="Server">
-        <option value="eu">Европа (UTC+1)</option>
-        <option value="asia">Азия (UTC+8)</option>
-        <option value="na">Америка (UTC-5)</option>
-      </select>
-    </div>
-    <div class="profile-actions">
-      <input type="file" id="avatarFileInput" accept="image/*" class="hidden">
-      <button type="button" class="btn" id="uploadAvatarBtn">Загрузить свою</button>
-      <button type="button" class="btn hidden" id="resetAvatarBtn">Сбросить</button>
-      <span class="profile-hint" id="profileMsg"></span>
-    </div>
-    <div class="profile-sub" id="presetAvatarsLabel">Или выберите персонажа</div>
-    <div class="avatar-grid" id="avatarPresetGrid"></div>
-
-    <div class="profile-divider"></div>
-
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-      <span class="tag" id="accountBadge">Не выполнен вход</span>
-      <span style="font-size:12px;color:var(--ink-muted)" id="cloudStatus">Подключение</span>
-    </div>
-
-    <div id="authForms">
-      <p style="margin:8px 0 0;font-size:13px;color:var(--ink-secondary)" id="authIntro">Войдите или создайте аккаунт для синхронизации между устройствами</p>
-      <div class="auth-tabs" role="tablist" aria-label="Auth mode">
-        <button type="button" class="auth-tab active" id="authTabIn" role="tab" aria-selected="true">Войти</button>
-        <button type="button" class="auth-tab" id="authTabUp" role="tab" aria-selected="false">Регистрация</button>
-      </div>
-      <form id="authForm" novalidate>
-        <div class="field">
-          <label for="authEmail" id="emailLabel">Электронная почта</label>
-          <input id="authEmail" class="input" type="email" autocomplete="username" placeholder="you@example.com">
+    <div id="accMainView">
+      <div class="profile-box">
+        <div class="profile-preview" id="profilePreview" style="cursor:pointer" title="Сменить аватарку"></div>
+        <div class="profile-fields">
+          <input id="profileNickInput" class="input" type="text" maxlength="24" placeholder="Ваш никнейм">
+          <button type="button" class="btn btn-primary" id="saveNickBtn">Сохранить</button>
         </div>
-        <div class="field">
-          <label for="authPassword" id="passwordLabel">Пароль</label>
-          <div class="pass-wrap">
-            <input id="authPassword" class="input" type="password" autocomplete="current-password" placeholder="От 6 символов">
-            <button type="button" class="pass-eye-btn" id="toggleAuthPass" aria-label="Show password">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-            </button>
-          </div>
-          <div class="pass-strength-row hidden" id="passStrengthRow">
-            <div class="pass-strength-bar"><i id="passStrengthFill"></i></div>
-            <div class="pass-strength-top" id="passStrengthTop">
-              <span id="passStrengthText"></span>
-              <button type="button" class="pass-gen-btn" id="genAuthPass">Сгенерировать</button>
+      </div>
+      <div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <button type="button" class="avatar-toggle-link" id="toggleAvatarPickerBtn">Сменить аватарку ▾</button>
+        <span class="profile-hint" id="profileMsg"></span>
+      </div>
+
+      <div id="avatarPickerDrawer" class="avatar-picker-drawer hidden">
+        <div class="profile-actions" style="margin-top:0">
+          <input type="file" id="avatarFileInput" accept="image/*" class="hidden">
+          <button type="button" class="btn btn-sm" id="uploadAvatarBtn">Загрузить свою</button>
+          <button type="button" class="btn btn-sm hidden" id="resetAvatarBtn">Сбросить</button>
+        </div>
+        <div class="profile-sub" id="presetAvatarsLabel">Или выберите персонажа</div>
+        <div class="avatar-grid" id="avatarPresetGrid"></div>
+      </div>
+
+      <div class="profile-actions">
+        <input id="profileStarInput" class="input" type="text" maxlength="24" placeholder="Star Code (необязательно)" style="flex:1;min-width:160px;height:36px">
+        <button type="button" class="btn" id="openShareCardBtn">Визитка</button>
+      </div>
+
+      <div class="acc-srv-card">
+        <div class="acc-srv-head">
+          <span class="acc-srv-lbl" id="serverLabel">Сервер</span>
+          <span class="acc-srv-clock" id="accSrvClock">--:--</span>
+        </div>
+        <div class="acc-srv-tabs" role="group" aria-label="Server">
+          <button type="button" class="acc-srv-btn" data-srv-pick="na" id="srvBtnNa">Америка</button>
+          <button type="button" class="acc-srv-btn" data-srv-pick="eu" id="srvBtnEu">Европа</button>
+          <button type="button" class="acc-srv-btn" data-srv-pick="asia" id="srvBtnAsia">Азия</button>
+        </div>
+        <select id="serverSelect" class="hidden" aria-hidden="true">
+          <option value="eu">Европа (UTC+1)</option>
+          <option value="asia">Азия (UTC+8)</option>
+          <option value="na">Америка (UTC-5)</option>
+        </select>
+      </div>
+
+      <div class="profile-divider"></div>
+
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="tag" id="accountBadge">Не выполнен вход</span>
+        <span style="font-size:12px;color:var(--ink-muted)" id="cloudStatus">Подключение</span>
+      </div>
+
+      <div id="accSignedOutBar" class="acc-signed-out-bar">
+        <span id="localSaveShort">Прогресс хранится на устройстве без входа</span>
+        <button type="button" class="btn btn-primary btn-sm" id="openLoginViewBtn">Войти →</button>
+      </div>
+
+      <div id="signedIn" class="hidden">
+        <div class="signed-card" id="signedEmail"></div>
+        <div class="actions" style="margin-top:10px;flex-wrap:wrap">
+          <button type="button" class="btn btn-primary btn-sm" id="syncNow">Синхронизировать</button>
+          <button type="button" class="btn btn-sm" id="toggleChangePass">Сменить пароль</button>
+          <button type="button" class="btn btn-danger btn-sm" id="signOut">Выйти</button>
+        </div>
+        <form id="changePassBox" class="chg-pass-box hidden" novalidate>
+          <div class="field">
+            <label for="newPassword" id="newPassLabel">Новый надёжный пароль</label>
+            <div class="pass-wrap">
+              <input id="newPassword" class="input" type="password" autocomplete="new-password" placeholder="От 8 символов">
+              <button type="button" class="pass-eye-btn" id="toggleNewPass" aria-label="Show password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+            <div class="pass-strength-row">
+              <div class="pass-strength-bar"><i id="newPassStrengthFill"></i></div>
+              <div class="pass-strength-top" id="newPassStrengthTop">
+                <span id="newPassStrengthText"></span>
+                <button type="button" class="pass-gen-btn" id="genNewPass">Сгенерировать</button>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="actions" style="margin-top:16px">
-          <button type="submit" class="btn btn-primary" style="flex:1" id="signIn">Войти</button>
-          <button type="button" class="btn btn-primary hidden" style="flex:1" id="signUp">Регистрация</button>
-        </div>
-      </form>
-      <div class="auth-alt-row"><span id="authOrLabel">или</span></div>
-      <button type="button" class="btn auth-magic-btn" id="signInMagic">Войти по ссылке на почту (без пароля)</button>
-      <div class="auth-note" id="authMessage">После регистрации может потребоваться подтверждение почты</div>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" style="flex:1" id="saveNewPassBtn">Сохранить пароль</button>
+          </div>
+          <div class="auth-note" id="changePassMsg"></div>
+        </form>
+      </div>
     </div>
 
-    <div id="signedIn" class="hidden">
-      <div class="signed-card" id="signedEmail"></div>
-      <div class="actions" style="margin-top:12px;flex-wrap:wrap">
-        <button type="button" class="btn btn-primary" id="syncNow">Синхронизировать</button>
-        <button type="button" class="btn" id="toggleChangePass">Сменить пароль</button>
-        <button type="button" class="btn btn-danger" id="signOut">Выйти</button>
-      </div>
-      <form id="changePassBox" class="chg-pass-box hidden" novalidate>
-        <div class="field">
-          <label for="newPassword" id="newPassLabel">Новый надёжный пароль</label>
-          <div class="pass-wrap">
-            <input id="newPassword" class="input" type="password" autocomplete="new-password" placeholder="От 8 символов">
-            <button type="button" class="pass-eye-btn" id="toggleNewPass" aria-label="Show password">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-            </button>
+    <div id="accLoginView" class="hidden">
+      <button type="button" class="acc-back-btn" id="backToProfileBtn">← Назад к профилю</button>
+      <div id="authForms">
+        <p style="margin:2px 0 0;font-size:13px;color:var(--ink-secondary)" id="authIntro">Войдите или создайте аккаунт для синхронизации между устройствами</p>
+        <div class="local-sync-hint" id="localSyncHint">Прогресс сохраняется на устройстве без входа — аккаунт нужен только для облачной синхронизации между устройствами.</div>
+        <div class="oauth-row">
+          <button type="button" class="oauth-btn google" id="signInGoogle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12S6.7 21.6 12 21.6c6.9 0 9.6-4.8 9.6-7.3 0-.5-.1-.9-.1-1.3H12Z"/></svg>
+            <span>Google</span>
+          </button>
+          <button type="button" class="oauth-btn discord" id="signInDiscord">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.2.5a18 18 0 0 1 4.1 1.6 14 14 0 0 0-14.6 0A18 18 0 0 1 8.8 3.5L8.6 3A19.6 19.6 0 0 0 3.7 4.4C.6 9-.2 13.5.2 18a19.8 19.8 0 0 0 6 3l1.2-2c-.7-.3-1.3-.6-1.9-1l.5-.4a14 14 0 0 0 12 0l.5.4c-.6.4-1.2.7-1.9 1l1.2 2a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.5-13.6ZM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4Zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4Z"/></svg>
+            <span>Discord</span>
+          </button>
+        </div>
+        <div class="auth-alt-row"><span id="authOrEmailLabel">или по почте</span></div>
+        <div class="auth-tabs" role="tablist" aria-label="Auth mode">
+          <button type="button" class="auth-tab active" id="authTabIn" role="tab" aria-selected="true">Войти</button>
+          <button type="button" class="auth-tab" id="authTabUp" role="tab" aria-selected="false">Регистрация</button>
+        </div>
+        <form id="authForm" novalidate>
+          <div class="field">
+            <label for="authEmail" id="emailLabel">Электронная почта</label>
+            <input id="authEmail" class="input" type="email" autocomplete="username" placeholder="you@example.com">
           </div>
-          <div class="pass-strength-row">
-            <div class="pass-strength-bar"><i id="newPassStrengthFill"></i></div>
-            <div class="pass-strength-top" id="newPassStrengthTop">
-              <span id="newPassStrengthText"></span>
-              <button type="button" class="pass-gen-btn" id="genNewPass">Сгенерировать</button>
+          <div class="field">
+            <label for="authPassword" id="passwordLabel">Пароль</label>
+            <div class="pass-wrap">
+              <input id="authPassword" class="input" type="password" autocomplete="current-password" placeholder="От 6 символов">
+              <button type="button" class="pass-eye-btn" id="toggleAuthPass" aria-label="Show password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+            <div class="pass-strength-row hidden" id="passStrengthRow">
+              <div class="pass-strength-bar"><i id="passStrengthFill"></i></div>
+              <div class="pass-strength-top" id="passStrengthTop">
+                <span id="passStrengthText"></span>
+                <button type="button" class="pass-gen-btn" id="genAuthPass">Сгенерировать</button>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="actions">
-          <button type="submit" class="btn btn-primary" style="flex:1" id="saveNewPassBtn">Сохранить пароль</button>
-        </div>
-        <div class="auth-note" id="changePassMsg"></div>
-      </form>
+          <div class="actions" style="margin-top:16px">
+            <button type="submit" class="btn btn-primary" style="flex:1" id="signIn">Войти</button>
+            <button type="button" class="btn btn-primary hidden" style="flex:1" id="signUp">Регистрация</button>
+          </div>
+        </form>
+        <div class="auth-alt-row"><span id="authOrLabel">или</span></div>
+        <button type="button" class="btn auth-magic-btn" id="signInMagic">Войти по ссылке на почту (без пароля)</button>
+        <div class="auth-note" id="authMessage">После регистрации может потребоваться подтверждение почты</div>
+      </div>
     </div>
   </div>
 </div>
@@ -5439,6 +6142,63 @@ const I18N = {
     saveNewPassBtn:"Сохранить пароль",
     updatingPass:"Обновляем пароль…",
     passUpdatedOk:"Пароль обновлён",
+    localSyncHint:"Прогресс сохраняется на устройстве без входа — аккаунт нужен только для облачной синхронизации между устройствами.",
+    authOrEmailLabel:"или по почте",
+    oauthNeedHttp:"Вход через Google/Discord работает на опубликованном сайте (https://)",
+    codesTitle:"Промокоды",
+    codesActiveCount:"{n} активных",
+    codesShowAll:"Показать все ({n})",
+    codesCollapse:"Свернуть",
+    codeCopy:"Копировать",
+    codeCopied:"Скопировано ✓",
+    codeRedeem:"Ввести ↗",
+    codeUsed:"Использован",
+    codeUntil:"До {d}",
+    codeNoExp:"Без срока",
+    toolsTitle:"Полезные инструменты",
+    toolCalcTab:"Калькулятор баннера",
+    toolGiftTab:"Поиск подарков",
+    calcOwned:"Собрано из баннера",
+    calcLeftCost:"Осталось до полного сета",
+    calcPullsEst:"Оценка призывов",
+    calcTokensLbl:"Мои жетоны",
+    calcWhistlesLbl:"Мои рожки",
+    calcProducedHint:"Для «Чудо-крафта» за каждые 10 крафтов гарантированно выпадает от 20 жетонов (в среднем ~35/10).",
+    calcCallHint:"Для «Призыва» каждые 10 попыток гарантируют вещь особого качества или выше. Показан максимум до полного выкупа жетонами.",
+    calcDone:"Все вещи этого баннера уже собраны!",
+    gfAllNeighbors:"Все соседи",
+    gfSearchPlaceholder:"Поиск подарка или соседа…",
+    gfLoved:"Любит",
+    gfLiked:"Нравится",
+    gfEmpty:"Подарков по запросу не найдено",
+    filterWish:"В вишлисте ♥",
+    filterNotDonated:"Не сдано в Биосферикум",
+    filterNoDiy:"Карта идей не выучена",
+    wishAdd:"В вишлист",
+    wishRemove:"Из вишлиста",
+    donatedLabel:"Сдано в Биосферикум",
+    bestStarLabel:"Лучшая звезда",
+    diyLearnedLabel:"Карта идей выучена",
+    relNeighbors:"Подарки соседям",
+    relRecipes:"Используется в рецептах",
+    relSetItems:"Из этого комплекта",
+    viewCardsTitle:"Карточки",
+    viewRowsTitle:"Строки",
+    gsAll:"Всё",
+    quickToolsShort:"Подарки и калькулятор",
+    changeAvatarBtn:"Сменить аватарку ▾",
+    changeAvatarClose:"Скрыть аватарки ▴",
+    openLoginBtn:"Войти →",
+    backToProfileBtn:"← Назад к профилю",
+    localSaveShort:"Прогресс хранится на устройстве без входа",
+    srvNaShort:"Америка",
+    srvEuShort:"Европа",
+    srvAsiaShort:"Азия",
+    relLovedTitle:"Любят",
+    relLikedTitle:"Нравится",
+    relDislikedTitle:"Не любят",
+    gfLikesTags:"Нравится:",
+    gfDislikesTags:"Не любит:",
     signedInAs:"Выполнен вход: {email}",
     flowersTitle:"Скрещивание цветов",
     flowersSub:"Отмечайте выращенные гибриды: родитель 1 × родитель 2 → результат",
@@ -5816,6 +6576,63 @@ const I18N = {
     saveNewPassBtn:"Update password",
     updatingPass:"Updating password…",
     passUpdatedOk:"Password updated",
+    localSyncHint:"Progress saves locally on your device without signing in — an account is only needed for cloud sync across devices.",
+    authOrEmailLabel:"or with email",
+    oauthNeedHttp:"Google/Discord sign-in works on the live https:// site",
+    codesTitle:"Redemption codes",
+    codesActiveCount:"{n} active",
+    codesShowAll:"Show all ({n})",
+    codesCollapse:"Collapse",
+    codeCopy:"Copy",
+    codeCopied:"Copied ✓",
+    codeRedeem:"Redeem ↗",
+    codeUsed:"Used",
+    codeUntil:"Until {d}",
+    codeNoExp:"No expiry",
+    toolsTitle:"Handy tools",
+    toolCalcTab:"Banner calculator",
+    toolGiftTab:"Gift finder",
+    calcOwned:"Owned from banner",
+    calcLeftCost:"Left for full set",
+    calcPullsEst:"Est. pulls",
+    calcTokensLbl:"My tokens",
+    calcWhistlesLbl:"My whistles",
+    calcProducedHint:"Produce guarantees 20+ tokens every 10 pulls (~35 avg per 10).",
+    calcCallHint:"Starsea Call guarantees a Stellar+ piece every 10 pulls. Shows max token cap remaining.",
+    calcDone:"You already own every item in this banner!",
+    gfAllNeighbors:"All neighbors",
+    gfSearchPlaceholder:"Search gift or neighbor…",
+    gfLoved:"Loves",
+    gfLiked:"Likes",
+    gfEmpty:"No matching gifts found",
+    filterWish:"Wishlist ♥",
+    filterNotDonated:"Not donated",
+    filterNoDiy:"Recipe not learned",
+    wishAdd:"Wishlist",
+    wishRemove:"Wishlisted",
+    donatedLabel:"Donated to Ecohouse",
+    bestStarLabel:"Best star",
+    diyLearnedLabel:"Inspo Card learned",
+    relNeighbors:"Neighbor gifts",
+    relRecipes:"Used in recipes",
+    relSetItems:"In this set",
+    viewCardsTitle:"Cards",
+    viewRowsTitle:"Rows",
+    gsAll:"All",
+    quickToolsShort:"Gifts & calculator",
+    changeAvatarBtn:"Change avatar ▾",
+    changeAvatarClose:"Hide avatars ▴",
+    openLoginBtn:"Sign in →",
+    backToProfileBtn:"← Back to profile",
+    localSaveShort:"Progress saves locally without signing in",
+    srvNaShort:"America",
+    srvEuShort:"Europe",
+    srvAsiaShort:"Asia",
+    relLovedTitle:"Loved by",
+    relLikedTitle:"Liked by",
+    relDislikedTitle:"Disliked by",
+    gfLikesTags:"Likes:",
+    gfDislikesTags:"Dislikes:",
     signedInAs:"Signed in as {email}",
     flowersTitle:"Flower breeding",
     flowersSub:"Check off obtained hybrids: parent 1 × parent 2 → result",
@@ -6328,9 +7145,21 @@ function normalizeState(raw) {
       if (n > 0) achSt[k] = n;
     }
   }
+  const stars = {};
+  if (s.stars && typeof s.stars === "object") {
+    for (const [k, v] of Object.entries(s.stars)) {
+      const n = Math.max(0, Math.min(3, Math.round(Number(v) || 0)));
+      if (n > 0) stars[k] = n;
+    }
+  }
   const phoneOrder = Array.isArray(s.phoneOrder) ? normalizePhoneOrder(s.phoneOrder) : loadStoredPhoneOrder();
   return {
     owned: (s.owned && typeof s.owned === "object") ? s.owned : {},
+    wish: (s.wish && typeof s.wish === "object") ? s.wish : {},
+    donated: (s.donated && typeof s.donated === "object") ? s.donated : {},
+    stars,
+    diyLearned: (s.diyLearned && typeof s.diyLearned === "object") ? s.diyLearned : {},
+    usedCodes: (s.usedCodes && typeof s.usedCodes === "object") ? s.usedCodes : {},
     custom: (s.custom && typeof s.custom === "object") ? s.custom : {},
     tab: typeof s.tab === "string" ? s.tab : "home",
     harvests: (s.harvests && typeof s.harvests === "object") ? s.harvests : {},
@@ -6567,19 +7396,23 @@ function handleAvatarFile(file) {
 }
 
 function updateAccountUI() {
-  const forms = document.getElementById("authForms");
+  const mainView = document.getElementById("accMainView");
+  const loginView = document.getElementById("accLoginView");
+  const outBar = document.getElementById("accSignedOutBar");
   const signed = document.getElementById("signedIn");
   const badge = document.getElementById("accountBadge");
 
   if (currentUser) {
-    forms.classList.add("hidden");
-    signed.classList.remove("hidden");
+    if (mainView) mainView.classList.remove("hidden");
+    if (loginView) loginView.classList.add("hidden");
+    if (outBar) outBar.classList.add("hidden");
+    if (signed) signed.classList.remove("hidden");
     badge.textContent = t("signedInBadge");
     badge.classList.add("tag-accent");
     document.getElementById("signedEmail").textContent = t("signedInAs", { email: currentUser.email });
   } else {
-    forms.classList.remove("hidden");
-    signed.classList.add("hidden");
+    if (outBar) outBar.classList.remove("hidden");
+    if (signed) signed.classList.add("hidden");
     badge.textContent = t("notSignedIn");
     badge.classList.remove("tag-accent");
   }
@@ -6700,6 +7533,20 @@ async function initCloud() {
     }
     if (chgMsg) chgMsg.textContent = error ? error.message : t("passUpdatedOk");
   };
+  const signInWithProvider = async (provider) => {
+    if (!location.protocol.startsWith("http")) return setAuthMessage(t("oauthNeedHttp"));
+    setAuthMessage(t("signingIn"));
+    const { error } = await cloud.auth.signInWithOAuth({
+      provider,
+      options: { redirectTo: location.origin + location.pathname }
+    });
+    if (error) setAuthMessage(error.message);
+  };
+  const gBtn = document.getElementById("signInGoogle");
+  if (gBtn) gBtn.onclick = () => signInWithProvider("google");
+  const dBtn = document.getElementById("signInDiscord");
+  if (dBtn) dBtn.onclick = () => signInWithProvider("discord");
+
   document.getElementById("signOut").onclick = async () => { await cloud.auth.signOut(); };
   document.getElementById("syncNow").onclick = syncToCloud;
 }
@@ -7088,6 +7935,18 @@ function applyChromeText() {
   const tabInEl = document.getElementById("authTabIn"); if (tabInEl) tabInEl.textContent = t("signIn");
   const tabUpEl = document.getElementById("authTabUp"); if (tabUpEl) tabUpEl.textContent = t("signUp");
   const orEl = document.getElementById("authOrLabel"); if (orEl) orEl.textContent = t("authOrLabel");
+  const orEmailEl = document.getElementById("authOrEmailLabel"); if (orEmailEl) orEmailEl.textContent = t("authOrEmailLabel");
+  const localHintEl = document.getElementById("localSyncHint"); if (localHintEl) localHintEl.textContent = t("localSyncHint");
+  const lssEl = document.getElementById("localSaveShort"); if (lssEl) lssEl.textContent = t("localSaveShort");
+  const olvEl = document.getElementById("openLoginViewBtn"); if (olvEl) olvEl.textContent = t("openLoginBtn");
+  const btpEl = document.getElementById("backToProfileBtn"); if (btpEl) btpEl.textContent = t("backToProfileBtn");
+  const snEl = document.getElementById("srvBtnNa"); if (snEl) snEl.textContent = t("srvNaShort");
+  const seEl = document.getElementById("srvBtnEu"); if (seEl) seEl.textContent = t("srvEuShort");
+  const saEl = document.getElementById("srvBtnAsia"); if (saEl) saEl.textContent = t("srvAsiaShort");
+  const avToggle = document.getElementById("toggleAvatarPickerBtn");
+  const avDrawer = document.getElementById("avatarPickerDrawer");
+  if (avToggle && avDrawer) avToggle.textContent = avDrawer.classList.contains("hidden") ? t("changeAvatarBtn") : t("changeAvatarClose");
+  document.querySelectorAll("[data-srv-pick]").forEach(b => b.classList.toggle("active", b.dataset.srvPick === serverId));
   const magicEl = document.getElementById("signInMagic"); if (magicEl) magicEl.textContent = t("authMagicBtn");
   const genAuthEl = document.getElementById("genAuthPass"); if (genAuthEl) genAuthEl.textContent = t("passGenBtn");
   const genNewEl = document.getElementById("genNewPass"); if (genNewEl) genNewEl.textContent = t("passGenBtn");
@@ -8088,6 +8947,374 @@ function bindHomeHubEvents() {
   content.querySelectorAll("[data-open-gacha]").forEach(btn => {
     btn.onclick = () => openCatalogGacha(btn.dataset.openGacha);
   });
+
+  const codesToggle = document.getElementById("codesExpandBtn");
+  if (codesToggle) {
+    codesToggle.onclick = () => {
+      homeCodesExpanded = !homeCodesExpanded;
+      const sec = document.getElementById("homeCodesSec");
+      if (sec) { sec.outerHTML = renderHomeCodesHtml(Date.now()); bindHomeHubEvents(); }
+    };
+  }
+  content.querySelectorAll("[data-copy-code]").forEach(btn => {
+    btn.onclick = () => {
+      const code = btn.dataset.copyCode;
+      navigator.clipboard?.writeText(code).catch(() => {});
+      btn.classList.add("copied");
+      btn.textContent = t("codeCopied");
+      setTimeout(() => {
+        if (btn.isConnected) { btn.classList.remove("copied"); btn.textContent = t("codeCopy"); }
+      }, 1500);
+    };
+  });
+  content.querySelectorAll("[data-used-code]").forEach(btn => {
+    btn.onclick = () => {
+      const code = btn.dataset.usedCode;
+      state.usedCodes = state.usedCodes || {};
+      state.usedCodes[code] = !state.usedCodes[code];
+      save();
+      rerenderHomeQuickArea();
+    };
+  });
+
+  const qCodesBtn = document.getElementById("quickCodesToggle");
+  if (qCodesBtn) {
+    qCodesBtn.onclick = () => {
+      homeQuickOpen = homeQuickOpen === "codes" ? "" : "codes";
+      rerenderHomeQuickArea();
+    };
+  }
+  const qToolsBtn = document.getElementById("quickToolsToggle");
+  if (qToolsBtn) {
+    qToolsBtn.onclick = () => {
+      homeQuickOpen = homeQuickOpen === "tools" ? "" : "tools";
+      rerenderHomeQuickArea();
+    };
+  }
+
+  content.querySelectorAll("[data-tool-tab]").forEach(btn => {
+    btn.onclick = () => {
+      const tab = btn.dataset.toolTab;
+      if (tab === homeToolsTab) return;
+      homeToolsTab = tab;
+      rerenderHomeQuickArea();
+    };
+  });
+  const calcSel = document.getElementById("homeCalcBannerSel");
+  if (calcSel) {
+    calcSel.onchange = e => {
+      homeCalcBannerId = e.target.value;
+      rerenderHomeQuickArea();
+    };
+  }
+  const calcTok = document.getElementById("homeCalcTokensInp");
+  if (calcTok) {
+    calcTok.oninput = e => {
+      homeCalcTokens = Math.max(0, Number(e.target.value) || 0);
+      updateHomeCalcStats();
+    };
+  }
+  const calcWh = document.getElementById("homeCalcWhistlesInp");
+  if (calcWh) {
+    calcWh.oninput = e => {
+      homeCalcWhistles = Math.max(0, Number(e.target.value) || 0);
+      updateHomeCalcStats();
+    };
+  }
+  const gfSel = document.getElementById("homeGfNeighborSel");
+  if (gfSel) {
+    gfSel.onchange = e => {
+      homeGfNeighbor = e.target.value;
+      const list = document.getElementById("homeGfResults");
+      if (list) { list.innerHTML = renderGiftFinderGridHtml(); bindGiftFinderClicks(list); }
+    };
+  }
+  const gfInp = document.getElementById("homeGfQueryInp");
+  if (gfInp) {
+    gfInp.oninput = e => {
+      homeGfQuery = e.target.value;
+      const list = document.getElementById("homeGfResults");
+      if (list) { list.innerHTML = renderGiftFinderGridHtml(); bindGiftFinderClicks(list); }
+    };
+  }
+  const gfList = document.getElementById("homeGfResults");
+  if (gfList) bindGiftFinderClicks(gfList);
+}
+
+let colViewMode = localStorage.getItem("ppt_view_mode") === "rows" ? "rows" : "cards";
+let homeCodesExpanded = false;
+let homeToolsTab = "gifts";
+let homeQuickOpen = "";
+let homeCalcBannerId = "";
+
+function rerenderHomeQuickArea() {
+  const wrap = document.getElementById("homeQuickArea");
+  if (!wrap) return;
+  wrap.outerHTML = renderHomeQuickStripHtml(Date.now());
+  bindHomeHubEvents();
+}
+
+function renderHomeQuickStripHtml(nowMs) {
+  const codes = (window.EVENTS_DATA && window.EVENTS_DATA.codes) || [];
+  const used = state.usedCodes || {};
+  const activeCount = codes.filter(c => (!c.end || Date.parse(c.end) > nowMs) && !used[c.code]).length;
+  const codesOpen = homeQuickOpen === "codes";
+  const toolsOpen = homeQuickOpen === "tools";
+  const panelHtml = codesOpen
+    ? renderHomeCodesHtml(nowMs)
+    : (toolsOpen ? renderHomeToolsHtml() : "");
+  return `
+    <div id="homeQuickArea">
+      <div class="home-quick-strip">
+        <button type="button" class="quick-strip-btn${codesOpen ? " open" : ""}" id="quickCodesToggle" aria-expanded="${codesOpen}">
+          <span class="quick-strip-left">
+            <span>🎟</span>
+            <span class="quick-strip-title">${esc(t("codesTitle"))}</span>
+            <span class="quick-strip-badge">${esc(t("codesActiveCount").replace("{n}", String(activeCount)))}</span>
+          </span>
+          <span class="quick-strip-chev" aria-hidden="true">▾</span>
+        </button>
+        <button type="button" class="quick-strip-btn${toolsOpen ? " open" : ""}" id="quickToolsToggle" aria-expanded="${toolsOpen}">
+          <span class="quick-strip-left">
+            <span>🎁</span>
+            <span class="quick-strip-title">${esc(t("quickToolsShort"))}</span>
+          </span>
+          <span class="quick-strip-chev" aria-hidden="true">▾</span>
+        </button>
+      </div>
+      ${panelHtml ? `<div id="homeQuickPanel">${panelHtml}</div>` : ""}
+    </div>
+  `;
+}
+let homeCalcTokens = 0;
+let homeCalcWhistles = 0;
+let homeGfNeighbor = "";
+let homeGfQuery = "";
+let gsCatFilter = "all";
+
+const BANNER_FULL_COST = {
+  p300004: 745,
+  p300006: 745,
+  p300005: 852,
+  p300001: 1420,
+  p300002: 1420,
+  p300003: 592
+};
+
+function renderHomeCodesHtml(nowMs) {
+  const codes = (window.EVENTS_DATA && window.EVENTS_DATA.codes) || [];
+  if (!codes.length) return "";
+  const isEn = language === "en";
+  const used = state.usedCodes || {};
+  const activeList = codes.filter(c => !c.end || Date.parse(c.end) > nowMs);
+  if (!activeList.length) return "";
+  const sorted = [...activeList].sort((a, b) => {
+    const ua = !!used[a.code], ub = !!used[b.code];
+    if (ua !== ub) return ua ? 1 : -1;
+    const ea = a.end ? Date.parse(a.end) : Infinity;
+    const eb = b.end ? Date.parse(b.end) : Infinity;
+    return ea - eb;
+  });
+  const unredeemedCount = activeList.filter(c => !used[c.code]).length;
+  const shown = homeCodesExpanded ? sorted : sorted.slice(0, 4);
+  const langSlug = isEn ? "en-us" : "ru-ru";
+
+  return `
+    <section class="card home-hub-sec" id="homeCodesSec">
+      <div class="home-sec-head">
+        <div class="home-sec-head-left">
+          <h2 class="home-sec-title">${esc(t("codesTitle"))}</h2>
+          <p class="home-sec-sub">${esc(t("codesActiveCount").replace("{n}", String(unredeemedCount)))}</p>
+        </div>
+        ${sorted.length > 4 ? `
+          <button type="button" class="btn btn-sm" id="codesExpandBtn">
+            ${esc(homeCodesExpanded ? t("codesCollapse") : t("codesShowAll").replace("{n}", String(sorted.length)))}
+          </button>
+        ` : ""}
+      </div>
+      <div class="codes-grid">
+        ${shown.map(c => {
+          const isUsed = !!used[c.code];
+          const expSoon = c.end && (Date.parse(c.end) - nowMs < 7 * 86400000);
+          const expTxt = c.end ? t("codeUntil").replace("{d}", fmtShortDate(c.end)) : t("codeNoExp");
+          return `
+            <div class="code-card${isUsed ? " used" : ""}">
+              <div class="code-top">
+                <span class="code-str">${esc(c.code)}</span>
+                <span class="code-badge${expSoon ? " exp" : ""}">${esc(expTxt)}</span>
+              </div>
+              <div class="code-rw">${esc(isEn ? c.rwEn : c.rwRu)}</div>
+              <div class="code-actions">
+                <button type="button" class="code-copy-btn" data-copy-code="${esc(c.code)}">${esc(t("codeCopy"))}</button>
+                <button type="button" class="code-used-btn${isUsed ? " active" : ""}" data-used-code="${esc(c.code)}">${isUsed ? "✓ " : ""}${esc(t("codeUsed"))}</button>
+                <a class="code-redeem-link" href="https://planet.hoyoverse.com/${langSlug}/redeem?code=${encodeURIComponent(c.code)}" target="_blank" rel="noopener noreferrer">${esc(t("codeRedeem"))}</a>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </section>
+  `;
+}
+
+function getBannerCalcMetrics(b) {
+  const items = getBannerItems(b.id, b.kind);
+  const total = items.length;
+  const done = items.filter(it => !!state.owned[`col-${it[0]}`]).length;
+  const remRatio = total ? Math.max(0, (total - done) / total) : 0;
+  const cap = BANNER_FULL_COST[b.id] || 0;
+  const estNeedTotal = Math.round(cap * remRatio);
+  const needAfterTokens = Math.max(0, estNeedTotal - homeCalcTokens);
+  const perPull = b.mode === "produce" ? 3.5 : 10;
+  const estPullsRaw = done >= total ? 0 : (b.mode === "produce" ? Math.ceil(needAfterTokens / perPull) : Math.ceil(Math.max(0, (total - done)) * 4));
+  const pullsAfterWhistles = Math.max(0, estPullsRaw - homeCalcWhistles);
+  return { total, done, estNeedTotal, needAfterTokens, estPullsRaw, pullsAfterWhistles };
+}
+
+function updateHomeCalcStats() {
+  const banners = (window.EVENTS_DATA && window.EVENTS_DATA.banners) || [];
+  const b = banners.find(x => x.id === homeCalcBannerId) || banners[0];
+  if (!b) return;
+  const m = getBannerCalcMetrics(b);
+  const elNeed = document.getElementById("calcNeedVal");
+  const elPulls = document.getElementById("calcPullsVal");
+  if (elNeed) elNeed.textContent = String(m.needAfterTokens);
+  if (elPulls) elPulls.textContent = m.done >= m.total ? "0 ✓" : `~${m.pullsAfterWhistles}`;
+}
+
+function bindGiftFinderClicks(container) {
+  container.querySelectorAll("[data-gf-cat][data-gf-key]").forEach(btn => {
+    btn.onclick = () => openItemModal(btn.dataset.gfCat, "", btn.dataset.gfKey);
+  });
+  container.querySelectorAll("[data-gf-nb]").forEach(btn => {
+    btn.onclick = () => { activeNeighborId = btn.dataset.gfNb; switchActiveTab("neighbors"); };
+  });
+}
+
+let _itemCatIndexCache = null;
+function getItemCatIndex() {
+  if (_itemCatIndexCache) return _itemCatIndexCache;
+  const map = new Map();
+  if (window.OMNIDEX_DATA) {
+    for (const [catId, sets] of Object.entries(window.OMNIDEX_DATA)) {
+      if (!Array.isArray(sets)) continue;
+      for (const s of sets) {
+        for (const it of s.items) {
+          if (!map.has(it[0])) map.set(it[0], { catId, setId: s.id, item: it });
+        }
+      }
+    }
+  }
+  _itemCatIndexCache = map;
+  return map;
+}
+
+function renderGiftFinderGridHtml() {
+  const nbs = (window.NEIGHBORS_DATA && window.NEIGHBORS_DATA.neighbors) || [];
+  const isEn = language === "en";
+  const q = homeGfQuery.trim().toLowerCase();
+  const idxMap = getItemCatIndex();
+  const rows = [];
+  for (const n of nbs) {
+    if (homeGfNeighbor && n.id !== homeGfNeighbor) continue;
+    const nName = isEn ? n.en : n.ru;
+    for (const lv of ["loved", "liked"]) {
+      const arr = n[lv] || [];
+      for (const g of arr) {
+        if (q && !(g.ru.toLowerCase().includes(q) || g.en.toLowerCase().includes(q) || n.ru.toLowerCase().includes(q) || n.en.toLowerCase().includes(q))) continue;
+        const found = g.key ? idxMap.get(g.key) : null;
+        rows.push({ n, nName, lv, g, found });
+      }
+    }
+  }
+  if (!rows.length) return `<div style="font-size:12.5px;color:var(--ink-muted);padding:8px 0">${esc(t("gfEmpty"))}</div>`;
+  return rows.slice(0, 24).map(r => {
+    const gName = isEn ? r.g.en : r.g.ru;
+    const owned = r.g.key && !!state.owned[`col-${r.g.key}`];
+    const attrs = r.found
+      ? `data-gf-cat="${esc(r.found.catId)}" data-gf-key="${esc(r.g.key)}"`
+      : `data-gf-nb="${esc(r.n.id)}"`;
+    return `
+      <button type="button" class="gf-card" ${attrs}>
+        <img class="gf-ico" src="${esc(resolveImg(r.g.img || ""))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+        <div class="gf-body">
+          <div class="gf-name">${esc(gName)}${owned ? " ✓" : ""}</div>
+          <div class="gf-sub">
+            <img src="${esc(r.n.img)}" alt="" loading="lazy">
+            <span>${esc(r.nName)}</span>
+            <span class="${r.lv === "loved" ? "gf-heart" : ""}">${esc(r.lv === "loved" ? "♥ " + t("gfLoved") : t("gfLiked"))}</span>
+          </div>
+        </div>
+      </button>
+    `;
+  }).join("");
+}
+
+function renderHomeToolsHtml() {
+  const data = window.EVENTS_DATA;
+  const banners = (data && data.banners) || [];
+  const isEn = language === "en";
+  let body = "";
+  if (homeToolsTab === "calc" && banners.length) {
+    if (!homeCalcBannerId || !banners.some(x => x.id === homeCalcBannerId)) homeCalcBannerId = banners[0].id;
+    const b = banners.find(x => x.id === homeCalcBannerId) || banners[0];
+    const m = getBannerCalcMetrics(b);
+    body = `
+      <div class="tools-controls">
+        <select id="homeCalcBannerSel" class="select" aria-label="Banner">
+          ${banners.map(x => `<option value="${esc(x.id)}"${x.id === b.id ? " selected" : ""}>${esc(isEn ? x.en : x.ru)} (${esc(isEn ? x.modeEn : x.modeRu)})</option>`).join("")}
+        </select>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-secondary)">
+          <span>${esc(t("calcTokensLbl"))}:</span>
+          <input id="homeCalcTokensInp" class="input" type="number" min="0" value="${homeCalcTokens}" style="width:92px">
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-secondary)">
+          <span>${esc(t("calcWhistlesLbl"))}:</span>
+          <input id="homeCalcWhistlesInp" class="input" type="number" min="0" value="${homeCalcWhistles}" style="width:92px">
+        </label>
+      </div>
+      <div class="calc-summary">
+        <div class="calc-stat"><span>${esc(t("calcOwned"))}</span><b>${m.done} / ${m.total}</b></div>
+        <div class="calc-stat"><span>${esc(t("calcLeftCost"))}</span><b id="calcNeedVal">${m.needAfterTokens}</b></div>
+        <div class="calc-stat"><span>${esc(t("calcPullsEst"))}</span><b id="calcPullsVal">${m.done >= m.total ? "0 ✓" : `~${m.pullsAfterWhistles}`}</b></div>
+      </div>
+      <p class="calc-note">${esc(m.done >= m.total ? t("calcDone") : (b.mode === "produce" ? t("calcProducedHint") : t("calcCallHint")))}</p>
+    `;
+  } else {
+    const nbs = (window.NEIGHBORS_DATA && window.NEIGHBORS_DATA.neighbors) || [];
+    const selNb = homeGfNeighbor ? nbs.find(n => n.id === homeGfNeighbor) : null;
+    const tagStripHtml = selNb
+      ? `<div class="gf-tag-strip">
+          ${((isEn ? selNb.likedEn : selNb.likedRu) || []).length ? `<span class="gf-tag-lbl">${esc(t("gfLikesTags"))}</span>${((isEn ? selNb.likedEn : selNb.likedRu) || []).map(tg => `<span class="gf-tag-pill">${esc(tg)}</span>`).join("")}` : ""}
+          ${((isEn ? selNb.disTagsEn : selNb.disTagsRu) || []).length ? `<span class="gf-tag-lbl" style="margin-left:6px">${esc(t("gfDislikesTags"))}</span>${((isEn ? selNb.disTagsEn : selNb.disTagsRu) || []).map(tg => `<span class="gf-tag-pill bad">${esc(tg)}</span>`).join("")}` : ""}
+        </div>`
+      : "";
+    body = `
+      <div class="tools-controls">
+        <select id="homeGfNeighborSel" class="select" aria-label="Neighbor">
+          <option value="">${esc(t("gfAllNeighbors"))}</option>
+          ${nbs.map(n => `<option value="${esc(n.id)}"${homeGfNeighbor === n.id ? " selected" : ""}>${esc(isEn ? n.en : n.ru)}</option>`).join("")}
+        </select>
+        <input id="homeGfQueryInp" class="input" type="search" value="${esc(homeGfQuery)}" placeholder="${esc(t("gfSearchPlaceholder"))}" style="flex:1;min-width:180px">
+      </div>
+      ${tagStripHtml}
+      <div class="gf-grid" id="homeGfResults">${renderGiftFinderGridHtml()}</div>
+    `;
+  }
+  return `
+    <section class="card home-hub-sec" id="homeToolsSec" style="margin-top:0">
+      <div class="home-sec-head">
+        <div class="home-sec-head-left">
+          <h2 class="home-sec-title">${esc(t("toolsTitle"))}</h2>
+        </div>
+        <div class="home-pills" role="tablist">
+          <button type="button" class="home-pill${homeToolsTab === "gifts" ? " active" : ""}" data-tool-tab="gifts">${esc(t("toolGiftTab"))}</button>
+          <button type="button" class="home-pill${homeToolsTab === "calc" ? " active" : ""}" data-tool-tab="calc">${esc(t("toolCalcTab"))}</button>
+        </div>
+      </div>
+      ${body}
+    </section>
+  `;
 }
 
 function renderHomeView() {
@@ -8132,6 +9359,7 @@ function renderHomeView() {
     </div>
 
     ${bdayBanner}
+    ${renderHomeQuickStripHtml(nowMs)}
     ${renderHomeTimelineHtml(nowMs)}
     ${renderHomeBannersHtml(nowMs)}
     ${renderHomeEventsHtml(nowMs)}
@@ -9208,6 +10436,13 @@ function tickServerTimer() {
     }
     if (phoneClock.textContent !== nextClock) phoneClock.textContent = nextClock;
   }
+  const accClock = document.getElementById("accSrvClock");
+  if (accClock) {
+    const srvShort = serverId === "asia" ? t("srvAsiaShort") : (serverId === "na" ? t("srvNaShort") : t("srvEuShort"));
+    const hm = `${String(clk.hour).padStart(2, "0")}:${String(clk.minute).padStart(2, "0")}`;
+    const nextAcc = `${srvShort} · ${hm} · ${t("resetIn")} ${fmtCountdown(clk.msToReset)}`;
+    if (accClock.textContent !== nextAcc) accClock.textContent = nextAcc;
+  }
   updateHomeCountdowns(false);
 }
 
@@ -9261,6 +10496,9 @@ function collectOmnidexBlocks(catId, sets) {
       const done = !!state.owned[`col-${key}`];
       if (colStatus === "todo" && done) return false;
       if (colStatus === "done" && !done) return false;
+      if (colStatus === "wish" && !(state.wish && state.wish[`col-${key}`])) return false;
+      if (colStatus === "notDonated" && isCreatures && (state.donated && state.donated[`col-${key}`])) return false;
+      if (colStatus === "noDiy" && isFurniture && ((metaMap[key]?.diy || window.ITEM_DETAILS?.[key]?.diy) ? !!(state.diyLearned && state.diyLearned[`col-${key}`]) : true)) return false;
       const rec = recs ? recs[key] : null;
       const meta = (isClothing || isFurniture) ? metaMap[key] : null;
 
@@ -9440,10 +10678,11 @@ function renderSetCardHtml(catId, s, visibleItems, ctx) {
   const gridHtml = isAch
     ? `<div class="ach-grid">${visibleItems.map(it => renderAchCardHtml(catId, s.id, it, isEn)).join("")}</div>`
     : (isCooking
-      ? `<div class="dish-grid">
+      ? `<div class="dish-grid${colViewMode === "rows" ? " is-rows" : ""}">
         ${visibleItems.map(it => {
           const [key, ruName, enName, imgPath] = it;
           const done = !!state.owned[`col-${key}`];
+          const wished = !!(state.wish && state.wish[`col-${key}`]);
           const name = isEn ? enName : ruName;
           const rec = recs[key];
           const tool = rec ? (isEn ? rec.toolEn : rec.toolRu) : "";
@@ -9460,6 +10699,7 @@ function renderSetCardHtml(catId, s, visibleItems, ctx) {
           if (buff) metaParts.push(`<span class="dish-buff">${esc(buff)}</span>`);
           return `
             <div class="dish-card ${done ? "done" : ""}" data-col-item="${esc(key)}" data-open-cat="${esc(catId)}" data-open-set="${esc(s.id)}" data-open-key="${esc(key)}" role="button" tabindex="0">
+              <button type="button" class="wish-btn${wished ? " active" : ""}" data-wish-key="${esc(key)}" title="${esc(wished ? t("wishRemove") : t("wishAdd"))}" aria-label="${esc(t("wishAdd"))}">♥</button>
               <div class="dish-top">
                 <span class="check-hit">
                   <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
@@ -9481,14 +10721,16 @@ function renderSetCardHtml(catId, s, visibleItems, ctx) {
           `;
         }).join("")}
       </div>`
-    : `<div class="col-grid">
+    : `<div class="col-grid${colViewMode === "rows" ? " is-rows" : ""}">
         ${visibleItems.map(it => {
           const [key, ruName, enName, imgPath] = it;
           const done = !!state.owned[`col-${key}`];
+          const wished = !!(state.wish && state.wish[`col-${key}`]);
           const name = isEn ? enName : ruName;
           const achDet = (catId === "achievements" && window.ITEM_DETAILS) ? window.ITEM_DETAILS[key] : null;
           const achSub = (achDet && achDet.t === "a") ? ((isEn ? achDet.en[0] : achDet.ru[0]) || "") : "";
           const tags = [];
+          let icoAccent = "";
           if (isCreatures && window.ITEM_DETAILS && window.ITEM_DETAILS[key]?.t === "c") {
             const cd = window.ITEM_DETAILS[key];
             const sRu = cd.ru[2] || "";
@@ -9502,24 +10744,34 @@ function renderSetCardHtml(catId, s, visibleItems, ctx) {
               const sTxt = isEn ? (cd.en[2] || sRu) : sRu;
               tags.push(`<span class="col-tag">${esc(sTxt)}</span>`);
             }
+            if (state.donated && state.donated[`col-${key}`]) tags.push(`<span class="col-tag t-donated" title="${esc(t("donatedLabel"))}">🏛</span>`);
+            const stN = state.stars && state.stars[`col-${key}`];
+            if (stN) tags.push(`<span class="col-tag t-star">${"★".repeat(stN)}</span>`);
             if (showPriceBadge && cd.pr) tags.push(`<span class="col-tag t-price num">${cd.pr}</span>`);
           }
           if ((isClothing || isFurniture) && metaMap[key]) {
             const m = metaMap[key];
-            if (m.cx === "event") tags.push(`<span class="col-tag t-event">${esc(t("tagEvent"))}</span>`);
+            if (m.cx === "event") { tags.push(`<span class="col-tag t-event">${esc(t("tagEvent"))}</span>`); icoAccent = " accent-event"; }
             if (!hideBannerTag && m.bn && banners[m.bn]) {
               const bnName = isEn ? banners[m.bn].en : banners[m.bn].ru;
               tags.push(`<span class="col-tag t-gacha">${esc(bnName)}</span>`);
+              if (!icoAccent) icoAccent = " accent-gacha";
+            }
+            if (isFurniture && (m.diy || window.ITEM_DETAILS?.[key]?.diy)) {
+              const learned = !!(state.diyLearned && state.diyLearned[`col-${key}`]);
+              tags.push(`<span class="col-tag ${learned ? "t-diy-ok" : "t-diy"}">DIY${learned ? " ✓" : ""}</span>`);
+              if (!icoAccent) icoAccent = " accent-diy";
             }
             if (showPriceBadge && m.pr) tags.push(`<span class="col-tag t-price num">${m.pr}</span>`);
           }
           const tagsHtml = tags.length ? `<span class="col-tags">${tags.join("")}</span>` : "";
           return `
             <div class="col-item ${done ? "done" : ""}" data-col-item="${esc(key)}" data-open-cat="${esc(catId)}" data-open-set="${esc(s.id)}" data-open-key="${esc(key)}" role="button" tabindex="0">
+              <button type="button" class="wish-btn${wished ? " active" : ""}" data-wish-key="${esc(key)}" title="${esc(wished ? t("wishRemove") : t("wishAdd"))}" aria-label="${esc(t("wishAdd"))}">♥</button>
               <span class="check-hit">
                 <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
               </span>
-              <span class="col-icon" aria-hidden="true">
+              <span class="col-icon${icoAccent}" aria-hidden="true">
                 <img src="${esc(resolveImg(imgPath))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
               </span>
               <span class="col-text">
@@ -9691,6 +10943,18 @@ function bindOmnidexDelegation() {
       }
       updateOmnidexKpis(ctx.sets);
       if (colStatus !== "all") renderOmnidexList(ctx.catId, ctx.sets);
+      return;
+    }
+    const wishBtn = e.target.closest("[data-wish-key]");
+    if (wishBtn) {
+      e.stopPropagation();
+      const key = wishBtn.dataset.wishKey;
+      state.wish = state.wish || {};
+      const next = !state.wish[`col-${key}`];
+      state.wish[`col-${key}`] = next;
+      save();
+      listEl.querySelectorAll(`[data-wish-key="${key}"]`).forEach(b => b.classList.toggle("active", next));
+      if (colStatus === "wish") renderOmnidexList(ctx.catId, ctx.sets);
       return;
     }
     if (e.target.closest(".check-hit") || e.target.matches("[data-col-key]")) return;
@@ -10034,7 +11298,10 @@ function renderOmnidexCategoryView(c, sets) {
        <option value="hidden" ${colStatus === "hidden" ? "selected" : ""}>${esc(t("achHiddenOnly"))}</option>`
     : `<option value="all" ${colStatus === "all" ? "selected" : ""}>${esc(t("filterAll"))}</option>
        <option value="todo" ${colStatus === "todo" ? "selected" : ""}>${esc(t("filterTodo"))}</option>
-       <option value="done" ${colStatus === "done" ? "selected" : ""}>${esc(t("filterDone"))}</option>`;
+       <option value="done" ${colStatus === "done" ? "selected" : ""}>${esc(t("filterDone"))}</option>
+       <option value="wish" ${colStatus === "wish" ? "selected" : ""}>${esc(t("filterWish"))}</option>
+       ${isCreatures ? `<option value="notDonated" ${colStatus === "notDonated" ? "selected" : ""}>${esc(t("filterNotDonated"))}</option>` : ""}
+       ${isFurniture ? `<option value="noDiy" ${colStatus === "noDiy" ? "selected" : ""}>${esc(t("filterNoDiy"))}</option>` : ""}`;
 
   const showReset = hasActiveCatFilters(c.id);
 
@@ -10068,6 +11335,16 @@ function renderOmnidexCategoryView(c, sets) {
         <select id="colStatusFilter" class="select" aria-label="Status">
           ${statusOptionsHtml}
         </select>
+        ${!isAch ? `
+          <div class="view-toggle" role="group" aria-label="View mode">
+            <button type="button" class="view-btn${colViewMode === "cards" ? " active" : ""}" id="viewCardsBtn" title="${esc(t("viewCardsTitle"))}" aria-label="${esc(t("viewCardsTitle"))}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </button>
+            <button type="button" class="view-btn${colViewMode === "rows" ? " active" : ""}" id="viewRowsBtn" title="${esc(t("viewRowsTitle"))}" aria-label="${esc(t("viewRowsTitle"))}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+          </div>
+        ` : ""}
         <button type="button" class="btn btn-sm${showReset ? "" : " hidden"}" id="colResetFilters">${esc(t("resetFilters"))}</button>
       </div>
       ${subBarHtml}
@@ -10097,6 +11374,20 @@ function renderOmnidexCategoryView(c, sets) {
     colStatus = e.target.value;
     refreshList();
   };
+  const vcBtn = document.getElementById("viewCardsBtn");
+  const vrBtn = document.getElementById("viewRowsBtn");
+  if (vcBtn && vrBtn) {
+    const setMode = (m) => {
+      if (colViewMode === m) return;
+      colViewMode = m;
+      localStorage.setItem("ppt_view_mode", m);
+      vcBtn.classList.toggle("active", m === "cards");
+      vrBtn.classList.toggle("active", m === "rows");
+      refreshList();
+    };
+    vcBtn.onclick = () => setMode("cards");
+    vrBtn.onclick = () => setMode("rows");
+  }
   document.getElementById("colResetFilters").onclick = () => {
     itemQuery = "";
     colStatus = "all";
@@ -10925,6 +12216,69 @@ function openItemModal(catId, setId, key) {
     return;
   }
 
+  const wished = !!(state.wish && state.wish[`col-${key}`]);
+  const isCreature = catId === "creatures";
+  const isDiyFurn = catId === "furniture" && !!(window.ITEM_META?.[key]?.diy || window.ITEM_DETAILS?.[key]?.diy);
+  const donated = !!(state.donated && state.donated[`col-${key}`]);
+  const starVal = (state.stars && state.stars[`col-${key}`]) || 0;
+  const diyDone = !!(state.diyLearned && state.diyLearned[`col-${key}`]);
+
+  const extBarHtml = isCreature
+    ? `<div class="modal-ext-bar">
+        <button type="button" class="btn btn-sm${donated ? " btn-primary" : ""}" id="itemModalDonated">${donated ? "🏛 ✓ " : "🏛 "}${esc(t("donatedLabel"))}</button>
+        <div class="star-picker" role="group" aria-label="${esc(t("bestStarLabel"))}">
+          ${[0, 1, 2, 3].map(sv => `<button type="button" class="star-btn${starVal === sv ? " active" : ""}" data-modal-star="${sv}">${sv === 0 ? "—" : "★".repeat(sv)}</button>`).join("")}
+        </div>
+      </div>`
+    : (isDiyFurn
+      ? `<div class="modal-ext-bar">
+          <button type="button" class="btn btn-sm${diyDone ? " btn-primary" : ""}" id="itemModalDiy">${diyDone ? "✓ " : ""}${esc(t("diyLearnedLabel"))}</button>
+        </div>`
+      : "");
+
+  const relNb = getNeighborGiftMatches(catId, key, ruName, enName, setObj);
+  const relLoved = relNb.filter(r => r.lv === "loved");
+  const relLiked = relNb.filter(r => r.lv === "liked");
+  const relBad = relNb.filter(r => r.lv === "disliked");
+  const renderRelChip = (r) => {
+    const cls = r.lv === "loved" ? "loved" : (r.lv === "disliked" ? "disliked" : "liked");
+    const ico = r.lv === "loved" ? `<span class="lv-heart">♥</span>` : (r.lv === "disliked" ? `<span class="lv-bad">✕</span>` : `<span class="lv-ok">★</span>`);
+    const reason = r.tag ? `<span class="rel-reason">· ${esc(r.tag)}</span>` : "";
+    return `<button type="button" class="rel-chip ${cls}" data-rel-nb="${esc(r.n.id)}"><img src="${esc(r.n.img)}" alt=""><span>${esc(isEn ? r.n.en : r.n.ru)}</span>${ico}${reason}</button>`;
+  };
+  const relNbHtml = relNb.length
+    ? `<div class="modal-rel-sec">
+        <div class="modal-rel-title">${esc(t("relNeighbors"))}</div>
+        ${relLoved.length ? `<div class="rel-group-lbl">${esc(t("relLovedTitle"))}</div><div class="modal-rel-chips">${relLoved.map(renderRelChip).join("")}</div>` : ""}
+        ${relLiked.length ? `<div class="rel-group-lbl">${esc(t("relLikedTitle"))}</div><div class="modal-rel-chips">${relLiked.map(renderRelChip).join("")}</div>` : ""}
+        ${relBad.length ? `<div class="rel-group-lbl">${esc(t("relDislikedTitle"))}</div><div class="modal-rel-chips">${relBad.map(renderRelChip).join("")}</div>` : ""}
+      </div>`
+    : "";
+
+  const relDishes = (catId === "creatures" || catId === "plants" || catId === "other") ? getRecipeMatches(ruName, enName) : [];
+  const relDishHtml = relDishes.length
+    ? `<div class="modal-rel-sec">
+        <div class="modal-rel-title">${esc(t("relRecipes"))} (${relDishes.length})</div>
+        <div class="modal-rel-chips">
+          ${relDishes.slice(0, 10).map(d => `<button type="button" class="rel-chip dish" data-rel-dish="${esc(d.key)}"><img src="${esc(resolveImg(d.img))}" alt="" onerror="this.remove()"><span>${esc(isEn ? d.en : d.ru)}</span></button>`).join("")}
+          ${relDishes.length > 10 ? `<span class="rel-chip" style="cursor:default;opacity:.7">+${relDishes.length - 10}</span>` : ""}
+        </div>
+      </div>`
+    : "";
+
+  const relSetHtml = ((catId === "furniture" || catId === "clothing") && setObj.items.length > 1 && setObj.items.length <= 32)
+    ? `<div class="modal-rel-sec">
+        <div class="modal-rel-title">${esc(t("relSetItems"))} (${setObj.items.filter(it => !!state.owned[`col-${it[0]}`]).length} / ${setObj.items.length})</div>
+        <div class="modal-set-strip">
+          ${setObj.items.map(it => {
+            const k = it[0];
+            const d = !!state.owned[`col-${k}`];
+            return `<button type="button" class="set-strip-tile${d ? " done" : ""}${k === key ? " current" : ""}" data-rel-sibling="${esc(k)}" title="${esc(isEn ? it[2] : it[1])}"><img src="${esc(resolveImg(it[3]))}" alt="" loading="lazy" onerror="this.remove()"></button>`;
+          }).join("")}
+        </div>
+      </div>`
+    : "";
+
   document.getElementById("itemModalTitle").textContent = title;
   document.getElementById("itemModalBody").innerHTML = `
     <div class="detail-hero">
@@ -10937,11 +12291,18 @@ function openItemModal(catId, setId, key) {
       </div>
     </div>
     <div class="detail-list">${rows.join("")}</div>
+    ${extBarHtml}
     <div class="actions">
       <button type="button" class="btn ${done ? "" : "btn-primary"}" style="flex:1" id="itemModalToggle">
         ${esc(done ? t("unmarkCollected") : t("markCollected"))}
       </button>
+      <button type="button" class="btn${wished ? " btn-primary" : ""}" id="itemModalWish" title="${esc(wished ? t("wishRemove") : t("wishAdd"))}">
+        ${wished ? "♥" : "♡"}
+      </button>
     </div>
+    ${relNbHtml}
+    ${relDishHtml}
+    ${relSetHtml}
   `;
 
   activeModalCtx = { catId, sets, key };
@@ -10969,6 +12330,64 @@ function openItemModal(catId, setId, key) {
       btn.classList.toggle("btn-primary", !next);
     }
   };
+  document.getElementById("itemModalWish").onclick = () => {
+    state.wish = state.wish || {};
+    const next = !state.wish[`col-${key}`];
+    state.wish[`col-${key}`] = next;
+    save();
+    const wb = document.getElementById("itemModalWish");
+    if (wb) { wb.textContent = next ? "♥" : "♡"; wb.classList.toggle("btn-primary", next); }
+    document.querySelectorAll(`[data-wish-key="${key}"]`).forEach(b => b.classList.toggle("active", next));
+    if (active === catId && colStatus === "wish") renderOmnidexList(catId, sets);
+  };
+  const donBtn = document.getElementById("itemModalDonated");
+  if (donBtn) {
+    donBtn.onclick = () => {
+      state.donated = state.donated || {};
+      const next = !state.donated[`col-${key}`];
+      state.donated[`col-${key}`] = next;
+      save();
+      donBtn.textContent = (next ? "🏛 ✓ " : "🏛 ") + t("donatedLabel");
+      donBtn.classList.toggle("btn-primary", next);
+      if (active === catId) renderOmnidexList(catId, sets);
+    };
+  }
+  document.querySelectorAll("[data-modal-star]").forEach(sb => {
+    sb.onclick = () => {
+      const sv = Number(sb.dataset.modalStar);
+      state.stars = state.stars || {};
+      if (sv === 0) delete state.stars[`col-${key}`];
+      else state.stars[`col-${key}`] = sv;
+      save();
+      document.querySelectorAll("[data-modal-star]").forEach(b => b.classList.toggle("active", Number(b.dataset.modalStar) === sv));
+      if (active === catId) renderOmnidexList(catId, sets);
+    };
+  });
+  const diyBtn = document.getElementById("itemModalDiy");
+  if (diyBtn) {
+    diyBtn.onclick = () => {
+      state.diyLearned = state.diyLearned || {};
+      const next = !state.diyLearned[`col-${key}`];
+      state.diyLearned[`col-${key}`] = next;
+      save();
+      diyBtn.textContent = (next ? "✓ " : "") + t("diyLearnedLabel");
+      diyBtn.classList.toggle("btn-primary", next);
+      if (active === catId) renderOmnidexList(catId, sets);
+    };
+  }
+  document.querySelectorAll("[data-rel-nb]").forEach(b => {
+    b.onclick = () => {
+      itemModal.classList.add("hidden");
+      activeNeighborId = b.dataset.relNb;
+      switchActiveTab("neighbors");
+    };
+  });
+  document.querySelectorAll("[data-rel-dish]").forEach(b => {
+    b.onclick = () => openItemModal("cooking", "", b.dataset.relDish);
+  });
+  document.querySelectorAll("[data-rel-sibling]").forEach(b => {
+    b.onclick = () => openItemModal(catId, setObj.id, b.dataset.relSibling);
+  });
 
   itemModal.classList.remove("hidden");
 }
@@ -10979,11 +12398,54 @@ itemModal.addEventListener("click", e => { if (e.target === itemModal) itemModal
 
 const modal = document.getElementById("accountModal");
 document.getElementById("openAccountBtn").onclick = () => {
+  const mv = document.getElementById("accMainView");
+  const lv = document.getElementById("accLoginView");
+  const dr = document.getElementById("avatarPickerDrawer");
+  const at = document.getElementById("toggleAvatarPickerBtn");
+  if (mv) mv.classList.remove("hidden");
+  if (lv) lv.classList.add("hidden");
+  if (dr) dr.classList.add("hidden");
+  if (at) at.textContent = t("changeAvatarBtn");
+  document.querySelectorAll("[data-srv-pick]").forEach(b => b.classList.toggle("active", b.dataset.srvPick === serverId));
+  tickServerTimer();
   updateProfileUI();
   modal.classList.remove("hidden");
 };
 document.getElementById("closeAccountBtn").onclick = () => modal.classList.add("hidden");
 modal.addEventListener("click", e => { if (e.target === modal) modal.classList.add("hidden"); });
+
+const toggleAvatarDrawer = () => {
+  const dr = document.getElementById("avatarPickerDrawer");
+  const at = document.getElementById("toggleAvatarPickerBtn");
+  if (!dr) return;
+  const hiddenNow = dr.classList.toggle("hidden");
+  if (at) at.textContent = hiddenNow ? t("changeAvatarBtn") : t("changeAvatarClose");
+};
+const avToggleBtn = document.getElementById("toggleAvatarPickerBtn");
+if (avToggleBtn) avToggleBtn.onclick = toggleAvatarDrawer;
+const avPreviewEl = document.getElementById("profilePreview");
+if (avPreviewEl) avPreviewEl.onclick = toggleAvatarDrawer;
+const openLoginBtn = document.getElementById("openLoginViewBtn");
+if (openLoginBtn) openLoginBtn.onclick = () => {
+  document.getElementById("accMainView")?.classList.add("hidden");
+  document.getElementById("accLoginView")?.classList.remove("hidden");
+};
+const backProfBtn = document.getElementById("backToProfileBtn");
+if (backProfBtn) backProfBtn.onclick = () => {
+  document.getElementById("accLoginView")?.classList.add("hidden");
+  document.getElementById("accMainView")?.classList.remove("hidden");
+};
+document.querySelectorAll("[data-srv-pick]").forEach(btn => {
+  btn.onclick = () => {
+    serverId = btn.dataset.srvPick;
+    localStorage.setItem("ppt_server", serverId);
+    const sel = document.getElementById("serverSelect");
+    if (sel) sel.value = serverId;
+    document.querySelectorAll("[data-srv-pick]").forEach(b => b.classList.toggle("active", b.dataset.srvPick === serverId));
+    tickServerTimer();
+    if (active === "creatures" && creaNow) renderContent();
+  };
+});
 
 const saveNick = () => {
   const inp = document.getElementById("profileNickInput");
@@ -11207,6 +12669,170 @@ document.getElementById("serverSelect").onchange = e => {
 setInterval(tickServerTimer, 1000);
 
 // Global Search (compact topbar)
+const FISH_SETS = new Set(["s94001","s94003","s94004","s94005","s94006","s94007","s94009","s94010","s94011","s94026","s94027"]);
+const SHORE_SETS = new Set(["s94012","s94013","s94014","s94015","s94016","s94017","s94029"]);
+const BUG_SETS = new Set(["s94018","s94019","s94020","s94021","s94022","s94023","s94024","s94025","s94028"]);
+
+function deriveItemGiftTags(catId, key, ruName, enName, setObj) {
+  const tags = new Set();
+  const nameRu = (ruName || "").toLowerCase();
+  const nameEn = (enName || "").toLowerCase();
+  const det = window.ITEM_DETAILS?.[key];
+  const meta = window.ITEM_META?.[key];
+  const rec = catId === "cooking" ? window.COOKING_RECIPES?.[key] : null;
+
+  if (catId === "cooking" && rec) {
+    const ingsStr = ((rec.ings || []).map(x => `${x[0] || ""} ${x[1] || ""}`).join(" ") + " " + nameRu + " " + nameEn).toLowerCase();
+    if (rec.lvRu === "Секретные") tags.add("Таинственное блюдо");
+    if (rec.toolRu === "Кастрюля" || /рагу|суп|похлёб|бульон|тушён|stew|soup|broth/.test(nameRu + " " + nameEn)) tags.add("Рагу");
+    if (rec.toolRu === "Гриль" || /гриль|барбекю|шашлык|grill|bbq|roast|skewer/.test(nameRu + " " + nameEn)) tags.add("Барбекю");
+    if (rec.toolRu === "Духовка" || /торт|пирог|печень|пончик|пудинг|морожен|гранит|десерт|слад|маффин|кекс|йогурт|вафл|крем|тарт|бисквит|cake|pie|cookie|donut|pudding|ice cream|slush|dessert|muffin|yogurt|waffle|tart/.test(nameRu + " " + nameEn)) tags.add("Десерты");
+    if (/чай|кофе|сок|лимонад|коктейл|напиток|смузи|гранит|молоко|какао|латте|настой|tea|coffee|juice|lemonade|drink|smoothie|slush|milk|cocoa|latte/.test(nameRu + " " + nameEn)) tags.add("Напитки");
+    const isMeat = /мяс|куриц|говяд|свин|бекон|колбас|стейк|окорок|баранин|птиц|meat|chicken|beef|pork|bacon|sausage|steak|lamb/.test(ingsStr);
+    const isSea = /рыб|краб|моллюск|креветк|осьминог|кальмар|ракуш|устриц|миди|морепродукт|угор|лосос|тунец|треск|форел|карп|окун|fish|crab|shellfish|shrimp|octopus|squid|clam|oyster|mussel|seafood|eel|salmon|tuna|cod|trout|carp|bass/.test(ingsStr);
+    if (isMeat) tags.add("Мясное блюдо");
+    if (isSea) tags.add("Морепродукты");
+    if (rec.ings && rec.ings.length && !isMeat && !isSea && !/яйц|молок|сыр|сливк|мёд|йогурт|egg|milk|cheese|cream|honey|yogurt/.test(ingsStr)) tags.add("Веганское блюдо");
+    if (/помидор|томат|tomato/.test(ingsStr)) tags.add("С помидорами");
+    if (/фрукт|яблок|персик|апельсин|ананас|арбуз|виноград|груш|банан|авокадо|ягод|клубник|лимон|манго|дыня|вишн|слив|малин|черник|fruit|apple|peach|orange|pineapple|melon|grape|pear|banana|avocado|berry|lemon|mango|cherry|plum/.test(ingsStr)) tags.add("С фруктами");
+    if (/перец|остр|чили|chili|pepper|spicy/.test(ingsStr)) tags.add("Острый перчик");
+    if (/ананас|pineapple/.test(ingsStr)) tags.add("Ананас");
+  } else if (catId === "clothing") {
+    const stRu = (meta?.stRu || "") + " " + (det?.ru?.[3] || "");
+    if (/классика/i.test(stRu)) tags.add("Классика");
+    if (/романтика/i.test(stRu)) tags.add("Романтика");
+    if (/приключения|хобби/i.test(stRu)) tags.add("Приключения");
+    if (meta?.sl === "face" || /очки|glasses/.test(nameRu + " " + nameEn)) tags.add("Очки");
+    if (meta?.sl === "head") tags.add("Аксессуар для головы");
+    if (meta?.sl === "dress" || /платье|сарафан|dress/.test(nameRu + " " + nameEn)) tags.add("Платья");
+    if (/тапочк|шлёп|сандал|slipper|sandal/.test(nameRu + " " + nameEn)) tags.add("Тапочки");
+  } else if (catId === "furniture") {
+    const typeRu = (det?.ru?.[1] || "") + " " + nameRu + " " + nameEn;
+    if (/ванн|купальн|bathtub|bath\b/.test(typeRu)) tags.add("Ванны");
+    if (/холодильник|fridge|refrigerator/.test(typeRu)) tags.add("Холодильники");
+    if (/книжн|полк|шкаф.*книг|bookshelf|bookcase/.test(typeRu)) tags.add("Книжные полки");
+    if (/письмен|стол.*рабоч|desk\b/.test(typeRu)) tags.add("Письменные столы");
+    if (/плюш|игрушк|кукл|plush|toy\b/.test(typeRu)) tags.add("Плюшевая игрушка");
+    if (/ферм|огород|сельск|урожай|сено|солом|farm|harvest|hay/.test(typeRu)) tags.add("Сельскохозяйственный декор");
+    if (/уличн|двор|сад|скамейк|фонар|outdoor|garden/.test(typeRu)) tags.add("Уличные украшения");
+    if (/водн|фонтан|пруд|аквариум|water|fountain|pond/.test(typeRu)) tags.add("Водный декор");
+    if (/учёб|учеб|тетрад|глобус|study|school/.test(typeRu)) tags.add("Принадлежности для учёбы");
+    if (/классик/.test(typeRu)) tags.add("Классика");
+    if (/романт/.test(typeRu)) tags.add("Романтика");
+  } else if (catId === "creatures") {
+    const sid = setObj?.id || "";
+    const hab = (det?.ru?.[1] || "").toLowerCase();
+    if (FISH_SETS.has(sid) || /река|озеро|пруд|море|океан/.test(hab)) tags.add("Рыба");
+    if (SHORE_SETS.has(sid) || /берег|пляж|прилив/.test(hab)) {
+      tags.add("Прибрежные обитатели");
+      if (/ракуш|раковин|улитк|наутилус|гребеш|миди|устриц|жемчуж|shell|snail|scallop|clam|oyster/.test(nameRu + " " + nameEn)) tags.add("Ракушка");
+    }
+    if (BUG_SETS.has(sid) || /лес|трава|дерев|куст|цвет/.test(hab)) {
+      tags.add("Жук");
+      if (/бабочк|мотыл|капустниц|монарх|парусник|махаон|морфо|белянк|лимонниц|крапивниц|адмирал|butterfly|moth/.test(nameRu + " " + nameEn)) tags.add("Бабочка");
+    }
+  } else if (catId === "plants") {
+    if (det?.t === "fl" || setObj?.id === "flowers") tags.add("Цветок");
+    if (/яблок|персик|апельсин|ананас|груш|банан|авокадо|вишн|слив|лимон|манго|apple|peach|orange|pineapple|pear|banana|avocado|cherry|plum|lemon|mango/.test(nameRu + " " + nameEn)) tags.add("Фрукт с дерева");
+    if (/помидор|томат|tomato/.test(nameRu + " " + nameEn)) tags.add("С помидорами");
+    if (/ананас|pineapple/.test(nameRu + " " + nameEn)) tags.add("Ананас");
+    if (/перец|чили|chili|pepper/.test(nameRu + " " + nameEn)) tags.add("Острый перчик");
+  } else if (catId === "other") {
+    if (/удобрен|fertilizer/.test(nameRu + " " + nameEn)) tags.add("Удобрение");
+    if (/бамбук|bamboo/.test(nameRu + " " + nameEn)) tags.add("Бамбук");
+    if (/дерев|бревн|щепк|wood|timber/.test(nameRu + " " + nameEn)) tags.add("Дерево");
+    if (/камен|руд|кварц|жеод|stone|ore|quartz|geode/.test(nameRu + " " + nameEn)) tags.add("Камень");
+    if (/ротанг|rattan/.test(nameRu + " " + nameEn)) tags.add("Ротанг");
+    if (/пряж|yarn/.test(nameRu + " " + nameEn)) tags.add("Пряжа");
+    if (/ракуш|shell/.test(nameRu + " " + nameEn)) tags.add("Ракушка");
+    if (/стекл|glass/.test(nameRu + " " + nameEn)) tags.add("Стекло");
+    if (/металл|желез|metal|iron/.test(nameRu + " " + nameEn)) tags.add("Металл");
+    if (/пластик|plastic/.test(nameRu + " " + nameEn)) tags.add("Пластик");
+  }
+  return tags;
+}
+
+function getNeighborGiftMatches(catId, key, ruName, enName, setObj) {
+  const nbs = (window.NEIGHBORS_DATA && window.NEIGHBORS_DATA.neighbors) || [];
+  const isEn = language === "en";
+  const kRu = (ruName || "").trim().toLowerCase();
+  const kEn = (enName || "").trim().toLowerCase();
+  const itemTags = deriveItemGiftTags(catId, key, ruName, enName, setObj);
+  const out = [];
+
+  for (const n of nbs) {
+    // 1. Exact loved item match
+    const lovedHit = (n.loved || []).find(g => (g.key && g.key === key) || (kRu && (g.ru || "").toLowerCase() === kRu) || (kEn && (g.en || "").toLowerCase() === kEn));
+    if (lovedHit) { out.push({ n, lv: "loved", tag: "" }); continue; }
+    // 2. Exact disliked item match
+    const disHit = (n.disItems || []).find(g => (g.key && g.key === key) || (kRu && (g.ru || "").toLowerCase() === kRu) || (kEn && (g.en || "").toLowerCase() === kEn));
+    if (disHit) { out.push({ n, lv: "disliked", tag: "" }); continue; }
+    // 3. Tag-based dislike match
+    let matchedBad = "";
+    const dRu = n.disTagsRu || [];
+    const dEn = n.disTagsEn || [];
+    for (let i = 0; i < dRu.length; i++) {
+      if (itemTags.has(dRu[i])) { matchedBad = isEn ? (dEn[i] || dRu[i]) : dRu[i]; break; }
+    }
+    if (matchedBad) { out.push({ n, lv: "disliked", tag: matchedBad }); continue; }
+    // 4. Tag-based liked match
+    let matchedGood = "";
+    const lRu = n.likedRu || [];
+    const lEn = n.likedEn || [];
+    for (let i = 0; i < lRu.length; i++) {
+      if (itemTags.has(lRu[i])) { matchedGood = isEn ? (lEn[i] || lRu[i]) : lRu[i]; break; }
+    }
+    if (matchedGood) out.push({ n, lv: "liked", tag: matchedGood });
+  }
+  return out;
+}
+
+let _recipeUseIdxCache = null;
+function getRecipeMatches(ruName, enName) {
+  if (!_recipeUseIdxCache) {
+    const idx = new Map();
+    const recs = window.COOKING_RECIPES || {};
+    const dishes = {};
+    for (const s of (window.OMNIDEX_DATA?.cooking || [])) {
+      for (const it of s.items) dishes[it[0]] = { key: it[0], ru: it[1], en: it[2], img: it[3] };
+    }
+    for (const [dKey, rec] of Object.entries(recs)) {
+      const d = dishes[dKey];
+      if (!d || !rec.ings) continue;
+      for (const ig of rec.ings) {
+        for (const raw of [ig[0], ig[1]]) {
+          const norm = (raw || "").split("×")[0].trim().toLowerCase();
+          if (!norm || norm.length < 3) continue;
+          if (!idx.has(norm)) idx.set(norm, []);
+          idx.get(norm).push(d);
+        }
+      }
+    }
+    _recipeUseIdxCache = idx;
+  }
+  const seen = new Set();
+  const out = [];
+  for (const raw of [ruName, enName]) {
+    const norm = (raw || "").trim().toLowerCase();
+    const arr = _recipeUseIdxCache.get(norm);
+    if (!arr) continue;
+    for (const d of arr) {
+      if (seen.has(d.key)) continue;
+      seen.add(d.key);
+      out.push(d);
+    }
+  }
+  return out;
+}
+
+function highlightMatch(str, q) {
+  const s = String(str || "");
+  if (!q) return esc(s);
+  const idx = s.toLowerCase().indexOf(q);
+  if (idx < 0) return esc(s);
+  return esc(s.slice(0, idx)) + `<mark>${esc(s.slice(idx, idx + q.length))}</mark>` + esc(s.slice(idx + q.length));
+}
+
 function runGlobalSearch(qRaw) {
   const drop = document.getElementById("globalSearchResults");
   const q = (qRaw || "").trim().toLowerCase();
@@ -11216,19 +12842,25 @@ function runGlobalSearch(qRaw) {
     return;
   }
   const isEn = language === "en";
-  const hits = [];
+  const allHits = [];
+  const catCounts = new Map();
+  const addHit = (h) => {
+    allHits.push(h);
+    const k = h.filterKey;
+    catCounts.set(k, (catCounts.get(k) || 0) + 1);
+  };
 
   // Flowers
   flowerData.forEach((f, i) => {
     const [spRu, spEn, , recipes] = f;
     const [slug] = FLOWER_META[i];
     recipes.forEach((r, j) => {
-      if (hits.length >= 14) return;
       const resRu = r[2];
       const resEn = trColor(slug, resRu);
       if (spRu.toLowerCase().includes(q) || spEn.toLowerCase().includes(q) || resRu.toLowerCase().includes(q) || resEn.toLowerCase().includes(q)) {
-        hits.push({
+        addHit({
           type: "flower",
+          filterKey: "flowers",
           name: isEn ? `${resEn} ${spEn}` : `${resRu} · ${spRu}`,
           sub: t("tabFlowers"),
           img: flowerIconUrl(slug, resRu),
@@ -11242,11 +12874,11 @@ function runGlobalSearch(qRaw) {
   // Neighbors & NPCs
   if (window.NEIGHBORS_DATA) {
     for (const n of [...window.NEIGHBORS_DATA.neighbors, ...window.NEIGHBORS_DATA.npcs]) {
-      if (hits.length >= 14) break;
       const lovedHit = n.loved && n.loved.some(g => g.ru.toLowerCase().includes(q) || g.en.toLowerCase().includes(q));
       if (n.ru.toLowerCase().includes(q) || n.en.toLowerCase().includes(q) || lovedHit) {
-        hits.push({
+        addHit({
           type: "neighbor",
+          filterKey: "neighbors",
           id: n.id,
           isNpc: !n.bond,
           name: isEn ? n.en : n.ru,
@@ -11264,19 +12896,18 @@ function runGlobalSearch(qRaw) {
   if (window.OMNIDEX_DATA) {
     const seen = new Set();
     for (const [catId, sets] of Object.entries(window.OMNIDEX_DATA)) {
-      if (!Array.isArray(sets) || hits.length >= 14) continue;
+      if (!Array.isArray(sets)) continue;
       const catObj = categories.find(c => c.id === catId);
       const catLbl = catObj ? tr(catObj.name) : catId;
       for (const s of sets) {
-        if (hits.length >= 14) break;
         for (const it of s.items) {
-          if (hits.length >= 14) break;
           const [key, ruName, enName, imgPath] = it;
           if (seen.has(key)) continue;
           if (ruName.toLowerCase().includes(q) || enName.toLowerCase().includes(q)) {
             seen.add(key);
-            hits.push({
+            addHit({
               type: "item",
+              filterKey: catId,
               catId,
               setId: s.id,
               key,
@@ -11291,19 +12922,40 @@ function runGlobalSearch(qRaw) {
     }
   }
 
-  if (!hits.length) {
+  if (gsCatFilter !== "all" && !catCounts.has(gsCatFilter)) gsCatFilter = "all";
+  const hits = (gsCatFilter === "all" ? allHits : allHits.filter(h => h.filterKey === gsCatFilter)).slice(0, 18);
+
+  if (!allHits.length) {
     drop.innerHTML = `<div class="gs-empty">${esc(t("noGlobalResults"))}</div>`;
   } else {
-    drop.innerHTML = hits.map((h, idx) => `
+    const tabLbl = (k) => {
+      if (k === "all") return t("gsAll");
+      if (k === "flowers") return t("tabFlowers");
+      if (k === "neighbors") return t("tabNeighbors");
+      const c = categories.find(x => x.id === k);
+      return c ? tr(c.name) : k;
+    };
+    const tabsHtml = `<div class="gs-tabs">
+      <button type="button" class="gs-tab${gsCatFilter === "all" ? " active" : ""}" data-gs-cat="all">${esc(tabLbl("all"))} (${allHits.length})</button>
+      ${[...catCounts.entries()].map(([k, cnt]) => `<button type="button" class="gs-tab${gsCatFilter === k ? " active" : ""}" data-gs-cat="${esc(k)}">${esc(tabLbl(k))} (${cnt})</button>`).join("")}
+    </div>`;
+    drop.innerHTML = tabsHtml + hits.map((h, idx) => `
       <button type="button" class="gs-item" data-gs-idx="${idx}">
         <img class="gs-thumb${h.round ? " is-round" : ""}" src="${esc(h.img)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="gs-body">
-          <div class="gs-name">${esc(h.name)}</div>
+          <div class="gs-name">${highlightMatch(h.name, q)}</div>
           <div class="gs-meta"><span>${esc(h.sub)}</span></div>
         </div>
         ${h.done ? `<span class="gs-done">✓</span>` : ""}
       </button>
     `).join("");
+    drop.querySelectorAll("[data-gs-cat]").forEach(tb => {
+      tb.onclick = (e) => {
+        e.stopPropagation();
+        gsCatFilter = tb.dataset.gsCat;
+        runGlobalSearch(qRaw);
+      };
+    });
     drop.querySelectorAll("[data-gs-idx]").forEach(btn => {
       btn.onclick = () => {
         const h = hits[Number(btn.dataset.gsIdx)];

@@ -354,5 +354,24 @@ window.EVENTS_DATA = {
       urlRu: "https://planet.hoyoverse.com/ru-ru/news?detail=167613",
       urlEn: "https://planet.hoyoverse.com/en-us/news?detail=167613"
     }
+  ],
+  codes: [
+    { code: "QB6TGE3Q4R4V", rwRu: "Росток Луки ×40", rwEn: "Lucasprout ×40", tagRu: "Оф.", tagEn: "Official", end: "2026-12-31T23:59:59+08:00", added: "2026-12-25" },
+    { code: "PEPXMAS1225", rwRu: "Росток Луки ×20", rwEn: "Lucasprout ×20", tagRu: "Оф.", tagEn: "Official", end: "2026-12-31T23:59:59+08:00", added: "2026-12-24" },
+    { code: "PTPL1204", rwRu: "Чудесный морской рожок ×10", rwEn: "Curio Sea Whistle ×10", tagRu: "Оф.", tagEn: "Official", end: "2027-01-03T10:00:00+08:00", added: "2026-12-04" },
+    { code: "PTPLCOZYGIFT", rwRu: "Чудесный морской рожок ×5", rwEn: "Curio Sea Whistle ×5", tagRu: "Оф.", tagEn: "Official", end: "2027-01-05T23:59:59+08:00", added: "2026-12-11" },
+    { code: "EB6BZW2FK4YV", rwRu: "Морской рожок ×1, Росток Луки ×60", rwEn: "Sea Whistle ×1, Lucasprout ×60", tagRu: "Оф.", tagEn: "Official", end: "2027-02-24T23:59:59+08:00", added: "2026-12-04" },
+    { code: "PTPL1204COZY", rwRu: "Росток Луки ×60", rwEn: "Lucasprout ×60", tagRu: "Блогер", tagEn: "Creator", end: null, added: "2026-12-04" },
+    { code: "PTPL1204PLANET", rwRu: "Осколок ракушки ×10, Монетки ×100", rwEn: "Broken Seashell ×10, Dough ×100", tagRu: "Блогер", tagEn: "Creator", end: "2027-02-24T23:59:59+08:00", added: "2026-12-06" },
+    { code: "PTPL1204GA", rwRu: "Щепки ×10, Камень ×8, Монетки ×100", rwEn: "Broken Wood ×10, Stone ×8, Dough ×100", tagRu: "Оф.", tagEn: "Official", end: "2027-02-24T23:59:59+08:00", added: "2026-12-06" },
+    { code: "PTPL1204MIRALA", rwRu: "Щепки ×10, Монетки ×100", rwEn: "Broken Wood ×10, Dough ×100", tagRu: "Блогер", tagEn: "Creator", end: "2027-02-24T23:59:59+08:00", added: "2026-12-05" },
+    { code: "PTPL1204WINX", rwRu: "Бревно ×10, Монетки ×100", rwEn: "Raw Timber ×10, Dough ×100", tagRu: "Блогер", tagEn: "Creator", end: "2027-02-24T23:59:59+08:00", added: "2026-12-04" },
+    { code: "PTPL1204MUFFIN", rwRu: "Щепки ×10, Монетки ×100", rwEn: "Broken Wood ×10, Dough ×100", tagRu: "Блогер", tagEn: "Creator", end: "2027-02-24T23:59:59+08:00", added: "2026-12-04" },
+    { code: "PTPL1204SMURFS", rwRu: "Огненное дерево ×10, Монетки ×100", rwEn: "Flamewood ×10, Dough ×100", tagRu: "Блогер", tagEn: "Creator", end: "2027-02-24T23:59:59+08:00", added: "2026-12-04" },
+    { code: "CUPTPL1204", rwRu: "Кварц ×1, Камень ×10, Монетки ×100", rwEn: "Quartz ×1, Stone ×10, Dough ×100", tagRu: "Оф.", tagEn: "Official", end: "2027-02-24T23:59:59+08:00", added: "2026-12-04" },
+    { code: "PTPL1204LIFE3", rwRu: "Кварц ×3", rwEn: "Quartz ×3", tagRu: "Блогер", tagEn: "Creator", end: null, added: "2026-12-08" },
+    { code: "PTPL1204LIFESIM", rwRu: "Щепки ×10, Камень ×8, Монетки ×100", rwEn: "Broken Wood ×10, Stone ×8, Dough ×100", tagRu: "Блогер", tagEn: "Creator", end: null, added: "2026-12-04" },
+    { code: "PTPL1204LOOPY", rwRu: "Железная руда ×2, Монетки ×100", rwEn: "Iron Ore ×2, Dough ×100", tagRu: "Блогер", tagEn: "Creator", end: null, added: "2026-12-04" },
+    { code: "PTPL1204CHIITAN", rwRu: "Кварц ×2, Монетки ×100", rwEn: "Quartz ×2, Dough ×100", tagRu: "Блогер", tagEn: "Creator", end: null, added: "2026-12-04" }
   ]
 };
