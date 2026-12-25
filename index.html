@@ -7189,7 +7189,7 @@ function resolveAvatarSrc(av) {
 }
 
 let state = normalizeState(JSON.parse(localStorage.getItem("ppt_state") || "{}"));
-let active = state.tab || "home";
+let active = "home";
 let flowerQuery = "";
 let flowerRegion = "";
 let flowerStatus = "all";
@@ -7433,7 +7433,7 @@ async function syncFromCloud() {
   if (data?.data) {
     applyingRemote = true;
     state = normalizeState(data.data);
-    active = state.tab || "flowers";
+    if (!active) active = "home";
     localStorage.setItem("ppt_state", JSON.stringify(state));
     render();
     applyingRemote = false;
@@ -7909,7 +7909,7 @@ function applyChromeText() {
   const kh = document.getElementById("kpiHybridsLabel"); if (kh) kh.textContent = t("kpiHybrids");
   const mb = document.getElementById("mobileNavBtn"); if (mb) mb.setAttribute("aria-label", t("menuLabel"));
   document.getElementById("accountModalTitle").textContent = t("modalTitle");
-  document.getElementById("profileSecTitle").textContent = t("profileTitle");
+  const pst = document.getElementById("profileSecTitle"); if (pst) pst.textContent = t("profileTitle");
   document.getElementById("profileNickInput").placeholder = t("nickPlaceholder");
   document.getElementById("profileStarInput").placeholder = t("starCodePlaceholder");
   document.getElementById("openShareCardBtn").textContent = t("shareCardBtn");
@@ -11992,7 +11992,8 @@ function renderContent() {
   else if (active === "flowers") renderFlowerView();
   else if (active === "neighbors") renderNeighborsView();
   else if (cat) renderCategoryView(cat);
-  else renderSourcesView();
+  else if (active === "sources") renderSourcesView();
+  else { active = "home"; renderHomeView(); }
 }
 
 function render() {
