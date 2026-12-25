@@ -10269,8 +10269,10 @@ function renderFlowerView() {
   const flowerDone = flowerData.reduce((n, f, i) => n + f[3].filter((_, j) => !!state.owned[`fl-${i}-${j}`]).length, 0);
   const flowerRatio = flowerTotal ? flowerDone / flowerTotal : 0;
   const flowerPct = Math.round(flowerRatio * 100);
+  const regionCounts = new Map();
   const tierCounts = { 1: 0, 2: 0, 3: 0 };
   flowerData.forEach(f => {
+    regionCounts.set(f[2], (regionCounts.get(f[2]) || 0) + f[3].length);
     const { steps } = getRecipeSteps(f[3]);
     steps.forEach(st => { const tNum = Math.min(st, 3); tierCounts[tNum] = (tierCounts[tNum] || 0) + 1; });
   });
@@ -10310,20 +10312,17 @@ function renderFlowerView() {
         </select>
       </div>
 
-      <div class="toolbar">
-        <div class="filters" id="regionPills">
-          <button type="button" class="filter-btn ${flowerRegion === "" ? "active" : ""}" data-region="">${esc(t("allRegions"))}</button>
-          ${regions.map(r => `<button type="button" class="filter-btn ${flowerRegion === r ? "active" : ""}" data-region="${esc(r)}">${esc(tr(r))}</button>`).join("")}
-        </div>
-      </div>
-
-      <div class="toolbar">
-        <div class="filters" id="flowerTierPills">
-          <button type="button" class="filter-btn ${flowerTier === 0 ? "active" : ""}" data-fl-tier="0">${esc(t("allTiers"))} <span class="tab-count num">${flowerTotal}</span></button>
-          <button type="button" class="filter-btn ${flowerTier === 1 ? "active" : ""}" data-fl-tier="1"><span class="breed-legend-dot gen-1" style="width:10px;height:10px" aria-hidden="true"></span>${esc(t("legendGen2"))} <span class="tab-count num">${tierCounts[1]}</span></button>
-          <button type="button" class="filter-btn ${flowerTier === 2 ? "active" : ""}" data-fl-tier="2"><span class="breed-legend-dot gen-2" style="width:10px;height:10px" aria-hidden="true"></span>${esc(t("legendRare"))} <span class="tab-count num">${tierCounts[2]}</span></button>
-          <button type="button" class="filter-btn ${flowerTier === 3 ? "active" : ""}" data-fl-tier="3"><span class="breed-legend-dot gen-3" style="width:10px;height:10px" aria-hidden="true"></span>${esc(t("legendSuper"))} <span class="tab-count num">${tierCounts[3]}</span></button>
-        </div>
+      <div class="toolbar toolbar-sub">
+        <select id="flowerRegionSelect" class="select" aria-label="Region">
+          <option value="" ${flowerRegion === "" ? "selected" : ""}>${esc(t("allRegions"))} (${flowerTotal})</option>
+          ${regions.map(r => `<option value="${esc(r)}" ${flowerRegion === r ? "selected" : ""}>${esc(tr(r))} (${regionCounts.get(r) || 0})</option>`).join("")}
+        </select>
+        <select id="flowerTierSelect" class="select" aria-label="Tier">
+          <option value="0" ${flowerTier === 0 ? "selected" : ""}>${esc(t("allTiers"))} (${flowerTotal})</option>
+          <option value="1" ${flowerTier === 1 ? "selected" : ""}>${esc(t("legendGen2"))} (${tierCounts[1]})</option>
+          <option value="2" ${flowerTier === 2 ? "selected" : ""}>${esc(t("legendRare"))} (${tierCounts[2]})</option>
+          <option value="3" ${flowerTier === 3 ? "selected" : ""}>${esc(t("legendSuper"))} (${tierCounts[3]})</option>
+        </select>
       </div>
 
       <div class="breed-legend" aria-label="Color legend">
@@ -10364,22 +10363,14 @@ function renderFlowerView() {
     document.getElementById("flowerList").innerHTML = renderFlowerListHtml();
     bindFlowerCards();
   };
-  document.querySelectorAll("[data-region]").forEach(btn => {
-    btn.onclick = () => {
-      flowerRegion = btn.dataset.region;
-      document.querySelectorAll("[data-region]").forEach(b => b.classList.toggle("active", b === btn));
-      document.getElementById("flowerList").innerHTML = renderFlowerListHtml();
-      bindFlowerCards();
-    };
-  });
-  document.querySelectorAll("[data-fl-tier]").forEach(btn => {
-    btn.onclick = () => {
-      flowerTier = Number(btn.dataset.flTier);
-      document.querySelectorAll("[data-fl-tier]").forEach(b => b.classList.toggle("active", b === btn));
-      document.getElementById("flowerList").innerHTML = renderFlowerListHtml();
-      bindFlowerCards();
-    };
-  });
+  document.getElementById("flowerRegionSelect").onchange = e => {
+    flowerRegion = e.target.value;
+    updateFlowerList();
+  };
+  document.getElementById("flowerTierSelect").onchange = e => {
+    flowerTier = Number(e.target.value);
+    updateFlowerList();
+  };
 
   bindFlowerCards();
 }
@@ -11627,31 +11618,32 @@ function renderOmnidexCategoryView(c, sets) {
     const buffMap = new Map();
     const lvCounts = new Map(COOK_LEVELS.map(lv => [lv.ru, 0]));
     for (const r of Object.values(window.COOKING_RECIPES)) {
-      if (r.toolRu && !toolMap.has(r.toolRu)) toolMap.set(r.toolRu, r.toolEn || r.toolRu);
+      if (r.toolRu) {
+        if (!toolMap.has(r.toolRu)) toolMap.set(r.toolRu, { en: r.toolEn || r.toolRu, count: 0 });
+        toolMap.get(r.toolRu).count++;
+      }
       if (r.buffRu) {
         if (!buffMap.has(r.buffRu)) buffMap.set(r.buffRu, { en: r.buffEn || r.buffRu, count: 0 });
         buffMap.get(r.buffRu).count++;
       }
       if (r.lvRu && lvCounts.has(r.lvRu)) lvCounts.set(r.lvRu, lvCounts.get(r.lvRu) + 1);
     }
-    const tools = [...toolMap.entries()].sort((a, b) => a[0].localeCompare(b[0], "ru"));
+    const tools = [...toolMap.entries()].sort((a, b) => (isEn ? a[1].en : a[0]).localeCompare(isEn ? b[1].en : b[0], loc));
     const buffs = [...buffMap.entries()].sort((a, b) => (isEn ? a[1].en : a[0]).localeCompare(isEn ? b[1].en : b[0], loc));
     subBarHtml = `
       <div class="toolbar toolbar-sub">
-        <div class="filters" id="toolFilters">
-          <button type="button" class="filter-btn ${cookTool === "" ? "active" : ""}" data-tool="">${esc(t("allTools"))}</button>
-          ${tools.map(([ruT, enT]) => `<button type="button" class="filter-btn ${cookTool === ruT ? "active" : ""}" data-tool="${esc(ruT)}">${esc(isEn ? enT : ruT)}</button>`).join("")}
-        </div>
+        <select id="cookToolSelect" class="select" aria-label="Tool">
+          <option value="" ${cookTool === "" ? "selected" : ""}>${esc(t("allTools"))} (${st.totalItems})</option>
+          ${tools.map(([ruT, info]) => `<option value="${esc(ruT)}" ${cookTool === ruT ? "selected" : ""}>${esc(isEn ? info.en : ruT)} (${info.count})</option>`).join("")}
+        </select>
+        <select id="cookLevelSelect" class="select" aria-label="Level">
+          <option value="" ${cookLevel === "" ? "selected" : ""}>${esc(t("allLevels"))} (${st.totalItems})</option>
+          ${COOK_LEVELS.map(lv => `<option value="${esc(lv.ru)}" ${cookLevel === lv.ru ? "selected" : ""}>${esc(isEn ? lv.en : lv.ru)} (${lvCounts.get(lv.ru) || 0})</option>`).join("")}
+        </select>
         ${buffs.length ? `<select id="cookBuffSelect" class="select" aria-label="Buff">
           <option value="" ${cookBuff === "" ? "selected" : ""}>${esc(t("allBuffs"))}</option>
           ${buffs.map(([ruB, info]) => `<option value="${esc(ruB)}" ${cookBuff === ruB ? "selected" : ""}>${esc(isEn ? info.en : ruB)} (${info.count})</option>`).join("")}
         </select>` : ""}
-      </div>
-      <div class="toolbar toolbar-sub">
-        <div class="filters" id="levelFilters">
-          <button type="button" class="filter-btn ${cookLevel === "" ? "active" : ""}" data-cook-lv="">${esc(t("allLevels"))} <span class="tab-count num">${st.totalItems}</span></button>
-          ${COOK_LEVELS.map(lv => `<button type="button" class="filter-btn ${cookLevel === lv.ru ? "active" : ""}" data-cook-lv="${esc(lv.ru)}">${esc(isEn ? lv.en : lv.ru)} <span class="tab-count num">${lvCounts.get(lv.ru) || 0}</span></button>`).join("")}
-        </div>
       </div>
     `;
   } else if (isCreatures) {
@@ -11939,21 +11931,11 @@ function renderOmnidexCategoryView(c, sets) {
   };
 
   if (isCooking) {
-    document.querySelectorAll("[data-tool]").forEach(btn => {
-      btn.onclick = () => {
-        cookTool = btn.dataset.tool;
-        document.querySelectorAll("[data-tool]").forEach(b => b.classList.toggle("active", b === btn));
-        refreshList();
-      };
-    });
-    document.querySelectorAll("[data-cook-lv]").forEach(btn => {
-      btn.onclick = () => {
-        cookLevel = btn.dataset.cookLv;
-        document.querySelectorAll("[data-cook-lv]").forEach(b => b.classList.toggle("active", b === btn));
-        refreshList();
-      };
-    });
+    const toolSel = document.getElementById("cookToolSelect");
+    const lvSel = document.getElementById("cookLevelSelect");
     const buffSel = document.getElementById("cookBuffSelect");
+    if (toolSel) toolSel.onchange = e => { cookTool = e.target.value; refreshList(); };
+    if (lvSel) lvSel.onchange = e => { cookLevel = e.target.value; refreshList(); };
     if (buffSel) buffSel.onchange = e => { cookBuff = e.target.value; refreshList(); };
   }
   if (isCreatures) {
