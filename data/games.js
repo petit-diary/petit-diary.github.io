@@ -3,6 +3,7 @@
 
   const STORAGE_SUIKA_BEST = "ppt_game_suika_best";
   const STORAGE_GARDEN = "ppt_game_garden_v2";
+  const STORAGE_LB_UID = "ppt_lb_uid";
 
   const SUIKA_TIERS = [
     { id: "tika",     ru: "Тика",       en: "Tika",      r: 17, color: "#8ec5b0", pts: 2 },
@@ -53,7 +54,10 @@
     hybrid: `<circle cx="6.5" cy="12" r="2.2"/><circle cx="17.5" cy="7" r="2.2"/><circle cx="17.5" cy="17" r="2.2"/><path d="M8.7 11.1l6.6-3.2"/><path d="M8.7 12.9l6.6 3.2"/>`,
     grid: `<rect x="4.5" y="4.5" width="6" height="6" rx="1.2"/><rect x="13.5" y="4.5" width="6" height="6" rx="1.2"/><rect x="4.5" y="13.5" width="6" height="6" rx="1.2"/><rect x="13.5" y="13.5" width="6" height="6" rx="1.2"/>`,
     lock: `<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>`,
-    check: `<path d="M5 12.5l4.5 4.5L19 7.5"/>`
+    check: `<path d="M5 12.5l4.5 4.5L19 7.5"/>`,
+    trophy: `<path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5a1 1 0 0 0-1 1v1a3 3 0 0 0 3 3h1"/><path d="M16 6h3a1 1 0 0 1 1 1v1a3 3 0 0 1-3 3h-1"/><path d="M12 13v4"/><path d="M8.5 20h7"/><path d="M10 17h4"/>`,
+    clock: `<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>`,
+    refresh: `<path d="M20 11a8 8 0 0 0-14.3-4.7L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.7L20 16"/><path d="M20 20v-4h-4"/>`
   };
   function gic(name, extraCls) {
     const body = GIC_PATHS[name] || "";
@@ -94,6 +98,27 @@
       gamesSub: "Слияние соседей и мини-сад скрещивания цветов",
       tabSuika: "Слияние соседей",
       tabGarden: "Мини-сад",
+      tabLeaderboard: "Топ игроков",
+      // Leaderboard
+      lbSuikaTitle: "Слияние соседей · очки",
+      lbGardenTitle: "Мини-сад · время",
+      lbYourNick: "Ваш ник для топа",
+      lbSubmit: "Отправить рекорд",
+      lbRefresh: "Обновить",
+      lbLoading: "Загрузка рейтинга...",
+      lbEmpty: "Пока нет записей. Станьте первым",
+      lbYou: "Вы",
+      lbFinished: "Финиш 13/13",
+      lbProgress: "{sp}/13 видов · {hyb}/49 гибр.",
+      lbSavedOk: "Результат обновлён в топе",
+      lbNeedNick: "Укажите ник для публикации в топе",
+      lbNeedPlay: "Сыграйте хотя бы партию, чтобы попасть в топ",
+      lbOffline: "Общий топ пока пуст (таблица не создана в базе)",
+      lbSyncHint: "Ваш локальный результат: Слияние {score} · Мини-сад {garden}",
+      lbGardenEmpty: "Пока никто не прошёл все 13 видов",
+      gardenTimerDone: "Финиш",
+      gardenTimerStart: "Старт",
+      gardenStartResetConfirm: "Начать забег на время с чистого сада? Текущий прогресс сада сбросится",
       // Suika
       score: "Счёт",
       best: "Рекорд",
@@ -169,6 +194,27 @@
       gamesSub: "Neighbor Merge and flower breeding mini-garden",
       tabSuika: "Neighbor Merge",
       tabGarden: "Mini Garden",
+      tabLeaderboard: "Leaderboard",
+      // Leaderboard
+      lbSuikaTitle: "Neighbor Merge · Score",
+      lbGardenTitle: "Mini Garden · Time",
+      lbYourNick: "Your leaderboard name",
+      lbSubmit: "Submit record",
+      lbRefresh: "Refresh",
+      lbLoading: "Loading leaderboard...",
+      lbEmpty: "No entries yet. Be the first",
+      lbYou: "You",
+      lbFinished: "Finished 13/13",
+      lbProgress: "{sp}/13 species · {hyb}/49 hybrids",
+      lbSavedOk: "Record updated on leaderboard",
+      lbNeedNick: "Enter a nickname to publish",
+      lbNeedPlay: "Play a round first to submit",
+      lbOffline: "Global leaderboard is empty (table not created yet)",
+      lbSyncHint: "Your local stats: Merge {score} · Garden {garden}",
+      lbGardenEmpty: "No one has finished all 13 species yet",
+      gardenTimerDone: "Done",
+      gardenTimerStart: "Start",
+      gardenStartResetConfirm: "Start a timed run from a fresh garden? Current garden progress will reset",
       // Suika
       score: "Score",
       best: "Best",
@@ -275,6 +321,117 @@
   function safeSet(key, val) {
     try { localStorage.setItem(key, val); } catch {}
   }
+  function fmtDuration(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const rem = s % 60;
+    const pad = n => String(n).padStart(2, "0");
+    return h > 0 ? `${h}:${pad(m)}:${pad(rem)}` : `${pad(m)}:${pad(rem)}`;
+  }
+
+  /* ---- Leaderboard helpers (Supabase table: public.game_leaderboard) ---- */
+  function getPlayerId() {
+    const user = activeCtx?.getUser?.();
+    if (user && user.id) return String(user.id);
+    let gid = safeGet(STORAGE_LB_UID, "");
+    if (!gid) {
+      gid = `g-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+      safeSet(STORAGE_LB_UID, gid);
+    }
+    return gid;
+  }
+
+  function readLocalStats() {
+    const fData = (activeCtx && activeCtx.flowerData) || [];
+    const suikaBest = Math.max(0, Math.round(Number(safeGet(STORAGE_SUIKA_BEST, "0")) || 0));
+    const gs = loadGardenState(fData.length || 13);
+    const gardenDone = !!gs.allDone;
+    const gardenSpecies = Math.max(1, (gs.unlockedSpecies || [0]).length);
+    const gardenHybrids = Object.keys(gs.discovered || {}).length;
+    const gardenTimeSec = gardenDone ? Math.max(1, Math.round((gs.completedTimeSec || gs.elapsedSec) || 0)) : 0;
+    const prof = activeCtx?.getProfile?.() || {};
+    const nick = typeof prof.nick === "string" ? prof.nick.trim().slice(0, 24) : "";
+    const avatar = (typeof prof.avatar === "string" && prof.avatar.startsWith("preset:")) ? prof.avatar : "";
+    const favNeighbor = typeof prof.favNeighbor === "string" ? prof.favNeighbor.trim().slice(0, 24) : "";
+    return {
+      id: getPlayerId(),
+      nick,
+      avatar,
+      fav_neighbor: favNeighbor,
+      suika_best: suikaBest,
+      garden_done: gardenDone,
+      garden_species: gardenSpecies,
+      garden_hybrids: gardenHybrids,
+      garden_time_sec: gardenTimeSec
+    };
+  }
+
+  function isMissingTableErr(error) {
+    if (!error) return false;
+    const msg = `${error.code || ""} ${error.message || ""}`.toLowerCase();
+    return msg.includes("42p01") || msg.includes("pgrst205") || msg.includes("does not exist") || msg.includes("could not find the table");
+  }
+
+  function sortLeaderboards(rows) {
+    const suikaTop = rows
+      .filter(r => Number(r.suika_best) > 0)
+      .sort((a, b) => Number(b.suika_best) - Number(a.suika_best))
+      .slice(0, 25);
+    const gardenTop = rows
+      .filter(r => !!r.garden_done && Number(r.garden_time_sec) > 0)
+      .sort((a, b) => Number(a.garden_time_sec) - Number(b.garden_time_sec))
+      .slice(0, 25);
+    return { suikaTop, gardenTop };
+  }
+
+  async function submitLeaderboardScore(silent, nickOverride) {
+    const stats = readLocalStats();
+    const nick = (nickOverride != null ? String(nickOverride) : stats.nick).trim().slice(0, 24);
+    if (!nick || nick.length < 2) {
+      return { ok: false, reason: "nick" };
+    }
+    const hasProgress = stats.suika_best > 0 || (stats.garden_done && stats.garden_time_sec > 0);
+    if (!hasProgress) {
+      return { ok: false, reason: "play" };
+    }
+    const cloud = activeCtx?.getCloud?.();
+    if (!cloud) return { ok: false, missingTable: true };
+    try {
+      const row = {
+        ...stats,
+        nick,
+        updated_at: new Date().toISOString()
+      };
+      const { error } = await cloud.from("game_leaderboard").upsert(row, { onConflict: "id" });
+      if (error) {
+        return { ok: false, error: error.message, missingTable: isMissingTableErr(error) };
+      }
+      return { ok: true };
+    } catch (e) {
+      if (!silent) return { ok: false, error: String(e?.message || e), missingTable: true };
+      return { ok: false };
+    }
+  }
+
+  async function fetchLeaderboard() {
+    const local = readLocalStats();
+    const cloud = activeCtx?.getCloud?.();
+    if (!cloud) return { offline: true, suikaTop: [], gardenTop: [], local };
+    try {
+      const { data, error } = await cloud
+        .from("game_leaderboard")
+        .select("id,nick,avatar,fav_neighbor,suika_best,garden_done,garden_species,garden_hybrids,garden_time_sec,updated_at")
+        .limit(100);
+      if (error) {
+        return { offline: true, missingTable: isMissingTableErr(error), suikaTop: [], gardenTop: [], local };
+      }
+      const rows = Array.isArray(data) ? data : [];
+      return { offline: false, ...sortLeaderboards(rows), local };
+    } catch {
+      return { offline: true, suikaTop: [], gardenTop: [], local };
+    }
+  }
 
   function cleanupActiveGame() {
     if (typeof currentCleanup === "function") {
@@ -294,7 +451,7 @@
     cleanupActiveGame();
     rootEl = containerEl;
     activeCtx = ctx || activeCtx;
-    if (initialSubTab && ["suika", "garden"].includes(initialSubTab)) {
+    if (initialSubTab && ["suika", "garden", "leaderboard"].includes(initialSubTab)) {
       activeSub = initialSubTab;
     }
     renderShell();
@@ -322,6 +479,9 @@
           <button type="button" class="games-tab-btn${activeSub === "garden" ? " active" : ""}" data-gtag="garden" role="tab" aria-selected="${activeSub === "garden"}">
             ${gic("garden")}<span>${esc(gt("tabGarden"))}</span>
           </button>
+          <button type="button" class="games-tab-btn${activeSub === "leaderboard" ? " active" : ""}" data-gtag="leaderboard" role="tab" aria-selected="${activeSub === "leaderboard"}">
+            ${gic("trophy")}<span>${esc(gt("tabLeaderboard"))}</span>
+          </button>
         </div>
       </div>
       <div id="gamesStage"></div>
@@ -337,7 +497,8 @@
     const stage = rootEl.querySelector("#gamesStage");
     if (!stage) return;
     if (activeSub === "suika") currentCleanup = mountSuika(stage);
-    else currentCleanup = mountGarden(stage);
+    else if (activeSub === "garden") currentCleanup = mountGarden(stage);
+    else currentCleanup = mountLeaderboard(stage);
   }
 
   /* =========================================================================
@@ -706,6 +867,7 @@
           gameOver = true;
           if (overScoreEl) overScoreEl.textContent = String(score);
           if (overEl) overEl.classList.remove("hidden");
+          if (bestScore > 0) submitLeaderboardScore(true);
         }
       } else {
         dangerTimer = Math.max(0, dangerTimer - dt * 2.2);
@@ -898,7 +1060,11 @@
       questHave: 0,
       questReadyUnlock: false,
       bonusOrder: null,
-      fertUses: 0
+      fertUses: 0,
+      timerStarted: false,
+      elapsedSec: 0,
+      allDone: false,
+      completedTimeSec: 0
     };
   }
 
@@ -927,6 +1093,10 @@
       base.tool = ["plant", "water", "fert", "harvest", "remove"].includes(raw.tool) ? raw.tool : "plant";
       base.sideTab = ["helpers", "house"].includes(raw.sideTab) ? raw.sideTab : "helpers";
       base.fertUses = Math.max(0, Math.round(Number(raw.fertUses) || 0));
+      base.timerStarted = !!raw.timerStarted;
+      base.elapsedSec = Math.max(0, Number(raw.elapsedSec) || 0);
+      base.allDone = !!raw.allDone;
+      base.completedTimeSec = Math.max(0, Math.round(Number(raw.completedTimeSec) || 0));
       if (typeof raw.questSp === "number" && Number.isFinite(raw.questSp)) {
         base.questSp = Math.max(0, Math.min(maxSpecies, Math.round(raw.questSp)));
         base.questStep = Math.max(0, Math.round(Number(raw.questStep) || 0));
@@ -1404,7 +1574,9 @@
               <b>${esc(isEn() ? curHouse.en : curHouse.ru)}</b>
               <div class="garden-scene-decs">${decorIcons}</div>
             </div>
-            <div class="garden-scene-bonuses">${bonusTags.join("")}</div>
+            <div class="garden-scene-bonuses">${bonusTags.join("")}${(!gs.timerStarted && !gs.allDone)
+              ? `<button type="button" class="garden-timer-btn" id="gardenStartTimerBtn">${gic("clock")}<span>${esc(gt("gardenTimerStart"))}</span></button>`
+              : `<span class="garden-timer-chip" id="gardenTimerChip">${gic("clock")}<span class="num" id="gardenTimerVal">${gs.allDone ? `${esc(gt("gardenTimerDone"))} ${fmtDuration(gs.completedTimeSec || gs.elapsedSec)}` : fmtDuration(gs.elapsedSec)}</span></span>`}</div>
           </div>
 
           ${orderHtml}
@@ -1533,9 +1705,24 @@
           render();
         };
       });
+      const startTimerBtn = stage.querySelector("#gardenStartTimerBtn");
+      if (startTimerBtn) startTimerBtn.onclick = () => {
+        const untouched = gs.unlockedSpecies.length === 1 && gs.questStep === 0 && gs.questHave === 0 && Object.keys(gs.discovered).length === 0 && gs.unlockedPlots.length === 4 && gs.plots.every(p => !p);
+        if (untouched) {
+          gs.timerStarted = true;
+          gs.elapsedSec = 0;
+          gs.allDone = false;
+          gs.completedTimeSec = 0;
+        } else {
+          if (!confirm(gt("gardenStartResetConfirm"))) return;
+          Object.assign(gs, defaultGardenState(), { timerStarted: true });
+        }
+        saveG();
+        render();
+      };
       stage.querySelector("#gardenResetBtn").onclick = () => {
         if (!confirm(gt("gardenResetConfirm"))) return;
-        Object.assign(gs, defaultGardenState());
+        Object.assign(gs, defaultGardenState(), { timerStarted: true });
         saveG();
         render();
       };
@@ -1614,6 +1801,11 @@
                   gs.questReadyUnlock = true;
                 } else {
                   gs.questSp = fData.length;
+                  if (gs.timerStarted && !gs.allDone) {
+                    gs.allDone = true;
+                    gs.completedTimeSec = Math.max(1, Math.round(gs.elapsedSec || 0));
+                    submitLeaderboardScore(true);
+                  }
                   gs.bonusOrder = rollBonusOrder();
                 }
               }
@@ -1637,8 +1829,10 @@
     function patchPlotsUi() {
       const cEl = stage.querySelector("#gardenCoinsVal");
       const fEl = stage.querySelector("#gardenFoundVal");
+      const tEl = stage.querySelector("#gardenTimerVal");
       if (cEl) cEl.textContent = fmtCoins(gs.coins);
       if (fEl) fEl.textContent = `${Object.keys(gs.discovered).length}/${totalHybrids}`;
+      if (tEl) tEl.textContent = gs.allDone ? `${gt("gardenTimerDone")} ${fmtDuration(gs.completedTimeSec || gs.elapsedSec)}` : fmtDuration(gs.elapsedSec);
       for (const idx of gs.unlockedPlots) {
         const p = gs.plots[idx];
         const btn = stage.querySelector(`[data-plot="${idx}"]`);
@@ -1701,6 +1895,10 @@
       let changed = false;
       let structuralChange = false;
       const dt = 0.5;
+      if (gs.timerStarted && !gs.allDone) {
+        gs.elapsedSec = (gs.elapsedSec || 0) + dt;
+        changed = true;
+      }
       const growMult = getGrowthMultiplier();
       const waterDrain = gs.decor.lantern ? (100 / 24) : (100 / 16);
 
@@ -1826,6 +2024,132 @@
     tickId = setInterval(tick, 500);
 
     return () => clearInterval(tickId);
+  }
+
+  /* =========================================================================
+     LEADERBOARD (Suika Score + Mini-Garden Time)
+  ========================================================================= */
+  function mountLeaderboard(stage) {
+    let disposed = false;
+    const local0 = readLocalStats();
+    const myId = local0.id;
+
+    const fmtLocalGarden = st => st.garden_done ? `${gt("gardenTimerDone")} ${fmtDuration(st.garden_time_sec)}` : `${st.garden_species}/13`;
+
+    stage.innerHTML = `
+      <div class="card lb-bar">
+        <div class="lb-bar-info">
+          <div class="lb-sync-hint" id="lbSyncHint">${esc(gt("lbSyncHint", { score: local0.suika_best, garden: fmtLocalGarden(local0) }))}</div>
+          <div class="lb-msg" id="lbMsg"></div>
+        </div>
+        <div class="lb-bar-row">
+          <input id="lbNickInput" class="input lb-nick-inp" type="text" maxlength="24" value="${esc(local0.nick)}" placeholder="${esc(gt("lbYourNick"))}">
+          <button type="button" class="btn btn-primary" id="lbSubmitBtn">${esc(gt("lbSubmit"))}</button>
+          <button type="button" class="btn" id="lbRefreshBtn">${gic("refresh")}<span>${esc(gt("lbRefresh"))}</span></button>
+        </div>
+      </div>
+      <div class="lb-grid">
+        <section class="card lb-card">
+          <div class="lb-head">${gic("merge")}<h3>${esc(gt("lbSuikaTitle"))}</h3></div>
+          <div class="lb-list" id="lbSuikaList"><div class="lb-empty">${esc(gt("lbLoading"))}</div></div>
+        </section>
+        <section class="card lb-card">
+          <div class="lb-head">${gic("clock")}<h3>${esc(gt("lbGardenTitle"))}</h3></div>
+          <div class="lb-list" id="lbGardenList"><div class="lb-empty">${esc(gt("lbLoading"))}</div></div>
+        </section>
+      </div>
+    `;
+
+    function avatarHtml(row) {
+      const avUrl = activeCtx?.resolveAvatarUrl?.(row.avatar || "", row.fav_neighbor || "") || "";
+      if (avUrl) return `<img class="lb-av" src="${esc(avUrl)}" alt="" loading="lazy">`;
+      const ch = ((row.nick || "?").trim()[0] || "?").toUpperCase();
+      return `<span class="lb-av lb-av-fb">${esc(ch)}</span>`;
+    }
+
+    function renderRows(el, list, mode) {
+      if (!el) return;
+      if (!list.length) {
+        el.innerHTML = `<div class="lb-empty">${esc(mode === "garden" ? gt("lbGardenEmpty") : gt("lbEmpty"))}</div>`;
+        return;
+      }
+      el.innerHTML = list.map((row, idx) => {
+        const rank = idx + 1;
+        const isMe = row.id === myId;
+        const rCls = rank <= 3 ? ` r-${rank}` : "";
+        const metric = mode === "suika"
+          ? `<b class="lb-val num">${Math.round(Number(row.suika_best) || 0)}</b>`
+          : `<div class="lb-metric-col">
+               <b class="lb-val num">${fmtDuration(row.garden_time_sec)}</b>
+               <span class="lb-sub num">${row.garden_done ? esc(gt("lbFinished")) : esc(gt("lbProgress", { sp: row.garden_species || 1, hyb: row.garden_hybrids || 0 }))}</span>
+             </div>`;
+        const showYouTag = isMe && (row.nick || "") !== gt("lbYou");
+        return `
+          <div class="lb-row${isMe ? " is-me" : ""}">
+            <span class="lb-rank num${rCls}">#${rank}</span>
+            ${avatarHtml(row)}
+            <span class="lb-name">${esc(row.nick || gt("lbYou"))}${showYouTag ? ` <span class="tag tag-accent">${esc(gt("lbYou"))}</span>` : ""}</span>
+            ${metric}
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function loadAndRender() {
+      const sEl = stage.querySelector("#lbSuikaList");
+      const gEl = stage.querySelector("#lbGardenList");
+      const msgEl = stage.querySelector("#lbMsg");
+      const hintEl = stage.querySelector("#lbSyncHint");
+      const curLocal = readLocalStats();
+      if (hintEl) {
+        hintEl.textContent = gt("lbSyncHint", { score: curLocal.suika_best, garden: fmtLocalGarden(curLocal) });
+      }
+      const res = await fetchLeaderboard();
+      if (disposed) return;
+      renderRows(sEl, res.suikaTop || [], "suika");
+      renderRows(gEl, res.gardenTop || [], "garden");
+      if (msgEl) {
+        if (res.offline) {
+          msgEl.textContent = gt("lbOffline");
+          msgEl.className = "lb-msg is-muted";
+        } else if (msgEl.className === "lb-msg is-muted") {
+          msgEl.textContent = "";
+        }
+      }
+    }
+
+    const submitBtn = stage.querySelector("#lbSubmitBtn");
+    const refreshBtn = stage.querySelector("#lbRefreshBtn");
+    const nickInp = stage.querySelector("#lbNickInput");
+    const msgEl = stage.querySelector("#lbMsg");
+
+    if (submitBtn) submitBtn.onclick = async () => {
+      const nick = (nickInp ? nickInp.value : "").trim().slice(0, 24);
+      if (nick.length < 2) {
+        if (msgEl) { msgEl.textContent = gt("lbNeedNick"); msgEl.className = "lb-msg is-err"; }
+        return;
+      }
+      if (activeCtx?.setProfileNick) activeCtx.setProfileNick(nick);
+      submitBtn.disabled = true;
+      const res = await submitLeaderboardScore(false, nick);
+      if (disposed) return;
+      submitBtn.disabled = false;
+      if (res.ok) {
+        if (msgEl) { msgEl.textContent = gt("lbSavedOk"); msgEl.className = "lb-msg is-ok"; }
+        await loadAndRender();
+      } else if (res.reason === "play") {
+        if (msgEl) { msgEl.textContent = gt("lbNeedPlay"); msgEl.className = "lb-msg is-err"; }
+      } else if (res.missingTable) {
+        if (msgEl) { msgEl.textContent = gt("lbOffline"); msgEl.className = "lb-msg is-muted"; }
+      } else {
+        if (msgEl) { msgEl.textContent = res.error || gt("lbOffline"); msgEl.className = "lb-msg is-err"; }
+      }
+    };
+
+    if (refreshBtn) refreshBtn.onclick = () => loadAndRender();
+
+    loadAndRender();
+    return () => { disposed = true; };
   }
 
   window.PPT_GAMES = { mount, unmount, getSubTab };

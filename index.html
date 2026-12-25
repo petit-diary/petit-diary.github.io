@@ -4483,6 +4483,144 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   justify-content:space-between;
   gap:8px;
 }
+.recipe-top-right{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.recipe-path-btn{
+  padding:2px 8px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+  color:var(--ink-secondary);
+  font-size:11px;
+  font-weight:500;
+  line-height:1.4;
+  cursor:pointer;
+  transition:border-color 140ms var(--ease),color 140ms var(--ease),background-color 140ms var(--ease);
+}
+.recipe-path-btn:hover{
+  border-color:var(--accent-border);
+  color:var(--accent);
+  background-color:var(--accent-soft);
+}
+.breed-planner{
+  margin-top:16px;
+}
+.planner-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.planner-head h3{margin:0;font-size:15px;font-weight:600;color:var(--ink)}
+.planner-head p{margin:4px 0 0;font-size:12.5px;color:var(--ink-muted)}
+.planner-controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:12px;
+}
+.planner-controls .select{flex:1 1 200px;min-width:0;height:40px;padding:8px 12px;line-height:20px}
+.planner-bases{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:8px 12px;
+  margin-bottom:12px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background-color:var(--surface-deep);
+}
+.planner-bases-lbl{font-size:12px;font-weight:500;color:var(--ink-muted);margin-right:4px}
+.planner-base-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:2px 8px 2px 4px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+  font-size:12px;
+  color:var(--ink);
+}
+.planner-steps{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.planner-step{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 12px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background-color:var(--surface-deep);
+  cursor:pointer;
+  transition:border-color 140ms var(--ease),background-color 140ms var(--ease);
+}
+.planner-step:hover{border-color:var(--border-strong)}
+.planner-step.is-done{
+  border-color:var(--accent-border);
+  background-color:var(--accent-soft);
+}
+.planner-step.is-next{
+  border-left:3px solid var(--accent);
+}
+.planner-step input{
+  accent-color:var(--accent);
+  width:16px;
+  height:16px;
+  margin:0;
+  flex-shrink:0;
+  cursor:pointer;
+}
+.planner-step-num{
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--ink-muted);
+  white-space:nowrap;
+  min-width:52px;
+}
+.planner-step.is-done .planner-step-num{color:var(--accent)}
+.planner-formula{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  flex:1;
+  min-width:0;
+  font-size:12.5px;
+}
+.planner-token{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  color:var(--ink-secondary);
+}
+.planner-token.is-res{color:var(--ink);font-weight:600}
+.planner-op{color:var(--ink-muted);font-size:12px}
+.planner-status{
+  margin-left:auto;
+  white-space:nowrap;
+}
+.planner-alt{
+  margin-top:8px;
+  font-size:12px;
+  color:var(--ink-muted);
+  line-height:1.4;
+}
+.planner-done-note{
+  margin-top:8px;
+  font-size:12.5px;
+  font-weight:500;
+  color:var(--accent);
+}
 .recipe-check{
   display:flex;
   align-items:center;
@@ -6697,9 +6835,150 @@ html[data-tone="light"] .garden-grid.tool-plant .garden-plot.is-empty,html[data-
 .garden-rec-chip b{font-weight:500;margin-left:4px}
 .garden-rec-chip span{color:var(--ink-muted)}
 
+.garden-timer-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 10px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+  color:var(--ink);
+  font-size:12px;
+  font-weight:600;
+}
+.garden-timer-chip .g-ic{width:14px;height:14px;color:var(--ink-muted)}
+.garden-timer-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 12px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--accent-border);
+  background-color:var(--accent-soft);
+  color:var(--accent);
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  transition:border-color 140ms var(--ease),background-color 140ms var(--ease);
+}
+.garden-timer-btn:hover{border-color:var(--accent)}
+.garden-timer-btn .g-ic{width:14px;height:14px}
+.lb-bar{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-bottom:12px;
+}
+.lb-bar-info{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.lb-sync-hint{font-size:12.5px;color:var(--ink-secondary)}
+.lb-msg{font-size:12px;font-weight:500}
+.lb-msg.is-ok{color:var(--accent)}
+.lb-msg.is-err{color:#e06c75}
+.lb-msg.is-muted{color:var(--ink-muted)}
+.lb-bar-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+}
+.lb-nick-inp{flex:1 1 200px;min-width:0;height:38px}
+.lb-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  align-items:start;
+}
+.lb-card{padding:16px}
+.lb-head{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:12px;
+  color:var(--ink-secondary);
+}
+.lb-head h3{margin:0;font-size:14px;font-weight:600;color:var(--ink)}
+.lb-list{display:flex;flex-direction:column;gap:8px}
+.lb-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 10px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background-color:var(--surface-deep);
+}
+.lb-row.is-me{
+  border-color:var(--accent-border);
+  background-color:var(--accent-soft);
+}
+.lb-rank{
+  width:28px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--ink-muted);
+  flex-shrink:0;
+}
+.lb-rank.r-1{color:#e0b354}
+.lb-rank.r-2{color:#aeb6c4}
+.lb-rank.r-3{color:#c98a63}
+.lb-av{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  object-fit:cover;
+  border:1px solid var(--border);
+  flex-shrink:0;
+}
+.lb-av-fb{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background-color:var(--surface-raised);
+  color:var(--ink-secondary);
+  font-size:12px;
+  font-weight:600;
+}
+.lb-name{
+  flex:1;
+  min-width:0;
+  font-size:13px;
+  font-weight:500;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  gap:6px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.lb-metric-col{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:2px;
+  flex-shrink:0;
+}
+.lb-val{font-size:13.5px;font-weight:600;color:var(--ink);flex-shrink:0}
+.lb-sub{font-size:11px;color:var(--ink-muted)}
+.lb-empty{
+  padding:20px 12px;
+  text-align:center;
+  font-size:12.5px;
+  color:var(--ink-muted);
+  border:1px dashed var(--border);
+  border-radius:var(--radius-sm);
+}
 @media (max-width:860px){
   .suika-layout{grid-template-columns:1fr}
   .garden-layout{grid-template-columns:1fr}
+  .lb-grid{grid-template-columns:1fr}
 }
 @media (max-width:520px){
   .garden-dock .gtool-btn{flex:1 1 calc(50% - 4px)}
@@ -7509,6 +7788,16 @@ const I18N = {
     signedInAs:"Выполнен вход: {email}",
     flowersTitle:"Скрещивание цветов",
     flowersSub:"Отмечайте выращенные гибриды: родитель 1 × родитель 2 → результат",
+    plannerTitle:"Планировщик скрещивания",
+    plannerSub:"Выберите целевой гибрид — покажет пошаговый путь от базовых семян",
+    plannerSpecies:"Вид цветка",
+    plannerTarget:"Целевой гибрид",
+    plannerBaseSeeds:"Базовые семена",
+    plannerStep:"Шаг {n}",
+    plannerCurrent:"Следующий",
+    plannerDoneAll:"Цель уже получена",
+    plannerAlt:"Альтернативный рецепт",
+    plannerPathBtn:"Путь",
     rulesTitle:"Правила посадки и увядания",
     rulesBody:"Сажайте два цветка одного вида рядом, оставляйте свободные клетки вокруг пары и поливайте ежедневно до сброса дня. Полив друзьями повышает шанс мутации. Если срывать слишком часто, гибриды возвращаются к обычной расцветке: после 7 сборов для синих, 6 для фиолетовых и 5 для золотых — берегите материнские растения.",
     searchFlowers:"Поиск цветов",
@@ -7971,6 +8260,16 @@ const I18N = {
     signedInAs:"Signed in as {email}",
     flowersTitle:"Flower breeding",
     flowersSub:"Check off obtained hybrids: parent 1 × parent 2 → result",
+    plannerTitle:"Breeding path planner",
+    plannerSub:"Pick a target hybrid to see the step-by-step path from base seeds",
+    plannerSpecies:"Flower species",
+    plannerTarget:"Target hybrid",
+    plannerBaseSeeds:"Base seeds needed",
+    plannerStep:"Step {n}",
+    plannerCurrent:"Next",
+    plannerDoneAll:"Target already obtained",
+    plannerAlt:"Alternative recipe",
+    plannerPathBtn:"Path",
     rulesTitle:"Planting & wilting notes",
     rulesBody:"Plant two flowers of the same species side by side, leave adjacent tiles open, and water daily before reset. Friend watering can improve mutation odds. Harvesting too often reverts hybrids to a base color: after 7 harvests for blue, 6 for purple, and 5 for gold — keep spare parent plants.",
     searchFlowers:"Search flowers",
@@ -10874,7 +11173,10 @@ function renderFlowerCardHtml({ i, j, r, step, slug, displayName, region, colorG
           <input type="checkbox" data-fl-id="${id}" data-species-idx="${i}" data-tier-idx="${gRes}" ${done ? "checked" : ""}>
           <span>${esc(t("obtained"))}</span>
         </span>
-        <span class="tag ${stepTagCls}">${esc(stepTag)}</span>
+        <span class="recipe-top-right">
+          ${step >= 2 ? `<button type="button" class="recipe-path-btn" data-plan-sp="${i}" data-plan-col="${esc(r[2])}">${esc(t("plannerPathBtn"))}</button>` : ""}
+          <span class="tag ${stepTagCls}">${esc(stepTag)}</span>
+        </span>
       </div>
       <div class="recipe-formula">
         <span title="${esc(p1)}">${variantIconHtml(slug, r[0], false, g1)}</span>
@@ -11115,7 +11417,214 @@ function renderFlowerListHtml() {
   return blocks.join("") || `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("nothingFound"))}</div></div>`;
 }
 
+let plannerSpeciesIdx = 0;
+let plannerTargetColor = "";
+
+function refreshFlowerTopProg() {
+  const flowerTotal = flowerData.reduce((n, f) => n + f[3].length, 0);
+  const flowerDone = flowerData.reduce((n, f, i) => n + f[3].filter((_, j) => !!state.owned[`fl-${i}-${j}`]).length, 0);
+  const ratio = flowerTotal ? flowerDone / flowerTotal : 0;
+  const txt = document.getElementById("flowerProgText");
+  const bar = document.getElementById("flowerProgBar");
+  const pct = document.getElementById("flowerProgPct");
+  if (txt) txt.textContent = `${flowerDone} / ${flowerTotal}`;
+  if (bar) bar.style.transform = `scaleX(${ratio})`;
+  if (pct) pct.textContent = `${Math.round(ratio * 100)}%`;
+}
+
+function getPlannerHybrids(si) {
+  const f = flowerData[si];
+  if (!f) return [];
+  const { steps } = getRecipeSteps(f[3]);
+  const map = new Map();
+  f[3].forEach((r, j) => {
+    const st = Math.min(steps[j] || 1, 3);
+    const done = !!state.owned[`fl-${si}-${j}`];
+    const prev = map.get(r[2]);
+    if (!prev) map.set(r[2], { color: r[2], step: st, done });
+    else {
+      if (st > prev.step) prev.step = st;
+      if (done) prev.done = true;
+    }
+  });
+  return [...map.values()].sort((a, b) => b.step - a.step);
+}
+
+function solveBreedingPath(si, targetColor) {
+  const f = flowerData[si];
+  if (!f) return { baseSeeds: new Set(), steps: [], alts: [] };
+  const recipes = f[3];
+  const { steps, colorGen } = getRecipeSteps(recipes);
+  const byOut = new Map();
+  recipes.forEach((r, j) => {
+    if (!byOut.has(r[2])) byOut.set(r[2], []);
+    byOut.get(r[2]).push({ j, p1: r[0], p2: r[1], res: r[2], step: Math.min(steps[j] || 1, 3) });
+  });
+
+  function resolve(color, visiting) {
+    const opts = byOut.get(color);
+    if (!opts || !opts.length || visiting.has(color)) {
+      return { baseSeeds: new Set([color]), needMap: new Map(), cost: 0 };
+    }
+    const nextVis = new Set(visiting);
+    nextVis.add(color);
+    let best = null;
+    for (const opt of opts) {
+      const done = !!state.owned[`fl-${si}-${opt.j}`];
+      const needMap = new Map();
+      const baseSeeds = new Set();
+      if (done) {
+        needMap.set(opt.j, opt);
+        const cand = { baseSeeds, needMap, cost: 0, chosen: opt };
+        if (!best || cand.cost < best.cost) best = cand;
+        continue;
+      }
+      const r1 = resolve(opt.p1, nextVis);
+      const r2 = opt.p2 === opt.p1 ? r1 : resolve(opt.p2, nextVis);
+      r1.baseSeeds.forEach(s => baseSeeds.add(s));
+      r2.baseSeeds.forEach(s => baseSeeds.add(s));
+      r1.needMap.forEach((v, k) => needMap.set(k, v));
+      r2.needMap.forEach((v, k) => needMap.set(k, v));
+      needMap.set(opt.j, opt);
+      let unowned = 0;
+      needMap.forEach((_v, k) => { if (!state.owned[`fl-${si}-${k}`]) unowned++; });
+      const cost = unowned * 10 + opt.step;
+      const cand = { baseSeeds, needMap, cost, chosen: opt };
+      if (!best || cand.cost < best.cost) best = cand;
+    }
+    return best || { baseSeeds: new Set([color]), needMap: new Map(), cost: 0 };
+  }
+
+  const res = resolve(targetColor, new Set());
+  const ordered = [...res.needMap.values()].sort((a, b) => a.step - b.step || a.j - b.j);
+  const allTarget = byOut.get(targetColor) || [];
+  const chosenJ = res.chosen ? res.chosen.j : -1;
+  const alts = allTarget.filter(x => x.j !== chosenJ);
+  return { baseSeeds: res.baseSeeds, steps: ordered, alts, colorGen };
+}
+
+function renderBreedPlannerBody() {
+  const f = flowerData[plannerSpeciesIdx];
+  if (!f) return "";
+  const hybrids = getPlannerHybrids(plannerSpeciesIdx);
+  if (!hybrids.length) return "";
+  if (!hybrids.some(h => h.color === plannerTargetColor)) {
+    plannerTargetColor = hybrids[0].color;
+  }
+  const [slug] = FLOWER_META[plannerSpeciesIdx];
+  const { baseSeeds, steps, alts, colorGen } = solveBreedingPath(plannerSpeciesIdx, plannerTargetColor);
+  const baseList = [...baseSeeds];
+  const firstPendingIdx = steps.findIndex(s => !state.owned[`fl-${plannerSpeciesIdx}-${s.j}`]);
+  const targetDone = steps.length > 0 && !!state.owned[`fl-${plannerSpeciesIdx}-${steps[steps.length - 1].j}`];
+
+  const basesHtml = baseList.map(c => {
+    const lbl = trColor(slug, c);
+    return `<span class="planner-base-chip">${variantIconHtml(slug, c, false, 0)}<span>${esc(lbl)}</span></span>`;
+  }).join("");
+
+  const stepsHtml = steps.map((s, idx) => {
+    const id = `fl-${plannerSpeciesIdx}-${s.j}`;
+    const done = !!state.owned[id];
+    const isNext = !done && idx === firstPendingIdx;
+    const g1 = colorGen.has(s.p1) ? colorGen.get(s.p1) : 0;
+    const g2 = colorGen.has(s.p2) ? colorGen.get(s.p2) : 0;
+    const p1Lbl = trColor(slug, s.p1);
+    const p2Lbl = trColor(slug, s.p2);
+    const resLbl = trColor(slug, s.res);
+    return `
+      <label class="planner-step${done ? " is-done" : ""}${isNext ? " is-next" : ""}">
+        <input type="checkbox" data-planner-fl="${id}" data-sp="${plannerSpeciesIdx}" data-j="${s.j}" data-tier="${s.step}" ${done ? "checked" : ""}>
+        <span class="planner-step-num num">${esc(t("plannerStep", { n: idx + 1 }))}</span>
+        <span class="planner-formula">
+          <span class="planner-token">${variantIconHtml(slug, s.p1, false, g1)}<span>${esc(p1Lbl)}</span></span>
+          <span class="planner-op" aria-hidden="true">×</span>
+          <span class="planner-token">${variantIconHtml(slug, s.p2, false, g2)}<span>${esc(p2Lbl)}</span></span>
+          <span class="planner-op" aria-hidden="true">→</span>
+          <span class="planner-token is-res">${variantIconHtml(slug, s.res, true, s.step)}<span>${esc(resLbl)}</span></span>
+        </span>
+        ${done
+          ? `<span class="tag tag-accent planner-status">${esc(t("obtained"))}</span>`
+          : (isNext ? `<span class="tag planner-status">${esc(t("plannerCurrent"))}</span>` : "")}
+      </label>
+    `;
+  }).join("");
+
+  const altsHtml = alts.length
+    ? `<div class="planner-alt">${esc(t("plannerAlt"))}: ${alts.map(a => `${esc(trColor(slug, a.p1))} × ${esc(trColor(slug, a.p2))} → ${esc(trColor(slug, a.res))}`).join(" · ")}</div>`
+    : "";
+
+  return `
+    ${baseList.length ? `<div class="planner-bases"><span class="planner-bases-lbl">${esc(t("plannerBaseSeeds"))}:</span>${basesHtml}</div>` : ""}
+    <div class="planner-steps">${stepsHtml}</div>
+    ${targetDone ? `<div class="planner-done-note">${esc(t("plannerDoneAll"))}</div>` : ""}
+    ${altsHtml}
+  `;
+}
+
+function updatePlannerTargetOptions() {
+  const tgtSel = document.getElementById("plannerTargetSel");
+  if (!tgtSel) return;
+  const hybrids = getPlannerHybrids(plannerSpeciesIdx);
+  if (!hybrids.some(h => h.color === plannerTargetColor)) {
+    plannerTargetColor = hybrids[0]?.color || "";
+  }
+  const [slug] = FLOWER_META[plannerSpeciesIdx];
+  tgtSel.innerHTML = hybrids.map(h =>
+    `<option value="${esc(h.color)}" ${h.color === plannerTargetColor ? "selected" : ""}>${esc(trColor(slug, h.color))}${h.done ? " ✓" : ""}</option>`
+  ).join("");
+}
+
+function refreshBreedPlanner() {
+  updatePlannerTargetOptions();
+  const body = document.getElementById("breedPlannerBody");
+  if (body) {
+    body.innerHTML = renderBreedPlannerBody();
+    bindPlannerChecks();
+  }
+}
+
+function bindPlannerChecks() {
+  document.querySelectorAll("[data-planner-fl]").forEach(el => {
+    el.onchange = () => {
+      const id = el.dataset.plannerFl;
+      const si = Number(el.dataset.sp);
+      state.owned[id] = el.checked;
+      save();
+      refreshFlowerTopProg();
+
+      const cardInput = document.querySelector(`[data-fl-id="${id}"]`);
+      if (cardInput) {
+        cardInput.checked = el.checked;
+        cardInput.closest("[data-recipe-card]")?.classList.toggle("done", el.checked);
+      }
+      const recipes = flowerData[si][3];
+      const doneCount = recipes.filter((_, j) => !!state.owned[`fl-${si}-${j}`]).length;
+      const badge = document.querySelector(`[data-species-badge="${si}"]`);
+      if (badge) {
+        badge.textContent = `${doneCount} / ${recipes.length}`;
+        badge.classList.toggle("complete", doneCount === recipes.length);
+      }
+      const bar = document.querySelector(`[data-species="${si}"] .mini-bar i`);
+      if (bar) bar.style.transform = `scaleX(${recipes.length ? doneCount / recipes.length : 0})`;
+
+      refreshBreedPlanner();
+    };
+  });
+}
+
 function bindFlowerCards() {
+  document.querySelectorAll(".recipe-path-btn").forEach(btn => {
+    btn.onclick = e => {
+      e.preventDefault();
+      e.stopPropagation();
+      plannerSpeciesIdx = Number(btn.dataset.planSp) || 0;
+      plannerTargetColor = btn.dataset.planCol || "";
+      const spSel = document.getElementById("plannerSpeciesSel");
+      if (spSel) spSel.value = String(plannerSpeciesIdx);
+      refreshBreedPlanner();
+      document.getElementById("breedPlanner")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+  });
   document.querySelectorAll("[data-fl-id]").forEach(el => {
     el.onchange = () => {
       const id = el.dataset.flId;
@@ -11123,6 +11632,8 @@ function bindFlowerCards() {
       const ti = Number(el.dataset.tierIdx);
       state.owned[id] = el.checked;
       save();
+      refreshFlowerTopProg();
+      refreshBreedPlanner();
 
       const card = el.closest("[data-recipe-card]");
       if (card) card.classList.toggle("done", el.checked);
@@ -11238,6 +11749,22 @@ function renderFlowerView() {
       </div>
     </div>
 
+    <section class="card breed-planner" id="breedPlanner">
+      <div class="planner-head">
+        <div>
+          <h3>${esc(t("plannerTitle"))}</h3>
+          <p>${esc(t("plannerSub"))}</p>
+        </div>
+      </div>
+      <div class="planner-controls">
+        <select id="plannerSpeciesSel" class="select" aria-label="${esc(t("plannerSpecies"))}">
+          ${flowerData.map((f, idx) => `<option value="${idx}" ${idx === plannerSpeciesIdx ? "selected" : ""}>${esc(language === "en" ? f[1] : f[0])}</option>`).join("")}
+        </select>
+        <select id="plannerTargetSel" class="select" aria-label="${esc(t("plannerTarget"))}"></select>
+      </div>
+      <div id="breedPlannerBody">${renderBreedPlannerBody()}</div>
+    </section>
+
     <div id="flowerList">${renderFlowerListHtml()}</div>
 
     <details class="rules" style="margin-top:16px">
@@ -11275,6 +11802,22 @@ function renderFlowerView() {
   document.getElementById("flowerTierSelect").onchange = e => {
     flowerTier = Number(e.target.value);
     updateFlowerList();
+  };
+
+  updatePlannerTargetOptions();
+  bindPlannerChecks();
+  document.getElementById("plannerSpeciesSel").onchange = e => {
+    plannerSpeciesIdx = Number(e.target.value) || 0;
+    plannerTargetColor = "";
+    refreshBreedPlanner();
+  };
+  document.getElementById("plannerTargetSel").onchange = e => {
+    plannerTargetColor = e.target.value;
+    const body = document.getElementById("breedPlannerBody");
+    if (body) {
+      body.innerHTML = renderBreedPlannerBody();
+      bindPlannerChecks();
+    }
   };
 
   bindFlowerCards();
@@ -13557,7 +14100,22 @@ function renderGamesView() {
     COLOR_SWATCH,
     getOmnidex: () => window.OMNIDEX_DATA,
     getItemDetails: () => window.ITEM_DETAILS,
-    getNeighbors: () => window.NEIGHBORS_DATA
+    getNeighbors: () => window.NEIGHBORS_DATA,
+    getCloud: () => cloud,
+    getUser: () => currentUser,
+    getProfile: () => state.profile || {},
+    setProfileNick: nick => saveCardPrefs({ nick }),
+    resolveAvatarUrl: (av, fav) => {
+      if (typeof av === "string" && av.startsWith("preset:")) {
+        const pid = av.slice(7);
+        const found = AVATAR_PRESETS.find(x => x.id === pid);
+        if (found && found.img) return found.img;
+      }
+      if (typeof fav === "string" && fav.trim()) {
+        return `assets/neighbors/${fav.trim()}.webp`;
+      }
+      return "";
+    }
   });
 }
 
