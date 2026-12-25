@@ -6193,6 +6193,16 @@ footer{
   background-color:var(--accent-soft);
   flex-wrap:wrap;
 }
+.garden-order-card.is-locked-sp{
+  border-color:rgba(245,158,11,0.65);
+  background-color:rgba(245,158,11,0.12);
+}
+.garden-order-lock-note{
+  font-size:11px;
+  font-weight:600;
+  color:#f59e0b;
+  margin-top:2px;
+}
 .garden-order-card>img{width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0}
 .garden-order-info{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
 .garden-order-lbl{font-size:11.5px;color:var(--ink-secondary)}
@@ -6260,12 +6270,102 @@ footer{
   opacity:0;
   transition:opacity 180ms var(--ease);
 }
+.garden-dock{
+  width:100%;
+  max-width:460px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.gtool-btn{
+  flex:1 1 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  padding:8px 10px;
+  border-radius:var(--radius-sm);
+  border:1.5px solid var(--border);
+  background-color:var(--surface-raised);
+  color:var(--ink-secondary);
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:border-color 140ms var(--ease),background-color 140ms var(--ease),color 140ms var(--ease),box-shadow 140ms var(--ease),transform 120ms var(--ease);
+}
+.gtool-btn:hover{border-color:var(--border-strong);color:var(--ink)}
+.gtool-btn.active{transform:translateY(-1px);color:var(--ink)}
+.gtool-plant.active{border-color:#10b981;background-color:rgba(16,185,129,0.2);color:#34d399;box-shadow:0 0 0 2px rgba(16,185,129,0.22)}
+.gtool-water.active{border-color:#38bdf8;background-color:rgba(56,189,248,0.2);color:#38bdf8;box-shadow:0 0 0 2px rgba(56,189,248,0.22)}
+.gtool-fert.active{border-color:#eab308;background-color:rgba(234,179,8,0.2);color:#facc15;box-shadow:0 0 0 2px rgba(234,179,8,0.22)}
+.gtool-harvest.active{border-color:#fb7185;background-color:rgba(251,113,133,0.2);color:#fb7185;box-shadow:0 0 0 2px rgba(251,113,133,0.22)}
+html[data-tone="light"] .gtool-plant.active{color:#059669}
+html[data-tone="light"] .gtool-water.active{color:#0284c7}
+html[data-tone="light"] .gtool-fert.active{color:#b45309}
+html[data-tone="light"] .gtool-harvest.active{color:#e11d48}
+.garden-mode-bar{
+  width:100%;
+  max-width:460px;
+  padding:6px 10px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  font-size:11.5px;
+  font-weight:600;
+  text-align:center;
+  line-height:1.3;
+  transition:border-color 160ms var(--ease),background-color 160ms var(--ease),color 160ms var(--ease);
+}
+.garden-mode-bar.m-plant{border-color:rgba(16,185,129,0.45);background-color:rgba(16,185,129,0.1);color:#34d399}
+.garden-mode-bar.m-water{border-color:rgba(56,189,248,0.45);background-color:rgba(56,189,248,0.1);color:#38bdf8}
+.garden-mode-bar.m-fert{border-color:rgba(234,179,8,0.45);background-color:rgba(234,179,8,0.1);color:#facc15}
+.garden-mode-bar.m-harvest{border-color:rgba(251,113,133,0.45);background-color:rgba(251,113,133,0.1);color:#fb7185}
+html[data-tone="light"] .garden-mode-bar.m-plant{color:#059669}
+html[data-tone="light"] .garden-mode-bar.m-water{color:#0284c7}
+html[data-tone="light"] .garden-mode-bar.m-fert{color:#b45309}
+html[data-tone="light"] .garden-mode-bar.m-harvest{color:#e11d48}
 .garden-grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
   gap:8px;
   width:100%;
   max-width:460px;
+}
+@keyframes gardenWaterPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(56,189,248,0.45)}
+  50%{box-shadow:0 0 0 3px rgba(56,189,248,0.18),0 0 10px rgba(56,189,248,0.35)}
+}
+.garden-grid.tool-plant .garden-plot.is-empty{
+  border-color:rgba(16,185,129,0.65);
+  background-color:rgba(16,185,129,0.08);
+  color:#34d399;
+}
+.garden-grid.tool-water .garden-plot:not(.is-empty):not(.is-locked){
+  border-color:rgba(56,189,248,0.65);
+}
+.garden-grid.tool-water .garden-plot.is-dry:not(.is-empty):not(.is-locked){
+  border-color:#38bdf8;
+  animation:gardenWaterPulse 1.5s ease-in-out infinite;
+}
+.garden-grid.tool-fert .garden-plot:not(.is-empty):not(.is-locked){
+  border-color:rgba(234,179,8,0.7);
+}
+.garden-grid.tool-harvest .garden-plot.is-empty,
+.garden-grid.tool-harvest .garden-plot:not(.is-mature):not(.is-locked){
+  opacity:0.52;
+}
+.garden-grid.tool-harvest .garden-plot.is-mature{
+  border-color:#fb7185;
+  box-shadow:0 0 0 2px rgba(251,113,133,0.32),0 0 12px rgba(251,113,133,0.22);
+  transform:scale(1.03);
+}
+.garden-grid.tool-harvest .garden-plot.is-mature::after{
+  content:"✂️";
+  position:absolute;
+  bottom:3px;
+  right:4px;
+  font-size:11px;
+  line-height:1;
 }
 .garden-plot{
   position:relative;
@@ -6359,6 +6459,36 @@ footer{
 .garden-helper-row.is-hired{border-color:var(--accent-border);background-color:var(--accent-soft)}
 .garden-helper-row>img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex-shrink:0}
 .garden-sp-thumb{width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.garden-next-sp-card{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:10px;
+  margin-bottom:10px;
+  border-radius:var(--radius-sm);
+  border:1.5px solid rgba(245,158,11,0.55);
+  background:linear-gradient(180deg,rgba(245,158,11,0.12),rgba(245,158,11,0.04));
+}
+.garden-next-sp-card.is-complete{
+  border-color:var(--accent-border);
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-size:12px;
+  font-weight:600;
+  text-align:center;
+}
+.garden-next-sp-lbl{
+  font-size:10.5px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.03em;
+  color:#f59e0b;
+}
+.garden-next-sp-body{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
 .garden-dec-ico{width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
 .garden-helper-info{display:flex;flex-direction:column;min-width:0;flex:1}
 .garden-helper-info b{font-size:12px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
@@ -6403,6 +6533,7 @@ footer{
   .garden-layout{grid-template-columns:1fr}
 }
 @media (max-width:520px){
+  .garden-dock .gtool-btn{flex:1 1 calc(50% - 4px)}
   .garden-grid{gap:6px}
   .garden-plot{padding:4px 2px}
   .garden-plot .garden-fl-ico{width:28px;height:28px}
