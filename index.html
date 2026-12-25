@@ -1014,6 +1014,24 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   background-color:var(--surface-deep);
   border:1px solid var(--border);
 }
+.install-dl-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  width:100%;
+  margin-top:6px;
+  padding:5px 8px;
+  border-radius:8px;
+  border:1px solid var(--accent-border);
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-size:11px;
+  font-weight:600;
+  cursor:pointer;
+  font-family:var(--font-sans);
+}
+.install-dl-btn:hover{filter:brightness(1.08)}
 .phone-statusbar{
   display:flex;
   align-items:center;
@@ -4561,8 +4579,15 @@ const I18N = {
     phoneEditReset:"Сброс",
     installTitle:"Добавить на экран",
     installSub:"Ярлык на телефон",
+    installTitleDesktop:"Ярлык на рабочий стол",
+    installSubDesktop:"Установить на ПК",
     installHintIos:"В Safari нажми «Поделиться» (□↑) → «На экран „Домой“»",
     installHintOther:"Открой меню браузера (⋮) → «Установить приложение» или «На главный экран»",
+    installHintDesktop:"Нажми значок установки в адресной строке или меню браузера (⋮) → «Установить приложение»",
+    installHintFirefoxDesk:"В Firefox перетащи значок замка (🔒) из адресной строки на рабочий стол — или скачай готовый ярлык:",
+    installHintSafariDesk:"В Safari открой меню «Файл» → «Добавить в Dock»",
+    installHintFirefoxMob:"В Firefox нажми меню (⋮) → «Установить» или «Добавить на главный экран»",
+    installDownloadUrl:"Скачать ярлык (.url)",
     creditsCreator:"Создатель",
     creditsAria:"Авторы",
     creditsThanks:"Особая благодарность",
@@ -4885,8 +4910,15 @@ const I18N = {
     phoneEditReset:"Reset",
     installTitle:"Add to Home Screen",
     installSub:"Install as app",
+    installTitleDesktop:"Desktop shortcut",
+    installSubDesktop:"Install on PC",
     installHintIos:"In Safari tap Share (□↑) → \"Add to Home Screen\"",
     installHintOther:"Open browser menu (⋮) → \"Install app\" or \"Add to Home screen\"",
+    installHintDesktop:"Click the install icon in the address bar or browser menu (⋮) → \"Install app\"",
+    installHintFirefoxDesk:"In Firefox drag the padlock (🔒) from the address bar to your desktop — or download a shortcut:",
+    installHintSafariDesk:"In Safari open File → \"Add to Dock\"",
+    installHintFirefoxMob:"In Firefox tap the menu (⋮) → \"Install\" or \"Add to Home screen\"",
+    installDownloadUrl:"Download shortcut (.url)",
     creditsCreator:"Creator",
     creditsAria:"Credits",
     creditsThanks:"Special thanks to",
@@ -6014,6 +6046,54 @@ function closeMobileSidebar() {
 
 const tabHistory = [];
 
+function isMobileDevice() {
+  return /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent || "") || Boolean(window.matchMedia?.("(max-width: 900px)")?.matches);
+}
+function getInstallHintText() {
+  const ua = navigator.userAgent || "";
+  if (/iphone|ipad|ipod/i.test(ua)) return t("installHintIos");
+  if (isMobileDevice()) {
+    if (/firefox|fxios/i.test(ua)) return t("installHintFirefoxMob");
+    return t("installHintOther");
+  }
+  if (/firefox/i.test(ua)) return t("installHintFirefoxDesk");
+  if (/safari/i.test(ua) && !/chrome|chromium|edg|opr/i.test(ua)) return t("installHintSafariDesk");
+  return t("installHintDesktop");
+}
+function downloadDesktopShortcut() {
+  const url = location.protocol.startsWith("http")
+    ? `${location.origin}${location.pathname}`
+    : "https://truepickptpl.github.io/petit-planet-tracker/";
+  const body = `[InternetShortcut]\r\nURL=${url}\r\n`;
+  const blob = new Blob([body], { type: "application/internet-shortcut" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Petit Planet Tracker.url";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+function renderInstallHint() {
+  const instHint = document.getElementById("installHint");
+  if (!instHint) return;
+  const dlHtml = !isMobileDevice()
+    ? `<button type="button" class="install-dl-btn" id="installDlUrlBtn">${esc(t("installDownloadUrl"))}</button>`
+    : "";
+  instHint.innerHTML = `<span>${esc(getInstallHintText())}</span>${dlHtml}`;
+  const dlBtn = document.getElementById("installDlUrlBtn");
+  if (dlBtn) dlBtn.onclick = downloadDesktopShortcut;
+}
+function updateInstallCardText() {
+  const instTitle = document.getElementById("installTitle");
+  const instSub = document.getElementById("installSub");
+  const instHint = document.getElementById("installHint");
+  const mob = isMobileDevice();
+  if (instTitle) instTitle.textContent = mob ? t("installTitle") : t("installTitleDesktop");
+  if (instSub) instSub.textContent = mob ? t("installSub") : t("installSubDesktop");
+  if (instHint && !instHint.classList.contains("hidden")) {
+    renderInstallHint();
+  }
+}
+
 function updatePhoneNavButtons() {
   const backBtn = document.getElementById("phoneBackBtn");
   const homeBtn = document.getElementById("phoneHomeBtn");
@@ -6023,17 +6103,9 @@ function updatePhoneNavButtons() {
   const crLbl = document.getElementById("creditsCreatorLbl");
   const thLbl = document.getElementById("creditsThanksLbl");
   const crBox = document.getElementById("sidebarCredits");
-  const instTitle = document.getElementById("installTitle");
-  const instSub = document.getElementById("installSub");
-  const instHint = document.getElementById("installHint");
   if (backLbl) backLbl.textContent = t("phoneBack");
   if (homeLbl) homeLbl.textContent = t("phoneHomeMenu");
-  if (instTitle) instTitle.textContent = t("installTitle");
-  if (instSub) instSub.textContent = t("installSub");
-  if (instHint && !instHint.classList.contains("hidden")) {
-    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || "");
-    instHint.textContent = isIos ? t("installHintIos") : t("installHintOther");
-  }
+  updateInstallCardText();
   if (editBtn) {
     const lbl = phoneEditMode ? t("phoneEditDone") : t("phoneEditIcons");
     editBtn.classList.toggle("active", phoneEditMode);
@@ -9660,6 +9732,7 @@ window.addEventListener("resize", () => {
   if (window.innerWidth > 900 && document.body.classList.contains("sidebar-open")) {
     closeMobileSidebar();
   }
+  updateInstallCardText();
 });
 document.getElementById("sidebarBackdrop").onclick = closeMobileSidebar;
 const closeSidebarBtn = document.getElementById("closeSidebarBtn");
@@ -9735,8 +9808,7 @@ if (installBtn) {
       return;
     }
     if (!installHintEl) return;
-    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || "");
-    installHintEl.textContent = isIos ? t("installHintIos") : t("installHintOther");
+    renderInstallHint();
     installHintEl.classList.toggle("hidden");
   };
 }
