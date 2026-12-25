@@ -1630,6 +1630,752 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   font-size:11px;
   color:var(--ink-muted);
 }
+
+/* Home Hub: Timeline, Banners, Events & News */
+.home-hub-sec{margin-top:16px}
+.home-sec-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.home-sec-head-left{min-width:0}
+.home-sec-head .home-sec-title{margin:0}
+.home-sec-sub{
+  margin:3px 0 0;
+  font-size:12px;
+  color:var(--ink-muted);
+}
+.home-pills{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:3px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+  flex-wrap:wrap;
+}
+.home-pill{
+  border:0;
+  background:transparent;
+  color:var(--ink-secondary);
+  font:inherit;
+  font-size:12px;
+  font-weight:500;
+  padding:5px 11px;
+  border-radius:999px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background-color 140ms var(--ease),color 140ms var(--ease),box-shadow 140ms var(--ease);
+}
+.home-pill:hover{color:var(--ink)}
+.home-pill.active{
+  background:var(--surface);
+  color:var(--ink);
+  box-shadow:0 1px 3px rgba(0,0,0,.12);
+}
+.home-pill .cnt{
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  opacity:.7;
+  margin-left:3px;
+}
+
+/* Countdown badges */
+.cd-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:600;
+  line-height:1;
+  padding:5px 8px;
+  border-radius:999px;
+  background:rgba(15,23,42,.68);
+  color:#f8fafc;
+  border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  white-space:nowrap;
+}
+.cd-pill::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#4ade80;
+  flex-shrink:0;
+}
+.cd-pill.cd-urgent{
+  background:rgba(194,65,12,.86);
+  border-color:rgba(253,186,116,.45);
+  color:#fff7ed;
+}
+.cd-pill.cd-urgent::before{background:#fde047}
+.cd-pill.cd-ended{
+  background:rgba(39,39,42,.78);
+  border-color:rgba(255,255,255,.12);
+  color:#d4d4d8;
+}
+.cd-pill.cd-ended::before{background:#71717a}
+.cd-pill.cd-perm{
+  background:rgba(15,118,110,.78);
+  border-color:rgba(153,246,228,.35);
+  color:#f0fdfa;
+}
+.cd-pill.cd-perm::before{background:#5eead4}
+
+/* Timeline */
+.tl-scroll{
+  overflow-x:auto;
+  padding-bottom:6px;
+  margin:0 -4px;
+  padding-left:4px;
+  padding-right:4px;
+  scrollbar-width:thin;
+}
+.tl-canvas{
+  position:relative;
+  min-width:620px;
+  padding-top:26px;
+  padding-bottom:4px;
+}
+.tl-axis{
+  position:relative;
+  height:20px;
+  margin-bottom:6px;
+  border-bottom:1px solid var(--border);
+}
+.tl-tick{
+  position:absolute;
+  top:0;
+  transform:translateX(-50%);
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  color:var(--ink-muted);
+  white-space:nowrap;
+  user-select:none;
+}
+.tl-tick.is-edge-start{transform:translateX(0)}
+.tl-tick.is-edge-end{transform:translateX(-100%)}
+.tl-gridlines{
+  position:absolute;
+  inset:46px 0 4px 0;
+  pointer-events:none;
+}
+.tl-gridline{
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:1px;
+  background:var(--border);
+  opacity:.65;
+}
+.tl-now-line{
+  position:absolute;
+  top:18px;
+  bottom:0;
+  width:2px;
+  background:var(--accent);
+  border-radius:2px;
+  z-index:4;
+  pointer-events:none;
+  box-shadow:0 0 10px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.tl-now-pill{
+  position:absolute;
+  top:0;
+  transform:translateX(-50%);
+  font-family:var(--font-mono);
+  font-size:10px;
+  font-weight:700;
+  line-height:1;
+  padding:4px 7px;
+  border-radius:999px;
+  background:var(--accent);
+  color:#fff;
+  white-space:nowrap;
+  z-index:5;
+  box-shadow:0 2px 8px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.tl-group-lbl{
+  position:relative;
+  z-index:2;
+  font-size:11px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  color:var(--ink-muted);
+  margin:10px 0 6px;
+}
+.tl-group-lbl:first-of-type{margin-top:4px}
+.tl-row{
+  position:relative;
+  height:36px;
+  margin-bottom:7px;
+  z-index:2;
+}
+.tl-bar{
+  position:absolute;
+  top:0;
+  height:36px;
+  min-width:132px;
+  max-width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:0 7px 0 10px;
+  border-radius:9px;
+  border:1px solid color-mix(in srgb, var(--tl-c, var(--accent)) 45%, var(--border));
+  background:linear-gradient(90deg,
+    color-mix(in srgb, var(--tl-c, var(--accent)) 22%, var(--surface)) 0%,
+    color-mix(in srgb, var(--tl-c, var(--accent)) 12%, var(--surface-raised)) 100%);
+  color:var(--ink);
+  font:inherit;
+  font-size:12px;
+  font-weight:500;
+  text-align:left;
+  cursor:pointer;
+  overflow:hidden;
+  transition:transform 140ms var(--ease),box-shadow 140ms var(--ease),border-color 140ms var(--ease);
+}
+.tl-bar::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:4px;
+  background:var(--tl-c, var(--accent));
+  z-index:2;
+}
+.tl-bar::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:linear-gradient(90deg,rgba(15,23,42,.24) 0%,rgba(15,23,42,.12) 55%,rgba(15,23,42,.26) 100%);
+  pointer-events:none;
+}
+.tl-bar-bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  z-index:0;
+  pointer-events:none;
+  transition:transform 240ms var(--ease);
+}
+.tl-bar-bg.is-contain{
+  object-fit:contain;
+  object-position:right 46px center;
+  padding:3px 0;
+  opacity:.92;
+}
+.tl-bar:hover .tl-bar-bg{transform:scale(1.04)}
+.tl-bar.has-prev{
+  border-top-left-radius:3px;
+  border-bottom-left-radius:3px;
+}
+.tl-bar.has-prev::before{
+  opacity:.5;
+}
+.tl-bar.is-urgent{
+  border-color:rgba(245,158,11,.65);
+  box-shadow:0 0 0 1px rgba(245,158,11,.15) inset;
+}
+.tl-bar:hover{
+  transform:translateY(-1px);
+  z-index:6;
+  border-color:var(--tl-c, var(--accent));
+  box-shadow:0 6px 14px rgba(0,0,0,.14);
+}
+.tl-bar-title{
+  position:relative;
+  z-index:2;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  padding:3px 8px;
+  border-radius:6px;
+  background:rgba(15,23,42,.74);
+  border:1px solid rgba(255,255,255,.16);
+  color:#f8fafc;
+  font-size:11.5px;
+  font-weight:500;
+  line-height:1.2;
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+  box-shadow:0 1px 4px rgba(0,0,0,.22);
+}
+.tl-bar-cd{
+  position:relative;
+  z-index:2;
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  font-weight:600;
+  line-height:1.2;
+  padding:3px 7px;
+  border-radius:6px;
+  background:rgba(15,23,42,.78);
+  border:1px solid rgba(255,255,255,.18);
+  color:#f8fafc;
+  white-space:nowrap;
+  flex-shrink:0;
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+  box-shadow:0 1px 4px rgba(0,0,0,.22);
+}
+.tl-bar.is-urgent .tl-bar-cd{
+  background:rgba(194,65,12,.9);
+  border-color:rgba(253,186,116,.48);
+  color:#fff7ed;
+}
+.tl-legend{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:8px;
+  font-size:11px;
+  color:var(--ink-muted);
+}
+.tl-legend-items{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tl-legend-dot{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.tl-legend-dot i{
+  display:inline-block;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+}
+@keyframes tlFlash{
+  0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent)}
+  35%{box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 32%, transparent)}
+  100%{box-shadow:0 0 0 0 transparent}
+}
+.tl-flash{animation:tlFlash 1.2s var(--ease)}
+
+/* Active Banners Grid */
+.banner-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+@media (max-width:860px){
+  .banner-grid{grid-template-columns:1fr}
+}
+.banner-card{
+  display:flex;
+  flex-direction:column;
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  background:var(--surface);
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+  transition:border-color 160ms var(--ease),box-shadow 160ms var(--ease);
+}
+.banner-card:hover{border-color:var(--border-strong)}
+.banner-cover{
+  position:relative;
+  height:128px;
+  overflow:hidden;
+  background:linear-gradient(135deg,
+    color-mix(in srgb, var(--bn-c, var(--accent)) 28%, var(--surface-raised)),
+    color-mix(in srgb, var(--bn-c, var(--accent)) 10%, var(--surface)));
+}
+.banner-cover img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform 260ms var(--ease);
+}
+.banner-card:hover .banner-cover img{transform:scale(1.03)}
+.banner-cover::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.62) 0%,rgba(0,0,0,.08) 55%,rgba(0,0,0,.22) 100%);
+  pointer-events:none;
+}
+.banner-cover-top{
+  position:absolute;
+  top:9px;
+  left:9px;
+  right:9px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px;
+  z-index:2;
+}
+.banner-badges{display:flex;flex-wrap:wrap;gap:5px}
+.banner-chip{
+  display:inline-flex;
+  align-items:center;
+  padding:4px 8px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:600;
+  line-height:1;
+  background:rgba(15,23,42,.66);
+  color:#f8fafc;
+  border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+.banner-cover-title{
+  position:absolute;
+  left:12px;
+  right:12px;
+  bottom:9px;
+  z-index:2;
+  margin:0;
+  font-size:16px;
+  font-weight:600;
+  line-height:1.2;
+  color:#fff;
+  text-shadow:0 1px 6px rgba(0,0,0,.55);
+}
+.banner-body{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:12px;
+  flex:1;
+}
+.banner-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 12px;
+  font-size:12px;
+  color:var(--ink-secondary);
+}
+.banner-meta span{display:inline-flex;align-items:center;gap:4px}
+.banner-meta b{color:var(--ink);font-weight:500}
+.banner-prog-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.banner-prog-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:11.5px;
+  color:var(--ink-muted);
+}
+.banner-prog-top b{
+  font-family:var(--font-mono);
+  color:var(--ink);
+  font-weight:600;
+}
+.banner-prog-bar{
+  height:5px;
+  border-radius:999px;
+  background:var(--track);
+  overflow:hidden;
+}
+.banner-prog-bar i{
+  display:block;
+  height:100%;
+  width:100%;
+  background:var(--bn-c, var(--accent));
+  transform-origin:left center;
+  transition:transform 220ms var(--ease);
+}
+.banner-items{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(52px,1fr));
+  gap:6px;
+}
+.banner-item-tile{
+  position:relative;
+  aspect-ratio:1/1;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+  padding:4px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  overflow:hidden;
+  transition:transform 130ms var(--ease),border-color 130ms var(--ease),background-color 130ms var(--ease);
+}
+.banner-item-tile:hover{
+  transform:translateY(-1px);
+  border-color:var(--accent-border);
+  background:var(--surface);
+}
+.banner-item-tile img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+.banner-item-tile.done{
+  border-color:color-mix(in srgb, #22c55e 55%, var(--border));
+  background:color-mix(in srgb, #22c55e 10%, var(--surface-raised));
+}
+.banner-item-tile.done::after{
+  content:"✓";
+  position:absolute;
+  top:3px;
+  right:3px;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:#16a34a;
+  color:#fff;
+  font-size:10px;
+  font-weight:700;
+  line-height:15px;
+  text-align:center;
+  box-shadow:0 1px 3px rgba(0,0,0,.25);
+}
+.banner-expand-btn{
+  align-self:flex-start;
+  border:1px dashed var(--border-strong);
+  background:transparent;
+  color:var(--ink-secondary);
+  font:inherit;
+  font-size:11.5px;
+  font-weight:500;
+  padding:4px 10px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:color 140ms var(--ease),border-color 140ms var(--ease);
+}
+.banner-expand-btn:hover{
+  color:var(--ink);
+  border-color:var(--accent-border);
+}
+.banner-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:auto;
+  padding-top:8px;
+  border-top:1px solid var(--border);
+}
+.banner-foot-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font:inherit;
+  font-size:12px;
+  font-weight:500;
+  color:var(--accent);
+  background:transparent;
+  border:0;
+  padding:4px 0;
+  cursor:pointer;
+  text-decoration:none;
+}
+.banner-foot-btn:hover{text-decoration:underline}
+.banner-foot-link{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  font-size:12px;
+  color:var(--ink-muted);
+  text-decoration:none;
+}
+.banner-foot-link:hover{color:var(--ink);text-decoration:underline}
+
+/* Events & Official News */
+.ev-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+@media (max-width:860px){
+  .ev-grid{grid-template-columns:1fr}
+}
+.ev-card{
+  display:flex;
+  flex-direction:column;
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  background:var(--surface);
+  overflow:hidden;
+  transition:border-color 150ms var(--ease),transform 150ms var(--ease);
+}
+.ev-card:hover{
+  border-color:var(--border-strong);
+  transform:translateY(-1px);
+}
+.ev-card.is-ended{opacity:.68}
+.ev-cover{
+  position:relative;
+  height:112px;
+  overflow:hidden;
+  background:linear-gradient(135deg,
+    color-mix(in srgb, var(--ev-c, var(--accent)) 22%, var(--surface-raised)),
+    var(--surface-raised));
+}
+.ev-cover img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.ev-cover.contain img{
+  object-fit:contain;
+  padding:14px;
+}
+.ev-cover::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to bottom,rgba(0,0,0,.18) 0%,transparent 48%);
+  pointer-events:none;
+}
+.ev-cover-cd{
+  position:absolute;
+  top:8px;
+  right:8px;
+  z-index:2;
+}
+.ev-body{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:11px 12px;
+  flex:1;
+}
+.ev-tags{display:flex;flex-wrap:wrap;gap:5px}
+.ev-tag{
+  font-size:10.5px;
+  font-weight:500;
+  padding:2px 7px;
+  border-radius:999px;
+  background:var(--surface-raised);
+  border:1px solid var(--border);
+  color:var(--ink-secondary);
+}
+.ev-title{
+  margin:0;
+  font-size:14.5px;
+  font-weight:600;
+  line-height:1.25;
+  color:var(--ink);
+}
+.ev-desc{
+  margin:0;
+  font-size:12.5px;
+  line-height:1.45;
+  color:var(--ink-secondary);
+}
+.ev-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:auto;
+  padding-top:8px;
+  font-size:11.5px;
+  color:var(--ink-muted);
+}
+.ev-link{
+  color:var(--accent);
+  font-weight:500;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.ev-link:hover{text-decoration:underline}
+
+.news-list{
+  display:flex;
+  flex-direction:column;
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  overflow:hidden;
+  background:var(--surface);
+}
+.news-row{
+  display:grid;
+  grid-template-columns:86px auto minmax(0,1fr) 16px;
+  align-items:center;
+  gap:10px;
+  padding:11px 13px;
+  color:var(--ink);
+  text-decoration:none;
+  border-bottom:1px solid var(--border);
+  transition:background-color 140ms var(--ease);
+}
+.news-row:last-child{border-bottom:0}
+.news-row:hover{background:var(--surface-raised)}
+.news-date{
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  color:var(--ink-muted);
+}
+.news-tag{
+  font-size:10.5px;
+  font-weight:600;
+  padding:2px 8px;
+  border-radius:999px;
+  background:var(--accent-soft, var(--surface-raised));
+  color:var(--accent);
+  white-space:nowrap;
+}
+.news-title{
+  font-size:13px;
+  font-weight:500;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.news-arrow{color:var(--ink-muted);font-size:13px;text-align:right}
+@media (max-width:600px){
+  .news-row{
+    grid-template-columns:auto minmax(0,1fr) 14px;
+    gap:4px 8px;
+  }
+  .news-date{grid-column:1;font-size:10.5px}
+  .news-tag{grid-column:2;justify-self:start;font-size:10px}
+  .news-title{grid-column:1 / 3;white-space:normal;line-height:1.35}
+  .news-arrow{grid-column:3;grid-row:1 / 3}
+}
+.home-ext-links{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+.home-ext-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 12px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+  color:var(--ink);
+  font-size:12px;
+  font-weight:500;
+  text-decoration:none;
+  transition:border-color 140ms var(--ease),background-color 140ms var(--ease);
+}
+.home-ext-btn:hover{border-color:var(--accent-border);background:var(--surface)}
 .cat-view-progress{
   height:4px;
   width:100%;
@@ -3092,6 +3838,132 @@ footer{
   font-size:13px;
   color:var(--ink);
 }
+.auth-tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4px;
+  padding:3px;
+  margin-top:12px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+}
+.auth-tab{
+  border:0;
+  background:transparent;
+  color:var(--ink-secondary);
+  font:inherit;
+  font-size:12.5px;
+  font-weight:500;
+  padding:7px 10px;
+  border-radius:calc(var(--radius-sm) - 3px);
+  cursor:pointer;
+  transition:background-color 140ms var(--ease),color 140ms var(--ease),box-shadow 140ms var(--ease);
+}
+.auth-tab:hover{color:var(--ink)}
+.auth-tab.active{
+  background-color:var(--surface);
+  color:var(--ink);
+  box-shadow:0 1px 3px rgba(0,0,0,.14);
+}
+.pass-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+.pass-wrap .input{padding-right:40px}
+.pass-eye-btn{
+  position:absolute;
+  right:6px;
+  width:28px;
+  height:28px;
+  border:0;
+  background:transparent;
+  color:var(--ink-muted);
+  border-radius:6px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:color 140ms var(--ease),background-color 140ms var(--ease);
+}
+.pass-eye-btn:hover{
+  color:var(--ink);
+  background-color:var(--surface-raised);
+}
+.pass-eye-btn svg{width:16px;height:16px}
+.pass-strength-row{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  margin-top:8px;
+}
+.pass-strength-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:11.5px;
+  color:var(--ink-muted);
+}
+.pass-strength-top.weak{color:#f97316}
+.pass-strength-top.medium{color:#eab308}
+.pass-strength-top.strong{color:#22c55e}
+.pass-strength-bar{
+  height:4px;
+  width:100%;
+  border-radius:999px;
+  background-color:var(--track);
+  overflow:hidden;
+}
+.pass-strength-bar i{
+  display:block;
+  height:100%;
+  width:0;
+  border-radius:999px;
+  transition:width 180ms var(--ease),background-color 180ms var(--ease);
+}
+.pass-strength-bar i.weak{background:#f97316}
+.pass-strength-bar i.medium{background:#eab308}
+.pass-strength-bar i.strong{background:#22c55e}
+.pass-gen-btn{
+  border:0;
+  background:transparent;
+  color:var(--accent);
+  font:inherit;
+  font-size:11.5px;
+  font-weight:500;
+  padding:0;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.pass-gen-btn:hover{text-decoration:underline}
+.auth-alt-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:14px 0 10px;
+  font-size:11.5px;
+  color:var(--ink-muted);
+}
+.auth-alt-row::before,
+.auth-alt-row::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background-color:var(--border);
+}
+.auth-magic-btn{width:100%}
+.chg-pass-box{
+  margin-top:12px;
+  padding:12px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+}
+.chg-pass-box .field{margin-top:0}
+.chg-pass-box .actions{margin-top:12px}
+.chg-pass-box .auth-note{margin-top:8px}
 #accountModal .modal{
   max-width:480px;
   max-height:90vh;
@@ -4182,27 +5054,70 @@ footer{
 
     <div id="authForms">
       <p style="margin:8px 0 0;font-size:13px;color:var(--ink-secondary)" id="authIntro">Войдите или создайте аккаунт для синхронизации между устройствами</p>
-      <div class="field">
-        <label for="authEmail" id="emailLabel">Электронная почта</label>
-        <input id="authEmail" class="input" type="email" autocomplete="email" placeholder="you@example.com">
+      <div class="auth-tabs" role="tablist" aria-label="Auth mode">
+        <button type="button" class="auth-tab active" id="authTabIn" role="tab" aria-selected="true">Войти</button>
+        <button type="button" class="auth-tab" id="authTabUp" role="tab" aria-selected="false">Регистрация</button>
       </div>
-      <div class="field">
-        <label for="authPassword" id="passwordLabel">Пароль</label>
-        <input id="authPassword" class="input" type="password" autocomplete="current-password" placeholder="От 6 символов">
-      </div>
-      <div class="actions" style="margin-top:16px">
-        <button type="button" class="btn btn-primary" style="flex:1" id="signIn">Войти</button>
-        <button type="button" class="btn" style="flex:1" id="signUp">Регистрация</button>
-      </div>
+      <form id="authForm" novalidate>
+        <div class="field">
+          <label for="authEmail" id="emailLabel">Электронная почта</label>
+          <input id="authEmail" class="input" type="email" autocomplete="username" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="authPassword" id="passwordLabel">Пароль</label>
+          <div class="pass-wrap">
+            <input id="authPassword" class="input" type="password" autocomplete="current-password" placeholder="От 6 символов">
+            <button type="button" class="pass-eye-btn" id="toggleAuthPass" aria-label="Show password">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+          </div>
+          <div class="pass-strength-row hidden" id="passStrengthRow">
+            <div class="pass-strength-bar"><i id="passStrengthFill"></i></div>
+            <div class="pass-strength-top" id="passStrengthTop">
+              <span id="passStrengthText"></span>
+              <button type="button" class="pass-gen-btn" id="genAuthPass">Сгенерировать</button>
+            </div>
+          </div>
+        </div>
+        <div class="actions" style="margin-top:16px">
+          <button type="submit" class="btn btn-primary" style="flex:1" id="signIn">Войти</button>
+          <button type="button" class="btn btn-primary hidden" style="flex:1" id="signUp">Регистрация</button>
+        </div>
+      </form>
+      <div class="auth-alt-row"><span id="authOrLabel">или</span></div>
+      <button type="button" class="btn auth-magic-btn" id="signInMagic">Войти по ссылке на почту (без пароля)</button>
       <div class="auth-note" id="authMessage">После регистрации может потребоваться подтверждение почты</div>
     </div>
 
     <div id="signedIn" class="hidden">
       <div class="signed-card" id="signedEmail"></div>
-      <div class="actions" style="margin-top:12px">
+      <div class="actions" style="margin-top:12px;flex-wrap:wrap">
         <button type="button" class="btn btn-primary" id="syncNow">Синхронизировать</button>
+        <button type="button" class="btn" id="toggleChangePass">Сменить пароль</button>
         <button type="button" class="btn btn-danger" id="signOut">Выйти</button>
       </div>
+      <form id="changePassBox" class="chg-pass-box hidden" novalidate>
+        <div class="field">
+          <label for="newPassword" id="newPassLabel">Новый надёжный пароль</label>
+          <div class="pass-wrap">
+            <input id="newPassword" class="input" type="password" autocomplete="new-password" placeholder="От 8 символов">
+            <button type="button" class="pass-eye-btn" id="toggleNewPass" aria-label="Show password">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+          </div>
+          <div class="pass-strength-row">
+            <div class="pass-strength-bar"><i id="newPassStrengthFill"></i></div>
+            <div class="pass-strength-top" id="newPassStrengthTop">
+              <span id="newPassStrengthText"></span>
+              <button type="button" class="pass-gen-btn" id="genNewPass">Сгенерировать</button>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" style="flex:1" id="saveNewPassBtn">Сохранить пароль</button>
+        </div>
+        <div class="auth-note" id="changePassMsg"></div>
+      </form>
     </div>
   </div>
 </div>
@@ -4262,6 +5177,7 @@ footer{
 <script src="data/collections.js"></script>
 <script src="data/details.js"></script>
 <script src="data/neighbors.js"></script>
+<script src="data/events.js"></script>
 <script>
 const SUPABASE_URL = "https://rcryjeoxfbxkltwglzyq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_d3oEXZo2OyTSxrhsubwZIA_q6am6aX2";
@@ -4494,6 +5410,22 @@ const I18N = {
     signOut:"Выйти",
     syncNow:"Синхронизировать",
     authDefaultNote:"После регистрации может потребоваться подтверждение почты",
+    authOrLabel:"или",
+    authMagicBtn:"Войти по ссылке на почту (без пароля)",
+    authMagicEnterEmail:"Введите электронную почту",
+    authMagicSending:"Отправляем ссылку на почту…",
+    authMagicSent:"Ссылка для входа отправлена на почту",
+    passGenBtn:"Сгенерировать",
+    passCopied:"Надёжный пароль подставлен и скопирован",
+    passWeak:"Слабый — браузер может предупредить",
+    passMed:"Средний",
+    passStrong:"Надёжный",
+    changePassBtn:"Сменить пароль",
+    newPassLabel:"Новый надёжный пароль",
+    newPassPlaceholder:"От 8 символов",
+    saveNewPassBtn:"Сохранить пароль",
+    updatingPass:"Обновляем пароль…",
+    passUpdatedOk:"Пароль обновлён",
     signedInAs:"Выполнен вход: {email}",
     flowersTitle:"Скрещивание цветов",
     flowersSub:"Отмечайте выращенные гибриды: родитель 1 × родитель 2 → результат",
@@ -4759,6 +5691,36 @@ const I18N = {
     navCollection:"Коллекция",
     navOther:"Прочее",
     homeCatTitle:"Прогресс по категориям",
+    homeTlTitle:"Таймлайн событий и баннеров",
+    homeTlToday:"Сегодня",
+    homeTlBanners:"Баннеры",
+    homeTlEvents:"События",
+    homeTlUpdated:"Актуально на {d}",
+    homeTlEmpty:"Сейчас нет активных событий с таймером",
+    homeBannersTitle:"Текущие баннеры",
+    homeBannersSub:"Нажми на предмет, чтобы открыть детали и отметить в коллекции",
+    homeFilterAll:"Все",
+    homeFilterClothing:"Одежда",
+    homeFilterFurniture:"Мебель",
+    homeBannerOwned:"Собрано",
+    homeBannerFull:"Полный комплект",
+    homeBannerShowAll:"Ещё +{n}",
+    homeBannerCollapse:"Свернуть",
+    homeOpenCatalog:"В каталог →",
+    homeOfficialLink:"Оф. пост ↗",
+    homeEventsTitle:"События и новости",
+    homeTabLimited:"Временные",
+    homeTabPermanent:"Постоянные",
+    homeTabNews:"Новости",
+    homeStatusEnded:"Завершено",
+    homeStatusPermanent:"Постоянное",
+    homeOpenHoyolab:"HoYoLAB Petit Planet ↗",
+    homeOpenSite:"Официальные новости ↗",
+    homeEventUntil:"До {d}",
+    cdDaysShort:"д",
+    cdHoursShort:"ч",
+    cdMinsShort:"м",
+    cdLessMin:"< 1м",
     menuLabel:"Меню",
     searchGlobalPlaceholder:"Поиск… (Ctrl+K)",
     resetIn:"До сброса",
@@ -4825,6 +5787,22 @@ const I18N = {
     signOut:"Sign out",
     syncNow:"Sync now",
     authDefaultNote:"Email verification may be required after registration",
+    authOrLabel:"or",
+    authMagicBtn:"Sign in via email link (passwordless)",
+    authMagicEnterEmail:"Enter your email address",
+    authMagicSending:"Sending sign-in link…",
+    authMagicSent:"Sign-in link sent to your email",
+    passGenBtn:"Generate",
+    passCopied:"Strong password filled & copied",
+    passWeak:"Weak — browser may warn",
+    passMed:"Medium",
+    passStrong:"Strong",
+    changePassBtn:"Change password",
+    newPassLabel:"New strong password",
+    newPassPlaceholder:"Min. 8 characters",
+    saveNewPassBtn:"Update password",
+    updatingPass:"Updating password…",
+    passUpdatedOk:"Password updated",
     signedInAs:"Signed in as {email}",
     flowersTitle:"Flower breeding",
     flowersSub:"Check off obtained hybrids: parent 1 × parent 2 → result",
@@ -5090,6 +6068,36 @@ const I18N = {
     navCollection:"Collection",
     navOther:"More",
     homeCatTitle:"Progress by category",
+    homeTlTitle:"Events & Banners Timeline",
+    homeTlToday:"Today",
+    homeTlBanners:"Banners",
+    homeTlEvents:"Events",
+    homeTlUpdated:"Updated {d}",
+    homeTlEmpty:"No active timed events right now",
+    homeBannersTitle:"Active Banners",
+    homeBannersSub:"Click any item to view details and mark it collected",
+    homeFilterAll:"All",
+    homeFilterClothing:"Clothing",
+    homeFilterFurniture:"Furniture",
+    homeBannerOwned:"Collected",
+    homeBannerFull:"Full set",
+    homeBannerShowAll:"+{n} more",
+    homeBannerCollapse:"Collapse",
+    homeOpenCatalog:"Open catalog →",
+    homeOfficialLink:"Official post ↗",
+    homeEventsTitle:"Events & Official News",
+    homeTabLimited:"Limited",
+    homeTabPermanent:"Permanent",
+    homeTabNews:"News",
+    homeStatusEnded:"Ended",
+    homeStatusPermanent:"Ongoing",
+    homeOpenHoyolab:"HoYoLAB Petit Planet ↗",
+    homeOpenSite:"Official news ↗",
+    homeEventUntil:"Until {d}",
+    cdDaysShort:"d",
+    cdHoursShort:"h",
+    cdMinsShort:"m",
+    cdLessMin:"< 1m",
     menuLabel:"Menu",
     searchGlobalPlaceholder:"Search… (Ctrl+K)",
     resetIn:"Reset in",
@@ -5617,23 +6625,197 @@ async function initCloud() {
 
   document.getElementById("signIn").onclick = async () => {
     const email = document.getElementById("authEmail").value.trim();
-    const password = document.getElementById("authPassword").value;
+    const pwEl = document.getElementById("authPassword");
+    const password = pwEl.value;
     if (!email || !password) return setAuthMessage(t("enterCreds"));
     setAuthMessage(t("signingIn"));
     const { error } = await cloud.auth.signInWithPassword({ email, password });
+    if (!error) {
+      pwEl.value = "";
+      pwEl.type = "password";
+    }
     setAuthMessage(error ? error.message : t("signedInOk"));
   };
   document.getElementById("signUp").onclick = async () => {
     const email = document.getElementById("authEmail").value.trim();
-    const password = document.getElementById("authPassword").value;
+    const pwEl = document.getElementById("authPassword");
+    const password = pwEl.value;
     if (!email || password.length < 6) return setAuthMessage(t("shortPass"));
     setAuthMessage(t("creatingAcc"));
     const { data, error } = await cloud.auth.signUp({ email, password });
+    if (!error) {
+      pwEl.value = "";
+      pwEl.type = "password";
+    }
     setAuthMessage(error ? error.message : (data.session ? t("accCreated") : t("accConfirm")));
+  };
+  document.getElementById("signInMagic").onclick = async () => {
+    const email = document.getElementById("authEmail").value.trim();
+    if (!email) return setAuthMessage(t("authMagicEnterEmail"));
+    setAuthMessage(t("authMagicSending"));
+    const opts = location.protocol.startsWith("http")
+      ? { emailRedirectTo: location.origin + location.pathname }
+      : undefined;
+    const { error } = await cloud.auth.signInWithOtp({ email, options: opts });
+    setAuthMessage(error ? error.message : t("authMagicSent"));
+  };
+  const chgForm = document.getElementById("changePassBox");
+  const chgMsg = document.getElementById("changePassMsg");
+  document.getElementById("toggleChangePass").onclick = () => {
+    const open = chgForm.classList.toggle("hidden");
+    if (open) {
+      document.getElementById("newPassword").value = "";
+      document.getElementById("newPassword").type = "password";
+      if (chgMsg) chgMsg.textContent = "";
+      refreshPassMeter("newPassword", "newPassStrengthFill", "newPassStrengthText", "newPassStrengthTop");
+    }
+  };
+  chgForm.onsubmit = async (e) => {
+    e.preventDefault();
+    const npEl = document.getElementById("newPassword");
+    const newPassword = npEl.value;
+    if (newPassword.length < 6) {
+      if (chgMsg) chgMsg.textContent = t("shortPass");
+      return;
+    }
+    if (chgMsg) chgMsg.textContent = t("updatingPass");
+    const { error } = await cloud.auth.updateUser({ password: newPassword });
+    if (!error) {
+      npEl.value = "";
+      npEl.type = "password";
+      refreshPassMeter("newPassword", "newPassStrengthFill", "newPassStrengthText", "newPassStrengthTop");
+    }
+    if (chgMsg) chgMsg.textContent = error ? error.message : t("passUpdatedOk");
   };
   document.getElementById("signOut").onclick = async () => { await cloud.auth.signOut(); };
   document.getElementById("syncNow").onclick = syncToCloud;
 }
+
+/* Password UI helpers (independent of SDK load) */
+let authMode = "signin";
+function generateStrongPassword(len = 14) {
+  const lower = "abcdefghijkmnopqrstuvwxyz";
+  const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+  const digits = "23456789";
+  const syms = "!@#$%&*-_";
+  const all = lower + upper + digits + syms;
+  const pick = (str) => {
+    const arr = new Uint32Array(1);
+    crypto.getRandomValues(arr);
+    return str[arr[0] % str.length];
+  };
+  const chars = [pick(lower), pick(upper), pick(digits), pick(syms)];
+  while (chars.length < len) chars.push(pick(all));
+  for (let i = chars.length - 1; i > 0; i--) {
+    const arr = new Uint32Array(1);
+    crypto.getRandomValues(arr);
+    const j = arr[0] % (i + 1);
+    [chars[i], chars[j]] = [chars[j], chars[i]];
+  }
+  return chars.join("");
+}
+
+function evalPasswordStrength(pw) {
+  if (!pw) return { score: 0, pct: 0, cls: "", label: "" };
+  const commonWeak = /^(123456|12345678|password|qwerty|111111|admin|petit|planet|abc123)/i.test(pw);
+  let score = 0;
+  if (pw.length >= 8) score++;
+  if (pw.length >= 12) score++;
+  if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score++;
+  if (/\d/.test(pw)) score++;
+  if (/[^a-zA-Z0-9]/.test(pw)) score++;
+  if (commonWeak || pw.length < 7) {
+    return { score: 1, pct: 33, cls: "weak", label: t("passWeak") };
+  }
+  if (score >= 4 && pw.length >= 10) {
+    return { score: 3, pct: 100, cls: "strong", label: t("passStrong") };
+  }
+  if (score >= 2) {
+    return { score: 2, pct: 66, cls: "medium", label: t("passMed") };
+  }
+  return { score: 1, pct: 33, cls: "weak", label: t("passWeak") };
+}
+
+function refreshPassMeter(inputId, fillId, textId, topId) {
+  const inp = document.getElementById(inputId);
+  const fill = document.getElementById(fillId);
+  const txt = document.getElementById(textId);
+  const top = document.getElementById(topId);
+  if (!inp || !fill || !txt || !top) return;
+  const st = evalPasswordStrength(inp.value);
+  fill.style.width = st.pct + "%";
+  fill.className = st.cls;
+  top.className = "pass-strength-top" + (st.cls ? " " + st.cls : "");
+  txt.textContent = st.label;
+}
+
+function setAuthMode(mode) {
+  authMode = mode === "signup" ? "signup" : "signin";
+  const isUp = authMode === "signup";
+  const tabIn = document.getElementById("authTabIn");
+  const tabUp = document.getElementById("authTabUp");
+  const pw = document.getElementById("authPassword");
+  const strRow = document.getElementById("passStrengthRow");
+  const bIn = document.getElementById("signIn");
+  const bUp = document.getElementById("signUp");
+  if (tabIn) { tabIn.classList.toggle("active", !isUp); tabIn.setAttribute("aria-selected", String(!isUp)); }
+  if (tabUp) { tabUp.classList.toggle("active", isUp); tabUp.setAttribute("aria-selected", String(isUp)); }
+  if (pw) pw.setAttribute("autocomplete", isUp ? "new-password" : "current-password");
+  if (strRow) strRow.classList.toggle("hidden", !isUp);
+  if (bIn) { bIn.classList.toggle("hidden", isUp); bIn.type = isUp ? "button" : "submit"; }
+  if (bUp) { bUp.classList.toggle("hidden", !isUp); bUp.type = isUp ? "submit" : "button"; }
+  if (isUp) refreshPassMeter("authPassword", "passStrengthFill", "passStrengthText", "passStrengthTop");
+}
+
+function bindAuthUiHelpers() {
+  const tabIn = document.getElementById("authTabIn");
+  const tabUp = document.getElementById("authTabUp");
+  if (tabIn) tabIn.onclick = () => setAuthMode("signin");
+  if (tabUp) tabUp.onclick = () => setAuthMode("signup");
+  const form = document.getElementById("authForm");
+  if (form) {
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const targetBtn = document.getElementById(authMode === "signup" ? "signUp" : "signIn");
+      if (targetBtn && typeof targetBtn.onclick === "function") targetBtn.onclick();
+    };
+  }
+  const bindEye = (btnId, inpId) => {
+    const b = document.getElementById(btnId);
+    const i = document.getElementById(inpId);
+    if (!b || !i) return;
+    b.onclick = () => { i.type = i.type === "password" ? "text" : "password"; };
+  };
+  bindEye("toggleAuthPass", "authPassword");
+  bindEye("toggleNewPass", "newPassword");
+
+  const bindGen = (btnId, inpId, fillId, textId, topId, msgId) => {
+    const b = document.getElementById(btnId);
+    const i = document.getElementById(inpId);
+    if (!b || !i) return;
+    b.onclick = () => {
+      const pw = generateStrongPassword(14);
+      i.value = pw;
+      i.type = "text";
+      refreshPassMeter(inpId, fillId, textId, topId);
+      navigator.clipboard?.writeText(pw).catch(() => {});
+      const m = msgId ? document.getElementById(msgId) : null;
+      if (m) m.textContent = t("passCopied");
+    };
+  };
+  bindGen("genAuthPass", "authPassword", "passStrengthFill", "passStrengthText", "passStrengthTop", "authMessage");
+  bindGen("genNewPass", "newPassword", "newPassStrengthFill", "newPassStrengthText", "newPassStrengthTop", "changePassMsg");
+
+  const ap = document.getElementById("authPassword");
+  if (ap) ap.addEventListener("input", () => {
+    if (authMode === "signup") refreshPassMeter("authPassword", "passStrengthFill", "passStrengthText", "passStrengthTop");
+  });
+  const np = document.getElementById("newPassword");
+  if (np) np.addEventListener("input", () => {
+    refreshPassMeter("newPassword", "newPassStrengthFill", "newPassStrengthText", "newPassStrengthTop");
+  });
+}
+bindAuthUiHelpers();
 
 /* ----------------------------------------------------------
    Theme & Dynamic Sky
@@ -5890,6 +7072,20 @@ function applyChromeText() {
   document.getElementById("authPassword").placeholder = t("passwordPlaceholder");
   document.getElementById("signIn").textContent = t("signIn");
   document.getElementById("signUp").textContent = t("signUp");
+  const tabInEl = document.getElementById("authTabIn"); if (tabInEl) tabInEl.textContent = t("signIn");
+  const tabUpEl = document.getElementById("authTabUp"); if (tabUpEl) tabUpEl.textContent = t("signUp");
+  const orEl = document.getElementById("authOrLabel"); if (orEl) orEl.textContent = t("authOrLabel");
+  const magicEl = document.getElementById("signInMagic"); if (magicEl) magicEl.textContent = t("authMagicBtn");
+  const genAuthEl = document.getElementById("genAuthPass"); if (genAuthEl) genAuthEl.textContent = t("passGenBtn");
+  const genNewEl = document.getElementById("genNewPass"); if (genNewEl) genNewEl.textContent = t("passGenBtn");
+  const chgBtnEl = document.getElementById("toggleChangePass"); if (chgBtnEl) chgBtnEl.textContent = t("changePassBtn");
+  const newPassLblEl = document.getElementById("newPassLabel"); if (newPassLblEl) newPassLblEl.textContent = t("newPassLabel");
+  const newPassInpEl = document.getElementById("newPassword"); if (newPassInpEl) newPassInpEl.placeholder = t("newPassPlaceholder");
+  const saveNewEl = document.getElementById("saveNewPassBtn"); if (saveNewEl) saveNewEl.textContent = t("saveNewPassBtn");
+  if (typeof refreshPassMeter === "function") {
+    refreshPassMeter("authPassword", "passStrengthFill", "passStrengthText", "passStrengthTop");
+    refreshPassMeter("newPassword", "newPassStrengthFill", "newPassStrengthText", "newPassStrengthTop");
+  }
   document.getElementById("signOut").textContent = t("signOut");
   document.getElementById("syncNow").textContent = t("syncNow");
   document.getElementById("authMessage").textContent = t("authDefaultNote");
@@ -6380,9 +7576,512 @@ function renderTabs() {
   });
 }
 
+let homeBannerFilter = "all";
+let homeEventsTab = "limited";
+const homeExpandedBanners = new Set();
+let _lastHomeCdTick = 0;
+
+function formatRemaining(isoEnd, nowMs) {
+  if (!isoEnd) return { text: t("homeStatusPermanent"), short: t("homeStatusPermanent"), urgent: false, ended: false, permanent: true };
+  const endMs = Date.parse(isoEnd);
+  if (!Number.isFinite(endMs)) return { text: "", short: "", urgent: false, ended: false };
+  const diff = endMs - nowMs;
+  if (diff <= 0) {
+    return { text: t("homeStatusEnded"), short: t("homeStatusEnded"), urgent: false, ended: true };
+  }
+  const mins = Math.floor(diff / 60000);
+  const hours = Math.floor(mins / 60);
+  const days = Math.floor(hours / 24);
+  const remH = hours % 24;
+  const remM = mins % 60;
+  const dS = t("cdDaysShort"), hS = t("cdHoursShort"), mS = t("cdMinsShort");
+  if (days >= 1) {
+    return {
+      text: `${days}${dS} ${remH}${hS}`,
+      short: `${days}${dS}`,
+      urgent: diff < 72 * 3600000,
+      ended: false
+    };
+  }
+  if (hours >= 1) {
+    return {
+      text: `${hours}${hS} ${remM}${mS}`,
+      short: `${hours}${hS}`,
+      urgent: true,
+      ended: false
+    };
+  }
+  return {
+    text: remM > 0 ? `${remM}${mS}` : t("cdLessMin"),
+    short: remM > 0 ? `${remM}${mS}` : t("cdLessMin"),
+    urgent: true,
+    ended: false
+  };
+}
+
+function fmtShortDate(iso) {
+  const ms = Date.parse(iso);
+  if (!Number.isFinite(ms)) return "";
+  const dt = new Date(ms);
+  const ruMonths = ["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
+  const enMonths = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const m = language === "en" ? enMonths[dt.getMonth()] : ruMonths[dt.getMonth()];
+  return language === "en" ? `${m} ${dt.getDate()}` : `${dt.getDate()} ${m}`;
+}
+
+function getBannerItems(poolId, kind) {
+  const sets = getOmnidexSets(kind);
+  if (!sets) return [];
+  const metaMap = window.ITEM_META || {};
+  const all = getAllUniqueItems(sets);
+  const loc = language === "en" ? "en" : "ru";
+  const arr = all.filter(it => metaMap[it[0]] && metaMap[it[0]].bn === poolId);
+  arr.sort((a, b) => ((language === "en" ? a[2] : a[1]) || "").localeCompare((language === "en" ? b[2] : b[1]) || "", loc));
+  return arr;
+}
+
+function updateHomeCountdowns(force) {
+  if (active !== "home") return;
+  const nowMs = Date.now();
+  if (!force && nowMs - _lastHomeCdTick < 15000) return;
+  _lastHomeCdTick = nowMs;
+  const nodes = document.querySelectorAll("#content [data-countdown-end]");
+  nodes.forEach(el => {
+    const endIso = el.dataset.countdownEnd;
+    const isShort = el.dataset.countdownStyle === "short";
+    const r = formatRemaining(endIso, nowMs);
+    const nextTxt = isShort ? r.short : r.text;
+    if (el.textContent !== nextTxt) el.textContent = nextTxt;
+    if (el.classList.contains("cd-pill")) {
+      el.classList.toggle("cd-urgent", !!r.urgent);
+      el.classList.toggle("cd-ended", !!r.ended);
+    }
+    const bar = el.closest(".tl-bar");
+    if (bar) bar.classList.toggle("is-urgent", !!r.urgent);
+  });
+}
+
+function updateHomeBannerOwnedUi(key, owned) {
+  const tiles = document.querySelectorAll(`#content [data-home-item="${key}"]`);
+  tiles.forEach(tile => {
+    tile.classList.toggle("done", !!owned);
+    const card = tile.closest(".banner-card");
+    if (!card) return;
+    const poolId = card.dataset.bannerId;
+    const kind = card.dataset.bannerKind;
+    const items = getBannerItems(poolId, kind);
+    const done = items.filter(it => !!state.owned[`col-${it[0]}`]).length;
+    const total = items.length;
+    const ratio = total ? done / total : 0;
+    const cntEl = card.querySelector("[data-banner-cnt]");
+    if (cntEl) cntEl.textContent = `${done} / ${total}`;
+    const barEl = card.querySelector(".banner-prog-bar i");
+    if (barEl) barEl.style.transform = `scaleX(${ratio})`;
+  });
+}
+
+function openCatalogGacha(kind) {
+  switchActiveTab(kind);
+  if (kind === "clothing") clothGroup = "gacha";
+  else if (kind === "furniture") furnGroup = "gacha";
+  renderContent();
+}
+
+function scrollToHomeTarget(domId) {
+  const el = document.getElementById(domId);
+  if (!el) return;
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
+  el.classList.remove("tl-flash");
+  void el.offsetWidth;
+  el.classList.add("tl-flash");
+}
+
+function renderHomeTimelineHtml(nowMs) {
+  const data = window.EVENTS_DATA;
+  if (!data) return "";
+  const isEn = language === "en";
+  const DAY = 86400000;
+  const activeBanners = (data.banners || []).filter(b => Date.parse(b.end) > nowMs);
+  const activeEvents = (data.events || []).filter(e => e.type === "limited" && Date.parse(e.end) > nowMs);
+  const all = [...activeBanners, ...activeEvents];
+  if (!all.length) {
+    return `
+      <div class="card home-hub-sec" id="homeTimelineCard">
+        <div class="home-sec-head">
+          <div class="home-sec-head-left">
+            <h2 class="home-sec-title">${esc(t("homeTlTitle"))}</h2>
+          </div>
+        </div>
+        <p style="margin:0;font-size:13px;color:var(--ink-muted)">${esc(t("homeTlEmpty"))}</p>
+      </div>
+    `;
+  }
+
+  const startMs = nowMs - 2 * DAY;
+  const maxEnd = Math.max(...all.map(x => Date.parse(x.end)));
+  const endMs = Math.max(startMs + 14 * DAY, maxEnd + 2 * DAY);
+  const span = endMs - startMs;
+  const pctOf = ms => Math.max(0, Math.min(100, ((ms - startMs) / span) * 100));
+  const nowPct = pctOf(nowMs);
+
+  // Build smart non-overlapping ticks
+  const tickSet = [startMs];
+  const d = new Date(startMs);
+  d.setHours(0, 0, 0, 0);
+  const cursor = new Date(d.getFullYear(), d.getMonth() + 1, 1);
+  while (cursor.getTime() < endMs) {
+    tickSet.push(cursor.getTime());
+    const mid = new Date(cursor.getFullYear(), cursor.getMonth(), 15).getTime();
+    if (mid > startMs && mid < endMs) tickSet.push(mid);
+    cursor.setMonth(cursor.getMonth() + 1);
+  }
+  all.forEach(x => {
+    const eMs = Date.parse(x.end);
+    if (eMs > startMs && eMs < endMs) tickSet.push(eMs);
+  });
+  tickSet.push(endMs);
+  tickSet.sort((a, b) => a - b);
+
+  const ticks = [];
+  for (const ts of tickSet) {
+    const p = pctOf(ts);
+    if (ticks.length && p - ticks[ticks.length - 1].p < 9) continue;
+    if (Math.abs(p - nowPct) < 5.5 && ts !== startMs && ts !== endMs) continue;
+    ticks.push({ ts, p, label: fmtShortDate(new Date(ts).toISOString()) });
+  }
+
+  const renderRow = (item, kind) => {
+    const iStart = Date.parse(item.start);
+    const iEnd = Date.parse(item.end);
+    const hasPrev = iStart < startMs;
+    const leftPct = pctOf(Math.max(iStart, startMs));
+    const rightPct = pctOf(iEnd);
+    const widthPct = Math.max(4, rightPct - leftPct);
+    const rem = formatRemaining(item.end, nowMs);
+    const title = isEn ? item.en : item.ru;
+    const imgPath = isEn ? item.imgEn : item.imgRu;
+    const targetAttr = kind === "banner" ? `data-tl-banner="${esc(item.id)}"` : `data-tl-event="${esc(item.id)}"`;
+    return `
+      <div class="tl-row">
+        <button type="button" class="tl-bar${hasPrev ? " has-prev" : ""}${rem.urgent ? " is-urgent" : ""}" ${targetAttr}
+          style="left:${leftPct.toFixed(2)}%;width:${widthPct.toFixed(2)}%;--tl-c:${esc(item.color || "var(--accent)")}"
+          title="${esc(title)} · ${esc(fmtShortDate(item.end))} (${esc(rem.text)})">
+          <img class="tl-bar-bg${item.containImg ? " is-contain" : ""}" src="${esc(resolveImg(imgPath))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+          <span class="tl-bar-title">${esc(title)}</span>
+          <span class="tl-bar-cd" data-countdown-end="${esc(item.end)}" data-countdown-style="short">${esc(rem.short)}</span>
+        </button>
+      </div>
+    `;
+  };
+
+  const bSorted = [...activeBanners].sort((a, b) => Date.parse(a.end) - Date.parse(b.end));
+  const eSorted = [...activeEvents].sort((a, b) => Date.parse(a.end) - Date.parse(b.end));
+
+  return `
+    <div class="card home-hub-sec" id="homeTimelineCard">
+      <div class="home-sec-head">
+        <div class="home-sec-head-left">
+          <h2 class="home-sec-title">${esc(t("homeTlTitle"))}</h2>
+          <p class="home-sec-sub">${esc(t("homeTlUpdated").replace("{d}", data.updatedAt))}</p>
+        </div>
+        <div class="tl-legend-items" style="font-size:11.5px;color:var(--ink-muted)">
+          <span class="tl-legend-dot"><i style="background:#a78bfa"></i>${esc(t("homeTlBanners"))} (${bSorted.length})</span>
+          <span class="tl-legend-dot"><i style="background:#f59e0b"></i>${esc(t("homeTlEvents"))} (${eSorted.length})</span>
+        </div>
+      </div>
+      <div class="tl-scroll">
+        <div class="tl-canvas">
+          <div class="tl-now-pill" style="left:${nowPct.toFixed(2)}%">${esc(t("homeTlToday"))}</div>
+          <div class="tl-now-line" style="left:${nowPct.toFixed(2)}%"></div>
+          <div class="tl-axis">
+            ${ticks.map((tk, i) => `
+              <span class="tl-tick${i === 0 ? " is-edge-start" : ""}${i === ticks.length - 1 ? " is-edge-end" : ""}" style="left:${tk.p.toFixed(2)}%">${esc(tk.label)}</span>
+            `).join("")}
+          </div>
+          <div class="tl-gridlines">
+            ${ticks.map(tk => `<span class="tl-gridline" style="left:${tk.p.toFixed(2)}%"></span>`).join("")}
+          </div>
+          ${bSorted.length ? `<div class="tl-group-lbl">${esc(t("homeTlBanners"))}</div>${bSorted.map(b => renderRow(b, "banner")).join("")}` : ""}
+          ${eSorted.length ? `<div class="tl-group-lbl">${esc(t("homeTlEvents"))}</div>${eSorted.map(e => renderRow(e, "event")).join("")}` : ""}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderHomeBannersHtml(nowMs) {
+  const data = window.EVENTS_DATA;
+  if (!data || !data.banners) return "";
+  const isEn = language === "en";
+  const allB = data.banners;
+  const clothCnt = allB.filter(b => b.kind === "clothing").length;
+  const furnCnt = allB.filter(b => b.kind === "furniture").length;
+  const filtered = homeBannerFilter === "all" ? allB : allB.filter(b => b.kind === homeBannerFilter);
+
+  const cards = filtered.map(b => {
+    const title = isEn ? b.en : b.ru;
+    const modeLbl = isEn ? b.modeEn : b.modeRu;
+    const kindLbl = b.kind === "clothing" ? t("homeFilterClothing") : t("homeFilterFurniture");
+    const currLbl = isEn ? b.currEn : b.currRu;
+    const fullLbl = isEn ? b.fullEn : b.fullRu;
+    const imgPath = isEn ? b.imgEn : b.imgRu;
+    const postUrl = isEn ? b.urlEn : b.urlRu;
+    const rem = formatRemaining(b.end, nowMs);
+    const items = getBannerItems(b.id, b.kind);
+    const done = items.filter(it => !!state.owned[`col-${it[0]}`]).length;
+    const total = items.length;
+    const ratio = total ? done / total : 0;
+    const isExpanded = homeExpandedBanners.has(b.id);
+    const limit = 8;
+    const shown = isExpanded ? items : items.slice(0, limit);
+    const hiddenCnt = Math.max(0, total - limit);
+
+    return `
+      <article class="banner-card" id="home-banner-${esc(b.id)}" data-banner-id="${esc(b.id)}" data-banner-kind="${esc(b.kind)}" style="--bn-c:${esc(b.color || "var(--accent)")}">
+        <div class="banner-cover">
+          <img src="${esc(resolveImg(imgPath))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+          <div class="banner-cover-top">
+            <div class="banner-badges">
+              <span class="banner-chip">${esc(modeLbl)}</span>
+              <span class="banner-chip">${esc(kindLbl)}</span>
+            </div>
+            <span class="cd-pill${rem.urgent ? " cd-urgent" : ""}${rem.ended ? " cd-ended" : ""}" data-countdown-end="${esc(b.end)}">${esc(rem.text)}</span>
+          </div>
+          <h3 class="banner-cover-title">${esc(title)}</h3>
+        </div>
+        <div class="banner-body">
+          <div class="banner-meta">
+            <span>${esc(currLbl)}</span>
+            <span>${esc(t("homeBannerFull"))}: <b>${esc(fullLbl)}</b></span>
+            <span>${esc(t("homeEventUntil").replace("{d}", fmtShortDate(b.end)))}</span>
+          </div>
+          ${total ? `
+            <div class="banner-prog-wrap">
+              <div class="banner-prog-top">
+                <span>${esc(t("homeBannerOwned"))}</span>
+                <b data-banner-cnt>${done} / ${total}</b>
+              </div>
+              <div class="banner-prog-bar"><i style="transform:scaleX(${ratio})"></i></div>
+            </div>
+            <div class="banner-items">
+              ${shown.map(it => {
+                const itKey = it[0];
+                const itName = isEn ? it[2] : it[1];
+                const itDone = !!state.owned[`col-${itKey}`];
+                return `
+                  <button type="button" class="banner-item-tile${itDone ? " done" : ""}" data-home-item="${esc(itKey)}" data-home-cat="${esc(b.kind)}" title="${esc(itName)}" aria-label="${esc(itName)}">
+                    <img src="${esc(resolveImg(it[3]))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            ${hiddenCnt > 0 ? `
+              <button type="button" class="banner-expand-btn" data-banner-expand="${esc(b.id)}">
+                ${esc(isExpanded ? t("homeBannerCollapse") : t("homeBannerShowAll").replace("{n}", String(hiddenCnt)))}
+              </button>
+            ` : ""}
+          ` : ""}
+          <div class="banner-foot">
+            <button type="button" class="banner-foot-btn" data-open-gacha="${esc(b.kind)}">${esc(t("homeOpenCatalog"))}</button>
+            <a class="banner-foot-link" href="${esc(postUrl)}" target="_blank" rel="noopener noreferrer">${esc(t("homeOfficialLink"))}</a>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  return `
+    <section class="card home-hub-sec" id="homeBannersSec">
+      <div class="home-sec-head">
+        <div class="home-sec-head-left">
+          <h2 class="home-sec-title">${esc(t("homeBannersTitle"))}</h2>
+          <p class="home-sec-sub">${esc(t("homeBannersSub"))}</p>
+        </div>
+        <div class="home-pills" role="tablist" aria-label="Banner filter">
+          <button type="button" class="home-pill${homeBannerFilter === "all" ? " active" : ""}" data-bn-filter="all">${esc(t("homeFilterAll"))}<span class="cnt">${allB.length}</span></button>
+          <button type="button" class="home-pill${homeBannerFilter === "clothing" ? " active" : ""}" data-bn-filter="clothing">${esc(t("homeFilterClothing"))}<span class="cnt">${clothCnt}</span></button>
+          <button type="button" class="home-pill${homeBannerFilter === "furniture" ? " active" : ""}" data-bn-filter="furniture">${esc(t("homeFilterFurniture"))}<span class="cnt">${furnCnt}</span></button>
+        </div>
+      </div>
+      <div class="banner-grid">${cards}</div>
+    </section>
+  `;
+}
+
+function renderHomeEventsHtml(nowMs) {
+  const data = window.EVENTS_DATA;
+  if (!data) return "";
+  const isEn = language === "en";
+  const lim = (data.events || []).filter(e => e.type === "limited").sort((a, b) => {
+    const ea = Date.parse(a.end) <= nowMs;
+    const eb = Date.parse(b.end) <= nowMs;
+    if (ea !== eb) return ea ? 1 : -1;
+    return Date.parse(a.end) - Date.parse(b.end);
+  });
+  const perm = (data.events || []).filter(e => e.type === "permanent");
+  const news = data.news || [];
+
+  let bodyHtml = "";
+  if (homeEventsTab === "news") {
+    bodyHtml = `
+      <div class="news-list">
+        ${news.map(n => `
+          <a class="news-row" href="${esc(isEn ? n.urlEn : n.urlRu)}" target="_blank" rel="noopener noreferrer">
+            <span class="news-date">${esc(n.date)}</span>
+            <span class="news-tag">${esc(isEn ? n.tagEn : n.tagRu)}</span>
+            <span class="news-title">${esc(isEn ? n.en : n.ru)}</span>
+            <span class="news-arrow" aria-hidden="true">↗</span>
+          </a>
+        `).join("")}
+      </div>
+    `;
+  } else {
+    const list = homeEventsTab === "permanent" ? perm : lim;
+    bodyHtml = `
+      <div class="ev-grid">
+        ${list.map(ev => {
+          const title = isEn ? ev.en : ev.ru;
+          const desc = isEn ? ev.descEn : ev.descRu;
+          const tags = (isEn ? ev.tagsEn : ev.tagsRu) || [];
+          const imgPath = isEn ? ev.imgEn : ev.imgRu;
+          const href = ev.url || (isEn ? ev.urlEn : ev.urlRu) || "#";
+          const rem = formatRemaining(ev.end, nowMs);
+          const pillCls = rem.permanent ? "cd-pill cd-perm" : `cd-pill${rem.urgent ? " cd-urgent" : ""}${rem.ended ? " cd-ended" : ""}`;
+          return `
+            <article class="ev-card${rem.ended ? " is-ended" : ""}" id="home-event-${esc(ev.id)}" style="--ev-c:${esc(ev.color || "var(--accent)")}">
+              <div class="ev-cover${ev.containImg ? " contain" : ""}">
+                <img src="${esc(resolveImg(imgPath))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+                <span class="${pillCls} ev-cover-cd"${ev.end ? ` data-countdown-end="${esc(ev.end)}"` : ""}>${esc(rem.text)}</span>
+              </div>
+              <div class="ev-body">
+                ${tags.length ? `<div class="ev-tags">${tags.map(tg => `<span class="ev-tag">${esc(tg)}</span>`).join("")}</div>` : ""}
+                <h3 class="ev-title">${esc(title)}</h3>
+                <p class="ev-desc">${esc(desc)}</p>
+                <div class="ev-foot">
+                  <span>${esc(ev.end ? t("homeEventUntil").replace("{d}", fmtShortDate(ev.end)) : t("homeStatusPermanent"))}</span>
+                  <a class="ev-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(t("homeOfficialLink"))}</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  const hub = data.hubLinks || {};
+  return `
+    <section class="card home-hub-sec" id="homeEventsSec">
+      <div class="home-sec-head">
+        <div class="home-sec-head-left">
+          <h2 class="home-sec-title">${esc(t("homeEventsTitle"))}</h2>
+        </div>
+        <div class="home-pills" role="tablist" aria-label="Events tabs">
+          <button type="button" class="home-pill${homeEventsTab === "limited" ? " active" : ""}" data-ev-tab="limited">${esc(t("homeTabLimited"))}<span class="cnt">${lim.length}</span></button>
+          <button type="button" class="home-pill${homeEventsTab === "permanent" ? " active" : ""}" data-ev-tab="permanent">${esc(t("homeTabPermanent"))}<span class="cnt">${perm.length}</span></button>
+          <button type="button" class="home-pill${homeEventsTab === "news" ? " active" : ""}" data-ev-tab="news">${esc(t("homeTabNews"))}<span class="cnt">${news.length}</span></button>
+        </div>
+      </div>
+      ${bodyHtml}
+      <div class="home-ext-links">
+        ${hub.hoyolab ? `<a class="home-ext-btn" href="${esc(hub.hoyolab)}" target="_blank" rel="noopener noreferrer">${esc(t("homeOpenHoyolab"))}</a>` : ""}
+        <a class="home-ext-btn" href="${esc(isEn ? hub.siteEn : hub.siteRu)}" target="_blank" rel="noopener noreferrer">${esc(t("homeOpenSite"))}</a>
+      </div>
+    </section>
+  `;
+}
+
+function bindHomeHubEvents() {
+  const hb = document.getElementById("homeBdayBanner");
+  if (hb) hb.onclick = () => switchActiveTab("neighbors");
+
+  const content = document.getElementById("content");
+  if (!content) return;
+
+  content.querySelectorAll("[data-tl-banner]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.tlBanner;
+      const b = (window.EVENTS_DATA?.banners || []).find(x => x.id === id);
+      if (b && homeBannerFilter !== "all" && homeBannerFilter !== b.kind) {
+        homeBannerFilter = "all";
+        const sec = document.getElementById("homeBannersSec");
+        if (sec) {
+          sec.outerHTML = renderHomeBannersHtml(Date.now());
+          bindHomeHubEvents();
+        }
+      }
+      scrollToHomeTarget(`home-banner-${id}`);
+    };
+  });
+
+  content.querySelectorAll("[data-tl-event]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.tlEvent;
+      if (homeEventsTab !== "limited") {
+        homeEventsTab = "limited";
+        const sec = document.getElementById("homeEventsSec");
+        if (sec) {
+          sec.outerHTML = renderHomeEventsHtml(Date.now());
+          bindHomeHubEvents();
+        }
+      }
+      scrollToHomeTarget(`home-event-${id}`);
+    };
+  });
+
+  content.querySelectorAll("[data-bn-filter]").forEach(btn => {
+    btn.onclick = () => {
+      const f = btn.dataset.bnFilter;
+      if (f === homeBannerFilter) return;
+      homeBannerFilter = f;
+      const sec = document.getElementById("homeBannersSec");
+      if (sec) {
+        sec.outerHTML = renderHomeBannersHtml(Date.now());
+        bindHomeHubEvents();
+      }
+    };
+  });
+
+  content.querySelectorAll("[data-ev-tab]").forEach(btn => {
+    btn.onclick = () => {
+      const tab = btn.dataset.evTab;
+      if (tab === homeEventsTab) return;
+      homeEventsTab = tab;
+      const sec = document.getElementById("homeEventsSec");
+      if (sec) {
+        sec.outerHTML = renderHomeEventsHtml(Date.now());
+        bindHomeHubEvents();
+      }
+    };
+  });
+
+  content.querySelectorAll("[data-banner-expand]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.bannerExpand;
+      if (homeExpandedBanners.has(id)) homeExpandedBanners.delete(id);
+      else homeExpandedBanners.add(id);
+      const sec = document.getElementById("homeBannersSec");
+      if (sec) {
+        sec.outerHTML = renderHomeBannersHtml(Date.now());
+        bindHomeHubEvents();
+      }
+    };
+  });
+
+  content.querySelectorAll("[data-home-item]").forEach(btn => {
+    btn.onclick = () => openItemModal(btn.dataset.homeCat, "", btn.dataset.homeItem);
+  });
+
+  content.querySelectorAll("[data-open-gacha]").forEach(btn => {
+    btn.onclick = () => openCatalogGacha(btn.dataset.openGacha);
+  });
+}
+
 function renderHomeView() {
   const { flowerTotal, flowerDone, tracked, collected, ratio, pct } = getOverallStats();
   const isEn = language === "en";
+  const nowMs = Date.now();
+  _lastHomeCdTick = nowMs;
   const nearest = (typeof getNearestBirthday === "function") ? getNearestBirthday() : null;
   const bdayBanner = nearest ? `
     <div class="bday-banner" style="margin-bottom:16px;margin-top:0;cursor:pointer" id="homeBdayBanner">
@@ -6420,16 +8119,12 @@ function renderHomeView() {
     </div>
 
     ${bdayBanner}
-
-    <div class="card">
-      <h2 class="home-sec-title">${esc(t("homeCatTitle"))}</h2>
-      <div class="cat-prog-grid" id="catProgressGrid" aria-label="Category progress"></div>
-    </div>
+    ${renderHomeTimelineHtml(nowMs)}
+    ${renderHomeBannersHtml(nowMs)}
+    ${renderHomeEventsHtml(nowMs)}
   `;
 
-  const hb = document.getElementById("homeBdayBanner");
-  if (hb) hb.onclick = () => switchActiveTab("neighbors");
-  renderCategoryProgressGrid();
+  bindHomeHubEvents();
 }
 
 function swatchHtml(colorName, large, slug) {
@@ -7500,6 +9195,7 @@ function tickServerTimer() {
     }
     if (phoneClock.textContent !== nextClock) phoneClock.textContent = nextClock;
   }
+  updateHomeCountdowns(false);
 }
 
 let colRenderToken = 0;
@@ -9249,7 +10945,9 @@ function openItemModal(catId, setId, key) {
       if (s.items.some(it => it[0] === key)) updateSetCardUi(s);
     }
     updateOmnidexKpis(sets);
-    if (colStatus !== "all") {
+    if (active === "home") {
+      updateHomeBannerOwnedUi(key, next);
+    } else if (colStatus !== "all") {
       renderOmnidexList(catId, sets);
     }
     const btn = document.getElementById("itemModalToggle");
