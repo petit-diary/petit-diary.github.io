@@ -19,7 +19,9 @@
   ];
 
   const PLOT_UNLOCK_COSTS = [50, 95, 180, 340, 650, 1200, 2300, 4400, 8500, 16000, 30000, 58000];
-  const SPECIES_MULTS = [1.0, 1.3, 1.7, 2.2, 2.9, 3.8, 5.0, 6.6, 8.8, 11.8, 16.0, 22.0, 30.0];
+  const SPECIES_MULTS = [1.0, 2.0, 4.0, 8.0, 15.0, 28.0, 50.0, 90.0, 160.0, 280.0, 500.0, 900.0, 1600.0];
+  const fmtMult = m => m >= 10 ? `×${Math.round(m)}` : `×${m.toFixed(1)}`;
+  const seedCost = (si, tier) => (!tier ? 0 : Math.round([0, 8, 35, 140][Math.min(tier, 3)] * (SPECIES_MULTS[si] || 1)));
 
   const GARDEN_HELPERS = [
     { id: "medowlyn", ru: "Мэдоулин", en: "Medowlyn", img: "assets/neighbors/medowlyn.webp", costs: [65, 190, 480],   vals: ["6с", "3.5с", "2с"],   descRu: "Автополив каждые {v}", descEn: "Auto-water every {v}" },
@@ -36,6 +38,7 @@
     dry: `<path d="M12 3.5c3.5 4.2 6.5 7.4 6.5 11a6.5 6.5 0 0 1-1.3 3.9"/><path d="M7.4 9.5C6.2 11.2 5.5 12.9 5.5 14.5a6.5 6.5 0 0 0 9.1 6"/><path d="M4 4l16 16"/>`,
     fert: `<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M18.5 16l.8 2.2L21.5 19l-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/>`,
     harvest: `<circle cx="6.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="16.5" r="2.5"/><path d="M8.5 9l11.5 9"/><path d="M8.5 15L20 6"/>`,
+    remove: `<path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6.5 7l1 12a1.5 1.5 0 0 0 1.5 1.5h6a1.5 1.5 0 0 0 1.5-1.5l1-12"/><path d="M10 11.5v5"/><path d="M14 11.5v5"/>`,
     helpers: `<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.7-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M16.5 14.5c2 0 3.5 1.1 4 3.5"/>`,
     house: `<path d="M4 11l8-6.5L20 11"/><path d="M6.5 9.5V19.5h11V9.5"/><path d="M10 19.5v-5h4v5"/>`,
     tent: `<path d="M3.5 19L12 5l8.5 14H3.5Z"/><path d="M12 19v-5.5"/>`,
@@ -112,10 +115,13 @@
       gardenToolWater: "Полить",
       gardenToolFert: "Удобрить ({c}🪙)",
       gardenToolHarvest: "Собрать",
+      gardenToolRemove: "Удалить",
       gardenModePlant: "Посадка · клик по пустой грядке (на занятой — полив)",
       gardenModeWater: "Полив · клик по посаженному цветку",
       gardenModeFert: "Удобрение ({c}🪙) · аура ×2.5 и +35% к росту",
       gardenModeHarvest: "Сбор · клик по готовому цветку",
+      gardenModeRemove: "Удаление · клик по цветку, чтобы выкопать и освободить грядку",
+      gardenRemoved: "Цветок удалён",
       gardenSideHelpers: "Помощники",
       gardenSideHouse: "Домик",
       gardenQuestLbl: "Квест {step}/{total} · {sp}",
@@ -184,10 +190,13 @@
       gardenToolWater: "Water",
       gardenToolFert: "Fertilize ({c}🪙)",
       gardenToolHarvest: "Harvest",
+      gardenToolRemove: "Remove",
       gardenModePlant: "Plant · click an empty plot (waters planted ones)",
       gardenModeWater: "Water · click a planted flower",
       gardenModeFert: "Fertilize ({c}🪙) · ×2.5 aura and +35% growth",
       gardenModeHarvest: "Harvest · click a ready flower",
+      gardenModeRemove: "Remove · click any planted flower to clear the plot",
+      gardenRemoved: "Flower removed",
       gardenSideHelpers: "Helpers",
       gardenSideHouse: "House",
       gardenQuestLbl: "Quest {step}/{total} · {sp}",
@@ -915,7 +924,7 @@
       base.decor = (raw.decor && typeof raw.decor === "object") ? raw.decor : {};
       base.selectedSpecies = base.unlockedSpecies.includes(Number(raw.selectedSpecies)) ? Number(raw.selectedSpecies) : base.unlockedSpecies[0];
       base.selectedColor = typeof raw.selectedColor === "string" ? raw.selectedColor : "";
-      base.tool = ["plant", "water", "fert", "harvest"].includes(raw.tool) ? raw.tool : "plant";
+      base.tool = ["plant", "water", "fert", "harvest", "remove"].includes(raw.tool) ? raw.tool : "plant";
       base.sideTab = ["helpers", "house"].includes(raw.sideTab) ? raw.sideTab : "helpers";
       base.fertUses = Math.max(0, Math.round(Number(raw.fertUses) || 0));
       if (typeof raw.questSp === "number" && Number.isFinite(raw.questSp)) {
@@ -1056,7 +1065,7 @@
     }
 
     function getQuestReward(si, tier) {
-      const baseRew = [12, 28, 60, 130][Math.min(tier || 0, 3)] * (SPECIES_MULTS[si] || 1);
+      const baseRew = [15, 60, 240, 900][Math.min(tier || 0, 3)] * (SPECIES_MULTS[si] || 1);
       const chimeMult = gs.decor.chime ? 1.45 : 1;
       return Math.max(10, Math.round(baseRew * chimeMult * getCoinMultiplier()));
     }
@@ -1225,12 +1234,12 @@
 
       const seedPillsHtml = [
         ...info.bases.map(c => ({ c, tier: 0, cost: 0 })),
-        ...info.hybrids.map(h => ({ c: h.color, tier: h.tier, cost: 2 }))
+        ...info.hybrids.map(h => ({ c: h.color, tier: h.tier, cost: seedCost(si, h.tier) }))
       ].map(item => `
         <button type="button" class="garden-seed-btn${gs.selectedColor === item.c ? " active" : ""}${item.tier > 0 ? ` t-${item.tier}` : ""}" data-seed-color="${esc(item.c)}">
           ${flowerImgHtml(si, item.c)}
           <span>${esc(colorLabel(item.c))}</span>
-          <small>${item.cost > 0 ? esc(gt("gardenCost", { c: item.cost })) : esc(gt("gardenFree"))}</small>
+          <small>${item.cost > 0 ? esc(gt("gardenCost", { c: fmtCoins(item.cost) })) : esc(gt("gardenFree"))}</small>
         </button>
       `).join("");
 
@@ -1364,7 +1373,7 @@
               <span class="garden-sp-thumb">${flowerImgHtml(nextSpIdx, getSpeciesColors(nextSpIdx).bases[0] || "")}</span>
               <div class="garden-helper-info">
                 <b>${esc(isEn() ? nsp[1] : nsp[0])}</b>
-                <small class="num">×${nMult.toFixed(1)} 🪙</small>
+                <small class="num">${fmtMult(nMult)} 🪙</small>
               </div>
             </div>
             <div class="garden-next-sp-hint">${esc(gt("gardenNextLockedHint", { sp: spLabel(gs.questSp < fData.length ? gs.questSp : Math.max(0, nextSpIdx - 1)), done: doneSteps, total: totalSteps }))}</div>
@@ -1380,7 +1389,8 @@
         plant: "gardenModePlant",
         water: "gardenModeWater",
         fert: "gardenModeFert",
-        harvest: "gardenModeHarvest"
+        harvest: "gardenModeHarvest",
+        remove: "gardenModeRemove"
       };
       const modeKey = modeKeyMap[gs.tool] || "gardenModePlant";
       const fertCostStr = fmtCoins(nextFertCost());
@@ -1405,7 +1415,7 @@
             <div class="garden-main">
               <div class="garden-controls">
                 <select id="gardenSpeciesSel" class="select" aria-label="${esc(gt("gardenSpecies"))}">
-                  ${gs.unlockedSpecies.map(idx => `<option value="${idx}" ${idx === si ? "selected" : ""}>${esc(spLabel(idx))} (×${(SPECIES_MULTS[idx] || 1).toFixed(1)})</option>`).join("")}
+                  ${gs.unlockedSpecies.map(idx => `<option value="${idx}" ${idx === si ? "selected" : ""}>${esc(spLabel(idx))} (${fmtMult(SPECIES_MULTS[idx] || 1)})</option>`).join("")}
                 </select>
                 <div class="garden-seeds">${seedPillsHtml}</div>
               </div>
@@ -1414,6 +1424,7 @@
                 <button type="button" class="gtool-btn gtool-water${gs.tool === "water" ? " active" : ""}" data-gtool="water">${gic("water")}<span>${esc(gt("gardenToolWater"))}</span></button>
                 <button type="button" class="gtool-btn gtool-fert${gs.tool === "fert" ? " active" : ""}" data-gtool="fert">${gic("fert")}<span>${esc(gt("gardenToolFert", { c: fertCostStr }))}</span></button>
                 <button type="button" class="gtool-btn gtool-harvest${gs.tool === "harvest" ? " active" : ""}" data-gtool="harvest">${gic("harvest")}<span>${esc(gt("gardenToolHarvest"))}</span></button>
+                <button type="button" class="gtool-btn gtool-remove${gs.tool === "remove" ? " active" : ""}" data-gtool="remove">${gic("remove")}<span>${esc(gt("gardenToolRemove"))}</span></button>
               </div>
               <div class="garden-mode-bar m-${gs.tool}" id="gardenModeBar">${esc(modeText)}</div>
               <div class="garden-grid grid-4 tool-${gs.tool}" id="gardenGrid">${plotsHtml}</div>
@@ -1536,8 +1547,9 @@
         if (gs.tool !== "plant") return;
         ensureSelectedColor();
         const tier = getTierOfColor(gs.selectedSpecies, gs.selectedColor);
-        const cost = tier > 0 ? 2 : 0;
-        if (cost > 0 && gs.coins >= cost) gs.coins -= cost;
+        const cost = seedCost(gs.selectedSpecies, tier);
+        if (cost > 0 && gs.coins < cost) { showToast(gt("gardenNeedCoins")); return; }
+        if (cost > 0) gs.coins -= cost;
         // Starts DRY (water: 0) so watering & Medowlyn actually matter!
         gs.plots[idx] = {
           si: gs.selectedSpecies,
@@ -1553,6 +1565,14 @@
       }
 
       const mature = (p.progress || 0) >= 100;
+      if (gs.tool === "remove") {
+        gs.plots[idx] = null;
+        showToast(gt("gardenRemoved"));
+        saveG();
+        render();
+        return;
+      }
+
       if (gs.tool === "fert") {
         const fCost = nextFertCost();
         if (gs.coins < fCost) { showToast(gt("gardenNeedCoins")); return; }
@@ -1568,7 +1588,7 @@
 
       if (gs.tool === "harvest") {
         if (!mature) return;
-        const baseRew = [6, 18, 42, 95][Math.min(p.tier || 0, 3)];
+        const baseRew = [6, 35, 160, 650][Math.min(p.tier || 0, 3)];
         const spMult = SPECIES_MULTS[p.si] || 1;
         const gain = Math.round(baseRew * spMult * getCoinMultiplier());
         gs.coins += gain;
@@ -1777,7 +1797,7 @@
             const dk = `${pick.si}-${pick.j}`;
             if (!gs.discovered[dk]) {
               gs.discovered[dk] = true;
-              const bonus = Math.round(([10, 20, 50, 110][pick.tier] || 20) * (SPECIES_MULTS[pick.si] || 1));
+              const bonus = Math.round(([20, 50, 220, 850][pick.tier] || 50) * (SPECIES_MULTS[pick.si] || 1));
               gs.coins += bonus;
               showToast(gt("gardenNewHybrid", { name: `${colorLabel(pick.color)} ${spLabel(pick.si)}`, coins: fmtCoins(bonus) }));
             }

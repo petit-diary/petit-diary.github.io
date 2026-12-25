@@ -6301,41 +6301,60 @@ footer{
 }
 .garden-dock{
   width:100%;
-  max-width:464px;
+  max-width:520px;
   display:flex;
   flex-wrap:wrap;
-  gap:8px;
+  justify-content:center;
+  gap:6px;
+}
+@keyframes gtoolPulse{
+  0%,100%{box-shadow:0 0 0 2px var(--tool-ring,rgba(255,255,255,0.22))}
+  50%{box-shadow:0 0 0 5px transparent}
 }
 .gtool-btn{
+  --tool-col:var(--ink-secondary);
+  --tool-bg:rgba(148,163,184,0.08);
+  --tool-bd:rgba(148,163,184,0.32);
+  --tool-bg-act:rgba(148,163,184,0.2);
+  --tool-ring:rgba(148,163,184,0.38);
   flex:1 1 auto;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:6px;
+  gap:5px;
   height:36px;
-  padding:0 12px;
+  padding:0 10px;
   border-radius:var(--radius-sm);
-  border:1px solid var(--border);
-  background-color:var(--surface-raised);
-  color:var(--ink-secondary);
+  border:1.5px solid var(--tool-bd);
+  background-color:var(--tool-bg);
+  color:var(--tool-col);
   font-size:12px;
   font-weight:500;
   cursor:pointer;
   white-space:nowrap;
   transition:border-color 140ms var(--ease),background-color 140ms var(--ease),color 140ms var(--ease),transform 100ms var(--ease);
 }
-.gtool-btn:hover{border-color:var(--border-strong);color:var(--ink)}
+.gtool-btn:hover{border-color:var(--tool-col);background-color:var(--tool-bg-act)}
 .gtool-btn:active{transform:scale(0.98)}
-.gtool-plant.active{border-color:var(--accent);background-color:var(--accent-soft);color:var(--accent);font-weight:600}
-.gtool-water.active{border-color:#5b9bd5;background-color:rgba(91,155,213,0.12);color:#7cb4e6;font-weight:600}
-.gtool-fert.active{border-color:#c99a3a;background-color:rgba(201,154,58,0.12);color:#dbb25b;font-weight:600}
-.gtool-harvest.active{border-color:#d16b6b;background-color:rgba(209,107,107,0.12);color:#e08686;font-weight:600}
-html[data-tone="light"] .gtool-water.active,html[data-theme="light"] .gtool-water.active{color:#2c6da8}
-html[data-tone="light"] .gtool-fert.active,html[data-theme="light"] .gtool-fert.active{color:#8a6214}
-html[data-tone="light"] .gtool-harvest.active,html[data-theme="light"] .gtool-harvest.active{color:#a83c3c}
+.gtool-btn.active{
+  border:2px solid var(--tool-col);
+  background-color:var(--tool-bg-act);
+  font-weight:600;
+  animation:gtoolPulse 1.8s ease-in-out infinite;
+}
+.gtool-plant{--tool-col:#34d399;--tool-bg:rgba(52,211,153,0.08);--tool-bd:rgba(52,211,153,0.34);--tool-bg-act:rgba(52,211,153,0.19);--tool-ring:rgba(52,211,153,0.45)}
+.gtool-water{--tool-col:#60a5fa;--tool-bg:rgba(96,165,250,0.08);--tool-bd:rgba(96,165,250,0.34);--tool-bg-act:rgba(96,165,250,0.19);--tool-ring:rgba(96,165,250,0.45)}
+.gtool-fert{--tool-col:#f5b942;--tool-bg:rgba(245,185,66,0.08);--tool-bd:rgba(245,185,66,0.34);--tool-bg-act:rgba(245,185,66,0.19);--tool-ring:rgba(245,185,66,0.45)}
+.gtool-harvest{--tool-col:#c084fc;--tool-bg:rgba(192,132,252,0.08);--tool-bd:rgba(192,132,252,0.34);--tool-bg-act:rgba(192,132,252,0.19);--tool-ring:rgba(192,132,252,0.45)}
+.gtool-remove{--tool-col:#f87171;--tool-bg:rgba(248,113,113,0.08);--tool-bd:rgba(248,113,113,0.34);--tool-bg-act:rgba(248,113,113,0.19);--tool-ring:rgba(248,113,113,0.45)}
+html[data-tone="light"] .gtool-plant,html[data-theme="light"] .gtool-plant{--tool-col:#059669;--tool-bg:rgba(5,150,105,0.08);--tool-bd:rgba(5,150,105,0.34);--tool-bg-act:rgba(5,150,105,0.18);--tool-ring:rgba(5,150,105,0.38)}
+html[data-tone="light"] .gtool-water,html[data-theme="light"] .gtool-water{--tool-col:#2563eb;--tool-bg:rgba(37,99,235,0.08);--tool-bd:rgba(37,99,235,0.34);--tool-bg-act:rgba(37,99,235,0.18);--tool-ring:rgba(37,99,235,0.38)}
+html[data-tone="light"] .gtool-fert,html[data-theme="light"] .gtool-fert{--tool-col:#b45309;--tool-bg:rgba(180,83,9,0.08);--tool-bd:rgba(180,83,9,0.34);--tool-bg-act:rgba(180,83,9,0.18);--tool-ring:rgba(180,83,9,0.38)}
+html[data-tone="light"] .gtool-harvest,html[data-theme="light"] .gtool-harvest{--tool-col:#7c3aed;--tool-bg:rgba(124,58,237,0.08);--tool-bd:rgba(124,58,237,0.34);--tool-bg-act:rgba(124,58,237,0.18);--tool-ring:rgba(124,58,237,0.38)}
+html[data-tone="light"] .gtool-remove,html[data-theme="light"] .gtool-remove{--tool-col:#dc2626;--tool-bg:rgba(220,38,38,0.08);--tool-bd:rgba(220,38,38,0.34);--tool-bg-act:rgba(220,38,38,0.18);--tool-ring:rgba(220,38,38,0.38)}
 .garden-mode-bar{
   width:100%;
-  max-width:464px;
+  max-width:520px;
   padding:8px 12px;
   border-radius:var(--radius-sm);
   border:1px solid var(--border);
@@ -6347,10 +6366,11 @@ html[data-tone="light"] .gtool-harvest.active,html[data-theme="light"] .gtool-ha
   text-align:center;
   line-height:1.35;
 }
-.garden-mode-bar.m-plant{border-left-color:var(--accent)}
-.garden-mode-bar.m-water{border-left-color:#5b9bd5}
-.garden-mode-bar.m-fert{border-left-color:#c99a3a}
-.garden-mode-bar.m-harvest{border-left-color:#d16b6b}
+.garden-mode-bar.m-plant{border-left-color:#34d399}
+.garden-mode-bar.m-water{border-left-color:#60a5fa}
+.garden-mode-bar.m-fert{border-left-color:#f5b942}
+.garden-mode-bar.m-harvest{border-left-color:#c084fc}
+.garden-mode-bar.m-remove{border-left-color:#f87171}
 .garden-grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -6359,20 +6379,21 @@ html[data-tone="light"] .gtool-harvest.active,html[data-theme="light"] .gtool-ha
   max-width:464px;
 }
 .garden-grid.tool-plant .garden-plot.is-empty{
-  border-color:var(--accent-border);
-  background-color:var(--accent-soft);
-  color:var(--accent);
+  border-color:rgba(52,211,153,0.55);
+  background-color:rgba(52,211,153,0.09);
+  color:#34d399;
 }
+html[data-tone="light"] .garden-grid.tool-plant .garden-plot.is-empty,html[data-theme="light"] .garden-grid.tool-plant .garden-plot.is-empty{color:#059669}
 .garden-grid.tool-water .garden-plot:not(.is-empty):not(.is-locked){
-  border-color:rgba(91,155,213,0.55);
+  border-color:rgba(96,165,250,0.55);
 }
 .garden-grid.tool-water .garden-plot.is-dry:not(.is-empty):not(.is-locked){
   border-width:1.5px;
-  border-color:#5b9bd5;
-  background-color:rgba(91,155,213,0.08);
+  border-color:#60a5fa;
+  background-color:rgba(96,165,250,0.10);
 }
 .garden-grid.tool-fert .garden-plot:not(.is-empty):not(.is-locked){
-  border-color:rgba(201,154,58,0.6);
+  border-color:rgba(245,185,66,0.65);
 }
 .garden-grid.tool-harvest .garden-plot.is-empty,
 .garden-grid.tool-harvest .garden-plot:not(.is-mature):not(.is-locked){
@@ -6380,8 +6401,16 @@ html[data-tone="light"] .gtool-harvest.active,html[data-theme="light"] .gtool-ha
 }
 .garden-grid.tool-harvest .garden-plot.is-mature{
   border-width:1.5px;
-  border-color:#d16b6b;
-  background-color:rgba(209,107,107,0.08);
+  border-color:#c084fc;
+  background-color:rgba(192,132,252,0.10);
+}
+.garden-grid.tool-remove .garden-plot.is-empty{
+  opacity:0.48;
+}
+.garden-grid.tool-remove .garden-plot:not(.is-empty):not(.is-locked){
+  border-width:1.5px;
+  border-color:#f87171;
+  background-color:rgba(248,113,113,0.10);
 }
 .garden-plot{
   position:relative;
