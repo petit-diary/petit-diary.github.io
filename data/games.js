@@ -118,6 +118,7 @@
       lbGardenEmpty: "Пока никто не прошёл все 13 видов",
       gardenTimerDone: "Финиш",
       gardenTimerStart: "Старт",
+      gardenWaitStart: "Нажмите «Старт», чтобы начать сад и запустить таймер",
       gardenStartResetConfirm: "Начать забег на время с чистого сада? Текущий прогресс сада сбросится",
       // Suika
       score: "Счёт",
@@ -214,6 +215,7 @@
       lbGardenEmpty: "No one has finished all 13 species yet",
       gardenTimerDone: "Done",
       gardenTimerStart: "Start",
+      gardenWaitStart: "Press Start to begin the garden and start the timer",
       gardenStartResetConfirm: "Start a timed run from a fresh garden? Current garden progress will reset",
       // Suika
       score: "Score",
@@ -1574,9 +1576,7 @@
               <b>${esc(isEn() ? curHouse.en : curHouse.ru)}</b>
               <div class="garden-scene-decs">${decorIcons}</div>
             </div>
-            <div class="garden-scene-bonuses">${bonusTags.join("")}${(!gs.timerStarted && !gs.allDone)
-              ? `<button type="button" class="garden-timer-btn" id="gardenStartTimerBtn">${gic("clock")}<span>${esc(gt("gardenTimerStart"))}</span></button>`
-              : `<span class="garden-timer-chip" id="gardenTimerChip">${gic("clock")}<span class="num" id="gardenTimerVal">${gs.allDone ? `${esc(gt("gardenTimerDone"))} ${fmtDuration(gs.completedTimeSec || gs.elapsedSec)}` : fmtDuration(gs.elapsedSec)}</span></span>`}</div>
+            <div class="garden-scene-bonuses">${bonusTags.join("")}<span class="garden-timer-chip" id="gardenTimerChip">${gic("clock")}<span class="num" id="gardenTimerVal">${gs.allDone ? `${esc(gt("gardenTimerDone"))} ${fmtDuration(gs.completedTimeSec || gs.elapsedSec)}` : fmtDuration(gs.elapsedSec)}</span></span></div>
           </div>
 
           ${orderHtml}
@@ -1599,7 +1599,10 @@
                 <button type="button" class="gtool-btn gtool-remove${gs.tool === "remove" ? " active" : ""}" data-gtool="remove">${gic("remove")}<span>${esc(gt("gardenToolRemove"))}</span></button>
               </div>
               <div class="garden-mode-bar m-${gs.tool}" id="gardenModeBar">${esc(modeText)}</div>
-              <div class="garden-grid grid-4 tool-${gs.tool}" id="gardenGrid">${plotsHtml}</div>
+              <div class="garden-grid-wrap">
+                <div class="garden-grid grid-4 tool-${gs.tool}" id="gardenGrid">${plotsHtml}</div>
+                ${!gs.timerStarted ? `<div class="garden-start-overlay" id="gardenStartOverlay"><div class="garden-start-box"><p>${esc(gt("gardenWaitStart"))}</p><button type="button" class="btn btn-primary" data-garden-start="1">${gic("clock")}<span>${esc(gt("gardenTimerStart"))}</span></button></div></div>` : ""}
+              </div>
               <div class="suika-hint" style="max-width:none">${esc(gt("gardenHint"))}</div>
             </div>
 
@@ -1626,7 +1629,9 @@
 
               ${nextSpCardHtml}
 
-              <button type="button" class="btn btn-sm btn-danger" id="gardenResetBtn" style="width:100%">${esc(gt("gardenReset"))}</button>
+              ${!gs.timerStarted
+                ? `<button type="button" class="btn btn-sm btn-primary" id="gardenStartBtn" data-garden-start="1" style="width:100%">${gic("clock")}<span>${esc(gt("gardenTimerStart"))}</span></button>`
+                : `<button type="button" class="btn btn-sm btn-danger" id="gardenResetBtn" style="width:100%">${esc(gt("gardenReset"))}</button>`}
             </aside>
           </div>
 
@@ -1655,6 +1660,7 @@
       });
       stage.querySelectorAll("[data-unlock-plot]").forEach(btn => {
         btn.onclick = () => {
+          if (!gs.timerStarted) { showToast(gt("gardenWaitStart")); return; }
           const idx = Number(btn.dataset.unlockPlot);
           const cost = nextPlotCost();
           if (gs.unlockedPlots.includes(idx)) return;
@@ -1673,6 +1679,7 @@
       });
       stage.querySelectorAll("[data-hire]").forEach(btn => {
         btn.onclick = () => {
+          if (!gs.timerStarted) { showToast(gt("gardenWaitStart")); return; }
           const h = GARDEN_HELPERS.find(x => x.id === btn.dataset.hire);
           const lv = h ? (gs.helpers[h.id] || 0) : 99;
           if (!h || lv >= 3) return;
@@ -1686,6 +1693,7 @@
       });
       const upHouseBtn = stage.querySelector("#gardenUpHouseBtn");
       if (upHouseBtn) upHouseBtn.onclick = () => {
+        if (!gs.timerStarted) { showToast(gt("gardenWaitStart")); return; }
         const nxt = GARDEN_HOUSES[gs.houseLv + 1];
         if (!nxt || gs.coins < nxt.cost) return;
         gs.coins -= nxt.cost;
@@ -1696,6 +1704,7 @@
       };
       stage.querySelectorAll("[data-buy-dec]").forEach(btn => {
         btn.onclick = () => {
+          if (!gs.timerStarted) { showToast(gt("gardenWaitStart")); return; }
           const d = GARDEN_DECOR.find(x => x.id === btn.dataset.buyDec);
           if (!d || gs.decor[d.id] || gs.coins < d.cost) return;
           gs.coins -= d.cost;
@@ -1705,8 +1714,7 @@
           render();
         };
       });
-      const startTimerBtn = stage.querySelector("#gardenStartTimerBtn");
-      if (startTimerBtn) startTimerBtn.onclick = () => {
+      function startGardenRun() {
         const untouched = gs.unlockedSpecies.length === 1 && gs.questStep === 0 && gs.questHave === 0 && Object.keys(gs.discovered).length === 0 && gs.unlockedPlots.length === 4 && gs.plots.every(p => !p);
         if (untouched) {
           gs.timerStarted = true;
@@ -1719,16 +1727,21 @@
         }
         saveG();
         render();
-      };
-      stage.querySelector("#gardenResetBtn").onclick = () => {
+      }
+      stage.querySelectorAll("[data-garden-start]").forEach(btn => {
+        btn.onclick = startGardenRun;
+      });
+      const resetBtn = stage.querySelector("#gardenResetBtn");
+      if (resetBtn) resetBtn.onclick = () => {
         if (!confirm(gt("gardenResetConfirm"))) return;
-        Object.assign(gs, defaultGardenState(), { timerStarted: true });
+        Object.assign(gs, defaultGardenState());
         saveG();
         render();
       };
     }
 
     function onPlotClick(idx) {
+      if (!gs.timerStarted) { showToast(gt("gardenWaitStart")); return; }
       const p = gs.plots[idx];
       if (!p) {
         if (gs.tool !== "plant") return;
@@ -1891,7 +1904,7 @@
     }
 
     function tick() {
-      if (document.hidden) return;
+      if (document.hidden || !gs.timerStarted) return;
       let changed = false;
       let structuralChange = false;
       const dt = 0.5;
