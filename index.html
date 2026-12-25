@@ -369,9 +369,9 @@ a:hover{text-decoration:underline}
   min-width:0;
 }
 .brand-title{
-  font-size:16px;
-  font-weight:600;
-  letter-spacing:-0.01em;
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:-0.02em;
   line-height:1;
   color:var(--ink);
   white-space:nowrap;
@@ -453,7 +453,8 @@ a:hover{text-decoration:underline}
 :root[data-theme="dynamic"] .sidebar-credits,
 :root[data-theme="dynamic"] .sidebar-install,
 :root[data-theme="dynamic"] .modal,
-:root[data-theme="dynamic"] .global-search-drop{
+:root[data-theme="dynamic"] .global-search-drop,
+:root[data-theme="dynamic"] .topbar-srv-drop{
   backdrop-filter:blur(12px);
   -webkit-backdrop-filter:blur(12px);
 }
@@ -1458,6 +1459,7 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   .sidebar.open{transform:translateX(0)}
 }
 .topbar-timer{
+  position:relative;
   display:inline-flex;
   align-items:center;
   gap:8px;
@@ -1467,6 +1469,93 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   white-space:nowrap;
   margin:0 auto;
 }
+.topbar-timer-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  cursor:pointer;
+  border-radius:var(--radius-sm);
+}
+.topbar-timer-btn:hover .server-pill,
+.topbar-timer-btn:hover #serverPhaseBadge{
+  border-color:var(--border-strong);
+  background-color:var(--surface-raised);
+}
+.topbar-timer-btn[aria-expanded="true"] .server-pill{
+  border-color:var(--accent-border);
+}
+.topbar-timer-caret{
+  font-size:11px;
+  line-height:1;
+  opacity:0.7;
+  margin-left:1px;
+  transition:transform 150ms var(--ease);
+}
+.topbar-timer-btn[aria-expanded="true"] .topbar-timer-caret{
+  transform:rotate(180deg);
+}
+.topbar-srv-drop{
+  position:absolute;
+  top:calc(100% + 6px);
+  left:50%;
+  transform:translateX(-50%);
+  min-width:210px;
+  z-index:92;
+  background-color:var(--surface);
+  border:1px solid var(--border-strong);
+  border-radius:var(--radius-md);
+  box-shadow:var(--shadow-float);
+  padding:6px;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.topbar-srv-title{
+  font-size:11px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+  color:var(--ink-muted);
+  padding:4px 10px 6px;
+}
+.topbar-srv-opt{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:8px 10px;
+  border:0;
+  border-radius:var(--radius-sm);
+  background:transparent;
+  color:var(--ink-secondary);
+  font:inherit;
+  font-size:13px;
+  font-weight:500;
+  cursor:pointer;
+  text-align:left;
+  transition:background-color 130ms var(--ease),color 130ms var(--ease);
+}
+.topbar-srv-opt:hover{
+  background-color:var(--surface-raised);
+  color:var(--ink);
+}
+.topbar-srv-opt.active{
+  background-color:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+}
+.topbar-srv-check{
+  opacity:0;
+  font-size:12px;
+  line-height:1;
+}
+.topbar-srv-opt.active .topbar-srv-check{opacity:1}
 .topbar-timer .server-pill{
   height:36px;
   padding:0 12px;
@@ -5849,7 +5938,7 @@ footer{
     min-width:0;
   }
   .brand-mark{width:28px;height:28px}
-  .brand-title{font-size:14px}
+  .brand-title{font-size:16px}
   .topbar-controls{
     order:2;
     margin-left:auto;
@@ -5878,6 +5967,7 @@ footer{
   }
   .topbar-timer .server-pill{height:34px;padding:0 9px;gap:5px}
   .topbar-timer .server-timer{font-size:13px}
+  .topbar-srv-drop{left:auto;right:0;transform:none}
 }
 @media(max-width:540px){
   .topbar-timer #serverPhaseBadge{display:none}
@@ -5885,6 +5975,7 @@ footer{
 @media(max-width:380px){
   .topbar-inner{padding:8px 10px;column-gap:6px}
   .brand-mark{display:none}
+  .brand-title{font-size:15px}
 }
 
 @media(max-width:900px){
@@ -5962,7 +6053,7 @@ footer{
 
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand">
+    <div class="brand" role="button" tabindex="0">
       <div class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="8.5"></circle>
@@ -5972,18 +6063,26 @@ footer{
         </svg>
       </div>
       <div class="brand-text">
-        <span class="brand-title">Petit Planet</span>
-        <span class="brand-sub" id="brandSub">Энциклопедия и трекер</span>
+        <span class="brand-title">Petit Planet Tracker</span>
       </div>
     </div>
 
-    <div class="topbar-timer">
-      <span class="server-pill">
-        <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <span id="resetLabel">До сброса</span>
-        <span class="server-timer" id="resetTimerVal">--:--:--</span>
-      </span>
-      <span class="tag" id="serverPhaseBadge">--</span>
+    <div class="topbar-timer" id="topbarTimerWrap">
+      <button type="button" class="topbar-timer-btn" id="topbarTimerBtn" aria-haspopup="menu" aria-expanded="false">
+        <span class="server-pill">
+          <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span id="resetLabel">До сброса</span>
+          <span class="server-timer" id="resetTimerVal">--:--:--</span>
+          <span class="topbar-timer-caret" aria-hidden="true">▾</span>
+        </span>
+        <span class="tag" id="serverPhaseBadge">--</span>
+      </button>
+      <div class="topbar-srv-drop hidden" id="topbarSrvDrop" role="menu">
+        <div class="topbar-srv-title" id="topbarSrvTitle">Сервер</div>
+        <button type="button" class="topbar-srv-opt" role="menuitemradio" data-srv-pick="eu"><span id="topSrvEu">Европа (UTC+1)</span><span class="topbar-srv-check" aria-hidden="true">✓</span></button>
+        <button type="button" class="topbar-srv-opt" role="menuitemradio" data-srv-pick="asia"><span id="topSrvAsia">Азия (UTC+8)</span><span class="topbar-srv-check" aria-hidden="true">✓</span></button>
+        <button type="button" class="topbar-srv-opt" role="menuitemradio" data-srv-pick="na"><span id="topSrvNa">Америка (UTC-5)</span><span class="topbar-srv-check" aria-hidden="true">✓</span></button>
+      </div>
     </div>
 
     <div class="global-search" id="globalSearchWrap">
@@ -7915,7 +8014,7 @@ function updateProfileUI() {
 
   const grid = document.getElementById("avatarPresetGrid");
   if (grid) {
-    grid.innerHTML = AVATAR_PRESETS.map(p => {
+    grid.innerHTML = AVATAR_PRESETS.filter(p => !p.easter).map(p => {
       const src = p.local ? p.img : resolveImg(p.img);
       const label = language === "en" ? p.en : p.ru;
       const isActive = prof.avatar === `preset:${p.id}`;
@@ -8476,7 +8575,7 @@ function applyTheme() {
 function applyChromeText() {
   document.documentElement.lang = language;
   document.getElementById("languageSelect").value = language;
-  document.getElementById("brandSub").textContent = t("brandSub");
+  const bSub = document.getElementById("brandSub"); if (bSub) bSub.textContent = t("brandSub");
   const pt = document.getElementById("pageTitle"); if (pt) pt.textContent = t("pageTitle");
   const ps = document.getElementById("pageSub"); if (ps) ps.textContent = t("pageSub");
   const kc = document.getElementById("kpiCollectedLabel"); if (kc) kc.textContent = t("kpiCollected");
@@ -8498,6 +8597,15 @@ function applyChromeText() {
     srvSel.options[1].textContent = t("serverAsia");
     srvSel.options[2].textContent = t("serverNa");
   }
+  const tsTitle = document.getElementById("topbarSrvTitle"); if (tsTitle) tsTitle.textContent = t("serverLabel");
+  const tsEu = document.getElementById("topSrvEu"); if (tsEu) tsEu.textContent = t("serverEu");
+  const tsAsia = document.getElementById("topSrvAsia"); if (tsAsia) tsAsia.textContent = t("serverAsia");
+  const tsNa = document.getElementById("topSrvNa"); if (tsNa) tsNa.textContent = t("serverNa");
+  document.querySelectorAll("[data-srv-pick]").forEach(b => {
+    const isOn = b.dataset.srvPick === serverId;
+    b.classList.toggle("active", isOn);
+    if (b.getAttribute("role") === "menuitemradio") b.setAttribute("aria-checked", isOn ? "true" : "false");
+  });
   document.getElementById("shareCardTitle").textContent = t("shareCardTitle");
   document.getElementById("downloadCardBtn").textContent = t("downloadPng");
   document.getElementById("copyCardTextBtn").textContent = t("copyText");
@@ -13174,13 +13282,45 @@ if (backProfBtn) backProfBtn.onclick = () => {
   document.getElementById("accLoginView")?.classList.add("hidden");
   document.getElementById("accMainView")?.classList.remove("hidden");
 };
+function closeTopbarSrvDrop() {
+  const drop = document.getElementById("topbarSrvDrop");
+  const btn = document.getElementById("topbarTimerBtn");
+  if (drop) drop.classList.add("hidden");
+  if (btn) btn.setAttribute("aria-expanded", "false");
+}
+const topbarTimerBtn = document.getElementById("topbarTimerBtn");
+if (topbarTimerBtn) {
+  topbarTimerBtn.onclick = e => {
+    e.stopPropagation();
+    const drop = document.getElementById("topbarSrvDrop");
+    if (!drop) return;
+    const willOpen = drop.classList.contains("hidden");
+    drop.classList.toggle("hidden", !willOpen);
+    topbarTimerBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    if (willOpen) {
+      document.querySelectorAll("[data-srv-pick]").forEach(b => {
+        const isOn = b.dataset.srvPick === serverId;
+        b.classList.toggle("active", isOn);
+        if (b.getAttribute("role") === "menuitemradio") b.setAttribute("aria-checked", isOn ? "true" : "false");
+      });
+    }
+  };
+}
+document.addEventListener("click", e => {
+  if (!e.target.closest("#topbarTimerWrap")) closeTopbarSrvDrop();
+});
 document.querySelectorAll("[data-srv-pick]").forEach(btn => {
   btn.onclick = () => {
     serverId = btn.dataset.srvPick;
     localStorage.setItem("ppt_server", serverId);
     const sel = document.getElementById("serverSelect");
     if (sel) sel.value = serverId;
-    document.querySelectorAll("[data-srv-pick]").forEach(b => b.classList.toggle("active", b.dataset.srvPick === serverId));
+    document.querySelectorAll("[data-srv-pick]").forEach(b => {
+      const isOn = b.dataset.srvPick === serverId;
+      b.classList.toggle("active", isOn);
+      if (b.getAttribute("role") === "menuitemradio") b.setAttribute("aria-checked", isOn ? "true" : "false");
+    });
+    closeTopbarSrvDrop();
     tickServerTimer();
     if (active === "creatures" && creaNow) renderContent();
   };
@@ -13818,6 +13958,11 @@ document.getElementById("copyCardTextBtn").onclick = async () => {
 document.getElementById("serverSelect").onchange = e => {
   serverId = e.target.value;
   localStorage.setItem("ppt_server", serverId);
+  document.querySelectorAll("[data-srv-pick]").forEach(b => {
+    const isOn = b.dataset.srvPick === serverId;
+    b.classList.toggle("active", isOn);
+    if (b.getAttribute("role") === "menuitemradio") b.setAttribute("aria-checked", isOn ? "true" : "false");
+  });
   tickServerTimer();
   if (active === "creatures" && creaNow) renderContent();
 };
@@ -14163,8 +14308,6 @@ document.getElementById("resetAvatarBtn").onclick = () => {
 const puzzlesModal = document.getElementById("puzzlesModal");
 let puzzlesQuoteIdx = 0;
 let puzzlesStarRating = 0;
-let brandClicks = 0;
-let brandClickTimer = null;
 
 function renderPuzzlesStars() {
   document.querySelectorAll("#puzzlesStars .puzzles-star").forEach(btn => {
@@ -14225,21 +14368,15 @@ document.querySelectorAll("#puzzlesStars .puzzles-star").forEach(btn => {
 
 document.getElementById("puzzlesSecretBtn").onclick = openPuzzlesModal;
 const brandEl = document.querySelector(".brand");
+const goHomeFromBrand = () => {
+  activeNeighborId = "";
+  switchActiveTab("home");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
 if (brandEl) {
-  brandEl.addEventListener("click", () => {
-    brandClicks++;
-    clearTimeout(brandClickTimer);
-    brandClickTimer = setTimeout(() => { brandClicks = 0; }, 3000);
-    if (brandClicks >= 3 && brandClicks < 5) {
-      brandEl.classList.remove("glitch");
-      void brandEl.offsetWidth;
-      brandEl.classList.add("glitch");
-      setTimeout(() => brandEl.classList.remove("glitch"), 260);
-    }
-    if (brandClicks >= 5) {
-      brandClicks = 0;
-      openPuzzlesModal();
-    }
+  brandEl.onclick = goHomeFromBrand;
+  brandEl.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goHomeFromBrand(); }
   });
 }
 
@@ -14289,6 +14426,7 @@ document.addEventListener("keydown", e => {
       renderTabs();
     }
     closeMobileSidebar();
+    closeTopbarSrvDrop();
     modal.classList.add("hidden");
     itemModal.classList.add("hidden");
     puzzlesModal.classList.add("hidden");
