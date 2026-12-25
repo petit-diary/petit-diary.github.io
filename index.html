@@ -5353,6 +5353,89 @@ footer{
 }
 .nb-fav-btn:hover{border-color:rgba(244,63,94,0.5);color:#f43f5e;transform:scale(1.06)}
 .nb-fav-btn.active{border-color:rgba(244,63,94,0.55);background:rgba(244,63,94,0.14);color:#f43f5e}
+.neighbor-card.is-res:not(.is-fav){border-color:var(--accent-border)}
+.nb-res-btn{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+  color:var(--ink-muted);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  flex-shrink:0;
+  transition:border-color 140ms var(--ease),color 140ms var(--ease),background-color 140ms var(--ease),transform 120ms var(--ease);
+}
+.nb-res-btn svg{width:14px;height:14px}
+.nb-res-btn:hover{border-color:var(--accent-border);color:var(--accent);transform:scale(1.06)}
+.nb-res-btn.active{border-color:var(--accent-border);background:var(--accent-soft);color:var(--accent)}
+.nb-quick-picker{
+  margin-top:12px;
+  padding:10px 12px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+}
+.nb-qp-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:12px;
+  font-weight:500;
+  color:var(--ink-secondary);
+  margin-bottom:8px;
+}
+.nb-qp-head b{font-family:var(--font-mono);color:var(--accent)}
+.nb-qp-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.nb-qp-btn{
+  position:relative;
+  width:42px;
+  height:42px;
+  padding:2px;
+  border-radius:50%;
+  border:2px solid var(--border);
+  background:var(--surface);
+  cursor:pointer;
+  opacity:.52;
+  filter:grayscale(.35);
+  transition:opacity 140ms var(--ease),filter 140ms var(--ease),border-color 140ms var(--ease),transform 120ms var(--ease);
+}
+.nb-qp-btn:hover{opacity:.9;filter:none;transform:translateY(-1px)}
+.nb-qp-btn.is-res{opacity:1;filter:none;border-color:var(--accent)}
+.nb-qp-btn.is-fav{border-color:#f43f5e}
+.nb-qp-btn img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.nb-qp-btn.is-res::after{
+  content:"✓";
+  position:absolute;
+  right:-2px;
+  bottom:-2px;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:var(--accent);
+  color:#fff;
+  font-size:9px;
+  font-weight:700;
+  line-height:15px;
+  text-align:center;
+  border:1.5px solid var(--surface);
+}
+.nb-qp-btn.is-fav::before{
+  content:"♥";
+  position:absolute;
+  left:-3px;
+  top:-4px;
+  font-size:11px;
+  line-height:1;
+  color:#f43f5e;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
 .nb-card-foot{
   display:flex;
   align-items:center;
@@ -6251,6 +6334,13 @@ const I18N = {
     cardDonutSub:"Прогресс сбора",
     cardFavBadge:"Любимый сосед",
     cardNeighborsLabel:"Соседи",
+    cardFavNeighborsLabel:"Избранные соседи",
+    nbQuickPickTitle:"Кто живёт на планете",
+    nbFilterAll:"Все",
+    nbFilterRes:"На планете",
+    nbFilterFav:"Избранные ♥",
+    nbToggleRes:"Есть на планете",
+    nbToggleFav:"В избранное",
     cardLoomixLabel:"Вехи Люмикс",
     cardLucaLabel:"Бутылочки Луки",
     cardCollectedLabel:"Собрано",
@@ -6703,6 +6793,13 @@ const I18N = {
     cardDonutSub:"Collected",
     cardFavBadge:"Favorite neighbor",
     cardNeighborsLabel:"Neighbors",
+    cardFavNeighborsLabel:"Favorite neighbors",
+    nbQuickPickTitle:"Neighbors on your planet",
+    nbFilterAll:"All",
+    nbFilterRes:"On planet",
+    nbFilterFav:"Favorites ♥",
+    nbToggleRes:"On my planet",
+    nbToggleFav:"Favorite",
     cardLoomixLabel:"Loomix",
     cardLucaLabel:"Luca bottles",
     cardCollectedLabel:"Collected",
@@ -7312,6 +7409,26 @@ function normalizeState(raw) {
     }
   }
   const phoneOrder = Array.isArray(s.phoneOrder) ? normalizePhoneOrder(s.phoneOrder) : loadStoredPhoneOrder();
+  const profile = sanitizeProfile(s.profile);
+  const residents = {};
+  if (s.residents && typeof s.residents === "object") {
+    for (const [k, v] of Object.entries(s.residents)) {
+      if (v) residents[k] = true;
+    }
+  } else {
+    for (const [k, v] of Object.entries(nb)) {
+      if (v > 0) residents[k] = true;
+    }
+  }
+  const favNeighbors = [];
+  const favSeen = new Set();
+  const rawFavs = Array.isArray(s.favNeighbors) ? s.favNeighbors : (profile.favNeighbor ? [profile.favNeighbor] : []);
+  for (const id of rawFavs) {
+    if (typeof id === "string" && id.trim() && !favSeen.has(id)) {
+      favSeen.add(id);
+      favNeighbors.push(id);
+    }
+  }
   return {
     owned: (s.owned && typeof s.owned === "object") ? s.owned : {},
     wish: (s.wish && typeof s.wish === "object") ? s.wish : {},
@@ -7323,9 +7440,11 @@ function normalizeState(raw) {
     tab: typeof s.tab === "string" ? s.tab : "home",
     harvests: (s.harvests && typeof s.harvests === "object") ? s.harvests : {},
     neighbors: nb,
+    residents,
+    favNeighbors,
     achStages: achSt,
     phoneOrder,
-    profile: sanitizeProfile(s.profile)
+    profile
   };
 }
 
@@ -11831,13 +11950,72 @@ function findOmnidexItemLoc(key) {
   return null;
 }
 
+let neighborFilter = "all";
+const NB_HOME_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>`;
+
+function toggleResidentNeighbor(id) {
+  if (!state.residents) state.residents = {};
+  if (state.residents[id]) delete state.residents[id];
+  else state.residents[id] = true;
+  save();
+}
+
+function toggleFavNeighbor(id) {
+  if (!Array.isArray(state.favNeighbors)) state.favNeighbors = [];
+  const idx = state.favNeighbors.indexOf(id);
+  if (idx >= 0) {
+    state.favNeighbors.splice(idx, 1);
+    if (state.profile?.favNeighbor === id) {
+      saveCardPrefs({ favNeighbor: state.favNeighbors[0] || "" });
+      return;
+    }
+  } else {
+    state.favNeighbors.push(id);
+    if (!state.profile?.favNeighbor) {
+      saveCardPrefs({ favNeighbor: id });
+      return;
+    }
+  }
+  save();
+}
+
+function renderNeighborsQuickPickerHtml() {
+  const data = window.NEIGHBORS_DATA;
+  if (!data) return "";
+  const isEn = language === "en";
+  const res = state.residents || {};
+  const favSet = new Set(state.favNeighbors || []);
+  const resCnt = data.neighbors.filter(n => !!res[n.id]).length;
+  return `
+    <div class="nb-quick-picker" id="nbQuickPicker">
+      <div class="nb-qp-head">
+        <span>${esc(t("nbQuickPickTitle"))}</span>
+        <b>${resCnt} / ${data.neighbors.length}</b>
+      </div>
+      <div class="nb-qp-row">
+        ${data.neighbors.map(n => {
+          const isRes = !!res[n.id];
+          const isFav = favSet.has(n.id);
+          const nm = isEn ? n.en : n.ru;
+          return `<button type="button" class="nb-qp-btn${isRes ? " is-res" : ""}${isFav ? " is-fav" : ""}" data-res-nb="${esc(n.id)}" title="${esc(nm)}" aria-label="${esc(nm)}" aria-pressed="${isRes}"><img src="${esc(n.img)}" alt="" loading="lazy"></button>`;
+        }).join("")}
+      </div>
+    </div>
+  `;
+}
+
 function renderNeighborsListHtml() {
   const data = window.NEIGHBORS_DATA;
   if (!data) return `<div class="card"><div class="empty">${esc(t("nothingFound"))}</div></div>`;
   const isEn = language === "en";
   const q = neighborQuery.trim().toLowerCase();
+  const res = state.residents || {};
+  const favArr = state.favNeighbors || [];
+  const favSet = new Set(favArr);
 
   const filtered = data.neighbors.filter(n => {
+    if (neighborFilter === "residents" && !res[n.id]) return false;
+    if (neighborFilter === "favorites" && !favSet.has(n.id)) return false;
     if (!q) return true;
     if (n.ru.toLowerCase().includes(q) || n.en.toLowerCase().includes(q)) return true;
     if (n.loved.some(g => g.ru.toLowerCase().includes(q) || g.en.toLowerCase().includes(q))) return true;
@@ -11847,11 +12025,20 @@ function renderNeighborsListHtml() {
 
   if (!filtered.length) return `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("nothingFound"))}</div></div>`;
 
-  const favId = getDefaultFavNeighborId();
-  filtered.sort((a, b) => (a.id === favId ? -1 : (b.id === favId ? 1 : 0)));
+  filtered.sort((a, b) => {
+    const fa = favArr.indexOf(a.id), fb = favArr.indexOf(b.id);
+    if (fa >= 0 || fb >= 0) {
+      if (fa >= 0 && fb >= 0) return fa - fb;
+      return fa >= 0 ? -1 : 1;
+    }
+    const ra = res[a.id] ? 1 : 0, rb = res[b.id] ? 1 : 0;
+    if (ra !== rb) return rb - ra;
+    return 0;
+  });
 
   return `<div class="neighbor-grid">${filtered.map(n => {
-    const isFav = n.id === favId;
+    const isFav = favSet.has(n.id);
+    const isRes = !!res[n.id];
     const name = isEn ? n.en : n.ru;
     const altName = isEn ? n.ru : n.en;
     const [bm, bd] = (n.bday || "").split("-");
@@ -11867,14 +12054,15 @@ function renderNeighborsListHtml() {
     }).join("");
 
     return `
-      <article class="neighbor-card is-clickable${isFav ? " is-fav" : ""}" data-nb-card="${esc(n.id)}" data-open-nb="${esc(n.id)}" role="button" tabindex="0">
+      <article class="neighbor-card is-clickable${isFav ? " is-fav" : ""}${isRes ? " is-res" : ""}" data-nb-card="${esc(n.id)}" data-open-nb="${esc(n.id)}" role="button" tabindex="0">
         <div class="neighbor-head">
           <img class="neighbor-avatar" src="${esc(n.img)}" alt="${esc(name)}" loading="lazy">
           <div class="neighbor-title">
             <h3 class="neighbor-name">${esc(name)}</h3>
             <div class="neighbor-meta">${esc(altName)}${bdayFmt ? ` · ${isEn ? "Birthday" : "ДР"}: ${bdayFmt}` : ""}</div>
           </div>
-          <button type="button" class="nb-fav-btn${isFav ? " active" : ""}" data-fav-nb="${esc(n.id)}" onclick="event.stopPropagation()" title="${esc(t("cardFavBadge"))}" aria-label="${esc(t("cardFavBadge"))}">♥</button>
+          <button type="button" class="nb-res-btn${isRes ? " active" : ""}" data-res-nb="${esc(n.id)}" onclick="event.stopPropagation()" title="${esc(t("nbToggleRes"))}" aria-label="${esc(t("nbToggleRes"))}" aria-pressed="${isRes}">${NB_HOME_SVG}</button>
+          <button type="button" class="nb-fav-btn${isFav ? " active" : ""}" data-fav-nb="${esc(n.id)}" onclick="event.stopPropagation()" title="${esc(t("nbToggleFav"))}" aria-label="${esc(t("nbToggleFav"))}" aria-pressed="${isFav}">♥</button>
           <div class="trust-ctrl" onclick="event.stopPropagation()" aria-label="${esc(t("trustLevel"))}">
             <button type="button" class="trust-btn" data-trust-id="${esc(n.id)}" data-trust-delta="-1" aria-label="-">−</button>
             <span class="trust-val${lv >= 8 ? " max" : ""}" data-trust-val="${esc(n.id)}">${lv}/8</span>
@@ -11983,7 +12171,8 @@ function renderNeighborDetailView(nbId) {
             ${job ? `<span class="nb-fact-pill"><small>${esc(t("nbJob"))}:</small> <b>${esc(job)}</b></span>` : ""}
           </div>
         </div>
-        <button type="button" class="nb-fav-btn${getDefaultFavNeighborId() === n.id ? " active" : ""}" data-fav-nb="${esc(n.id)}" title="${esc(t("cardFavBadge"))}" aria-label="${esc(t("cardFavBadge"))}">♥</button>
+        <button type="button" class="nb-res-btn${state.residents?.[n.id] ? " active" : ""}" data-res-nb="${esc(n.id)}" title="${esc(t("nbToggleRes"))}" aria-label="${esc(t("nbToggleRes"))}" aria-pressed="${!!state.residents?.[n.id]}">${NB_HOME_SVG}</button>
+        <button type="button" class="nb-fav-btn${(state.favNeighbors || []).includes(n.id) ? " active" : ""}" data-fav-nb="${esc(n.id)}" title="${esc(t("nbToggleFav"))}" aria-label="${esc(t("nbToggleFav"))}" aria-pressed="${(state.favNeighbors || []).includes(n.id)}">♥</button>
         <div class="trust-ctrl" aria-label="${esc(t("trustLevel"))}">
           <button type="button" class="trust-btn" data-trust-id="${esc(n.id)}" data-trust-delta="-1" aria-label="-">−</button>
           <span class="trust-val${lv >= 8 ? " max" : ""}" data-trust-val="${esc(n.id)}">${lv}/8</span>
@@ -12049,9 +12238,16 @@ function bindNeighborEvents() {
       const cur = state.neighbors?.[id] || 0;
       const next = Math.max(0, Math.min(8, cur + delta));
       if (!state.neighbors) state.neighbors = {};
-      if (next > 0) state.neighbors[id] = next;
-      else delete state.neighbors[id];
+      if (next > 0) {
+        state.neighbors[id] = next;
+        if (cur === 0) {
+          state.residents = state.residents || {};
+          state.residents[id] = true;
+        }
+      } else delete state.neighbors[id];
       save();
+      const qp = document.getElementById("nbQuickPicker");
+      if (qp) { qp.outerHTML = renderNeighborsQuickPickerHtml(); bindNeighborEvents(); }
       const valEl = document.querySelector(`[data-trust-val="${id}"]`);
       if (valEl) {
         valEl.textContent = `${next}/8`;
@@ -12074,20 +12270,44 @@ function bindNeighborEvents() {
   document.querySelectorAll("[data-nb-open-key]").forEach(el => {
     el.onclick = () => openItemModal(el.dataset.nbOpenCat, el.dataset.nbOpenSet, el.dataset.nbOpenKey);
   });
+  const refreshNeighborsUi = () => {
+    const data = window.NEIGHBORS_DATA;
+    if (!data) return;
+    if (activeNeighborId) {
+      renderNeighborDetailView(activeNeighborId);
+      return;
+    }
+    const qp = document.getElementById("nbQuickPicker");
+    if (qp) qp.outerHTML = renderNeighborsQuickPickerHtml();
+    const resCnt = data.neighbors.filter(n => !!state.residents?.[n.id]).length;
+    const favCnt = (state.favNeighbors || []).length;
+    const fRes = document.getElementById("nbCntRes"); if (fRes) fRes.textContent = String(resCnt);
+    const fFav = document.getElementById("nbCntFav"); if (fFav) fFav.textContent = String(favCnt);
+    document.querySelectorAll("[data-nb-filter]").forEach(b => b.classList.toggle("active", b.dataset.nbFilter === neighborFilter));
+    const listEl = document.getElementById("neighborsList");
+    if (listEl) listEl.innerHTML = renderNeighborsListHtml();
+    bindNeighborEvents();
+  };
+  document.querySelectorAll("[data-res-nb]").forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      toggleResidentNeighbor(btn.dataset.resNb);
+      refreshNeighborsUi();
+    };
+  });
   document.querySelectorAll("[data-fav-nb]").forEach(btn => {
     btn.onclick = (e) => {
       e.stopPropagation();
-      const id = btn.dataset.favNb;
-      saveCardPrefs({ favNeighbor: id });
-      if (activeNeighborId) {
-        renderNeighborDetailView(activeNeighborId);
-      } else {
-        const listEl = document.getElementById("neighborsList");
-        if (listEl) {
-          listEl.innerHTML = renderNeighborsListHtml();
-          bindNeighborEvents();
-        }
-      }
+      toggleFavNeighbor(btn.dataset.favNb);
+      refreshNeighborsUi();
+    };
+  });
+  document.querySelectorAll("[data-nb-filter]").forEach(btn => {
+    btn.onclick = () => {
+      const f = btn.dataset.nbFilter;
+      if (f === neighborFilter) return;
+      neighborFilter = f;
+      refreshNeighborsUi();
     };
   });
 }
@@ -12153,10 +12373,16 @@ function renderNeighborsView() {
         <span class="num" id="nbProgPct">${nbPct}%</span>
       </div>
       ${bdayBanner}
-      <div class="toolbar" style="margin-top:12px;margin-bottom:0">
-        <div class="search-box">
+      ${renderNeighborsQuickPickerHtml()}
+      <div class="toolbar" style="margin-top:12px;margin-bottom:0;flex-wrap:wrap;gap:8px">
+        <div class="search-box" style="flex:1;min-width:180px">
           ${ICONS.search}
           <input id="neighborSearch" class="input" type="search" value="${esc(neighborQuery)}" placeholder="${esc(t("neighborsSearch"))}">
+        </div>
+        <div class="home-pills" role="tablist" aria-label="Neighbor filter">
+          <button type="button" class="home-pill${neighborFilter === "all" ? " active" : ""}" data-nb-filter="all">${esc(t("nbFilterAll"))}<span class="cnt">${data.neighbors.length}</span></button>
+          <button type="button" class="home-pill${neighborFilter === "residents" ? " active" : ""}" data-nb-filter="residents">${esc(t("nbFilterRes"))}<span class="cnt" id="nbCntRes">${data.neighbors.filter(n => !!state.residents?.[n.id]).length}</span></button>
+          <button type="button" class="home-pill${neighborFilter === "favorites" ? " active" : ""}" data-nb-filter="favorites">${esc(t("nbFilterFav"))}<span class="cnt" id="nbCntFav">${(state.favNeighbors || []).length}</span></button>
         </div>
       </div>
     </div>
@@ -12715,6 +12941,8 @@ function getDefaultFavNeighborId() {
   const profFav = state.profile?.favNeighbor;
   const nbs = (window.NEIGHBORS_DATA && window.NEIGHBORS_DATA.neighbors) || [];
   if (profFav && nbs.some(n => n.id === profFav)) return profFav;
+  const firstFav = (state.favNeighbors || []).find(id => nbs.some(n => n.id === id));
+  if (firstFav) return firstFav;
   let best = "izochi", bestLv = -1;
   for (const [k, v] of Object.entries(state.neighbors || {})) {
     if (v > bestLv && nbs.some(n => n.id === k)) { best = k; bestLv = v; }
@@ -12812,7 +13040,9 @@ async function drawShareCardCanvas() {
   const bgSrc = CARD_BG_FILES[bgKey] || "";
   const avSrc = resolveAvatarSrc(prof.avatar);
   const favFullSrc = favNb ? (favNb.id === "frostia" ? "assets/neighbors/frostia.webp" : `assets/neighbors-full/${favNb.id}.webp`) : "";
-  const topNbs = [...nbs].sort((a, b) => (state.neighbors?.[b.id] || 0) - (state.neighbors?.[a.id] || 0)).slice(0, 7);
+  const favList = (state.favNeighbors || []).map(id => nbs.find(n => n.id === id)).filter(Boolean);
+  const resList = nbs.filter(n => !!state.residents?.[n.id]);
+  const topNbs = (favList.length ? favList : (resList.length ? resList : [...nbs].sort((a, b) => (state.neighbors?.[b.id] || 0) - (state.neighbors?.[a.id] || 0)))).slice(0, 7);
 
   const [bgImg, avImg, favImgRaw, favFallbackImg, ...nbImgs] = await Promise.all([
     bgSrc ? loadCardImg(bgSrc) : Promise.resolve(null),
@@ -13119,11 +13349,12 @@ async function drawShareCardCanvas() {
   ctx.font = `700 15px ${fontMono}`;
   ctx.fillText(`${achSt.doneStages} / ${achSt.totalStages}`, infoX + infoW - 14, rY + 79);
 
-  // Neighbors strip
+  // Favorite neighbors strip
   ctx.textAlign = "left";
   ctx.fillStyle = "#7a6c58";
   ctx.font = `600 11px ${fontMain}`;
-  ctx.fillText(t("cardNeighborsLabel"), infoX + 4, rY + 114);
+  ctx.fillText(t("cardFavNeighborsLabel"), infoX + 4, rY + 114);
+  const favSetCard = new Set(state.favNeighbors || []);
   topNbs.forEach((n, idx) => {
     const nx = infoX + idx * 56;
     const ny = rY + 124;
@@ -13139,8 +13370,8 @@ async function drawShareCardCanvas() {
     ctx.restore();
     ctx.beginPath();
     ctx.arc(nx + ns / 2, ny + ns / 2, ns / 2, 0, Math.PI * 2);
-    ctx.strokeStyle = (state.neighbors?.[n.id] || 0) > 0 ? "#d19f34" : "rgba(184, 159, 99, 0.4)";
-    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = favSetCard.has(n.id) ? "#f43f5e" : ((state.neighbors?.[n.id] || 0) > 0 ? "#d19f34" : "rgba(184, 159, 99, 0.4)");
+    ctx.lineWidth = favSetCard.has(n.id) ? 3 : 2.5;
     ctx.stroke();
   });
 
