@@ -2649,39 +2649,97 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
 }
 .view-btn svg{width:15px;height:15px}
 
-.col-grid.is-rows{
-  grid-template-columns:1fr !important;
-  gap:6px;
+.col-grid.is-rows,
+.dish-grid.is-rows{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
 }
 .col-grid.is-rows .col-item{
-  padding:7px 10px;
+  padding:8px 10px;
   gap:10px;
+  align-items:center;
 }
 .col-grid.is-rows .col-icon{
-  width:42px;
-  height:42px;
-  flex-basis:42px;
+  width:44px;
+  height:44px;
+  flex-basis:44px;
+  padding:4px;
+}
+.col-grid.is-rows .col-icon img{
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
 }
 .col-grid.is-rows .col-text{
   display:flex;
+  flex-direction:row;
   align-items:center;
   justify-content:space-between;
-  gap:10px;
+  gap:8px;
   flex-wrap:wrap;
   flex:1;
+  min-width:0;
+  padding-right:0;
 }
-.dish-grid.is-rows{
-  grid-template-columns:1fr !important;
-  gap:6px;
+.col-grid.is-rows .col-name{
+  font-weight:500;
 }
 .dish-grid.is-rows .dish-card{
   flex-direction:row;
   align-items:center;
-  justify-content:space-between;
+  justify-content:flex-start;
   padding:8px 10px;
   gap:10px;
 }
-.dish-grid.is-rows .dish-ings,.dish-grid.is-rows .dish-note{display:none}
+.dish-grid.is-rows .dish-top{
+  flex:1;
+  min-width:0;
+  align-items:center;
+  gap:10px;
+}
+.dish-grid.is-rows .dish-top input{
+  margin:0;
+}
+.dish-grid.is-rows .dish-icon{
+  width:44px;
+  height:44px;
+  flex-basis:44px;
+  padding:4px;
+}
+.dish-grid.is-rows .dish-icon img{
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+}
+.dish-grid.is-rows .dish-head-text{
+  min-width:0;
+  flex:1;
+  padding-right:0;
+}
+.dish-grid.is-rows .dish-name{
+  font-size:13px;
+  line-height:1.3;
+}
+.dish-grid.is-rows .dish-sub{
+  margin-top:2px;
+  font-size:11.5px;
+  gap:5px;
+}
+.dish-grid.is-rows .dish-ings,.dish-grid.is-rows .dish-note,.dish-grid.is-rows .dish-buff{display:none}
+.dish-grid.is-rows .dish-meta{
+  margin-top:0;
+  gap:6px;
+  flex-shrink:0;
+  font-size:11.5px;
+  white-space:nowrap;
+}
+@media (max-width:720px){
+  .col-grid.is-rows,.dish-grid.is-rows{grid-template-columns:1fr}
+}
 .wish-btn{
   position:absolute;
   top:6px;
@@ -2707,6 +2765,7 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
 .wish-btn.active{color:#f43f5e}
 .col-grid.is-rows .wish-btn,.dish-grid.is-rows .wish-btn{
   position:static;
+  order:9;
   flex-shrink:0;
   margin-left:auto;
 }
@@ -3086,20 +3145,48 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
 .cat-view-prog-row{
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  font-size:12px;
+  gap:10px;
+  font-size:12.5px;
+  line-height:1.2;
   color:var(--ink-muted);
-  margin-top:10px;
+  margin:0 0 14px;
 }
 .cat-view-prog-row b{
   color:var(--ink);
-  font-weight:500;
+  font-weight:600;
+  white-space:nowrap;
+}
+.cat-view-prog-row .prog-meta{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:12px;
+  line-height:1;
+  color:var(--ink-secondary);
+  white-space:nowrap;
+  padding:3px 8px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+}
+.cat-view-prog-row .prog-meta svg{
+  width:14px;
+  height:14px;
+  flex-shrink:0;
+  display:block;
 }
 .cat-view-prog-row .cat-view-progress{
   margin:0;
   flex:1;
-  margin-left:12px;
-  margin-right:12px;
+  height:6px;
+  min-width:64px;
+}
+.cat-view-prog-row > span.num:last-child{
+  min-width:34px;
+  text-align:right;
+  font-weight:500;
+  color:var(--ink-secondary);
+  white-space:nowrap;
 }
 
 /* Underline Tab Navigation */
@@ -3167,7 +3254,7 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   justify-content:space-between;
   gap:16px;
   flex-wrap:wrap;
-  margin-bottom:16px;
+  margin-bottom:12px;
 }
 .section-head h2{
   font-size:18px;
@@ -3567,6 +3654,8 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
 .col-icon img{
   width:56px;
   height:56px;
+  max-width:100%;
+  max-height:100%;
   object-fit:contain;
   display:block;
 }
@@ -3576,6 +3665,7 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   gap:4px;
   min-width:0;
   flex:1;
+  padding-right:22px;
 }
 .col-name{
   font-size:13px;
@@ -3646,10 +3736,12 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
 .dish-icon img{
   width:64px;
   height:64px;
+  max-width:100%;
+  max-height:100%;
   object-fit:contain;
   display:block;
 }
-.dish-head-text{min-width:0;flex:1}
+.dish-head-text{min-width:0;flex:1;padding-right:22px}
 .dish-name{
   font-size:14px;
   font-weight:500;
@@ -3763,52 +3855,98 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
 
 .toolbar{
   display:flex;
-  gap:12px;
+  gap:10px;
   flex-wrap:wrap;
   align-items:center;
-  margin-bottom:16px;
+  margin:0;
 }
+.toolbar + .toolbar,.toolbar + .toolbar-sub,.toolbar-sub + .toolbar-sub{margin-top:10px}
 .search-box{
   position:relative;
-  flex:1;
+  flex:1 1 280px;
   min-width:220px;
 }
 .search-box .icon{
   position:absolute;
-  left:12px;
+  left:14px;
   top:50%;
   transform:translateY(-50%);
-  color:var(--ink-muted);
+  width:17px;
+  height:17px;
+  color:var(--ink-secondary);
   pointer-events:none;
+  transition:color 150ms var(--ease);
 }
+.search-box:focus-within .icon{color:var(--accent)}
 .input,.select{
-  height:36px;
+  height:40px;
   padding:0 12px;
   border:1px solid var(--border);
   border-radius:var(--radius-sm);
   background-color:var(--surface-raised);
   font-size:13px;
+  line-height:normal;
   color:var(--ink);
   outline:none;
-  transition:border-color 150ms var(--ease),background-color 150ms var(--ease);
+  vertical-align:middle;
+  transition:border-color 150ms var(--ease),background-color 150ms var(--ease),box-shadow 150ms var(--ease);
+}
+.select{
+  height:40px;
+  padding:9px 12px;
+  line-height:20px;
+  cursor:pointer;
 }
 .input::placeholder{color:var(--ink-muted)}
 .input:hover,.select:hover{border-color:var(--border-strong)}
 .input:focus,.select:focus{border-color:var(--accent)}
-.search-box .input{width:100%;padding-left:36px}
+.search-box .input{
+  width:100%;
+  height:42px;
+  padding:0 14px 0 42px;
+  font-size:14px;
+  border-radius:var(--radius-md);
+  background-color:var(--surface-deep);
+  border:1.5px solid color-mix(in srgb,var(--accent) 30%,var(--border-strong));
+  box-shadow:inset 0 1px 2px rgba(0,0,0,0.08);
+}
+.search-box .input::placeholder{color:var(--ink-secondary);opacity:0.78}
+.search-box .input:hover{
+  border-color:color-mix(in srgb,var(--accent) 55%,var(--border-strong));
+  background-color:var(--surface-raised);
+}
+.search-box .input:focus{
+  border-color:var(--accent);
+  background-color:var(--surface-raised);
+  box-shadow:0 0 0 3px var(--accent-soft);
+}
+.toolbar .select{height:42px;padding:10px 12px;line-height:20px;border-radius:var(--radius-md)}
+.toolbar .btn{height:42px;padding:0 14px;font-size:13px;line-height:1;border-radius:var(--radius-md)}
+.toolbar .view-toggle{height:42px;padding:3px;gap:2px;border-radius:var(--radius-md)}
+.toolbar .view-btn{width:34px;height:34px}
+.toolbar .home-pills{min-height:42px;padding:3px;gap:3px;border-radius:var(--radius-md)}
+.toolbar .home-pill{
+  height:34px;
+  display:inline-flex;
+  align-items:center;
+  padding:0 12px;
+  line-height:1;
+  border-radius:calc(var(--radius-md) - 3px);
+}
 
 .filters{display:flex;gap:8px;flex-wrap:wrap}
 .filter-btn{
   display:inline-flex;
   align-items:center;
   gap:6px;
-  height:32px;
+  height:36px;
   padding:0 12px;
   border:1px solid var(--border);
   border-radius:var(--radius-sm);
   background-color:transparent;
   color:var(--ink-secondary);
   font-size:13px;
+  line-height:1;
   font-weight:400;
   cursor:pointer;
   transition:border-color 150ms var(--ease),background-color 150ms var(--ease),color 150ms var(--ease),transform 120ms var(--ease);
@@ -4341,7 +4479,8 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   border:1px solid var(--border);
   border-radius:var(--radius-md);
   background-color:var(--surface-deep);
-  margin-bottom:16px;
+  margin-top:12px;
+  margin-bottom:0;
 }
 .add-form .input{flex:1;min-width:200px;background-color:var(--surface)}
 .add-form .select{min-width:176px;background-color:var(--surface)}
@@ -4975,26 +5114,41 @@ footer{
 /* Global Search (compact topbar) */
 .global-search{
   position:relative;
-  width:196px;
+  width:216px;
   flex-shrink:0;
   transition:width 180ms var(--ease);
 }
-.global-search:focus-within{width:248px}
+.global-search:focus-within{width:272px}
 .global-search .gs-ico{
   position:absolute;
-  left:10px;
+  left:12px;
   top:50%;
   transform:translateY(-50%);
-  color:var(--ink-muted);
+  color:var(--ink-secondary);
   pointer-events:none;
   display:flex;
+  transition:color 150ms var(--ease);
 }
+.global-search:focus-within .gs-ico{color:var(--accent)}
 .global-search input{
   width:100%;
-  height:36px;
-  padding-left:32px;
-  padding-right:10px;
-  font-size:13px;
+  height:38px;
+  padding-left:36px;
+  padding-right:12px;
+  font-size:13.5px;
+  border-radius:var(--radius-md);
+  background-color:var(--surface-deep);
+  border:1.5px solid color-mix(in srgb,var(--accent) 26%,var(--border-strong));
+}
+.global-search input::placeholder{color:var(--ink-secondary);opacity:0.78}
+.global-search input:hover{
+  border-color:color-mix(in srgb,var(--accent) 52%,var(--border-strong));
+  background-color:var(--surface-raised);
+}
+.global-search input:focus{
+  border-color:var(--accent);
+  background-color:var(--surface-raised);
+  box-shadow:0 0 0 3px var(--accent-soft);
 }
 .global-search-drop{
   position:absolute;
@@ -5135,6 +5289,8 @@ footer{
 :root[data-tone="light"] .col-tag.t-gacha,:root[data-theme="light"] .col-tag.t-gacha{color:#6d28d9}
 .toolbar-sub{margin-top:10px;margin-bottom:0;gap:8px;flex-wrap:wrap}
 .toolbar-sub .select,.toolbar .select{max-width:100%}
+.toolbar-sub .select{height:36px;padding:7px 12px;line-height:20px;border-radius:var(--radius-sm)}
+.toolbar-sub .btn{height:36px;padding:0 12px;font-size:13px;line-height:1;border-radius:var(--radius-sm)}
 .catch-now-btn{
   display:inline-flex;
   align-items:center;
@@ -5353,7 +5509,25 @@ footer{
 }
 .nb-fav-btn:hover{border-color:rgba(244,63,94,0.5);color:#f43f5e;transform:scale(1.06)}
 .nb-fav-btn.active{border-color:rgba(244,63,94,0.55);background:rgba(244,63,94,0.14);color:#f43f5e}
-.neighbor-card.is-res:not(.is-fav){border-color:var(--accent-border)}
+.neighbor-card.is-star:not(.is-fav){border-color:rgba(234,179,8,0.48)}
+.nb-star-btn{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+  color:var(--ink-muted);
+  font-size:14px;
+  line-height:1;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  flex-shrink:0;
+  transition:border-color 140ms var(--ease),color 140ms var(--ease),background-color 140ms var(--ease),transform 120ms var(--ease);
+}
+.nb-star-btn:hover{border-color:rgba(234,179,8,0.55);color:#eab308;transform:scale(1.06)}
+.nb-star-btn.active{border-color:rgba(234,179,8,0.6);background:rgba(234,179,8,0.16);color:#eab308}
+.neighbor-card.is-res:not(.is-fav):not(.is-star){border-color:var(--accent-border)}
 .nb-res-btn{
   width:28px;
   height:28px;
@@ -5408,6 +5582,7 @@ footer{
 }
 .nb-qp-btn:hover{opacity:.9;filter:none;transform:translateY(-1px)}
 .nb-qp-btn.is-res{opacity:1;filter:none;border-color:var(--accent)}
+.nb-qp-btn.is-star{border-color:#eab308}
 .nb-qp-btn.is-fav{border-color:#f43f5e}
 .nb-qp-btn img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .nb-qp-btn.is-res::after{
@@ -5425,6 +5600,16 @@ footer{
   line-height:15px;
   text-align:center;
   border:1.5px solid var(--surface);
+}
+.nb-qp-btn.is-star:not(.is-fav)::before{
+  content:"★";
+  position:absolute;
+  left:-3px;
+  top:-4px;
+  font-size:11px;
+  line-height:1;
+  color:#eab308;
+  text-shadow:0 1px 2px rgba(0,0,0,.4);
 }
 .nb-qp-btn.is-fav::before{
   content:"♥";
@@ -6338,9 +6523,10 @@ const I18N = {
     nbQuickPickTitle:"Кто живёт на планете",
     nbFilterAll:"Все",
     nbFilterRes:"На планете",
-    nbFilterFav:"Избранные ♥",
+    nbFilterFav:"Избранные ★",
     nbToggleRes:"Есть на планете",
-    nbToggleFav:"В избранное",
+    nbToggleFav:"В избранное ★",
+    nbToggleLoved:"Любимый сосед ♥",
     cardLoomixLabel:"Вехи Люмикс",
     cardLucaLabel:"Бутылочки Луки",
     cardCollectedLabel:"Собрано",
@@ -6498,6 +6684,7 @@ const I18N = {
     creditsAria:"Авторы",
     creditsThanks:"Особая благодарность",
     setsLabel:"Комплекты",
+    setsShort:"компл.",
     itemsLabel:"Предметы",
     achStagesLabel:"Уровни вех",
     achLucaLabel:"Бутылочки Лука",
@@ -6797,9 +6984,10 @@ const I18N = {
     nbQuickPickTitle:"Neighbors on your planet",
     nbFilterAll:"All",
     nbFilterRes:"On planet",
-    nbFilterFav:"Favorites ♥",
+    nbFilterFav:"Starred ★",
     nbToggleRes:"On my planet",
-    nbToggleFav:"Favorite",
+    nbToggleFav:"Star ★",
+    nbToggleLoved:"Favorite neighbor ♥",
     cardLoomixLabel:"Loomix",
     cardLucaLabel:"Luca bottles",
     cardCollectedLabel:"Collected",
@@ -6957,6 +7145,7 @@ const I18N = {
     creditsAria:"Credits",
     creditsThanks:"Special thanks to",
     setsLabel:"Sets",
+    setsShort:"sets",
     itemsLabel:"Items",
     achStagesLabel:"Milestone stages",
     achLucaLabel:"Luca bottles",
@@ -7422,7 +7611,7 @@ function normalizeState(raw) {
   }
   const favNeighbors = [];
   const favSeen = new Set();
-  const rawFavs = Array.isArray(s.favNeighbors) ? s.favNeighbors : (profile.favNeighbor ? [profile.favNeighbor] : []);
+  const rawFavs = Array.isArray(s.favNeighbors) ? s.favNeighbors : [];
   for (const id of rawFavs) {
     if (typeof id === "string" && id.trim() && !favSeen.has(id)) {
       favSeen.add(id);
@@ -8418,35 +8607,19 @@ function getInstallHintText() {
   if (/safari/i.test(ua) && !/chrome|chromium|edg|opr/i.test(ua)) return t("installHintSafariDesk");
   return t("installHintDesktop");
 }
-function downloadDesktopShortcut() {
-  const url = location.protocol.startsWith("http")
-    ? `${location.origin}${location.pathname}`
-    : "https://truepickptpl.github.io/petit-planet-tracker/";
-  const body = `[InternetShortcut]\r\nURL=${url}\r\n`;
-  const blob = new Blob([body], { type: "application/internet-shortcut" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "Petit Planet Tracker.url";
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-}
 function renderInstallHint() {
   const instHint = document.getElementById("installHint");
   if (!instHint) return;
-  const dlHtml = !isMobileDevice()
-    ? `<button type="button" class="install-dl-btn" id="installDlUrlBtn">${esc(t("installDownloadUrl"))}</button>`
-    : "";
-  instHint.innerHTML = `<span>${esc(getInstallHintText())}</span>${dlHtml}`;
-  const dlBtn = document.getElementById("installDlUrlBtn");
-  if (dlBtn) dlBtn.onclick = downloadDesktopShortcut;
+  instHint.innerHTML = `<span>${esc(getInstallHintText())}</span>`;
 }
 function updateInstallCardText() {
+  const instWrap = document.getElementById("sidebarInstall");
   const instTitle = document.getElementById("installTitle");
   const instSub = document.getElementById("installSub");
   const instHint = document.getElementById("installHint");
-  const mob = isMobileDevice();
-  if (instTitle) instTitle.textContent = mob ? t("installTitle") : t("installTitleDesktop");
-  if (instSub) instSub.textContent = mob ? t("installSub") : t("installSubDesktop");
+  if (instWrap) instWrap.classList.toggle("hidden", !isMobileDevice() || isStandaloneApp());
+  if (instTitle) instTitle.textContent = t("installTitle");
+  if (instSub) instSub.textContent = t("installSub");
   if (instHint && !instHint.classList.contains("hidden")) {
     renderInstallHint();
   }
@@ -8699,6 +8872,12 @@ function renderTabs() {
         if (shareBtn) shareBtn.click();
         return;
       }
+      activeNeighborId = "";
+      neighborQuery = "";
+      neighborFilter = "all";
+      flowerQuery = "";
+      flowerRegion = "";
+      flowerStatus = "all";
       switchActiveTab(id);
     };
     if (phoneEditMode) {
@@ -10077,7 +10256,7 @@ function renderFlowerView() {
         </div>
       </div>
 
-      <div class="toolbar" style="margin-bottom:0">
+      <div class="toolbar">
         <div class="filters" id="flowerTierPills">
           <button type="button" class="filter-btn ${flowerTier === 0 ? "active" : ""}" data-fl-tier="0">${esc(t("allTiers"))} <span class="tab-count num">${flowerTotal}</span></button>
           <button type="button" class="filter-btn ${flowerTier === 1 ? "active" : ""}" data-fl-tier="1"><span class="breed-legend-dot gen-1" style="width:10px;height:10px" aria-hidden="true"></span>${esc(t("legendGen2"))} <span class="tab-count num">${tierCounts[1]}</span></button>
@@ -10092,14 +10271,14 @@ function renderFlowerView() {
         <span class="breed-legend-item"><span class="breed-legend-dot gen-2" aria-hidden="true"></span>${esc(t("legendRare"))}</span>
         <span class="breed-legend-item"><span class="breed-legend-dot gen-3" aria-hidden="true"></span>${esc(t("legendSuper"))}</span>
       </div>
-
-      <details class="rules">
-        <summary>${ICONS.info}<span>${esc(t("rulesTitle"))}</span></summary>
-        <p>${esc(t("rulesBody"))}</p>
-      </details>
     </div>
 
     <div id="flowerList">${renderFlowerListHtml()}</div>
+
+    <details class="rules" style="margin-top:16px">
+      <summary>${ICONS.info}<span>${esc(t("rulesTitle"))}</span></summary>
+      <p>${esc(t("rulesBody"))}</p>
+    </details>
   `;
 
   const updateFlowerList = () => {
@@ -10172,6 +10351,20 @@ function renderItemGridHtml(catId) {
   `).join("");
 }
 
+function updateCustomCatProg(catId) {
+  const list = state.custom[catId] || [];
+  const done = list.filter(x => x.done).length;
+  const ratio = list.length ? done / list.length : 0;
+  const addedEl = document.getElementById("catAddedCount");
+  const doneEl = document.getElementById("catDoneCount");
+  const barEl = document.getElementById("catProgBar");
+  const pctEl = document.getElementById("catProgPct");
+  if (addedEl) addedEl.textContent = list.length;
+  if (doneEl) doneEl.textContent = done;
+  if (barEl) barEl.style.transform = `scaleX(${ratio})`;
+  if (pctEl) pctEl.textContent = `${Math.round(ratio * 100)}%`;
+}
+
 function bindCategoryItems(catId) {
   document.querySelectorAll("[data-custom-cat]").forEach(el => {
     el.onchange = () => {
@@ -10181,8 +10374,7 @@ function bindCategoryItems(catId) {
       list[idx].done = el.checked;
       save();
       el.closest("[data-item-row]")?.classList.toggle("done", el.checked);
-      const doneEl = document.getElementById("catDoneCount");
-      if (doneEl) doneEl.textContent = list.filter(x => x.done).length;
+      updateCustomCatProg(catId);
     };
   });
   document.querySelectorAll("[data-del-cat]").forEach(btn => {
@@ -10191,10 +10383,7 @@ function bindCategoryItems(catId) {
       const list = state.custom[catId] || [];
       list.splice(idx, 1);
       save();
-      const addedEl = document.getElementById("catAddedCount");
-      if (addedEl) addedEl.textContent = list.length;
-      const doneEl = document.getElementById("catDoneCount");
-      if (doneEl) doneEl.textContent = list.filter(x => x.done).length;
+      updateCustomCatProg(catId);
       document.getElementById("items").innerHTML = renderItemGridHtml(catId);
       bindCategoryItems(catId);
     };
@@ -10312,7 +10501,7 @@ function updateOmnidexKpis(sets) {
   const iEl = document.getElementById("colItemsKpi");
   const pEl = document.getElementById("colPctKpi");
   const barEl = document.getElementById("colProgBar");
-  if (sEl) sEl.textContent = `${st.doneSets} / ${st.totalSets}`;
+  if (sEl) sEl.textContent = `${st.doneSets} / ${st.totalSets} ${t("setsShort")}`;
   if (iEl) iEl.textContent = `${st.doneItems} / ${st.totalItems}`;
   if (pEl) pEl.textContent = `${st.pct}%`;
   if (barEl) barEl.style.transform = `scaleX(${st.totalItems ? st.doneItems / st.totalItems : 0})`;
@@ -11568,28 +11757,19 @@ function renderOmnidexCategoryView(c, sets) {
     `;
   }
 
-  const infoText = isAch
-    ? t("achInfo", { sets: sets.length, items: achStats.totalItems, stages: achStats.totalStages, fp: fmtSp(achStats.totalFp), luca: achStats.totalLuca })
-    : (isClothing
-      ? t("clothInfo", { sets: sets.filter(s => (s.grp || "sets") === "sets").length, items: st.totalItems })
-      : (isFurniture
-        ? t("furnInfo", { sets: sets.filter(s => (s.grp || "sets") === "sets").length, items: st.totalItems })
-        : t("colInfo", { sets: st.totalSets, items: st.totalItems })));
-
   const statsHtml = isAch
-    ? `<div class="cat-stats stats-4">
-        <div class="kpi"><span class="kpi-label">${esc(t("achStagesLabel"))}</span><b class="kpi-value kpi-compact num" id="colAchStagesKpi">${achStats.doneStages} / ${achStats.totalStages}</b></div>
-        <div class="kpi"><span class="kpi-label">${esc(t("achLucaLabel"))}</span><b class="kpi-value kpi-compact num kpi-value-luca" id="colAchLucaKpi">${LUCA_BOTTLE_SVG}<span>${achStats.doneLuca} / ${achStats.totalLuca}</span></b></div>
-        <div class="kpi"><span class="kpi-label">${esc(t("itemsLabel"))}</span><b class="kpi-value kpi-compact num" id="colItemsKpi">${achStats.doneItems} / ${achStats.totalItems}</b></div>
-        <div class="kpi"><span class="kpi-label">${esc(t("kpiPercent"))}</span><b class="kpi-value num" id="colPctKpi">${achStats.pct}%</b></div>
-      </div>
-      <div class="cat-view-progress" aria-hidden="true"><i id="colProgBar" style="transform:scaleX(${achStats.totalStages ? achStats.doneStages / achStats.totalStages : 0})"></i></div>`
-    : `<div class="cat-stats">
-        <div class="kpi"><span class="kpi-label">${esc(t("setsLabel"))}</span><b class="kpi-value kpi-compact num" id="colSetsKpi">${st.doneSets} / ${st.totalSets}</b></div>
-        <div class="kpi"><span class="kpi-label">${esc(t("itemsLabel"))}</span><b class="kpi-value kpi-compact num" id="colItemsKpi">${st.doneItems} / ${st.totalItems}</b></div>
-        <div class="kpi"><span class="kpi-label">${esc(t("kpiPercent"))}</span><b class="kpi-value num" id="colPctKpi">${st.pct}%</b></div>
-      </div>
-      <div class="cat-view-progress" aria-hidden="true"><i id="colProgBar" style="transform:scaleX(${st.totalItems ? st.doneItems / st.totalItems : 0})"></i></div>`;
+    ? `<div class="cat-view-prog-row">
+        <b class="num" id="colAchStagesKpi">${achStats.doneStages} / ${achStats.totalStages}</b>
+        <span class="prog-meta num" id="colAchLucaKpi" title="${esc(t("achLucaLabel"))}">${LUCA_BOTTLE_SVG}<span>${achStats.doneLuca} / ${achStats.totalLuca}</span></span>
+        <div class="cat-view-progress" aria-hidden="true"><i id="colProgBar" style="transform:scaleX(${achStats.totalStages ? achStats.doneStages / achStats.totalStages : 0})"></i></div>
+        <span class="num" id="colPctKpi">${achStats.pct}%</span>
+      </div>`
+    : `<div class="cat-view-prog-row">
+        <b class="num" id="colItemsKpi">${st.doneItems} / ${st.totalItems}</b>
+        <span class="prog-meta num" id="colSetsKpi">${st.doneSets} / ${st.totalSets} ${esc(t("setsShort"))}</span>
+        <div class="cat-view-progress" aria-hidden="true"><i id="colProgBar" style="transform:scaleX(${st.totalItems ? st.doneItems / st.totalItems : 0})"></i></div>
+        <span class="num" id="colPctKpi">${st.pct}%</span>
+      </div>`;
 
   const statusOptionsHtml = isAch
     ? `<option value="all" ${colStatus === "all" ? "selected" : ""}>${esc(t("filterAll"))}</option>
@@ -11618,14 +11798,9 @@ function renderOmnidexCategoryView(c, sets) {
         </div>
       </div>
 
-      <div class="info-line">
-        ${ICONS.info}
-        <span>${esc(infoText)}</span>
-      </div>
-
       ${statsHtml}
 
-      <div class="toolbar" style="margin-bottom:0">
+      <div class="toolbar">
         <div class="search-box">
           ${ICONS.search}
           <input id="colSearch" class="input" type="search" value="${esc(itemQuery)}" placeholder="${esc(isCooking ? t("searchCooking") : t("searchCollections"))}">
@@ -11646,7 +11821,7 @@ function renderOmnidexCategoryView(c, sets) {
             </button>
           </div>
         ` : ""}
-        <button type="button" class="btn btn-sm${showReset ? "" : " hidden"}" id="colResetFilters">${esc(t("resetFilters"))}</button>
+        <button type="button" class="btn${showReset ? "" : " hidden"}" id="colResetFilters">${esc(t("resetFilters"))}</button>
       </div>
       ${subBarHtml}
     </div>
@@ -11757,6 +11932,9 @@ function renderCategoryView(c) {
   const sets = getOmnidexSets(c.id);
   if (sets) return renderOmnidexCategoryView(c, sets);
   const list = state.custom[c.id] || [];
+  const doneCnt = list.filter(x => x.done).length;
+  const ratio = list.length ? doneCnt / list.length : 0;
+  const pct = Math.round(ratio * 100);
   document.getElementById("content").innerHTML = `
     <div class="card">
       <div class="section-head">
@@ -11769,25 +11947,11 @@ function renderCategoryView(c) {
         </div>
       </div>
 
-      <div class="info-line">
-        ${ICONS.info}
-        <span>${esc(t("manualInfo", { count: c.count }))}</span>
+      <div class="cat-view-prog-row">
+        <b class="num"><span id="catDoneCount">${doneCnt}</span> / <span id="catAddedCount">${list.length}</span></b>
+        <div class="cat-view-progress" aria-hidden="true"><i id="catProgBar" style="transform:scaleX(${ratio})"></i></div>
+        <span class="num" id="catProgPct">${pct}%</span>
       </div>
-
-      <div class="cat-stats">
-        <div class="kpi"><span class="kpi-label">${esc(t("catCount"))}</span><b class="kpi-value num">${c.count}</b></div>
-        <div class="kpi"><span class="kpi-label">${esc(t("catAdded"))}</span><b class="kpi-value num" id="catAddedCount">${list.length}</b></div>
-        <div class="kpi"><span class="kpi-label">${esc(t("catDone"))}</span><b class="kpi-value num" id="catDoneCount">${list.filter(x => x.done).length}</b></div>
-      </div>
-
-      <form class="add-form" id="addItemForm">
-        <input id="newItem" class="input" type="text" placeholder="${esc(t("itemPlaceholder"))}">
-        <select id="newSub" class="select">
-          <option value="">${esc(t("subPlaceholder"))}</option>
-          ${c.sub.map(s => `<option value="${esc(s)}">${esc(tr(s))}</option>`).join("")}
-        </select>
-        <button type="submit" class="btn btn-primary">${ICONS.plus}<span>${esc(t("addBtn"))}</span></button>
-      </form>
 
       <div class="toolbar">
         <div class="search-box">
@@ -11800,7 +11964,16 @@ function renderCategoryView(c) {
         </select>
       </div>
 
-      <div id="items" class="item-grid">${renderItemGridHtml(c.id)}</div>
+      <form class="add-form" id="addItemForm">
+        <input id="newItem" class="input" type="text" placeholder="${esc(t("itemPlaceholder"))}">
+        <select id="newSub" class="select">
+          <option value="">${esc(t("subPlaceholder"))}</option>
+          ${c.sub.map(s => `<option value="${esc(s)}">${esc(tr(s))}</option>`).join("")}
+        </select>
+        <button type="submit" class="btn btn-primary">${ICONS.plus}<span>${esc(t("addBtn"))}</span></button>
+      </form>
+
+      <div id="items" class="item-grid" style="margin-top:16px">${renderItemGridHtml(c.id)}</div>
     </div>
   `;
 
@@ -11814,7 +11987,7 @@ function renderCategoryView(c) {
     state.custom[c.id].push({ name, sub, done: false });
     save();
     input.value = "";
-    document.getElementById("catAddedCount").textContent = state.custom[c.id].length;
+    updateCustomCatProg(c.id);
     document.getElementById("items").innerHTML = renderItemGridHtml(c.id);
     bindCategoryItems(c.id);
   };
@@ -11960,22 +12133,11 @@ function toggleResidentNeighbor(id) {
   save();
 }
 
-function toggleFavNeighbor(id) {
+function toggleStarNeighbor(id) {
   if (!Array.isArray(state.favNeighbors)) state.favNeighbors = [];
   const idx = state.favNeighbors.indexOf(id);
-  if (idx >= 0) {
-    state.favNeighbors.splice(idx, 1);
-    if (state.profile?.favNeighbor === id) {
-      saveCardPrefs({ favNeighbor: state.favNeighbors[0] || "" });
-      return;
-    }
-  } else {
-    state.favNeighbors.push(id);
-    if (!state.profile?.favNeighbor) {
-      saveCardPrefs({ favNeighbor: id });
-      return;
-    }
-  }
+  if (idx >= 0) state.favNeighbors.splice(idx, 1);
+  else state.favNeighbors.push(id);
   save();
 }
 
@@ -11984,7 +12146,8 @@ function renderNeighborsQuickPickerHtml() {
   if (!data) return "";
   const isEn = language === "en";
   const res = state.residents || {};
-  const favSet = new Set(state.favNeighbors || []);
+  const lovedId = getDefaultFavNeighborId();
+  const starSet = new Set(state.favNeighbors || []);
   const resCnt = data.neighbors.filter(n => !!res[n.id]).length;
   return `
     <div class="nb-quick-picker" id="nbQuickPicker">
@@ -11995,9 +12158,10 @@ function renderNeighborsQuickPickerHtml() {
       <div class="nb-qp-row">
         ${data.neighbors.map(n => {
           const isRes = !!res[n.id];
-          const isFav = favSet.has(n.id);
+          const isLoved = n.id === lovedId;
+          const isStar = starSet.has(n.id);
           const nm = isEn ? n.en : n.ru;
-          return `<button type="button" class="nb-qp-btn${isRes ? " is-res" : ""}${isFav ? " is-fav" : ""}" data-res-nb="${esc(n.id)}" title="${esc(nm)}" aria-label="${esc(nm)}" aria-pressed="${isRes}"><img src="${esc(n.img)}" alt="" loading="lazy"></button>`;
+          return `<button type="button" class="nb-qp-btn${isRes ? " is-res" : ""}${isStar ? " is-star" : ""}${isLoved ? " is-fav" : ""}" data-res-nb="${esc(n.id)}" title="${esc(nm)}" aria-label="${esc(nm)}" aria-pressed="${isRes}"><img src="${esc(n.img)}" alt="" loading="lazy"></button>`;
         }).join("")}
       </div>
     </div>
@@ -12010,12 +12174,13 @@ function renderNeighborsListHtml() {
   const isEn = language === "en";
   const q = neighborQuery.trim().toLowerCase();
   const res = state.residents || {};
-  const favArr = state.favNeighbors || [];
-  const favSet = new Set(favArr);
+  const lovedId = getDefaultFavNeighborId();
+  const starArr = state.favNeighbors || [];
+  const starSet = new Set(starArr);
 
   const filtered = data.neighbors.filter(n => {
     if (neighborFilter === "residents" && !res[n.id]) return false;
-    if (neighborFilter === "favorites" && !favSet.has(n.id)) return false;
+    if (neighborFilter === "favorites" && !starSet.has(n.id)) return false;
     if (!q) return true;
     if (n.ru.toLowerCase().includes(q) || n.en.toLowerCase().includes(q)) return true;
     if (n.loved.some(g => g.ru.toLowerCase().includes(q) || g.en.toLowerCase().includes(q))) return true;
@@ -12026,10 +12191,12 @@ function renderNeighborsListHtml() {
   if (!filtered.length) return `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("nothingFound"))}</div></div>`;
 
   filtered.sort((a, b) => {
-    const fa = favArr.indexOf(a.id), fb = favArr.indexOf(b.id);
-    if (fa >= 0 || fb >= 0) {
-      if (fa >= 0 && fb >= 0) return fa - fb;
-      return fa >= 0 ? -1 : 1;
+    if (a.id === lovedId && b.id !== lovedId) return -1;
+    if (b.id === lovedId && a.id !== lovedId) return 1;
+    const sa = starArr.indexOf(a.id), sb = starArr.indexOf(b.id);
+    if (sa >= 0 || sb >= 0) {
+      if (sa >= 0 && sb >= 0) return sa - sb;
+      return sa >= 0 ? -1 : 1;
     }
     const ra = res[a.id] ? 1 : 0, rb = res[b.id] ? 1 : 0;
     if (ra !== rb) return rb - ra;
@@ -12037,7 +12204,8 @@ function renderNeighborsListHtml() {
   });
 
   return `<div class="neighbor-grid">${filtered.map(n => {
-    const isFav = favSet.has(n.id);
+    const isLoved = n.id === lovedId;
+    const isStar = starSet.has(n.id);
     const isRes = !!res[n.id];
     const name = isEn ? n.en : n.ru;
     const altName = isEn ? n.ru : n.en;
@@ -12054,7 +12222,7 @@ function renderNeighborsListHtml() {
     }).join("");
 
     return `
-      <article class="neighbor-card is-clickable${isFav ? " is-fav" : ""}${isRes ? " is-res" : ""}" data-nb-card="${esc(n.id)}" data-open-nb="${esc(n.id)}" role="button" tabindex="0">
+      <article class="neighbor-card is-clickable${isLoved ? " is-fav" : ""}${isStar ? " is-star" : ""}${isRes ? " is-res" : ""}" data-nb-card="${esc(n.id)}" data-open-nb="${esc(n.id)}" role="button" tabindex="0">
         <div class="neighbor-head">
           <img class="neighbor-avatar" src="${esc(n.img)}" alt="${esc(name)}" loading="lazy">
           <div class="neighbor-title">
@@ -12062,7 +12230,8 @@ function renderNeighborsListHtml() {
             <div class="neighbor-meta">${esc(altName)}${bdayFmt ? ` · ${isEn ? "Birthday" : "ДР"}: ${bdayFmt}` : ""}</div>
           </div>
           <button type="button" class="nb-res-btn${isRes ? " active" : ""}" data-res-nb="${esc(n.id)}" onclick="event.stopPropagation()" title="${esc(t("nbToggleRes"))}" aria-label="${esc(t("nbToggleRes"))}" aria-pressed="${isRes}">${NB_HOME_SVG}</button>
-          <button type="button" class="nb-fav-btn${isFav ? " active" : ""}" data-fav-nb="${esc(n.id)}" onclick="event.stopPropagation()" title="${esc(t("nbToggleFav"))}" aria-label="${esc(t("nbToggleFav"))}" aria-pressed="${isFav}">♥</button>
+          <button type="button" class="nb-star-btn${isStar ? " active" : ""}" data-star-nb="${esc(n.id)}" onclick="event.stopPropagation()" title="${esc(t("nbToggleFav"))}" aria-label="${esc(t("nbToggleFav"))}" aria-pressed="${isStar}">★</button>
+          <button type="button" class="nb-fav-btn${isLoved ? " active" : ""}" data-loved-nb="${esc(n.id)}" onclick="event.stopPropagation()" title="${esc(t("nbToggleLoved"))}" aria-label="${esc(t("nbToggleLoved"))}" aria-pressed="${isLoved}">♥</button>
           <div class="trust-ctrl" onclick="event.stopPropagation()" aria-label="${esc(t("trustLevel"))}">
             <button type="button" class="trust-btn" data-trust-id="${esc(n.id)}" data-trust-delta="-1" aria-label="-">−</button>
             <span class="trust-val${lv >= 8 ? " max" : ""}" data-trust-val="${esc(n.id)}">${lv}/8</span>
@@ -12172,7 +12341,8 @@ function renderNeighborDetailView(nbId) {
           </div>
         </div>
         <button type="button" class="nb-res-btn${state.residents?.[n.id] ? " active" : ""}" data-res-nb="${esc(n.id)}" title="${esc(t("nbToggleRes"))}" aria-label="${esc(t("nbToggleRes"))}" aria-pressed="${!!state.residents?.[n.id]}">${NB_HOME_SVG}</button>
-        <button type="button" class="nb-fav-btn${(state.favNeighbors || []).includes(n.id) ? " active" : ""}" data-fav-nb="${esc(n.id)}" title="${esc(t("nbToggleFav"))}" aria-label="${esc(t("nbToggleFav"))}" aria-pressed="${(state.favNeighbors || []).includes(n.id)}">♥</button>
+        <button type="button" class="nb-star-btn${(state.favNeighbors || []).includes(n.id) ? " active" : ""}" data-star-nb="${esc(n.id)}" title="${esc(t("nbToggleFav"))}" aria-label="${esc(t("nbToggleFav"))}" aria-pressed="${(state.favNeighbors || []).includes(n.id)}">★</button>
+        <button type="button" class="nb-fav-btn${getDefaultFavNeighborId() === n.id ? " active" : ""}" data-loved-nb="${esc(n.id)}" title="${esc(t("nbToggleLoved"))}" aria-label="${esc(t("nbToggleLoved"))}" aria-pressed="${getDefaultFavNeighborId() === n.id}">♥</button>
         <div class="trust-ctrl" aria-label="${esc(t("trustLevel"))}">
           <button type="button" class="trust-btn" data-trust-id="${esc(n.id)}" data-trust-delta="-1" aria-label="-">−</button>
           <span class="trust-val${lv >= 8 ? " max" : ""}" data-trust-val="${esc(n.id)}">${lv}/8</span>
@@ -12295,10 +12465,17 @@ function bindNeighborEvents() {
       refreshNeighborsUi();
     };
   });
-  document.querySelectorAll("[data-fav-nb]").forEach(btn => {
+  document.querySelectorAll("[data-star-nb]").forEach(btn => {
     btn.onclick = (e) => {
       e.stopPropagation();
-      toggleFavNeighbor(btn.dataset.favNb);
+      toggleStarNeighbor(btn.dataset.starNb);
+      refreshNeighborsUi();
+    };
+  });
+  document.querySelectorAll("[data-loved-nb]").forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      saveCardPrefs({ favNeighbor: btn.dataset.lovedNb });
       refreshNeighborsUi();
     };
   });
@@ -12372,10 +12549,8 @@ function renderNeighborsView() {
         <div class="cat-view-progress" aria-hidden="true"><i id="nbProgBar" style="transform:scaleX(${nbRatio})"></i></div>
         <span class="num" id="nbProgPct">${nbPct}%</span>
       </div>
-      ${bdayBanner}
-      ${renderNeighborsQuickPickerHtml()}
-      <div class="toolbar" style="margin-top:12px;margin-bottom:0;flex-wrap:wrap;gap:8px">
-        <div class="search-box" style="flex:1;min-width:180px">
+      <div class="toolbar">
+        <div class="search-box">
           ${ICONS.search}
           <input id="neighborSearch" class="input" type="search" value="${esc(neighborQuery)}" placeholder="${esc(t("neighborsSearch"))}">
         </div>
@@ -12385,6 +12560,8 @@ function renderNeighborsView() {
           <button type="button" class="home-pill${neighborFilter === "favorites" ? " active" : ""}" data-nb-filter="favorites">${esc(t("nbFilterFav"))}<span class="cnt" id="nbCntFav">${(state.favNeighbors || []).length}</span></button>
         </div>
       </div>
+      ${bdayBanner}
+      ${renderNeighborsQuickPickerHtml()}
     </div>
 
     <div id="neighborsList">${renderNeighborsListHtml()}</div>
@@ -13040,9 +13217,15 @@ async function drawShareCardCanvas() {
   const bgSrc = CARD_BG_FILES[bgKey] || "";
   const avSrc = resolveAvatarSrc(prof.avatar);
   const favFullSrc = favNb ? (favNb.id === "frostia" ? "assets/neighbors/frostia.webp" : `assets/neighbors-full/${favNb.id}.webp`) : "";
-  const favList = (state.favNeighbors || []).map(id => nbs.find(n => n.id === id)).filter(Boolean);
-  const resList = nbs.filter(n => !!state.residents?.[n.id]);
-  const topNbs = (favList.length ? favList : (resList.length ? resList : [...nbs].sort((a, b) => (state.neighbors?.[b.id] || 0) - (state.neighbors?.[a.id] || 0)))).slice(0, 7);
+  const starList = (state.favNeighbors || [])
+    .filter(id => id !== favId)
+    .map(id => nbs.find(n => n.id === id))
+    .filter(Boolean);
+  const resList = nbs.filter(n => n.id !== favId && !!state.residents?.[n.id]);
+  const fallbackList = [...nbs]
+    .filter(n => n.id !== favId)
+    .sort((a, b) => (state.neighbors?.[b.id] || 0) - (state.neighbors?.[a.id] || 0));
+  const topNbs = (starList.length ? starList : (resList.length ? resList : fallbackList)).slice(0, 7);
 
   const [bgImg, avImg, favImgRaw, favFallbackImg, ...nbImgs] = await Promise.all([
     bgSrc ? loadCardImg(bgSrc) : Promise.resolve(null),
@@ -13349,12 +13532,12 @@ async function drawShareCardCanvas() {
   ctx.font = `700 15px ${fontMono}`;
   ctx.fillText(`${achSt.doneStages} / ${achSt.totalStages}`, infoX + infoW - 14, rY + 79);
 
-  // Favorite neighbors strip
+  // Starred neighbors strip (excluding the single favorite shown on the left)
   ctx.textAlign = "left";
   ctx.fillStyle = "#7a6c58";
   ctx.font = `600 11px ${fontMain}`;
   ctx.fillText(t("cardFavNeighborsLabel"), infoX + 4, rY + 114);
-  const favSetCard = new Set(state.favNeighbors || []);
+  const starSetCard = new Set(state.favNeighbors || []);
   topNbs.forEach((n, idx) => {
     const nx = infoX + idx * 56;
     const ny = rY + 124;
@@ -13370,8 +13553,8 @@ async function drawShareCardCanvas() {
     ctx.restore();
     ctx.beginPath();
     ctx.arc(nx + ns / 2, ny + ns / 2, ns / 2, 0, Math.PI * 2);
-    ctx.strokeStyle = favSetCard.has(n.id) ? "#f43f5e" : ((state.neighbors?.[n.id] || 0) > 0 ? "#d19f34" : "rgba(184, 159, 99, 0.4)");
-    ctx.lineWidth = favSetCard.has(n.id) ? 3 : 2.5;
+    ctx.strokeStyle = starSetCard.has(n.id) ? "#eab308" : ((state.neighbors?.[n.id] || 0) > 0 ? "#d19f34" : "rgba(184, 159, 99, 0.4)");
+    ctx.lineWidth = starSetCard.has(n.id) ? 3 : 2.5;
     ctx.stroke();
   });
 
@@ -14000,16 +14183,20 @@ initCloud();
 
 // PWA Install button & Service Worker
 let deferredInstallPrompt = null;
-const isTauriApp = () => Boolean(window.__TAURI__ || window.__TAURI_INTERNALS__);
-const isStandaloneApp = () => isTauriApp() || window.matchMedia?.("(display-mode: standalone)")?.matches || window.navigator.standalone === true;
+function isTauriApp() {
+  return Boolean(window.__TAURI__ || window.__TAURI_INTERNALS__);
+}
+function isStandaloneApp() {
+  return isTauriApp() || window.matchMedia?.("(display-mode: standalone)")?.matches || window.navigator.standalone === true;
+}
 const installWrap = document.getElementById("sidebarInstall");
 const installBtn = document.getElementById("installAppBtn");
 const installHintEl = document.getElementById("installHint");
-if (installWrap && isStandaloneApp()) installWrap.classList.add("hidden");
+if (installWrap && (!isMobileDevice() || isStandaloneApp())) installWrap.classList.add("hidden");
 window.addEventListener("beforeinstallprompt", e => {
   e.preventDefault();
   deferredInstallPrompt = e;
-  if (installWrap && !isStandaloneApp()) installWrap.classList.remove("hidden");
+  if (installWrap && isMobileDevice() && !isStandaloneApp()) installWrap.classList.remove("hidden");
 });
 window.addEventListener("appinstalled", () => {
   deferredInstallPrompt = null;
