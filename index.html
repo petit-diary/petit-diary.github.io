@@ -1217,6 +1217,30 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   display:block;
   border-radius:13px;
 }
+.game-ic{
+  display:inline-block;
+  width:22px;
+  height:22px;
+  background-color:currentColor;
+  -webkit-mask-image:var(--ic);
+  mask-image:var(--ic);
+  -webkit-mask-size:contain;
+  mask-size:contain;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-position:center;
+  mask-position:center;
+  flex-shrink:0;
+}
+.phone-app-ico.has-game-ic{
+  background-color:var(--app-bg,var(--surface-raised));
+  color:var(--app-fg,var(--ink));
+  border-color:rgba(0,0,0,0.08);
+}
+.phone-app-ico .game-ic{
+  width:28px;
+  height:28px;
+}
 .phone-app-lbl{
   font-size:10.5px;
   font-weight:500;
@@ -4525,6 +4549,10 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   display:grid;
   place-items:center;
   flex-shrink:0;
+}
+.cat-icon-box .game-ic{
+  width:22px;
+  height:22px;
 }
 .cat-stats{
   display:grid;
@@ -8841,6 +8869,27 @@ const PHONE_ICONS = {
   sources: "assets/phone/sources.svg?v=3",
   share: "assets/phone/share.svg?v=3"
 };
+const GAME_ICONS = {
+  creatures: "assets/ui/creatures.png",
+  plants: "assets/ui/plants.png",
+  cooking: "assets/ui/cooking.png",
+  furniture: "assets/ui/furniture.png",
+  clothing: "assets/ui/clothing.png",
+  other: "assets/ui/other.png"
+};
+const PHONE_APP_COLORS = {
+  creatures: ["#83adb0", "#183336"],
+  plants: ["#9ec27a", "#223418"],
+  cooking: ["#e2b96f", "#3e2e14"],
+  furniture: ["#d9a977", "#3c2716"],
+  clothing: ["#df9fb5", "#401e2b"],
+  other: ["#9eb9cd", "#1c2d3a"]
+};
+function renderCatIcon(id) {
+  const url = GAME_ICONS[id];
+  if (url) return `<span class="game-ic" style="--ic:url('${url}')" aria-hidden="true"></span>`;
+  return ICONS[id] || ICONS.other;
+}
 
 function renderTabs() {
   const nav = document.getElementById("sidebarNav");
@@ -8892,11 +8941,14 @@ function renderTabs() {
     const isActive = !phoneEditMode && !app.isAction && active === app.id;
     const isPicked = phoneEditMode && phonePickedId === app.id;
     const tip = app.showBadge ? `${app.label} · ${app.done} / ${app.total} (${app.pct}%)` : app.label;
+    const gameUrl = GAME_ICONS[app.id];
+    const [appBg, appFg] = PHONE_APP_COLORS[app.id] || [];
+    const icoHtml = gameUrl
+      ? `<span class="phone-app-ico has-game-ic" style="--app-bg:${appBg || "var(--surface-raised)"};--app-fg:${appFg || "var(--ink)"}"><span class="game-ic" style="--ic:url('${gameUrl}')" aria-hidden="true"></span></span>`
+      : `<span class="phone-app-ico"><img src="${esc(PHONE_ICONS[app.id] || PHONE_ICONS.other)}" alt="" loading="lazy" decoding="async" draggable="false"></span>`;
     return `
       <button type="button" class="phone-app${isActive ? " active" : ""}${isPicked ? " is-picked" : ""}" data-tab="${esc(app.id)}" draggable="${phoneEditMode ? "true" : "false"}" title="${esc(tip)}" aria-label="${esc(tip)}">
-        <span class="phone-app-ico">
-          <img src="${esc(PHONE_ICONS[app.id] || PHONE_ICONS.other)}" alt="" loading="lazy" decoding="async" draggable="false">
-        </span>
+        ${icoHtml}
         <span class="phone-app-lbl">${esc(app.label)}</span>
       </button>
     `;
@@ -10280,9 +10332,12 @@ function renderFlowerView() {
   document.getElementById("content").innerHTML = `
     <div class="card">
       <div class="section-head">
-        <div>
-          <h2>${esc(t("flowersTitle"))}</h2>
-          <p>${esc(t("flowersSub"))}</p>
+        <div class="cat-header">
+          <div class="cat-icon-box">${renderCatIcon("flowers")}</div>
+          <div>
+            <h2>${esc(t("flowersTitle"))}</h2>
+            <p>${esc(t("flowersSub"))}</p>
+          </div>
         </div>
       </div>
 
@@ -11843,7 +11898,7 @@ function renderOmnidexCategoryView(c, sets) {
     <div class="card">
       <div class="section-head">
         <div class="cat-header">
-          <div class="cat-icon-box">${ICONS[c.id] || ICONS.other}</div>
+          <div class="cat-icon-box">${renderCatIcon(c.id)}</div>
           <div>
             <h2>${esc(tr(c.name))}</h2>
             <p>${esc(tr(c.desc))}</p>
@@ -11982,7 +12037,7 @@ function renderCategoryView(c) {
     <div class="card">
       <div class="section-head">
         <div class="cat-header">
-          <div class="cat-icon-box">${ICONS[c.id] || ICONS.other}</div>
+          <div class="cat-icon-box">${renderCatIcon(c.id)}</div>
           <div>
             <h2>${esc(tr(c.name))}</h2>
             <p>${esc(tr(c.desc))}</p>
@@ -12059,9 +12114,12 @@ function renderSourcesView() {
   document.getElementById("content").innerHTML = `
     <div class="card">
       <div class="section-head">
-        <div>
-          <h2>${esc(t("sourcesTitle"))}</h2>
-          <p>${esc(t("sourcesSub"))}</p>
+        <div class="cat-header">
+          <div class="cat-icon-box">${renderCatIcon("sources")}</div>
+          <div>
+            <h2>${esc(t("sourcesTitle"))}</h2>
+            <p>${esc(t("sourcesSub"))}</p>
+          </div>
         </div>
       </div>
 
@@ -12582,9 +12640,12 @@ function renderNeighborsView() {
   document.getElementById("content").innerHTML = `
     <div class="card">
       <div class="section-head">
-        <div>
-          <h2>${esc(t("neighborsTitle"))}</h2>
-          <p>${esc(t("neighborsSub"))}</p>
+        <div class="cat-header">
+          <div class="cat-icon-box">${renderCatIcon("neighbors")}</div>
+          <div>
+            <h2>${esc(t("neighborsTitle"))}</h2>
+            <p>${esc(t("neighborsSub"))}</p>
+          </div>
         </div>
       </div>
       <div class="cat-view-prog-row">
