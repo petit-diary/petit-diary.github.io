@@ -1007,11 +1007,85 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   cursor:pointer;
 }
 .phone-close-btn:hover{border-color:var(--border-strong)}
+.phone-edit-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:22px;
+  height:22px;
+  margin-left:3px;
+  padding:0;
+  border:1px solid var(--border);
+  border-radius:50%;
+  background:var(--surface-raised);
+  color:var(--ink-secondary);
+  cursor:pointer;
+  transition:background-color 140ms var(--ease),border-color 140ms var(--ease),color 140ms var(--ease);
+}
+.phone-edit-btn svg{width:12px;height:12px;display:block}
+.phone-edit-btn:hover{border-color:var(--border-strong);color:var(--ink)}
+.phone-edit-btn.active{
+  background:var(--accent-soft);
+  border-color:var(--accent-border);
+  color:var(--accent);
+}
+.phone-edit-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  padding:5px 8px;
+  margin-bottom:6px;
+  border-radius:10px;
+  background:var(--accent-soft);
+  border:1px solid var(--accent-border);
+  font-size:10.5px;
+  color:var(--ink);
+  line-height:1.2;
+}
+.phone-edit-reset{
+  flex-shrink:0;
+  padding:2px 6px;
+  border-radius:6px;
+  border:1px solid var(--border-strong);
+  background:var(--surface);
+  color:var(--ink-secondary);
+  font-size:10px;
+  font-weight:500;
+  cursor:pointer;
+}
+.phone-edit-reset:hover{color:var(--ink);border-color:var(--accent-border)}
 .phone-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:10px 6px;
   padding:2px 0;
+}
+.phone-grid.is-editing .phone-app{cursor:grab}
+.phone-grid.is-editing .phone-app:active{cursor:grabbing}
+.phone-app.dragging{opacity:0.45}
+.phone-app.is-picked .phone-app-ico{
+  transform:scale(1.07);
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--accent-soft),0 6px 16px rgba(0,0,0,0.28);
+}
+.phone-app.drag-over{
+  border-color:var(--accent);
+  border-style:dashed;
+  background-color:var(--accent-soft);
+}
+@keyframes phoneJiggle{
+  0%,100%{transform:rotate(-1.5deg)}
+  50%{transform:rotate(1.5deg)}
+}
+.phone-grid.is-editing .phone-app:not(.is-picked):not(.drag-over) .phone-app-ico{
+  animation:phoneJiggle 0.36s ease-in-out infinite;
+}
+.phone-grid.is-editing .phone-app:nth-child(even):not(.is-picked):not(.drag-over) .phone-app-ico{
+  animation-delay:-0.18s;
+}
+@media (prefers-reduced-motion:reduce){
+  .phone-grid.is-editing .phone-app .phone-app-ico{animation:none!important}
 }
 .phone-app{
   display:flex;
@@ -3900,6 +3974,7 @@ footer{
         <span class="phone-sys">
           <svg viewBox="0 0 20 14" width="16" height="11" fill="currentColor" aria-hidden="true"><rect x="1" y="9" width="2.5" height="4" rx="1" opacity="0.5"/><rect x="5" y="6.5" width="2.5" height="6.5" rx="1" opacity="0.7"/><rect x="9" y="4" width="2.5" height="9" rx="1" opacity="0.85"/><rect x="13" y="1.5" width="2.5" height="11.5" rx="1"/></svg>
           <svg viewBox="0 0 22 12" width="18" height="10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1" y="1.5" width="17" height="9" rx="2.2"/><rect x="3" y="3.5" width="11" height="5" rx="1" fill="currentColor" stroke="none"/><path d="M20 4.2v3.6" stroke-linecap="round"/></svg>
+          <button type="button" class="phone-edit-btn" id="phoneEditBtn" title="Изменить порядок иконок" aria-label="Изменить порядок иконок" aria-pressed="false"></button>
           <button type="button" class="phone-close-btn" id="closeSidebarBtn" aria-label="Close">×</button>
         </span>
       </div>
@@ -4400,6 +4475,11 @@ const I18N = {
     phoneBack:"Назад",
     phoneHomeMenu:"Главная",
     phoneHomeTitle:"Главное меню",
+    phoneEditIcons:"Изменить порядок иконок",
+    phoneEditDone:"Готово",
+    phoneEditHint:"Перетащи или нажми 2 иконки",
+    phoneEditPicked:"Теперь нажми на вторую иконку",
+    phoneEditReset:"Сброс",
     creditsCreator:"Создатель",
     creditsAria:"Авторы",
     creditsThanks:"Особая благодарность",
@@ -4715,6 +4795,11 @@ const I18N = {
     phoneBack:"Back",
     phoneHomeMenu:"Home",
     phoneHomeTitle:"Main menu",
+    phoneEditIcons:"Rearrange icons",
+    phoneEditDone:"Done",
+    phoneEditHint:"Drag or tap 2 icons",
+    phoneEditPicked:"Now tap a second icon",
+    phoneEditReset:"Reset",
     creditsCreator:"Creator",
     creditsAria:"Credits",
     creditsThanks:"Special thanks to",
@@ -5065,6 +5150,28 @@ function sanitizeProfile(raw) {
   return { nick, avatar, starCode };
 }
 
+const DEFAULT_PHONE_ORDER = ["flowers", "creatures", "plants", "cooking", "furniture", "clothing", "neighbors", "other", "achievements", "sources", "share"];
+function normalizePhoneOrder(rawArr) {
+  const valid = new Set(DEFAULT_PHONE_ORDER);
+  const out = [];
+  if (Array.isArray(rawArr)) {
+    for (const id of rawArr) {
+      if (typeof id === "string" && valid.has(id) && !out.includes(id)) out.push(id);
+    }
+  }
+  for (const id of DEFAULT_PHONE_ORDER) {
+    if (!out.includes(id)) out.push(id);
+  }
+  return out;
+}
+function loadStoredPhoneOrder() {
+  try {
+    const raw = JSON.parse(localStorage.getItem("ppt_phone_order") || "null");
+    if (Array.isArray(raw)) return normalizePhoneOrder(raw);
+  } catch {}
+  return [...DEFAULT_PHONE_ORDER];
+}
+
 function normalizeState(raw) {
   const s = (raw && typeof raw === "object") ? raw : {};
   const nb = {};
@@ -5081,6 +5188,7 @@ function normalizeState(raw) {
       if (n > 0) achSt[k] = n;
     }
   }
+  const phoneOrder = Array.isArray(s.phoneOrder) ? normalizePhoneOrder(s.phoneOrder) : loadStoredPhoneOrder();
   return {
     owned: (s.owned && typeof s.owned === "object") ? s.owned : {},
     custom: (s.custom && typeof s.custom === "object") ? s.custom : {},
@@ -5088,6 +5196,7 @@ function normalizeState(raw) {
     harvests: (s.harvests && typeof s.harvests === "object") ? s.harvests : {},
     neighbors: nb,
     achStages: achSt,
+    phoneOrder,
     profile: sanitizeProfile(s.profile)
   };
 }
@@ -5750,11 +5859,44 @@ function getOverallStats() {
   return { flowerTotal, flowerDone, tracked, collected, ratio, pct };
 }
 
+let phoneEditMode = false;
+let phonePickedId = "";
+let phoneDragId = "";
+const PHONE_PENCIL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+const PHONE_CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>';
+
+function getPhoneOrder() {
+  return normalizePhoneOrder(state.phoneOrder);
+}
+function setPhoneOrder(nextArr) {
+  const norm = normalizePhoneOrder(nextArr);
+  state.phoneOrder = norm;
+  try { localStorage.setItem("ppt_phone_order", JSON.stringify(norm)); } catch {}
+  save();
+}
+function swapPhoneIcons(a, b) {
+  if (!a || !b || a === b) return;
+  const order = getPhoneOrder();
+  const ia = order.indexOf(a);
+  const ib = order.indexOf(b);
+  if (ia < 0 || ib < 0) return;
+  const tmp = order[ia];
+  order[ia] = order[ib];
+  order[ib] = tmp;
+  setPhoneOrder(order);
+}
+
 function closeMobileSidebar() {
   const sb = document.getElementById("sidebar");
   const bd = document.getElementById("sidebarBackdrop");
   if (sb) sb.classList.remove("open");
   if (bd) bd.classList.add("hidden");
+  if (phoneEditMode) {
+    phoneEditMode = false;
+    phonePickedId = "";
+    phoneDragId = "";
+    renderTabs();
+  }
 }
 
 const tabHistory = [];
@@ -5762,6 +5904,7 @@ const tabHistory = [];
 function updatePhoneNavButtons() {
   const backBtn = document.getElementById("phoneBackBtn");
   const homeBtn = document.getElementById("phoneHomeBtn");
+  const editBtn = document.getElementById("phoneEditBtn");
   const backLbl = document.getElementById("phoneBackLbl");
   const homeLbl = document.getElementById("phoneHomeLbl");
   const crLbl = document.getElementById("creditsCreatorLbl");
@@ -5769,6 +5912,18 @@ function updatePhoneNavButtons() {
   const crBox = document.getElementById("sidebarCredits");
   if (backLbl) backLbl.textContent = t("phoneBack");
   if (homeLbl) homeLbl.textContent = t("phoneHomeMenu");
+  if (editBtn) {
+    const lbl = phoneEditMode ? t("phoneEditDone") : t("phoneEditIcons");
+    editBtn.classList.toggle("active", phoneEditMode);
+    editBtn.setAttribute("aria-pressed", phoneEditMode ? "true" : "false");
+    editBtn.title = lbl;
+    editBtn.setAttribute("aria-label", lbl);
+    const nextIco = phoneEditMode ? PHONE_CHECK_SVG : PHONE_PENCIL_SVG;
+    if (editBtn.dataset.icoMode !== (phoneEditMode ? "done" : "edit")) {
+      editBtn.innerHTML = nextIco;
+      editBtn.dataset.icoMode = phoneEditMode ? "done" : "edit";
+    }
+  }
   if (crLbl) crLbl.textContent = t("creditsCreator");
   if (thLbl) thLbl.textContent = t("creditsThanks");
   if (crBox) {
@@ -5904,25 +6059,26 @@ const PHONE_ICONS = {
 function renderTabs() {
   const nav = document.getElementById("sidebarNav");
   if (!nav) return;
-  const ov = getOverallStats();
   const catList = getHomeCategoryCards();
   const byId = new Map(catList.map(it => [it.id, it]));
+  const order = getPhoneOrder();
+  const orderKey = order.join(",");
 
-  const apps = [
-    { id: "home", label: t("tabHome"), done: ov.collected, total: ov.tracked, pct: ov.pct, showBadge: true },
-    ...["flowers", "creatures", "plants", "cooking", "furniture", "clothing", "neighbors", "other", "achievements"].map(id => {
-      const it = byId.get(id);
-      if (!it) return null;
-      const pct = it.total ? Math.round((it.done / it.total) * 100) : 0;
-      return { id, label: it.label, done: it.done, total: it.total, pct, showBadge: true };
-    }).filter(Boolean),
-    { id: "sources", label: t("tabSources"), showBadge: false },
-    { id: "share", label: t("shareCardBtn"), showBadge: false, isAction: true }
-  ];
+  const appById = {
+    sources: { id: "sources", label: t("tabSources"), showBadge: false },
+    share: { id: "share", label: t("shareCardBtn"), showBadge: false, isAction: true }
+  };
+  for (const id of ["flowers", "creatures", "plants", "cooking", "furniture", "clothing", "neighbors", "other", "achievements"]) {
+    const it = byId.get(id);
+    if (!it) continue;
+    const pct = it.total ? Math.round((it.done / it.total) * 100) : 0;
+    appById[id] = { id, label: it.label, done: it.done, total: it.total, pct, showBadge: true };
+  }
+  const apps = order.map(id => appById[id]).filter(Boolean);
 
   updatePhoneNavButtons();
 
-  if (nav.dataset.builtLang === language && nav.querySelector(".phone-grid")) {
+  if (!phoneEditMode && nav.dataset.builtMode !== "edit" && nav.dataset.builtLang === language && nav.dataset.builtOrder === orderKey && nav.querySelector(".phone-grid")) {
     for (const app of apps) {
       const btn = nav.querySelector(`[data-tab="${app.id}"]`);
       if (!btn) continue;
@@ -5936,22 +6092,55 @@ function renderTabs() {
   }
 
   nav.dataset.builtLang = language;
-  nav.innerHTML = `<div class="phone-grid">${apps.map(app => {
-    const isActive = !app.isAction && active === app.id;
+  nav.dataset.builtOrder = orderKey;
+  nav.dataset.builtMode = phoneEditMode ? "edit" : "view";
+
+  const editBarHtml = phoneEditMode
+    ? `<div class="phone-edit-bar">
+         <span id="phoneEditHintText">${esc(phonePickedId ? t("phoneEditPicked") : t("phoneEditHint"))}</span>
+         <button type="button" class="phone-edit-reset" id="phoneResetOrderBtn">${esc(t("phoneEditReset"))}</button>
+       </div>`
+    : "";
+
+  nav.innerHTML = `${editBarHtml}<div class="phone-grid${phoneEditMode ? " is-editing" : ""}">${apps.map(app => {
+    const isActive = !phoneEditMode && !app.isAction && active === app.id;
+    const isPicked = phoneEditMode && phonePickedId === app.id;
     const tip = app.showBadge ? `${app.label} · ${app.done} / ${app.total} (${app.pct}%)` : app.label;
     return `
-      <button type="button" class="phone-app${isActive ? " active" : ""}" data-tab="${esc(app.id)}" title="${esc(tip)}" aria-label="${esc(tip)}">
+      <button type="button" class="phone-app${isActive ? " active" : ""}${isPicked ? " is-picked" : ""}" data-tab="${esc(app.id)}" draggable="${phoneEditMode ? "true" : "false"}" title="${esc(tip)}" aria-label="${esc(tip)}">
         <span class="phone-app-ico">
-          <img src="${esc(PHONE_ICONS[app.id] || PHONE_ICONS.other)}" alt="" loading="lazy" decoding="async">
+          <img src="${esc(PHONE_ICONS[app.id] || PHONE_ICONS.other)}" alt="" loading="lazy" decoding="async" draggable="false">
         </span>
         <span class="phone-app-lbl">${esc(app.label)}</span>
       </button>
     `;
   }).join("")}</div>`;
 
+  const resetBtn = document.getElementById("phoneResetOrderBtn");
+  if (resetBtn) {
+    resetBtn.onclick = () => {
+      phonePickedId = "";
+      setPhoneOrder(DEFAULT_PHONE_ORDER);
+      renderTabs();
+    };
+  }
+
   nav.querySelectorAll("[data-tab]").forEach(btn => {
+    const id = btn.dataset.tab;
     btn.onclick = () => {
-      const id = btn.dataset.tab;
+      if (phoneEditMode) {
+        if (!phonePickedId) {
+          phonePickedId = id;
+        } else if (phonePickedId === id) {
+          phonePickedId = "";
+        } else {
+          const from = phonePickedId;
+          phonePickedId = "";
+          swapPhoneIcons(from, id);
+        }
+        renderTabs();
+        return;
+      }
       if (id === "share") {
         closeMobileSidebar();
         const shareBtn = document.getElementById("openShareCardBtn");
@@ -5960,6 +6149,40 @@ function renderTabs() {
       }
       switchActiveTab(id);
     };
+    if (phoneEditMode) {
+      btn.addEventListener("dragstart", e => {
+        phoneDragId = id;
+        phonePickedId = "";
+        btn.classList.add("dragging");
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData("text/plain", id);
+        }
+      });
+      btn.addEventListener("dragover", e => {
+        if (!phoneDragId || phoneDragId === id) return;
+        e.preventDefault();
+        if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+        btn.classList.add("drag-over");
+      });
+      btn.addEventListener("dragleave", () => {
+        btn.classList.remove("drag-over");
+      });
+      btn.addEventListener("drop", e => {
+        e.preventDefault();
+        btn.classList.remove("drag-over");
+        const fromId = phoneDragId || (e.dataTransfer ? e.dataTransfer.getData("text/plain") : "");
+        phoneDragId = "";
+        if (fromId && fromId !== id) {
+          swapPhoneIcons(fromId, id);
+          renderTabs();
+        }
+      });
+      btn.addEventListener("dragend", () => {
+        phoneDragId = "";
+        nav.querySelectorAll(".dragging,.drag-over").forEach(el => el.classList.remove("dragging", "drag-over"));
+      });
+    }
   });
 }
 
@@ -9320,6 +9543,13 @@ const phoneBackBtn = document.getElementById("phoneBackBtn");
 if (phoneBackBtn) phoneBackBtn.onclick = goBackPhone;
 const phoneHomeBtn = document.getElementById("phoneHomeBtn");
 if (phoneHomeBtn) phoneHomeBtn.onclick = () => switchActiveTab("home");
+const phoneEditBtn = document.getElementById("phoneEditBtn");
+if (phoneEditBtn) phoneEditBtn.onclick = () => {
+  phoneEditMode = !phoneEditMode;
+  phonePickedId = "";
+  phoneDragId = "";
+  renderTabs();
+};
 
 document.addEventListener("keydown", e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -9334,6 +9564,12 @@ document.addEventListener("keydown", e => {
     return;
   }
   if (e.key === "Escape") {
+    if (phoneEditMode) {
+      phoneEditMode = false;
+      phonePickedId = "";
+      phoneDragId = "";
+      renderTabs();
+    }
     closeMobileSidebar();
     modal.classList.add("hidden");
     itemModal.classList.add("hidden");
