@@ -1648,6 +1648,245 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   content-visibility:auto;
   contain-intrinsic-size:auto 320px;
 }
+.cat-stats.stats-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:720px){.cat-stats.stats-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.set-num-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:26px;
+  height:22px;
+  padding:0 6px;
+  border-radius:6px;
+  background-color:var(--surface-raised);
+  border:1px solid var(--border-strong);
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:600;
+  color:var(--ink-secondary);
+  margin-right:8px;
+  flex-shrink:0;
+}
+.set-title-row{display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.ach-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(265px,1fr));
+  gap:10px;
+}
+.ach-card{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  padding:13px 14px;
+  border-radius:var(--radius-md);
+  background-color:var(--surface-deep);
+  border:1px solid var(--border);
+  cursor:pointer;
+  transition:border-color 140ms var(--ease),background-color 140ms var(--ease);
+}
+.ach-card:hover{
+  border-color:var(--border-strong);
+  background-color:var(--surface-raised);
+}
+.ach-card.partial{
+  border-color:rgba(245,193,78,0.42);
+  background-color:rgba(245,193,78,0.05);
+}
+.ach-card.done{
+  border-color:var(--accent-border);
+  background-color:var(--accent-soft);
+}
+.ach-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px;
+}
+.ach-title-wrap{min-width:0;flex:1}
+.ach-title{
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--ink);
+  line-height:1.25;
+}
+.ach-desc{
+  font-size:12px;
+  color:var(--ink-secondary);
+  line-height:1.35;
+  margin-top:3px;
+}
+.ach-badges{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  flex-shrink:0;
+}
+.ach-stage-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:20px;
+  padding:0 7px;
+  border-radius:99px;
+  border:1px solid var(--border-strong);
+  background-color:var(--surface);
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  font-weight:600;
+  color:var(--ink-secondary);
+}
+.ach-card.partial .ach-stage-pill{
+  border-color:rgba(245,193,78,0.52);
+  color:#e8b647;
+}
+.ach-card.done .ach-stage-pill{
+  border-color:var(--accent-border);
+  background-color:var(--accent-soft);
+  color:var(--accent);
+}
+.ach-hidden-tag{
+  display:inline-flex;
+  align-items:center;
+  height:18px;
+  padding:0 6px;
+  border-radius:5px;
+  font-size:10px;
+  font-weight:500;
+  color:#c4b5fd;
+  background-color:rgba(139,92,246,0.16);
+  border:1px solid rgba(139,92,246,0.34);
+  margin-top:5px;
+}
+:root[data-tone="light"] .ach-hidden-tag,
+:root[data-theme="light"] .ach-hidden-tag{
+  color:#6d28d9;
+  background-color:rgba(139,92,246,0.10);
+  border-color:rgba(139,92,246,0.28);
+}
+.ach-paws{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.ach-paw-btn{
+  width:28px;
+  height:28px;
+  padding:0;
+  border-radius:50%;
+  border:1px solid var(--border-strong);
+  background-color:var(--surface);
+  color:var(--ink-muted);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  opacity:0.52;
+  transition:transform 120ms var(--ease),opacity 120ms var(--ease),border-color 120ms var(--ease),background-color 120ms var(--ease);
+}
+.ach-paw-btn svg{width:17px;height:17px;display:block}
+.ach-paw-btn:hover{
+  opacity:0.9;
+  transform:scale(1.1);
+  border-color:rgba(245,193,78,0.65);
+}
+.ach-paw-btn.on{
+  opacity:1;
+  border-color:rgba(245,193,78,0.72);
+  background-color:rgba(245,193,78,0.16);
+  color:#f5b838;
+}
+.ach-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding-top:7px;
+  border-top:1px solid var(--border);
+  font-size:11px;
+  color:var(--ink-secondary);
+  margin-top:auto;
+}
+.ach-luca-pill,.set-luca-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:2px 7px;
+  border-radius:99px;
+  background-color:rgba(56,189,248,0.13);
+  border:1px solid rgba(56,189,248,0.34);
+  color:#7dd3fc;
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:600;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+:root[data-tone="light"] .ach-luca-pill,
+:root[data-theme="light"] .ach-luca-pill,
+:root[data-tone="light"] .set-luca-pill,
+:root[data-theme="light"] .set-luca-pill{
+  color:#0369a1;
+  background-color:rgba(14,165,233,0.11);
+  border-color:rgba(14,165,233,0.32);
+}
+.ach-luca-pill svg,.set-luca-pill svg,.kpi-luca-ico svg{
+  width:13px;
+  height:13px;
+  display:block;
+  flex-shrink:0;
+}
+.kpi-value-luca{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.kpi-value-luca svg{width:17px;height:17px;flex-shrink:0}
+.ach-next{
+  font-size:11px;
+  color:var(--ink-muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  text-align:right;
+  min-width:0;
+}
+.ach-next.is-done{color:var(--accent);font-weight:500}
+.ach-stage-table{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-bottom:14px;
+}
+.ach-stage-row{
+  display:grid;
+  grid-template-columns:28px 54px minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  padding:8px 10px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background-color:var(--surface-deep);
+  color:var(--ink);
+  text-align:left;
+  font-family:inherit;
+  font-size:12.5px;
+  cursor:pointer;
+  transition:border-color 120ms var(--ease),background-color 120ms var(--ease);
+}
+.ach-stage-row:hover{border-color:var(--border-strong);background-color:var(--surface-raised)}
+.ach-stage-row.on{border-color:rgba(245,193,78,0.55);background-color:rgba(245,193,78,0.10)}
+.ach-stage-row .ach-st-paw{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-muted);opacity:0.45}
+.ach-stage-row.on .ach-st-paw{color:#f5b838;opacity:1}
+.ach-stage-row .ach-st-paw svg{width:17px;height:17px}
+.ach-stage-row .ach-st-lv{font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--ink-secondary)}
+.ach-stage-row .ach-st-goal{font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ach-stage-row .ach-st-rew{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11px;color:var(--ink-secondary);white-space:nowrap}
+.ach-stage-row .ach-st-rew .lc{display:inline-flex;align-items:center;gap:2px;color:#7dd3fc;font-weight:600}
+:root[data-tone="light"] .ach-stage-row .ach-st-rew .lc,
+:root[data-theme="light"] .ach-stage-row .ach-st-rew .lc{color:#0369a1}
+.ach-stage-row .ach-st-rew svg{width:12px;height:12px}
 .set-head{
   display:flex;
   align-items:flex-start;
@@ -3995,7 +4234,7 @@ const categories = [
   {id:"furniture",name:"Мебель",desc:"Предметы интерьера, декор и наборы",count:889,sub:["Гостиная","Функциональная мебель","Интерьер","Декорации","Растения","Улица","Прочее"]},
   {id:"clothing",name:"Одежда",desc:"Комплекты, верх, низ, обувь, причёски и аксессуары",count:332,sub:["Комплекты","Верх","Низ","Комбинезоны","Обувь","Носки","Аксессуары","Волосы","Инструменты"]},
   {id:"other",name:"Материалы",desc:"Материалы и прочие предметы",count:132,sub:["Материалы","Прочее"]},
-  {id:"achievements",name:"Достижения",desc:"Постоянные задания и этапы прогресса",count:78,sub:["Следы / Footprints","Прочее"]}
+  {id:"achievements",name:"Вехи Люмикс",desc:"Постоянные вехи, этапы и бутылочки Лука",count:78,sub:["Вехи Люмикс","Прочее"]}
 ];
 
 const sources = [
@@ -4115,6 +4354,20 @@ const I18N = {
     creditsThanks:"Особая благодарность",
     setsLabel:"Комплекты",
     itemsLabel:"Предметы",
+    achStagesLabel:"Уровни вех",
+    achLucaLabel:"Бутылочки Лука",
+    achFpLabel:"Очки вех",
+    achHiddenTag:"Скрытая",
+    achNextStage:"След.: {goal}",
+    achAllPaths:"Все пути",
+    achInProgress:"В процессе",
+    achHiddenOnly:"Скрытые",
+    achStageN:"Ур. {n}",
+    achDoneLbl:"Максимум",
+    achResetStage:"Сбросить уровни",
+    achMaxStage:"Выполнить все уровни",
+    achInfo:"Официальные Вехи Люмикс · {sets} разд., {items} вех, {stages} уровней, {fp} очков, {luca} Лука",
+    sortLucaDesc:"Больше бутылочек Лука",
     searchCollections:"Поиск комплекта или предмета",
     colInfo:"Официальные комплекты Универсопедии · {sets} компл., {items} предм.",
     markSet:"Отметить все",
@@ -4416,6 +4669,20 @@ const I18N = {
     creditsThanks:"Special thanks to",
     setsLabel:"Sets",
     itemsLabel:"Items",
+    achStagesLabel:"Milestone stages",
+    achLucaLabel:"Luca bottles",
+    achFpLabel:"Footprints",
+    achHiddenTag:"Hidden",
+    achNextStage:"Next: {goal}",
+    achAllPaths:"All paths",
+    achInProgress:"In progress",
+    achHiddenOnly:"Hidden",
+    achStageN:"Lv. {n}",
+    achDoneLbl:"Maxed",
+    achResetStage:"Reset stages",
+    achMaxStage:"Complete all stages",
+    achInfo:"Official Loomix Footprints · {sets} sections, {items} milestones, {stages} stages, {fp} Footprints, {luca} Luca",
+    sortLucaDesc:"Most Luca bottles",
     searchCollections:"Search set or item",
     colInfo:"Official Omnidex sets · {sets} sets, {items} items",
     markSet:"Mark all",
@@ -4614,7 +4881,8 @@ const I18N = {
 };
 
 const TERMS_EN = {
-  "Существа":"Creatures","Растения":"Plants","Кулинария":"Cooking","Мебель":"Furniture","Одежда":"Clothing","Материалы":"Materials","Достижения":"Achievements",
+  "Существа":"Creatures","Растения":"Plants","Кулинария":"Cooking","Мебель":"Furniture","Одежда":"Clothing","Материалы":"Materials","Достижения":"Achievements","Вехи Люмикс":"Loomix Footprints",
+  "Постоянные вехи, этапы и бутылочки Лука":"Permanent milestones, stages and Luca bottles",
   "Рыбы, наземные существа и обитатели побережья":"Fish, land creatures and coastal inhabitants",
   "Культуры, цветы, деревья и дикорастущие растения":"Crops, flowers, trees and wild plants",
   "Блюда, напитки и рецепты":"Dishes, drinks and recipes",
@@ -4755,12 +5023,20 @@ function normalizeState(raw) {
       if (n > 0) nb[k] = n;
     }
   }
+  const achSt = {};
+  if (s.achStages && typeof s.achStages === "object") {
+    for (const [k, v] of Object.entries(s.achStages)) {
+      const n = Math.max(0, Math.min(5, Math.round(Number(v) || 0)));
+      if (n > 0) achSt[k] = n;
+    }
+  }
   return {
     owned: (s.owned && typeof s.owned === "object") ? s.owned : {},
     custom: (s.custom && typeof s.custom === "object") ? s.custom : {},
     tab: typeof s.tab === "string" ? s.tab : "home",
     harvests: (s.harvests && typeof s.harvests === "object") ? s.harvests : {},
     neighbors: nb,
+    achStages: achSt,
     profile: sanitizeProfile(s.profile)
   };
 }
@@ -4805,6 +5081,7 @@ let creaSeason = "";
 let creaRegion = "";
 let creaHabitat = "";
 let plantKind = "";
+let achPath = "";
 let neighborQuery = "";
 
 const CLOTH_SLOTS = [
@@ -5366,8 +5643,13 @@ function getCategoryProgressList() {
   for (const c of categories) {
     const sets = getOmnidexSets(c.id);
     if (sets) {
-      const st = getOmnidexCatStats(sets);
-      list.push({ id: c.id, label: tr(c.name), icon: ICONS[c.id] || ICONS.other, done: st.doneItems, total: st.totalItems });
+      if (c.id === "achievements") {
+        const ast = getAchCatStats(sets);
+        list.push({ id: c.id, label: tr(c.name), icon: ICONS[c.id] || ICONS.other, done: ast.doneStages, total: ast.totalStages });
+      } else {
+        const st = getOmnidexCatStats(sets);
+        list.push({ id: c.id, label: tr(c.name), icon: ICONS[c.id] || ICONS.other, done: st.doneItems, total: st.totalItems });
+      }
     } else {
       const arr = state.custom[c.id] || [];
       const done = arr.filter(x => x && x.done).length;
@@ -5390,13 +5672,27 @@ function getOverallStats() {
   const flowerTotal = flowerData.reduce((n, f) => n + f[3].length, 0);
   const flowerDone = flowerData.reduce((n, f, i) => n + f[3].filter((_, j) => !!state.owned[`fl-${i}-${j}`]).length, 0);
   const omniKeys = getAllOmnidexItemKeys();
+  const achSets = getOmnidexSets("achievements");
   let omniDone = 0;
-  for (const k of omniKeys) {
-    if (state.owned[`col-${k}`]) omniDone++;
+  let omniTotal = omniKeys.size;
+  if (achSets) {
+    const achKeys = new Set();
+    for (const s of achSets) for (const it of s.items) achKeys.add(it[0]);
+    for (const k of omniKeys) {
+      if (achKeys.has(k)) continue;
+      if (state.owned[`col-${k}`]) omniDone++;
+    }
+    const ast = getAchCatStats(achSets);
+    omniTotal = (omniKeys.size - achKeys.size) + ast.totalStages;
+    omniDone += ast.doneStages;
+  } else {
+    for (const k of omniKeys) {
+      if (state.owned[`col-${k}`]) omniDone++;
+    }
   }
   const customArr = Object.values(state.custom).flat();
   const customDone = customArr.filter(x => x && x.done).length;
-  const tracked = flowerTotal + omniKeys.size + customArr.length;
+  const tracked = flowerTotal + omniTotal + customArr.length;
   const collected = flowerDone + omniDone + customDone;
   const ratio = tracked ? collected / tracked : 0;
   const pct = Math.round(ratio * 100);
@@ -5487,6 +5783,7 @@ function switchActiveTab(tabId, skipHistory) {
   creaRegion = "";
   creaHabitat = "";
   plantKind = "";
+  achPath = "";
   if (tabId !== "neighbors") activeNeighborId = "";
   localStorage.setItem("ppt_state", JSON.stringify(state));
   closeMobileSidebar();
@@ -6218,7 +6515,91 @@ function getOmnidexCatStats(sets) {
   return { doneSets, totalSets: sets.length, doneItems, totalItems, pct };
 }
 
+const PAW_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="7" cy="9.5" r="2.2"/><circle cx="10.8" cy="6.2" r="2.2"/><circle cx="15.1" cy="6.6" r="2.2"/><circle cx="18.2" cy="10.2" r="2.1"/><path d="M12.2 11.4c-3.1 0-5.4 2.4-5.4 5 0 2.1 1.6 3.5 3.6 3.5.9 0 1.4-.3 1.8-.3s.9.3 1.8.3c2 0 3.6-1.4 3.6-3.5 0-2.6-2.3-5-5.4-5Z"/></svg>';
+const LUCA_BOTTLE_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9.2" y="2.2" width="5.6" height="3.2" rx="1" fill="#eab308"/><path d="M8.5 5.4h7l.8 2.2c1.9 1.2 3 3.2 3 5.5v4.3A3.6 3.6 0 0 1 15.7 21H8.3a3.6 3.6 0 0 1-3.6-3.6v-4.3c0-2.3 1.1-4.3 3-5.5l.8-2.2Z" fill="#0ea5e9"/><path d="M6.4 13.6c1.5-1.1 3.6-1.1 5.6 0s4.1 1.1 5.6 0v3.8a1.9 1.9 0 0 1-1.9 1.9H8.3a1.9 1.9 0 0 1-1.9-1.9v-3.8Z" fill="#38bdf8"/><circle cx="9.6" cy="11.2" r="1.1" fill="#e0f2fe"/><circle cx="14.2" cy="15.4" r="1.2" fill="#e0f2fe" opacity="0.85"/></svg>';
+
+function getAchStagesArr(key) {
+  const det = window.ITEM_DETAILS && window.ITEM_DETAILS[key];
+  return (det && det.t === "a" && Array.isArray(det.st)) ? det.st : [];
+}
+function getAchMaxStage(key) {
+  const arr = getAchStagesArr(key);
+  return arr.length || 1;
+}
+function getAchStage(key) {
+  const max = getAchMaxStage(key);
+  const raw = state.achStages && state.achStages[key];
+  if (typeof raw === "number" && raw > 0) return Math.min(max, Math.max(0, Math.round(raw)));
+  if (state.owned && state.owned[`col-${key}`]) return max;
+  return 0;
+}
+function setAchStage(key, lv) {
+  const max = getAchMaxStage(key);
+  const next = Math.min(max, Math.max(0, Math.round(lv || 0)));
+  if (!state.achStages) state.achStages = {};
+  if (next > 0) state.achStages[key] = next;
+  else delete state.achStages[key];
+  state.owned[`col-${key}`] = next >= max;
+  return next;
+}
+function getAchItemTotals(key, lvOpt) {
+  const st = getAchStagesArr(key);
+  const max = st.length || 1;
+  const lv = typeof lvOpt === "number" ? lvOpt : getAchStage(key);
+  let doneLuca = 0, maxLuca = 0, doneFp = 0, maxFp = 0;
+  for (let i = 0; i < st.length; i++) {
+    const fp = Number(st[i][1]) || 0;
+    const lc = Number(st[i][2]) || 0;
+    maxFp += fp; maxLuca += lc;
+    if (i < lv) { doneFp += fp; doneLuca += lc; }
+  }
+  return { lv, max, doneLuca, maxLuca, doneFp, maxFp };
+}
+function getAchCatStats(sets) {
+  let doneStages = 0, totalStages = 0;
+  let doneLuca = 0, totalLuca = 0;
+  let doneFp = 0, totalFp = 0;
+  let doneItems = 0, totalItems = 0;
+  let doneSets = 0;
+  for (const s of sets) {
+    let secDone = true;
+    for (const it of s.items) {
+      totalItems++;
+      const tot = getAchItemTotals(it[0]);
+      doneStages += tot.lv;
+      totalStages += tot.max;
+      doneLuca += tot.doneLuca;
+      totalLuca += tot.maxLuca;
+      doneFp += tot.doneFp;
+      totalFp += tot.maxFp;
+      if (tot.lv >= tot.max) doneItems++;
+      else secDone = false;
+    }
+    if (s.items.length && secDone) doneSets++;
+  }
+  const pct = totalStages ? Math.round((doneStages / totalStages) * 100) : 0;
+  return { doneStages, totalStages, doneLuca, totalLuca, doneFp, totalFp, doneItems, totalItems, doneSets, totalSets: sets.length, pct };
+}
+function fmtSp(n) {
+  const s = String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  return language === "en" ? s.replace(/ /g, ",") : s;
+}
+
 function updateOmnidexKpis(sets) {
+  if (active === "achievements") {
+    const ast = getAchCatStats(sets);
+    const stEl = document.getElementById("colAchStagesKpi");
+    const lcEl = document.getElementById("colAchLucaKpi");
+    const itEl = document.getElementById("colItemsKpi");
+    const pEl = document.getElementById("colPctKpi");
+    const barEl = document.getElementById("colProgBar");
+    if (stEl) stEl.textContent = `${ast.doneStages} / ${ast.totalStages}`;
+    if (lcEl) lcEl.innerHTML = `${LUCA_BOTTLE_SVG}<span>${ast.doneLuca} / ${ast.totalLuca}</span>`;
+    if (itEl) itEl.textContent = `${ast.doneItems} / ${ast.totalItems}`;
+    if (pEl) pEl.textContent = `${ast.pct}%`;
+    if (barEl) barEl.style.transform = `scaleX(${ast.totalStages ? ast.doneStages / ast.totalStages : 0})`;
+    return;
+  }
   const st = getOmnidexCatStats(sets);
   const sEl = document.getElementById("colSetsKpi");
   const iEl = document.getElementById("colItemsKpi");
@@ -6292,6 +6673,10 @@ function sortItemsArray(arr, mode, catId) {
       const pa = (recs[a[0]] && recs[a[0]].pwr) || 0;
       const pb = (recs[b[0]] && recs[b[0]].pwr) || 0;
       if (pa !== pb) return pb - pa;
+    } else if (mode === "lucaDesc" && catId === "achievements") {
+      const la = getAchItemTotals(a[0]).maxLuca;
+      const lb = getAchItemTotals(b[0]).maxLuca;
+      if (la !== lb) return lb - la;
     } else if (mode === "clAsc" && catId === "cooking") {
       const ca = (recs[a[0]] && recs[a[0]].cl) || 99;
       const cb = (recs[b[0]] && recs[b[0]].cl) || 99;
@@ -6341,12 +6726,13 @@ function getEffectiveSets(catId, sets) {
   }
 
   // Flat sorted single group
-  if (sort === "az" || sort === "za" || sort === "priceDesc" || sort === "priceAsc" || sort === "pwrDesc" || sort === "clAsc") {
+  if (sort === "az" || sort === "za" || sort === "priceDesc" || sort === "priceAsc" || sort === "pwrDesc" || sort === "clAsc" || sort === "lucaDesc") {
     const titleKey = sort === "az" ? "sortAZ"
       : sort === "za" ? "sortZA"
       : sort === "priceDesc" ? "sortPriceDesc"
       : sort === "priceAsc" ? "sortPriceAsc"
       : sort === "pwrDesc" ? "sortCookPwrDesc"
+      : sort === "lucaDesc" ? "sortLucaDesc"
       : "sortCookClAsc";
     return [{
       id: `flat-${catId}-${sort}`,
@@ -6566,7 +6952,7 @@ function getEffectiveSets(catId, sets) {
 
 function resolveImg(path) {
   if (!path) return "";
-  return path.startsWith("http") ? path : (window.OMNIDEX_BASE || "https://mumu-petitplanet.com") + path;
+  return (path.startsWith("http") || path.startsWith("assets/")) ? path : (window.OMNIDEX_BASE || "https://mumu-petitplanet.com") + path;
 }
 
 function renderIngChip(ig, isEn) {
@@ -6656,6 +7042,7 @@ function collectOmnidexBlocks(catId, sets) {
   const isClothing = catId === "clothing";
   const isFurniture = catId === "furniture";
   const isPlants = catId === "plants";
+  const isAch = catId === "achievements";
   const isEn = language === "en";
   const colSort = getColSort(catId);
   const showPriceBadge = colSort === "priceDesc" || colSort === "priceAsc";
@@ -6669,14 +7056,29 @@ function collectOmnidexBlocks(catId, sets) {
   const blocks = [];
 
   for (const s of viewSets) {
+    if (isAch && achPath && s.pathRu && s.pathRu !== achPath) continue;
     const setMatches = !q ||
       s.ru.toLowerCase().includes(q) ||
       s.en.toLowerCase().includes(q) ||
+      (s.pathRu && s.pathRu.toLowerCase().includes(q)) ||
+      (s.pathEn && s.pathEn.toLowerCase().includes(q)) ||
       (s.rwRu && s.rwRu.toLowerCase().includes(q)) ||
       (s.rwEn && s.rwEn.toLowerCase().includes(q));
 
     const visibleItems = s.items.filter(it => {
       const [key, ruName, enName] = it;
+      if (isAch) {
+        const tot = getAchItemTotals(key);
+        const det = window.ITEM_DETAILS && window.ITEM_DETAILS[key];
+        if (colStatus === "todo" && tot.lv > 0) return false;
+        if (colStatus === "partial" && !(tot.lv > 0 && tot.lv < tot.max)) return false;
+        if (colStatus === "done" && tot.lv < tot.max) return false;
+        if (colStatus === "hidden" && !(det && det.hid)) return false;
+        if (setMatches) return true;
+        if (ruName.toLowerCase().includes(q) || enName.toLowerCase().includes(q)) return true;
+        if (det && ((det.ru[0] && det.ru[0].toLowerCase().includes(q)) || (det.en[0] && det.en[0].toLowerCase().includes(q)))) return true;
+        return false;
+      }
       const done = !!state.owned[`col-${key}`];
       if (colStatus === "todo" && done) return false;
       if (colStatus === "done" && !done) return false;
@@ -6760,22 +7162,106 @@ function collectOmnidexBlocks(catId, sets) {
   return {
     viewSets,
     blocks,
-    ctx: { isCooking, isCreatures, isClothing, isFurniture, isEn, showPriceBadge, hideBannerTag, recs, metaMap, banners }
+    ctx: { isCooking, isCreatures, isClothing, isFurniture, isAch, isEn, showPriceBadge, hideBannerTag, recs, metaMap, banners }
   };
 }
 
+function renderAchCardHtml(catId, setId, it, isEn) {
+  const [key, ruName, enName] = it;
+  const det = window.ITEM_DETAILS && window.ITEM_DETAILS[key];
+  const name = isEn ? enName : ruName;
+  const desc = (det && det.t === "a") ? ((isEn ? det.en[0] : det.ru[0]) || "") : "";
+  const stArr = getAchStagesArr(key);
+  const tot = getAchItemTotals(key);
+  const isDone = tot.lv >= tot.max;
+  const isPartial = tot.lv > 0 && tot.lv < tot.max;
+  const cls = isDone ? "done" : (isPartial ? "partial" : "");
+  const pawsHtml = stArr.map((s, idx) => {
+    const lv = idx + 1;
+    const on = lv <= tot.lv;
+    const goal = isEn ? s[4] : s[3];
+    const tip = `${t("achStageN", { n: lv })}: ${goal} (+${fmtSp(s[1])} / +${s[2]} ${isEn ? "Luca" : "Лука"})`;
+    return `<button type="button" class="ach-paw-btn${on ? " on" : ""}" data-ach-key="${esc(key)}" data-ach-lv="${lv}" title="${esc(tip)}" aria-label="${esc(tip)}">${PAW_SVG}</button>`;
+  }).join("");
+  const nextHtml = isDone
+    ? `<span class="ach-next is-done">${esc(t("achDoneLbl"))}</span>`
+    : `<span class="ach-next">${esc(t("achNextStage", { goal: isEn ? stArr[tot.lv][4] : stArr[tot.lv][3] }))} · +${stArr[tot.lv][2]}</span>`;
+  return `
+    <div class="ach-card ${cls}" data-col-item="${esc(key)}" data-open-cat="${esc(catId)}" data-open-set="${esc(setId)}" data-open-key="${esc(key)}" role="button" tabindex="0">
+      <div class="ach-head">
+        <div class="ach-title-wrap">
+          <div class="ach-title">${esc(name)}</div>
+          ${desc ? `<div class="ach-desc">${esc(desc)}</div>` : ""}
+          ${det && det.hid ? `<span class="ach-hidden-tag">${esc(t("achHiddenTag"))}</span>` : ""}
+        </div>
+        <div class="ach-badges">
+          <span class="ach-stage-pill num" data-ach-pill="${esc(key)}">${tot.lv}/${tot.max}</span>
+        </div>
+      </div>
+      <div class="ach-paws">${pawsHtml}</div>
+      <div class="ach-foot">
+        <span class="ach-luca-pill" data-ach-luca="${esc(key)}">${LUCA_BOTTLE_SVG}<span>${tot.doneLuca}/${tot.maxLuca}</span></span>
+        ${nextHtml}
+      </div>
+    </div>
+  `;
+}
+
+function updateAchCardUi(key) {
+  const isEn = language === "en";
+  const stArr = getAchStagesArr(key);
+  const tot = getAchItemTotals(key);
+  const isDone = tot.lv >= tot.max;
+  const isPartial = tot.lv > 0 && tot.lv < tot.max;
+  document.querySelectorAll(`[data-col-item="${key}"]`).forEach(card => {
+    card.classList.toggle("done", isDone);
+    card.classList.toggle("partial", isPartial);
+    const pill = card.querySelector(`[data-ach-pill="${key}"]`);
+    if (pill) pill.textContent = `${tot.lv}/${tot.max}`;
+    card.querySelectorAll(`[data-ach-key="${key}"]`).forEach(btn => {
+      btn.classList.toggle("on", Number(btn.dataset.achLv) <= tot.lv);
+    });
+    const lc = card.querySelector(`[data-ach-luca="${key}"]`);
+    if (lc) lc.innerHTML = `${LUCA_BOTTLE_SVG}<span>${tot.doneLuca}/${tot.maxLuca}</span>`;
+    const nextEl = card.querySelector(".ach-next");
+    if (nextEl) {
+      if (isDone) {
+        nextEl.textContent = t("achDoneLbl");
+        nextEl.classList.add("is-done");
+      } else {
+        nextEl.textContent = `${t("achNextStage", { goal: isEn ? stArr[tot.lv][4] : stArr[tot.lv][3] })} · +${stArr[tot.lv][2]}`;
+        nextEl.classList.remove("is-done");
+      }
+    }
+  });
+}
+
 function renderSetCardHtml(catId, s, visibleItems, ctx) {
-  const { isCooking, isCreatures, isClothing, isFurniture, isEn, showPriceBadge, hideBannerTag, recs, metaMap, banners } = ctx;
-  const doneCount = s.items.filter(it => !!state.owned[`col-${it[0]}`]).length;
-  const allDone = s.items.length > 0 && doneCount === s.items.length;
-  const ratio = s.items.length ? doneCount / s.items.length : 0;
+  const { isCooking, isCreatures, isClothing, isFurniture, isAch, isEn, showPriceBadge, hideBannerTag, recs, metaMap, banners } = ctx;
+  let doneCount = 0, totalCount = s.items.length, secDoneLuca = 0, secMaxLuca = 0;
+  if (isAch) {
+    totalCount = 0;
+    for (const it of s.items) {
+      const tot = getAchItemTotals(it[0]);
+      doneCount += tot.lv;
+      totalCount += tot.max;
+      secDoneLuca += tot.doneLuca;
+      secMaxLuca += tot.maxLuca;
+    }
+  } else {
+    doneCount = s.items.filter(it => !!state.owned[`col-${it[0]}`]).length;
+  }
+  const allDone = totalCount > 0 && doneCount === totalCount;
+  const ratio = totalCount ? doneCount / totalCount : 0;
   const setTitle = isEn ? s.en : s.ru;
-  const setSub = isEn ? s.ru : s.en;
+  const setSub = isAch ? (isEn ? (s.pathEn || "") : (s.pathRu || "")) : (isEn ? s.ru : s.en);
   const reward = isEn ? s.rwEn : s.rwRu;
   const metaLabel = s.isBanner ? t("bannerLabel") : t("rewardLabel");
 
-  const gridHtml = isCooking
-    ? `<div class="dish-grid">
+  const gridHtml = isAch
+    ? `<div class="ach-grid">${visibleItems.map(it => renderAchCardHtml(catId, s.id, it, isEn)).join("")}</div>`
+    : (isCooking
+      ? `<div class="dish-grid">
         ${visibleItems.map(it => {
           const [key, ruName, enName, imgPath] = it;
           const done = !!state.owned[`col-${key}`];
@@ -6865,21 +7351,25 @@ function renderSetCardHtml(catId, s, visibleItems, ctx) {
             </div>
           `;
         }).join("")}
-      </div>`;
+      </div>`);
+
+  const numPill = (isAch && s.num) ? `<span class="set-num-pill">${esc(s.num)}</span>` : "";
+  const lucaPill = isAch ? `<span class="set-luca-pill" data-set-luca="${esc(s.id)}">${LUCA_BOTTLE_SVG}<span>${secDoneLuca}/${secMaxLuca}</span></span>` : "";
 
   return `
     <article class="set-card" data-set-card="${esc(s.id)}">
       <div class="set-head">
         <div>
-          <h3 class="set-title">${esc(setTitle)}</h3>
+          <div class="set-title-row">${numPill}<h3 class="set-title">${esc(setTitle)}</h3></div>
           <div class="set-meta">
             ${setSub && setSub !== setTitle ? `<span>${esc(setSub)}</span><span>·</span>` : ""}
             ${reward ? `<span class="set-reward">${esc(metaLabel)}: ${esc(reward)}</span>` : ""}
           </div>
         </div>
         <div class="set-actions">
+          ${lucaPill}
           <div class="mini-bar"><i style="transform:scaleX(${ratio})"></i></div>
-          <span class="species-count num ${allDone ? "complete" : ""}" data-set-badge="${esc(s.id)}">${doneCount} / ${s.items.length}</span>
+          <span class="species-count num ${allDone ? "complete" : ""}" data-set-badge="${esc(s.id)}">${doneCount} / ${totalCount}</span>
           <button type="button" class="btn btn-sm" data-toggle-set="${esc(s.id)}">${esc(allDone ? t("unmarkSet") : t("markSet"))}</button>
         </div>
       </div>
@@ -6925,15 +7415,30 @@ function renderOmnidexList(catId, sets) {
   }
 }
 
-function updateSetCardUi(setObj) {
+function updateSetCardUi(setObj, catIdOpt) {
   const card = document.querySelector(`[data-set-card="${setObj.id}"]`);
   if (!card) return;
-  const doneCount = setObj.items.filter(it => !!state.owned[`col-${it[0]}`]).length;
-  const allDone = setObj.items.length > 0 && doneCount === setObj.items.length;
-  const ratio = setObj.items.length ? doneCount / setObj.items.length : 0;
+  const isAch = (catIdOpt || active) === "achievements";
+  let doneCount = 0, totalCount = setObj.items.length, secDoneLuca = 0, secMaxLuca = 0;
+  if (isAch) {
+    totalCount = 0;
+    for (const it of setObj.items) {
+      const tot = getAchItemTotals(it[0]);
+      doneCount += tot.lv;
+      totalCount += tot.max;
+      secDoneLuca += tot.doneLuca;
+      secMaxLuca += tot.maxLuca;
+    }
+    const lc = card.querySelector(`[data-set-luca="${setObj.id}"]`);
+    if (lc) lc.innerHTML = `${LUCA_BOTTLE_SVG}<span>${secDoneLuca}/${secMaxLuca}</span>`;
+  } else {
+    doneCount = setObj.items.filter(it => !!state.owned[`col-${it[0]}`]).length;
+  }
+  const allDone = totalCount > 0 && doneCount === totalCount;
+  const ratio = totalCount ? doneCount / totalCount : 0;
   const badge = card.querySelector(`[data-set-badge="${setObj.id}"]`);
   if (badge) {
-    badge.textContent = `${doneCount} / ${setObj.items.length}`;
+    badge.textContent = `${doneCount} / ${totalCount}`;
     badge.classList.toggle("complete", allDone);
   }
   const bar = card.querySelector(".mini-bar i");
@@ -6950,10 +7455,43 @@ function bindOmnidexDelegation() {
   listEl.addEventListener("click", e => {
     const ctx = colActiveCtx;
     if (!ctx) return;
+    const pawBtn = e.target.closest("[data-ach-key][data-ach-lv]");
+    if (pawBtn) {
+      e.stopPropagation();
+      const key = pawBtn.dataset.achKey;
+      const clicked = Number(pawBtn.dataset.achLv);
+      const cur = getAchStage(key);
+      const next = (clicked === cur) ? clicked - 1 : clicked;
+      setAchStage(key, next);
+      save();
+      updateAchCardUi(key);
+      for (const s of ctx.viewSets) {
+        if (s.items.some(it => it[0] === key)) updateSetCardUi(s, ctx.catId);
+      }
+      updateOmnidexKpis(ctx.sets);
+      if (colStatus !== "all") renderOmnidexList(ctx.catId, ctx.sets);
+      return;
+    }
     const toggleBtn = e.target.closest("[data-toggle-set]");
     if (toggleBtn) {
       const s = ctx.byId.get(toggleBtn.dataset.toggleSet);
       if (!s) return;
+      if (ctx.catId === "achievements") {
+        const allDone = s.items.length > 0 && s.items.every(it => getAchStage(it[0]) >= getAchMaxStage(it[0]));
+        const affectedKeys = new Set();
+        for (const it of s.items) {
+          setAchStage(it[0], allDone ? 0 : getAchMaxStage(it[0]));
+          affectedKeys.add(it[0]);
+        }
+        save();
+        for (const k of affectedKeys) updateAchCardUi(k);
+        for (const other of ctx.viewSets) {
+          if (other.items.some(it => affectedKeys.has(it[0]))) updateSetCardUi(other, ctx.catId);
+        }
+        updateOmnidexKpis(ctx.sets);
+        if (colStatus !== "all") renderOmnidexList(ctx.catId, ctx.sets);
+        return;
+      }
       const allDone = s.items.length > 0 && s.items.every(it => !!state.owned[`col-${it[0]}`]);
       const next = !allDone;
       const affectedKeys = new Set();
@@ -6970,7 +7508,7 @@ function bindOmnidexDelegation() {
         });
       }
       for (const other of ctx.viewSets) {
-        if (other.items.some(it => affectedKeys.has(it[0]))) updateSetCardUi(other);
+        if (other.items.some(it => affectedKeys.has(it[0]))) updateSetCardUi(other, ctx.catId);
       }
       updateOmnidexKpis(ctx.sets);
       if (colStatus !== "all") renderOmnidexList(ctx.catId, ctx.sets);
@@ -7048,6 +7586,8 @@ function getSortOptionsForCat(catId) {
     );
   } else if (catId === "plants") {
     opts.splice(1, 0, ["byKind", t("sortPlantKind")]);
+  } else if (catId === "achievements") {
+    opts.splice(1, 0, ["lucaDesc", t("sortLucaDesc")]);
   }
   return opts;
 }
@@ -7059,6 +7599,7 @@ function hasActiveCatFilters(catId) {
   if (catId === "cooking") return !!(cookTool || cookLevel || cookBuff);
   if (catId === "creatures") return !!(creaNow || creaTime || creaWeather || creaSeason || creaRegion || creaHabitat);
   if (catId === "plants") return !!plantKind;
+  if (catId === "achievements") return !!achPath;
   return false;
 }
 
@@ -7071,6 +7612,8 @@ function renderOmnidexCategoryView(c, sets) {
   const isFurniture = c.id === "furniture";
   const isCreatures = c.id === "creatures" && !!window.ITEM_DETAILS;
   const isPlants = c.id === "plants";
+  const isAch = c.id === "achievements";
+  const achStats = isAch ? getAchCatStats(sets) : null;
   const metaMap = window.ITEM_META || {};
   const colSort = getColSort(c.id);
   const sortOpts = getSortOptionsForCat(c.id);
@@ -7266,13 +7809,53 @@ function renderOmnidexCategoryView(c, sets) {
         </select>
       </div>
     `;
+  } else if (isAch) {
+    const pathMap = new Map();
+    for (const s of sets) {
+      if (s.pathRu && !pathMap.has(s.pathRu)) pathMap.set(s.pathRu, s.pathEn || s.pathRu);
+    }
+    subBarHtml = `
+      <div class="toolbar toolbar-sub">
+        <select id="achPathSelect" class="select" aria-label="Path">
+          <option value="" ${achPath === "" ? "selected" : ""}>${esc(t("achAllPaths"))} (${sets.length})</option>
+          ${[...pathMap.entries()].map(([pRu, pEn]) => `<option value="${esc(pRu)}" ${achPath === pRu ? "selected" : ""}>${esc(isEn ? pEn : pRu)}</option>`).join("")}
+        </select>
+      </div>
+    `;
   }
 
-  const infoText = isClothing
-    ? t("clothInfo", { sets: sets.filter(s => (s.grp || "sets") === "sets").length, items: st.totalItems })
-    : (isFurniture
-      ? t("furnInfo", { sets: sets.filter(s => (s.grp || "sets") === "sets").length, items: st.totalItems })
-      : t("colInfo", { sets: st.totalSets, items: st.totalItems }));
+  const infoText = isAch
+    ? t("achInfo", { sets: sets.length, items: achStats.totalItems, stages: achStats.totalStages, fp: fmtSp(achStats.totalFp), luca: achStats.totalLuca })
+    : (isClothing
+      ? t("clothInfo", { sets: sets.filter(s => (s.grp || "sets") === "sets").length, items: st.totalItems })
+      : (isFurniture
+        ? t("furnInfo", { sets: sets.filter(s => (s.grp || "sets") === "sets").length, items: st.totalItems })
+        : t("colInfo", { sets: st.totalSets, items: st.totalItems })));
+
+  const statsHtml = isAch
+    ? `<div class="cat-stats stats-4">
+        <div class="kpi"><span class="kpi-label">${esc(t("achStagesLabel"))}</span><b class="kpi-value kpi-compact num" id="colAchStagesKpi">${achStats.doneStages} / ${achStats.totalStages}</b></div>
+        <div class="kpi"><span class="kpi-label">${esc(t("achLucaLabel"))}</span><b class="kpi-value kpi-compact num kpi-value-luca" id="colAchLucaKpi">${LUCA_BOTTLE_SVG}<span>${achStats.doneLuca} / ${achStats.totalLuca}</span></b></div>
+        <div class="kpi"><span class="kpi-label">${esc(t("itemsLabel"))}</span><b class="kpi-value kpi-compact num" id="colItemsKpi">${achStats.doneItems} / ${achStats.totalItems}</b></div>
+        <div class="kpi"><span class="kpi-label">${esc(t("kpiPercent"))}</span><b class="kpi-value num" id="colPctKpi">${achStats.pct}%</b></div>
+      </div>
+      <div class="cat-view-progress" aria-hidden="true"><i id="colProgBar" style="transform:scaleX(${achStats.totalStages ? achStats.doneStages / achStats.totalStages : 0})"></i></div>`
+    : `<div class="cat-stats">
+        <div class="kpi"><span class="kpi-label">${esc(t("setsLabel"))}</span><b class="kpi-value kpi-compact num" id="colSetsKpi">${st.doneSets} / ${st.totalSets}</b></div>
+        <div class="kpi"><span class="kpi-label">${esc(t("itemsLabel"))}</span><b class="kpi-value kpi-compact num" id="colItemsKpi">${st.doneItems} / ${st.totalItems}</b></div>
+        <div class="kpi"><span class="kpi-label">${esc(t("kpiPercent"))}</span><b class="kpi-value num" id="colPctKpi">${st.pct}%</b></div>
+      </div>
+      <div class="cat-view-progress" aria-hidden="true"><i id="colProgBar" style="transform:scaleX(${st.totalItems ? st.doneItems / st.totalItems : 0})"></i></div>`;
+
+  const statusOptionsHtml = isAch
+    ? `<option value="all" ${colStatus === "all" ? "selected" : ""}>${esc(t("filterAll"))}</option>
+       <option value="todo" ${colStatus === "todo" ? "selected" : ""}>${esc(t("filterTodo"))}</option>
+       <option value="partial" ${colStatus === "partial" ? "selected" : ""}>${esc(t("achInProgress"))}</option>
+       <option value="done" ${colStatus === "done" ? "selected" : ""}>${esc(t("filterDone"))}</option>
+       <option value="hidden" ${colStatus === "hidden" ? "selected" : ""}>${esc(t("achHiddenOnly"))}</option>`
+    : `<option value="all" ${colStatus === "all" ? "selected" : ""}>${esc(t("filterAll"))}</option>
+       <option value="todo" ${colStatus === "todo" ? "selected" : ""}>${esc(t("filterTodo"))}</option>
+       <option value="done" ${colStatus === "done" ? "selected" : ""}>${esc(t("filterDone"))}</option>`;
 
   const showReset = hasActiveCatFilters(c.id);
 
@@ -7293,12 +7876,7 @@ function renderOmnidexCategoryView(c, sets) {
         <span>${esc(infoText)}</span>
       </div>
 
-      <div class="cat-stats">
-        <div class="kpi"><span class="kpi-label">${esc(t("setsLabel"))}</span><b class="kpi-value kpi-compact num" id="colSetsKpi">${st.doneSets} / ${st.totalSets}</b></div>
-        <div class="kpi"><span class="kpi-label">${esc(t("itemsLabel"))}</span><b class="kpi-value kpi-compact num" id="colItemsKpi">${st.doneItems} / ${st.totalItems}</b></div>
-        <div class="kpi"><span class="kpi-label">${esc(t("kpiPercent"))}</span><b class="kpi-value num" id="colPctKpi">${st.pct}%</b></div>
-      </div>
-      <div class="cat-view-progress" aria-hidden="true"><i id="colProgBar" style="transform:scaleX(${st.totalItems ? st.doneItems / st.totalItems : 0})"></i></div>
+      ${statsHtml}
 
       <div class="toolbar" style="margin-bottom:0">
         <div class="search-box">
@@ -7309,9 +7887,7 @@ function renderOmnidexCategoryView(c, sets) {
           ${sortOpts.map(([v, label]) => `<option value="${esc(v)}" ${colSort === v ? "selected" : ""}>${esc(label)}</option>`).join("")}
         </select>
         <select id="colStatusFilter" class="select" aria-label="Status">
-          <option value="all" ${colStatus === "all" ? "selected" : ""}>${esc(t("filterAll"))}</option>
-          <option value="todo" ${colStatus === "todo" ? "selected" : ""}>${esc(t("filterTodo"))}</option>
-          <option value="done" ${colStatus === "done" ? "selected" : ""}>${esc(t("filterDone"))}</option>
+          ${statusOptionsHtml}
         </select>
         <button type="button" class="btn btn-sm${showReset ? "" : " hidden"}" id="colResetFilters">${esc(t("resetFilters"))}</button>
       </div>
@@ -7351,6 +7927,7 @@ function renderOmnidexCategoryView(c, sets) {
     if (isFurniture) { furnGroup = ""; furnType = ""; }
     if (isCreatures) { creaNow = false; creaTime = ""; creaWeather = ""; creaSeason = ""; creaRegion = ""; creaHabitat = ""; }
     if (isPlants) { plantKind = ""; }
+    if (isAch) { achPath = ""; }
     renderOmnidexCategoryView(c, sets);
   };
 
@@ -7394,6 +7971,10 @@ function renderOmnidexCategoryView(c, sets) {
   }
   if (isPlants) {
     document.getElementById("plantKindSelect").onchange = e => { plantKind = e.target.value; refreshList(); };
+  }
+  if (isAch) {
+    const pSel = document.getElementById("achPathSelect");
+    if (pSel) pSel.onchange = e => { achPath = e.target.value; refreshList(); };
   }
 
   bindOmnidexDelegation();
@@ -8091,11 +8672,79 @@ function openItemModal(catId, setId, key) {
     } else if (det && det.t === "a") {
       const arr = isEn ? det.en : det.ru;
       addRow(t("taskLabel"), arr[0]);
-      addRow(t("milestonesLabel"), arr[1]);
+      if (det.hid) addRow(isEn ? "Type" : "Тип", t("achHiddenTag"));
     }
   }
 
   addRow(t("inSet"), setTitle);
+
+  if (catId === "achievements") {
+    const stArr = getAchStagesArr(key);
+    const renderAchModalBody = () => {
+      const tot = getAchItemTotals(key);
+      const isMax = tot.lv >= tot.max;
+      const stageRows = stArr.map((s, idx) => {
+        const lv = idx + 1;
+        const on = lv <= tot.lv;
+        const goal = isEn ? s[4] : s[3];
+        return `<button type="button" class="ach-stage-row${on ? " on" : ""}" data-modal-ach-lv="${lv}">
+          <span class="ach-st-paw">${PAW_SVG}</span>
+          <span class="ach-st-lv">${esc(t("achStageN", { n: lv }))}</span>
+          <span class="ach-st-goal">${esc(goal)}</span>
+          <span class="ach-st-rew"><span>+${fmtSp(s[1])}</span><span class="lc">${LUCA_BOTTLE_SVG}+${s[2]}</span></span>
+        </button>`;
+      }).join("");
+      document.getElementById("itemModalBody").innerHTML = `
+        <div class="detail-hero">
+          <div class="detail-icon">
+            <img src="${esc(resolveImg(imgPath))}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+          </div>
+          <div class="detail-titles">
+            ${altTitle && altTitle !== title ? `<div class="detail-sub">${esc(altTitle)}</div>` : ""}
+            <div class="detail-set">${esc(setTitle)} · ${tot.lv}/${tot.max}</div>
+          </div>
+        </div>
+        <div class="detail-list">
+          ${rows.join("")}
+          <span class="detail-k">${esc(t("achLucaLabel"))}</span><span class="detail-v"><span class="ach-luca-pill">${LUCA_BOTTLE_SVG}<span>${tot.doneLuca} / ${tot.maxLuca}</span></span></span>
+          <span class="detail-k">${esc(t("achFpLabel"))}</span><span class="detail-v num">${fmtSp(tot.doneFp)} / ${fmtSp(tot.maxFp)}</span>
+        </div>
+        <div class="ach-stage-table">${stageRows}</div>
+        <div class="actions">
+          <button type="button" class="btn ${isMax ? "" : "btn-primary"}" style="flex:1" id="itemModalToggle">
+            ${esc(isMax ? t("achResetStage") : t("achMaxStage"))}
+          </button>
+        </div>
+      `;
+      const syncAch = () => {
+        save();
+        updateAchCardUi(key);
+        for (const s of getEffectiveSets(catId, sets)) {
+          if (s.items.some(it => it[0] === key)) updateSetCardUi(s, catId);
+        }
+        updateOmnidexKpis(sets);
+        if (colStatus !== "all") renderOmnidexList(catId, sets);
+        renderAchModalBody();
+      };
+      document.querySelectorAll("[data-modal-ach-lv]").forEach(btn => {
+        btn.onclick = () => {
+          const clicked = Number(btn.dataset.modalAchLv);
+          const cur = getAchStage(key);
+          setAchStage(key, clicked === cur ? clicked - 1 : clicked);
+          syncAch();
+        };
+      });
+      document.getElementById("itemModalToggle").onclick = () => {
+        setAchStage(key, isMax ? 0 : getAchMaxStage(key));
+        syncAch();
+      };
+    };
+    activeModalCtx = { catId, sets, key };
+    document.getElementById("itemModalTitle").textContent = title;
+    renderAchModalBody();
+    itemModal.classList.remove("hidden");
+    return;
+  }
 
   document.getElementById("itemModalTitle").textContent = title;
   document.getElementById("itemModalBody").innerHTML = `
