@@ -8,6 +8,19 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<meta name="description" content="Справочник гибридов цветов и предметов Petit Planet">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Petit Planet">
+<meta property="og:title" content="Petit Planet — Коллекция и трекер">
+<meta property="og:description" content="Справочник гибридов цветов и предметов Petit Planet">
+<meta property="og:url" content="https://truepickptpl.github.io/petit-planet-tracker/">
+<meta property="og:image" content="https://truepickptpl.github.io/petit-planet-tracker/assets/icons/og-flower.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Petit Planet — Коллекция и трекер">
+<meta name="twitter:description" content="Справочник гибридов цветов и предметов Petit Planet">
+<meta name="twitter:image" content="https://truepickptpl.github.io/petit-planet-tracker/assets/icons/og-flower.png">
 <meta name="theme-color" content="#141415" id="metaThemeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5134,7 +5147,7 @@ footer{
     </div>
     <div class="puzzles-badge" id="puzzlesBadge">КАНАЛ ПЕРЕХВАЧЕН · ЗЛОДЕИ: ОБЩИЙ СБОР</div>
     <div class="puzzles-stage">
-      <img src="assets/mr-puzzles.png" alt="Mr. Puzzles" id="puzzlesPortrait">
+      <img data-src="assets/mr-puzzles.png" alt="Mr. Puzzles" id="puzzlesPortrait" loading="lazy" decoding="async">
     </div>
     <h3 class="puzzles-title" id="puzzlesTitle">Мистер Паззлс</h3>
     <p class="puzzles-quote" id="puzzlesQuote"></p>
@@ -5390,7 +5403,7 @@ const I18N = {
   ru: {
     brandSub:"Энциклопедия и трекер",
     pageTitle:"Коллекция Petit Planet",
-    pageSub:"Справочник гибридов цветов и предметов с сохранением в браузере и облаке",
+    pageSub:"Справочник гибридов цветов и предметов",
     account:"Аккаунт",
     connected:"В сети",
     kpiCollected:"Собрано",
@@ -5767,7 +5780,7 @@ const I18N = {
   en: {
     brandSub:"Encyclopedia & tracker",
     pageTitle:"Petit Planet Collection",
-    pageSub:"Flower breeding guide and item tracker with local and cloud sync",
+    pageSub:"Flower breeding guide and item tracker",
     account:"Account",
     connected:"Synced",
     kpiCollected:"Collected",
@@ -11370,6 +11383,8 @@ function renderPuzzlesModal() {
 }
 
 function openPuzzlesModal() {
+  const pImg = document.getElementById("puzzlesPortrait");
+  if (pImg && !pImg.getAttribute("src") && pImg.dataset.src) pImg.src = pImg.dataset.src;
   puzzlesQuoteIdx = Math.floor(Math.random() * PUZZLES_QUOTES.ru.length);
   puzzlesStarRating = 0;
   renderPuzzlesModal();
