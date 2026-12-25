@@ -2485,8 +2485,8 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
 }
 .recipe-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));
-  gap:8px;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,295px),1fr));
+  gap:10px;
 }
 .recipe-card{
   position:relative;
@@ -2500,11 +2500,62 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   cursor:pointer;
   transition:border-color 150ms var(--ease),background-color 150ms var(--ease);
 }
+.recipe-card.tier-2{
+  background-color:rgba(175,147,207,0.08);
+  border-color:rgba(175,147,207,0.28);
+}
+.recipe-card.tier-3{
+  background-color:rgba(212,176,85,0.09);
+  border-color:rgba(212,176,85,0.34);
+}
 .recipe-card:hover{border-color:var(--border-strong)}
 .recipe-card.done{
   background-color:var(--surface-raised);
   border-color:var(--accent-border);
   box-shadow:var(--highlight);
+}
+.recipe-formula{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 22px minmax(0,1.15fr);
+  column-gap:4px;
+  row-gap:6px;
+  align-items:center;
+  justify-items:center;
+  padding-top:2px;
+}
+.recipe-formula .op{
+  font-size:14px;
+  font-weight:600;
+  color:var(--ink-muted);
+  line-height:1;
+}
+.recipe-formula .recipe-arrow{
+  font-size:16px;
+  font-weight:600;
+  color:var(--ink-secondary);
+  line-height:1;
+}
+.recipe-lbl{
+  align-self:start;
+  width:100%;
+  text-align:center;
+  font-size:11px;
+  font-weight:400;
+  color:var(--ink-secondary);
+  line-height:1.25;
+  word-break:break-word;
+}
+.recipe-lbl.is-res{
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink);
+}
+.recipe-lbl-sub{
+  display:block;
+  margin-top:2px;
+  font-size:10px;
+  font-weight:400;
+  color:var(--ink-muted);
 }
 .recipe-top{
   display:flex;
@@ -2558,8 +2609,8 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
 .recipe-card.done .color-chip{background-color:var(--surface)}
 .chip-icon{
   position:relative;
-  width:36px;
-  height:36px;
+  width:52px;
+  height:52px;
   border-radius:50%;
   border:1.5px solid var(--border);
   overflow:hidden;
@@ -6015,29 +6066,31 @@ function renderFlowerCardHtml({ i, j, r, step, slug, displayName, region, colorG
   const g1 = colorGen.has(r[0]) ? colorGen.get(r[0]) : 0;
   const g2 = colorGen.has(r[1]) ? colorGen.get(r[1]) : 0;
   const gRes = Math.min(step, 3);
+  const p1 = trColor(slug, r[0]);
+  const p2 = trColor(slug, r[1]);
+  const res = trColor(slug, r[2]);
   const stepTag = step === 1 ? t("step1Tag") : (step === 2 ? t("step2Tag") : t("step3Tag"));
   const stepTagCls = step === 1 ? "tag-step-1" : (step === 2 ? "tag-step-2" : "tag-step-3");
   return `
-    <label class="recipe-card ${done ? "done" : ""}" data-recipe-card="${id}">
+    <label class="recipe-card tier-${gRes} ${done ? "done" : ""}" data-recipe-card="${id}">
       <div class="recipe-top">
         <span class="recipe-check">
-          <input type="checkbox" data-fl-id="${id}" data-species-idx="${i}" data-tier-idx="${Math.min(step, 3)}" ${done ? "checked" : ""}>
+          <input type="checkbox" data-fl-id="${id}" data-species-idx="${i}" data-tier-idx="${gRes}" ${done ? "checked" : ""}>
           <span>${esc(t("obtained"))}</span>
         </span>
         <span class="tag ${stepTagCls}">${esc(stepTag)}</span>
       </div>
-      <div class="recipe-parents">
-        <span class="color-chip" title="${esc(trColor(slug, r[0]))}">${variantIconHtml(slug, r[0], false, g1)}<span class="color-chip-text">${esc(trColor(slug, r[0]))}</span></span>
-        <span class="op">×</span>
-        <span class="color-chip" title="${esc(trColor(slug, r[1]))}">${variantIconHtml(slug, r[1], false, g2)}<span class="color-chip-text">${esc(trColor(slug, r[1]))}</span></span>
-      </div>
-      <div class="recipe-result">
+      <div class="recipe-formula">
+        <span title="${esc(p1)}">${variantIconHtml(slug, r[0], false, g1)}</span>
+        <span class="op" aria-hidden="true">×</span>
+        <span title="${esc(p2)}">${variantIconHtml(slug, r[1], false, g2)}</span>
         <span class="recipe-arrow" aria-hidden="true">→</span>
-        ${variantIconHtml(slug, r[2], true, gRes)}
-        <div style="min-width:0">
-          <div class="recipe-result-name">${esc(trColor(slug, r[2]))}</div>
-          ${showSpecies ? `<div class="recipe-result-sub">${esc(displayName)} · ${esc(tr(region))}</div>` : ""}
-        </div>
+        <span title="${esc(res)}">${variantIconHtml(slug, r[2], true, gRes)}</span>
+        <span class="recipe-lbl">${esc(p1)}</span>
+        <span aria-hidden="true"></span>
+        <span class="recipe-lbl">${esc(p2)}</span>
+        <span aria-hidden="true"></span>
+        <span class="recipe-lbl is-res">${esc(res)}${showSpecies ? `<small class="recipe-lbl-sub">${esc(displayName)}</small>` : ""}</span>
       </div>
     </label>
   `;
