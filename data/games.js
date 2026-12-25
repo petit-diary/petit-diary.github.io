@@ -19,7 +19,6 @@
   ];
 
   const PLOT_UNLOCK_COSTS = [50, 95, 180, 340, 650, 1200, 2300, 4400, 8500, 16000, 30000, 58000];
-  const SPECIES_COSTS = [0, 100, 250, 600, 1400, 3200, 7500, 18000, 42000, 100000, 240000, 560000, 1300000];
   const SPECIES_MULTS = [1.0, 1.3, 1.7, 2.2, 2.9, 3.8, 5.0, 6.6, 8.8, 11.8, 16.0, 22.0, 30.0];
 
   const GARDEN_HELPERS = [
@@ -88,23 +87,22 @@
       gardenModeFert: "Режим: УДОБРЕНИЕ ({c}🪙) — кликни по цветку для ауры ×2.5 и +35%",
       gardenModeHarvest: "Режим: СБОР — кликни по готовому цветку, чтобы срезать",
       gardenSideHelpers: "Помощники",
-      gardenSideSeeds: "Семена",
       gardenSideHouse: "Домик",
-      gardenOrderLbl: "Заказ соседа",
-      gardenOrderSkip: "Пропустить",
-      gardenOrderDone: "Заказ выполнен: +{c}🪙!",
-      gardenOrderLocked: "Открой вид, чтобы сдать заказ",
-      gardenOrderBuySp: "Открыть {name} · {cost}🪙",
-      gardenNextSpecies: "Следующий вид для открытия",
-      gardenAllSpeciesOpen: "Все виды цветов открыты! 🎉",
-      gardenOwnedSpecies: "Открытые виды",
+      gardenQuestLbl: "Квест {step}/{total} · {sp}",
+      gardenQuestBonusLbl: "Бонус-квест",
+      gardenQuestDone: "Квест выполнен: +{c}🪙!",
+      gardenQuestReadyTitle: "Все цветы вида «{sp}» сданы!",
+      gardenQuestReadySub: "Можно открыть следующий вид: {next}",
+      gardenNextSpecies: "Следующий вид",
+      gardenNextLockedHint: "Сдай все цветы вида «{sp}» ({done}/{total})",
+      gardenUnlockNextBtn: "🌱 Открыть «{name}»",
+      gardenAllSpeciesOpen: "🌸 Все виды цветов открыты!",
       gardenHouseLbl: "Дом сада",
       gardenHouseUp: "Улучшить дом",
       gardenHouseMax: "Максимум",
       gardenDecorLbl: "Декор и бонусы",
       gardenOwned: "Есть",
       gardenUnlockPlot: "Открыть",
-      gardenUnlockSp: "Купить вид",
       gardenLv: "Ур. {lv}/3",
       gardenMax: "МАКС",
       gardenNeedCoins: "Не хватает монет",
@@ -114,7 +112,7 @@
       gardenNewHybrid: "Новый гибрид: {name} (+{coins}🪙)!",
       gardenHarvested: "+{coins}🪙",
       gardenPassiveLine: "🌳 +{c}🪙 / 5с",
-      gardenHint: "Посади 2 цветка одного вида рядом и поливай их — только политые зрелые цветы дают гибриды! За монеты открывай новые грядки, виды, домик и декор.",
+      gardenHint: "Посади 2 цветка одного вида рядом и поливай их — только политые зрелые цветы дают гибриды! Сдавай квесты по очереди, чтобы открывать новые виды, а монеты трать на улучшения.",
       gardenReset: "Сбросить сад",
       gardenRecipes: "Рецепты этого вида",
       gardenResetConfirm: "Сбросить весь мини-сад (монеты, грядки, дом, декор, помощников и открытые гибриды)?",
@@ -161,23 +159,22 @@
       gardenModeFert: "Mode: FERTILIZE ({c}🪙) — click a flower for ×2.5 aura & +35%",
       gardenModeHarvest: "Mode: HARVEST — click a ready flower to harvest",
       gardenSideHelpers: "Helpers",
-      gardenSideSeeds: "Seeds",
       gardenSideHouse: "House",
-      gardenOrderLbl: "Neighbor Order",
-      gardenOrderSkip: "Skip",
-      gardenOrderDone: "Order complete: +{c}🪙!",
-      gardenOrderLocked: "Unlock this species to complete",
-      gardenOrderBuySp: "Unlock {name} · {cost}🪙",
-      gardenNextSpecies: "Next species to unlock",
-      gardenAllSpeciesOpen: "All flower species unlocked! 🎉",
-      gardenOwnedSpecies: "Unlocked species",
+      gardenQuestLbl: "Quest {step}/{total} · {sp}",
+      gardenQuestBonusLbl: "Bonus Quest",
+      gardenQuestDone: "Quest complete: +{c}🪙!",
+      gardenQuestReadyTitle: "All {sp} flowers delivered!",
+      gardenQuestReadySub: "Ready to unlock next species: {next}",
+      gardenNextSpecies: "Next species",
+      gardenNextLockedHint: "Deliver all {sp} flowers ({done}/{total})",
+      gardenUnlockNextBtn: "🌱 Unlock {name}",
+      gardenAllSpeciesOpen: "🌸 All flower species unlocked!",
       gardenHouseLbl: "Garden House",
       gardenHouseUp: "Upgrade",
       gardenHouseMax: "Maxed",
       gardenDecorLbl: "Decor & Bonuses",
       gardenOwned: "Owned",
       gardenUnlockPlot: "Unlock",
-      gardenUnlockSp: "Buy species",
       gardenLv: "Lv {lv}/3",
       gardenMax: "MAX",
       gardenNeedCoins: "Not enough coins",
@@ -187,7 +184,7 @@
       gardenNewHybrid: "New hybrid: {name} (+{coins}🪙)!",
       gardenHarvested: "+{coins}🪙",
       gardenPassiveLine: "🌳 +{c}🪙 / 5s",
-      gardenHint: "Plant 2 flowers of the same species adjacent and keep them watered — only watered mature pairs sprout hybrids!",
+      gardenHint: "Plant 2 flowers of the same species adjacent and keep them watered — only watered mature pairs sprout hybrids! Finish quests in order to unlock species, and spend coins on upgrades.",
       gardenReset: "Reset garden",
       gardenRecipes: "Recipes for this species",
       gardenResetConfirm: "Reset the mini garden (coins, plots, house, decor, helpers & discovered hybrids)?",
@@ -857,8 +854,11 @@
       selectedColor: "",
       tool: "plant",
       sideTab: "helpers",
-      order: null,
-      ordersCompleted: 0,
+      questSp: 0,
+      questStep: 0,
+      questHave: 0,
+      questReadyUnlock: false,
+      bonusOrder: null,
       fertUses: 0
     };
   }
@@ -886,14 +886,24 @@
       base.selectedSpecies = base.unlockedSpecies.includes(Number(raw.selectedSpecies)) ? Number(raw.selectedSpecies) : base.unlockedSpecies[0];
       base.selectedColor = typeof raw.selectedColor === "string" ? raw.selectedColor : "";
       base.tool = ["plant", "water", "fert", "harvest"].includes(raw.tool) ? raw.tool : "plant";
-      base.sideTab = ["helpers", "seeds", "house"].includes(raw.sideTab) ? raw.sideTab : "helpers";
-      base.ordersCompleted = Math.max(0, Math.round(Number(raw.ordersCompleted) || 0));
+      base.sideTab = ["helpers", "house"].includes(raw.sideTab) ? raw.sideTab : "helpers";
       base.fertUses = Math.max(0, Math.round(Number(raw.fertUses) || 0));
+      if (typeof raw.questSp === "number" && Number.isFinite(raw.questSp)) {
+        base.questSp = Math.max(0, Math.min(maxSpecies, Math.round(raw.questSp)));
+        base.questStep = Math.max(0, Math.round(Number(raw.questStep) || 0));
+        base.questHave = Math.max(0, Math.round(Number(raw.questHave) || 0));
+        base.questReadyUnlock = !!raw.questReadyUnlock && base.questSp + 1 < maxSpecies;
+        if (raw.bonusOrder && typeof raw.bonusOrder === "object" && typeof raw.bonusOrder.color === "string") {
+          base.bonusOrder = raw.bonusOrder;
+        }
+      } else {
+        base.questSp = Math.max(...base.unlockedSpecies, 0);
+        base.questStep = 0;
+        base.questHave = 0;
+        base.questReadyUnlock = false;
+      }
       if (Array.isArray(raw.plots) && raw.plots.length === 16) {
         base.plots = raw.plots.map(p => (p && typeof p === "object" && typeof p.color === "string") ? p : null);
-      }
-      if (raw.order && typeof raw.order === "object" && typeof raw.order.color === "string") {
-        base.order = raw.order;
       }
       return base;
     } catch { return base; }
@@ -992,42 +1002,99 @@
       return raw < 100 ? Math.round(raw) : Math.round(raw / 5) * 5;
     }
 
-    function rollOrder() {
-      const maxUnlocked = Math.max(...gs.unlockedSpecies, 0);
-      const targetMax = Math.min(fData.length - 1, Math.floor((gs.ordersCompleted || 0) / 2));
-      const nb = ORDER_NEIGHBORS[Math.floor(Math.random() * ORDER_NEIGHBORS.length)];
-      const chimeMult = gs.decor.chime ? 1.45 : 1;
+    function getSpeciesQuests(si) {
+      const f = fData[si];
+      if (!f) return [];
+      const recipes = f[3];
+      const { steps } = getSteps(recipes);
+      const produced = new Set(recipes.map(r => r[2]));
+      const baseSet = new Set();
+      for (const [p1, p2] of recipes) {
+        if (!produced.has(p1)) baseSet.add(p1);
+        if (!produced.has(p2)) baseSet.add(p2);
+      }
+      const baseQuests = [...baseSet].map(color => ({ color, tier: 0, need: 2 }));
+      const hybMap = new Map();
+      recipes.forEach((r, j) => {
+        const tier = Math.max(1, Math.min(steps[j] || 1, 3));
+        if (!hybMap.has(r[2]) || tier < hybMap.get(r[2])) hybMap.set(r[2], tier);
+      });
+      const hybQuests = [...hybMap.entries()]
+        .map(([color, tier]) => ({ color, tier, need: 1 }))
+        .sort((a, b) => a.tier - b.tier);
+      return [...baseQuests, ...hybQuests];
+    }
 
-      if (targetMax > maxUnlocked && maxUnlocked + 1 < fData.length) {
-        const si = maxUnlocked + 1;
-        const info = getSpeciesColors(si);
-        const color = info.bases[Math.floor(Math.random() * info.bases.length)] || "";
-        if (color) {
-          const need = 2;
-          const baseRew = 12 * (SPECIES_MULTS[si] || 1);
-          const reward = Math.max(12, Math.round(baseRew * chimeMult * getCoinMultiplier()));
-          return { nbId: nb.id, nbRu: nb.ru, nbEn: nb.en, si, color, tier: 0, need, have: 0, reward };
+    function getQuestReward(si, tier) {
+      const baseRew = [12, 28, 60, 130][Math.min(tier || 0, 3)] * (SPECIES_MULTS[si] || 1);
+      const chimeMult = gs.decor.chime ? 1.45 : 1;
+      return Math.max(10, Math.round(baseRew * chimeMult * getCoinMultiplier()));
+    }
+
+    function rollBonusOrder() {
+      const si = gs.unlockedSpecies[Math.floor(Math.random() * gs.unlockedSpecies.length)] || 0;
+      const list = getSpeciesQuests(si);
+      const q = list[Math.floor(Math.random() * list.length)];
+      if (!q) return null;
+      const nb = ORDER_NEIGHBORS[Math.floor(Math.random() * ORDER_NEIGHBORS.length)];
+      return {
+        nbId: nb.id, nbRu: nb.ru, nbEn: nb.en,
+        si, color: q.color, tier: q.tier, need: q.need, have: 0,
+        reward: getQuestReward(si, q.tier)
+      };
+    }
+
+    function getActiveQuest() {
+      if (gs.questReadyUnlock && gs.questSp + 1 < fData.length) {
+        return { readyUnlock: true, curSp: gs.questSp, nextSp: gs.questSp + 1 };
+      }
+      if (gs.questSp < fData.length) {
+        const list = getSpeciesQuests(gs.questSp);
+        if (!list.length) return null;
+        if (gs.questStep >= list.length) {
+          if (gs.questSp + 1 < fData.length) {
+            gs.questReadyUnlock = true;
+            return { readyUnlock: true, curSp: gs.questSp, nextSp: gs.questSp + 1 };
+          }
+          gs.questSp = fData.length;
+        } else {
+          const q = list[gs.questStep];
+          const nb = ORDER_NEIGHBORS[(gs.questSp * 7 + gs.questStep) % ORDER_NEIGHBORS.length];
+          return {
+            readyUnlock: false,
+            isBonus: false,
+            si: gs.questSp,
+            step: gs.questStep,
+            total: list.length,
+            color: q.color,
+            tier: q.tier,
+            need: q.need,
+            have: gs.questHave || 0,
+            reward: getQuestReward(gs.questSp, q.tier),
+            nbId: nb.id, nbRu: nb.ru, nbEn: nb.en
+          };
         }
       }
-
-      const si = (gs.unlockedSpecies.length > 1 && Math.random() < 0.6)
-        ? maxUnlocked
-        : (gs.unlockedSpecies[Math.floor(Math.random() * gs.unlockedSpecies.length)] || 0);
-      const info = getSpeciesColors(si);
-      const pool = [
-        ...info.bases.map(c => ({ c, tier: 0 })),
-        ...info.hybrids.map(h => ({ c: h.color, tier: h.tier }))
-      ];
-      const pick = (pool.length && info.hybrids.length && Math.random() < 0.5)
-        ? info.hybrids.map(h => ({ c: h.color, tier: h.tier }))[Math.floor(Math.random() * info.hybrids.length)]
-        : pool[Math.floor(Math.random() * pool.length)];
-      if (!pick) return null;
-      const need = pick.tier === 0 ? 3 : (pick.tier === 1 ? 2 : 1);
-      const baseRew = [8, 22, 52, 120][pick.tier] * (SPECIES_MULTS[si] || 1);
-      const reward = Math.max(6, Math.round(baseRew * chimeMult * getCoinMultiplier()));
-      return { nbId: nb.id, nbRu: nb.ru, nbEn: nb.en, si, color: pick.c, tier: pick.tier, need, have: 0, reward };
+      if (!gs.bonusOrder) gs.bonusOrder = rollBonusOrder();
+      return gs.bonusOrder ? { readyUnlock: false, isBonus: true, ...gs.bonusOrder } : null;
     }
-    if (!gs.order) gs.order = rollOrder();
+
+    function unlockNextSpecies() {
+      if (!gs.questReadyUnlock) return;
+      const nextIdx = gs.questSp + 1;
+      if (nextIdx >= fData.length) return;
+      if (!gs.unlockedSpecies.includes(nextIdx)) gs.unlockedSpecies.push(nextIdx);
+      gs.selectedSpecies = nextIdx;
+      gs.selectedColor = "";
+      ensureSelectedColor();
+      gs.questSp = nextIdx;
+      gs.questStep = 0;
+      gs.questHave = 0;
+      gs.questReadyUnlock = false;
+      showToast(gt("gardenUnlockToast", { name: spLabel(nextIdx) }));
+      saveG();
+      render();
+    }
 
     function showToast(msg) {
       toastMsg = msg;
@@ -1083,31 +1150,48 @@
       if (totalMutPct > 0) bonusTags.push(`<span class="tag">${esc(gt("gardenBonusMut", { p: totalMutPct }))}</span>`);
       if (gs.decor.lucatree) bonusTags.push(`<span class="tag tag-accent">${esc(gt("gardenPassiveLine", { c: 15 }))}</span>`);
 
-      // Order card
-      const ord = gs.order;
-      const ordLocked = ord ? !gs.unlockedSpecies.includes(ord.si) : false;
-      const ordSpCost = ord ? (SPECIES_COSTS[ord.si] || 0) : 0;
-      const canBuyOrdSp = ordLocked && gs.coins >= ordSpCost;
-      const orderHtml = ord ? `
-        <div class="garden-order-card${ordLocked ? " is-locked-sp" : ""}">
-          <img src="assets/neighbors/${esc(ord.nbId)}.webp" alt="">
-          <div class="garden-order-info">
-            <span class="garden-order-lbl">${esc(gt("gardenOrderLbl"))} · <b>${esc(isEn() ? ord.nbEn : ord.nbRu)}</b></span>
-            <div class="garden-order-req">
-              ${flowerImgHtml(ord.si, ord.color)}
-              <span>${esc(colorLabel(ord.color))} ${esc(spLabel(ord.si))}</span>
-              <b class="num">${ord.have}/${ord.need}</b>
+      // Quest card (sequential per species, no skip; coins strictly for upgrades)
+      const aq = getActiveQuest();
+      let orderHtml = "";
+      if (aq && aq.readyUnlock) {
+        orderHtml = `
+          <div class="garden-order-card is-ready">
+            <span class="garden-ready-ico" aria-hidden="true">🎉</span>
+            <div class="garden-order-info">
+              <span class="garden-order-lbl"><b>${esc(gt("gardenQuestReadyTitle", { sp: spLabel(aq.curSp) }))}</b></span>
+              <div class="garden-order-req">
+                ${flowerImgHtml(aq.nextSp, getSpeciesColors(aq.nextSp).bases[0] || "")}
+                <span>${esc(gt("gardenQuestReadySub", { next: spLabel(aq.nextSp) }))}</span>
+              </div>
             </div>
-            ${ordLocked ? `<span class="garden-order-lock-note">🔒 ${esc(gt("gardenOrderLocked"))}</span>` : ""}
+            <div class="garden-order-end">
+              <button type="button" class="btn btn-sm btn-primary" data-unlock-next-sp="1">${esc(gt("gardenUnlockNextBtn", { name: spLabel(aq.nextSp) }))}</button>
+            </div>
           </div>
-          <div class="garden-order-end">
-            <span class="garden-order-rew num">+${fmtCoins(ord.reward)}🪙</span>
-            ${ordLocked
-              ? `<button type="button" class="btn btn-sm${canBuyOrdSp ? " btn-primary" : ""}" data-buy-sp="${ord.si}" ${canBuyOrdSp ? "" : "disabled"}>${esc(gt("gardenOrderBuySp", { name: spLabel(ord.si), cost: fmtCoins(ordSpCost) }))}</button>`
-              : `<button type="button" class="btn btn-sm" id="gardenSkipOrderBtn">${esc(gt("gardenOrderSkip"))}</button>`}
+        `;
+      } else if (aq) {
+        const qPct = aq.isBonus ? 100 : Math.round((aq.step / Math.max(1, aq.total)) * 100);
+        const qLbl = aq.isBonus
+          ? `${gt("gardenQuestBonusLbl")} · ${isEn() ? aq.nbEn : aq.nbRu}`
+          : `${gt("gardenQuestLbl", { step: aq.step + 1, total: aq.total, sp: spLabel(aq.si) })} · ${isEn() ? aq.nbEn : aq.nbRu}`;
+        orderHtml = `
+          <div class="garden-order-card">
+            <img src="assets/neighbors/${esc(aq.nbId)}.webp" alt="">
+            <div class="garden-order-info">
+              <span class="garden-order-lbl">${esc(qLbl)}</span>
+              <div class="garden-order-req">
+                ${flowerImgHtml(aq.si, aq.color)}
+                <span>${esc(colorLabel(aq.color))} ${esc(spLabel(aq.si))}</span>
+                <b class="num">${aq.have}/${aq.need}</b>
+              </div>
+              ${aq.isBonus ? "" : `<span class="garden-quest-prog"><i style="width:${qPct}%"></i></span>`}
+            </div>
+            <div class="garden-order-end">
+              <span class="garden-order-rew num">+${fmtCoins(aq.reward)}🪙</span>
+            </div>
           </div>
-        </div>
-      ` : "";
+        `;
+      }
 
       const seedPillsHtml = [
         ...info.bases.map(c => ({ c, tier: 0, cost: 0 })),
@@ -1181,50 +1265,6 @@
             </div>
           `;
         }).join("")}</div>`;
-      } else if (gs.sideTab === "seeds") {
-        const nextSpIdx = fData.findIndex((_, i) => !gs.unlockedSpecies.includes(i));
-        let nextCardHtml = "";
-        if (nextSpIdx >= 0) {
-          const nsp = fData[nextSpIdx];
-          const nCost = SPECIES_COSTS[nextSpIdx] || 0;
-          const nCanBuy = gs.coins >= nCost;
-          const nMult = SPECIES_MULTS[nextSpIdx] || 1;
-          nextCardHtml = `
-            <div class="garden-next-sp-card">
-              <div class="garden-next-sp-lbl">🔒 ${esc(gt("gardenNextSpecies"))}</div>
-              <div class="garden-next-sp-body">
-                <span class="garden-sp-thumb">${flowerImgHtml(nextSpIdx, getSpeciesColors(nextSpIdx).bases[0] || "")}</span>
-                <div class="garden-helper-info">
-                  <b>${esc(isEn() ? nsp[1] : nsp[0])}</b>
-                  <small class="num">×${nMult.toFixed(1)} 🪙</small>
-                </div>
-                <button type="button" class="btn btn-sm${nCanBuy ? " btn-primary" : ""}" data-buy-sp="${nextSpIdx}" ${nCanBuy ? "" : "disabled"}>${fmtCoins(nCost)}🪙</button>
-              </div>
-            </div>
-          `;
-        } else {
-          nextCardHtml = `<div class="garden-next-sp-card is-complete">${esc(gt("gardenAllSpeciesOpen"))}</div>`;
-        }
-        const unlockedList = [...gs.unlockedSpecies].sort((a, b) => a - b);
-        sideHtml = `
-          ${nextCardHtml}
-          <div class="garden-side-title">${esc(gt("gardenOwnedSpecies"))} (${unlockedList.length}/${fData.length})</div>
-          <div class="garden-helpers">${unlockedList.map(i => {
-            const sp = fData[i];
-            if (!sp) return "";
-            const mult = SPECIES_MULTS[i] || 1;
-            return `
-              <div class="garden-helper-row is-hired">
-                <span class="garden-sp-thumb">${flowerImgHtml(i, getSpeciesColors(i).bases[0] || "")}</span>
-                <div class="garden-helper-info">
-                  <b>${esc(isEn() ? sp[1] : sp[0])}</b>
-                  <small class="num">×${mult.toFixed(1)} 🪙</small>
-                </div>
-                <span class="tag tag-accent">${esc(gt("gardenOwned"))}</span>
-              </div>
-            `;
-          }).join("")}</div>
-        `;
       } else {
         const canUpHouse = !!nextHouse && gs.coins >= nextHouse.cost;
         sideHtml = `
@@ -1275,6 +1315,36 @@
         `;
       }).join("");
 
+      // Standalone Next Species unlock card (sits under Helpers/House panel)
+      const nextSpIdx = fData.findIndex((_, i) => !gs.unlockedSpecies.includes(i));
+      let nextSpCardHtml = "";
+      if (nextSpIdx >= 0) {
+        const nsp = fData[nextSpIdx];
+        const nMult = SPECIES_MULTS[nextSpIdx] || 1;
+        const curQList = getSpeciesQuests(gs.questSp < fData.length ? gs.questSp : Math.max(0, nextSpIdx - 1));
+        const totalSteps = curQList.length || 1;
+        const doneSteps = gs.questReadyUnlock ? totalSteps : Math.min(totalSteps, gs.questStep || 0);
+        const pct = Math.round((doneSteps / totalSteps) * 100);
+        const ready = !!gs.questReadyUnlock && (gs.questSp + 1 === nextSpIdx);
+        nextSpCardHtml = `
+          <div class="garden-next-sp-card${ready ? " is-ready" : ""}">
+            <div class="garden-next-sp-lbl">${ready ? "✨" : "🔒"} ${esc(gt("gardenNextSpecies"))}</div>
+            <div class="garden-next-sp-body">
+              <span class="garden-sp-thumb">${flowerImgHtml(nextSpIdx, getSpeciesColors(nextSpIdx).bases[0] || "")}</span>
+              <div class="garden-helper-info">
+                <b>${esc(isEn() ? nsp[1] : nsp[0])}</b>
+                <small class="num">×${nMult.toFixed(1)} 🪙</small>
+              </div>
+            </div>
+            <div class="garden-next-sp-hint">${esc(gt("gardenNextLockedHint", { sp: spLabel(gs.questSp < fData.length ? gs.questSp : Math.max(0, nextSpIdx - 1)), done: doneSteps, total: totalSteps }))}</div>
+            <span class="garden-next-sp-prog"><i style="width:${pct}%"></i></span>
+            <button type="button" class="btn btn-sm${ready ? " btn-primary" : ""}" data-unlock-next-sp="1" style="width:100%" ${ready ? "" : "disabled"}>${ready ? esc(gt("gardenUnlockNextBtn", { name: isEn() ? nsp[1] : nsp[0] })) : `🔒 ${doneSteps}/${totalSteps}`}</button>
+          </div>
+        `;
+      } else {
+        nextSpCardHtml = `<div class="garden-next-sp-card is-complete">${esc(gt("gardenAllSpeciesOpen"))}</div>`;
+      }
+
       const modeKeyMap = {
         plant: "gardenModePlant",
         water: "gardenModeWater",
@@ -1287,14 +1357,6 @@
 
       stage.innerHTML = `
         <div class="card garden-wrap">
-          <div class="garden-hud">
-            <div class="garden-hud-stats">
-              <span class="garden-stat">🪙 <b class="num" id="gardenCoinsVal">${fmtCoins(gs.coins)}</b> <small>${esc(gt("gardenCoins"))}</small></span>
-              <span class="garden-stat">🧬 <b class="num" id="gardenFoundVal">${discCount}/${totalHybrids}</b> <small>${esc(gt("gardenFound"))}</small></span>
-              <span class="garden-stat">🟫 <b class="num">${gs.unlockedPlots.length}/16</b> <small>${esc(gt("gardenPlots"))}</small></span>
-            </div>
-          </div>
-
           <div class="garden-scene-bar">
             <div class="garden-scene-left">
               <span class="garden-house-ico">${curHouse.icon}</span>
@@ -1327,14 +1389,30 @@
               <div class="suika-hint" style="max-width:none">${esc(gt("gardenHint"))}</div>
             </div>
 
-            <aside class="garden-side">
-              <div class="garden-side-tabs">
-                <button type="button" class="home-pill${gs.sideTab === "helpers" ? " active" : ""}" data-gside="helpers">🤝 ${esc(gt("gardenSideHelpers"))}</button>
-                <button type="button" class="home-pill${gs.sideTab === "seeds" ? " active" : ""}" data-gside="seeds">🌱 ${esc(gt("gardenSideSeeds"))}</button>
-                <button type="button" class="home-pill${gs.sideTab === "house" ? " active" : ""}" data-gside="house">🏡 ${esc(gt("gardenSideHouse"))}</button>
+            <aside class="garden-side-col">
+              <div class="garden-wallet-card">
+                <div class="garden-wallet-coins">
+                  <span aria-hidden="true">🪙</span>
+                  <b class="num" id="gardenCoinsVal">${fmtCoins(gs.coins)}</b>
+                  <small>${esc(gt("gardenCoins"))}</small>
+                </div>
+                <div class="garden-wallet-sub">
+                  <span class="garden-wstat">🧬 <b class="num" id="gardenFoundVal">${discCount}/${totalHybrids}</b> <small>${esc(gt("gardenFound"))}</small></span>
+                  <span class="garden-wstat">🟫 <b class="num">${gs.unlockedPlots.length}/16</b> <small>${esc(gt("gardenPlots"))}</small></span>
+                </div>
               </div>
-              ${sideHtml}
-              <button type="button" class="btn btn-sm btn-danger" id="gardenResetBtn" style="margin-top:12px;width:100%">${esc(gt("gardenReset"))}</button>
+
+              <div class="garden-side">
+                <div class="garden-side-tabs">
+                  <button type="button" class="home-pill${gs.sideTab === "helpers" ? " active" : ""}" data-gside="helpers">🤝 ${esc(gt("gardenSideHelpers"))}</button>
+                  <button type="button" class="home-pill${gs.sideTab === "house" ? " active" : ""}" data-gside="house">🏡 ${esc(gt("gardenSideHouse"))}</button>
+                </div>
+                ${sideHtml}
+              </div>
+
+              ${nextSpCardHtml}
+
+              <button type="button" class="btn btn-sm btn-danger" id="gardenResetBtn" style="width:100%">${esc(gt("gardenReset"))}</button>
             </aside>
           </div>
 
@@ -1376,8 +1454,9 @@
       stage.querySelectorAll("[data-plot]").forEach(btn => {
         btn.onclick = () => onPlotClick(Number(btn.dataset.plot));
       });
-      const skipBtn = stage.querySelector("#gardenSkipOrderBtn");
-      if (skipBtn) skipBtn.onclick = () => { gs.order = rollOrder(); saveG(); render(); };
+      stage.querySelectorAll("[data-unlock-next-sp]").forEach(btn => {
+        btn.onclick = unlockNextSpecies;
+      });
       stage.querySelectorAll("[data-hire]").forEach(btn => {
         btn.onclick = () => {
           const h = GARDEN_HELPERS.find(x => x.id === btn.dataset.hire);
@@ -1387,21 +1466,6 @@
           if (gs.coins < cost) return;
           gs.coins -= cost;
           gs.helpers[h.id] = lv + 1;
-          saveG();
-          render();
-        };
-      });
-      stage.querySelectorAll("[data-buy-sp]").forEach(btn => {
-        btn.onclick = () => {
-          const idx = Number(btn.dataset.buySp);
-          const cost = SPECIES_COSTS[idx] || 0;
-          if (gs.unlockedSpecies.includes(idx) || gs.coins < cost) return;
-          gs.coins -= cost;
-          gs.unlockedSpecies.push(idx);
-          gs.selectedSpecies = idx;
-          gs.selectedColor = "";
-          ensureSelectedColor();
-          showToast(gt("gardenUnlockToast", { name: spLabel(idx) }));
           saveG();
           render();
         };
@@ -1430,7 +1494,6 @@
       stage.querySelector("#gardenResetBtn").onclick = () => {
         if (!confirm(gt("gardenResetConfirm"))) return;
         Object.assign(gs, defaultGardenState());
-        gs.order = rollOrder();
         saveG();
         render();
       };
@@ -1479,13 +1542,31 @@
         const gain = Math.round(baseRew * spMult * getCoinMultiplier());
         gs.coins += gain;
         let msg = gt("gardenHarvested", { coins: fmtCoins(gain) });
-        if (gs.order && gs.order.si === p.si && gs.order.color === p.color) {
-          gs.order.have += 1;
-          if (gs.order.have >= gs.order.need) {
-            gs.coins += gs.order.reward;
-            msg = gt("gardenOrderDone", { c: fmtCoins(gs.order.reward) });
-            gs.ordersCompleted = (gs.ordersCompleted || 0) + 1;
-            gs.order = rollOrder();
+        const aq = getActiveQuest();
+        if (aq && !aq.readyUnlock && aq.si === p.si && aq.color === p.color) {
+          if (aq.isBonus && gs.bonusOrder) {
+            gs.bonusOrder.have = (gs.bonusOrder.have || 0) + 1;
+            if (gs.bonusOrder.have >= gs.bonusOrder.need) {
+              gs.coins += gs.bonusOrder.reward;
+              msg = gt("gardenQuestDone", { c: fmtCoins(gs.bonusOrder.reward) });
+              gs.bonusOrder = rollBonusOrder();
+            }
+          } else {
+            gs.questHave = (gs.questHave || 0) + 1;
+            if (gs.questHave >= aq.need) {
+              gs.coins += aq.reward;
+              msg = gt("gardenQuestDone", { c: fmtCoins(aq.reward) });
+              gs.questStep = (gs.questStep || 0) + 1;
+              gs.questHave = 0;
+              if (gs.questStep >= aq.total) {
+                if (gs.questSp + 1 < fData.length) {
+                  gs.questReadyUnlock = true;
+                } else {
+                  gs.questSp = fData.length;
+                  gs.bonusOrder = rollBonusOrder();
+                }
+              }
+            }
           }
         }
         gs.plots[idx] = null;
@@ -1528,14 +1609,32 @@
         const st = btn.querySelector(".garden-plot-state");
         if (st) st.textContent = mature ? gt("gardenMature") : (wPct > 0 ? `${pct}%` : `${pct}% · ${gt("gardenNoWater")}`);
       }
-      // Keep locked plot & locked-order species button affordability crisp
+      // Keep locked plots, helpers, house & decor affordability crisp
       const pCost = nextPlotCost();
       stage.querySelectorAll("[data-unlock-plot]").forEach(btn => {
         btn.classList.toggle("can-buy", gs.coins >= pCost);
       });
-      stage.querySelectorAll("[data-buy-sp]").forEach(btn => {
-        const idx = Number(btn.dataset.buySp);
-        const canBuy = gs.coins >= (SPECIES_COSTS[idx] || 0);
+      stage.querySelectorAll("[data-hire]").forEach(btn => {
+        const h = GARDEN_HELPERS.find(x => x.id === btn.dataset.hire);
+        const lv = h ? (gs.helpers[h.id] || 0) : 99;
+        if (!h || lv >= 3) return;
+        const canBuy = gs.coins >= h.costs[lv];
+        btn.disabled = !canBuy;
+        btn.classList.toggle("btn-primary", canBuy);
+      });
+      const upHouseBtn = stage.querySelector("#gardenUpHouseBtn");
+      if (upHouseBtn) {
+        const nxt = GARDEN_HOUSES[gs.houseLv + 1];
+        if (nxt) {
+          const canBuy = gs.coins >= nxt.cost;
+          upHouseBtn.disabled = !canBuy;
+          upHouseBtn.classList.toggle("btn-primary", canBuy);
+        }
+      }
+      stage.querySelectorAll("[data-buy-dec]").forEach(btn => {
+        const d = GARDEN_DECOR.find(x => x.id === btn.dataset.buyDec);
+        if (!d || gs.decor[d.id]) return;
+        const canBuy = gs.coins >= d.cost;
         btn.disabled = !canBuy;
         btn.classList.toggle("btn-primary", canBuy);
       });
