@@ -1,0 +1,1579 @@
+(() => {
+  "use strict";
+
+  const STORAGE_SUIKA_BEST = "ppt_game_suika_best";
+  const STORAGE_GARDEN = "ppt_game_garden_v2";
+
+  const SUIKA_TIERS = [
+    { id: "tika",     ru: "Тика",       en: "Tika",      r: 17, color: "#8ec5b0", pts: 2 },
+    { id: "medowlyn", ru: "Мэдоулин",   en: "Medowlyn",  r: 22, color: "#9dc5ee", pts: 4 },
+    { id: "nerina",   ru: "Нерина",     en: "Nerina",    r: 27, color: "#a9b4e5", pts: 8 },
+    { id: "manman",   ru: "Манна",      en: "Manna",     r: 33, color: "#f09a72", pts: 16 },
+    { id: "yunguo",   ru: "Юньго",      en: "Yunguo",    r: 39, color: "#d97c66", pts: 32 },
+    { id: "rebella",  ru: "Ребелла",    en: "Rebella",   r: 46, color: "#9ea8bc", pts: 64 },
+    { id: "hapeno",   ru: "Харпено",    en: "Harpeno",   r: 53, color: "#8b96a8", pts: 128 },
+    { id: "safiri",   ru: "Мсафири",    en: "Msafiri",   r: 61, color: "#dcc28b", pts: 256 },
+    { id: "heyu",     ru: "Хэюй",       en: "Heyu",      r: 70, color: "#c97b6d", pts: 512 },
+    { id: "dorje",    ru: "Дорджеланг", en: "Dorjelang", r: 80, color: "#a8906e", pts: 1024 },
+    { id: "izochi",   ru: "Исаки",      en: "Isaki",     r: 92, color: "#eab354", pts: 2048 }
+  ];
+
+  const PLOT_UNLOCK_COSTS = [50, 95, 180, 340, 650, 1200, 2300, 4400, 8500, 16000, 30000, 58000];
+  const SPECIES_COSTS = [0, 100, 250, 600, 1400, 3200, 7500, 18000, 42000, 100000, 240000, 560000, 1300000];
+  const SPECIES_MULTS = [1.0, 1.3, 1.7, 2.2, 2.9, 3.8, 5.0, 6.6, 8.8, 11.8, 16.0, 22.0, 30.0];
+
+  const GARDEN_HELPERS = [
+    { id: "medowlyn", ru: "Мэдоулин", en: "Medowlyn", img: "assets/neighbors/medowlyn.webp", costs: [65, 190, 480],   vals: ["6с", "3.5с", "2с"],   descRu: "Автополив каждые {v}", descEn: "Auto-water every {v}" },
+    { id: "izochi",   ru: "Исаки",    en: "Isaki",    img: "assets/neighbors/izochi.webp",   costs: [110, 290, 700],  vals: ["+40%", "+80%", "+130%"], descRu: "Скорость роста {v}", descEn: "Growth speed {v}" },
+    { id: "yunguo",   ru: "Юньго",    en: "Yunguo",   img: "assets/neighbors/yunguo.webp",   costs: [160, 420, 980],  vals: ["+15%", "+30%", "+50%"],  descRu: "Шанс мутаций {v}", descEn: "Mutation chance {v}" },
+    { id: "safiri",   ru: "Мсафири",  en: "Msafiri",  img: "assets/neighbors/safiri.webp",   costs: [220, 560, 1250], vals: ["+35%", "+75%", "+125%"], descRu: "Доход и заказы {v}", descEn: "Coins & orders {v}" }
+  ];
+
+  const GARDEN_HOUSES = [
+    { lv: 0, icon: "⛺", cost: 0,    coinBonus: 0,    mutBonus: 0,    ru: "Походная палатка",   en: "Camp Tent" },
+    { lv: 1, icon: "🏡", cost: 300,  coinBonus: 0.20, mutBonus: 0,    ru: "Деревянный коттедж", en: "Wooden Cottage" },
+    { lv: 2, icon: "🌿", cost: 1100, coinBonus: 0.45, mutBonus: 0.10, ru: "Уютная оранжерея",   en: "Cozy Greenhouse" },
+    { lv: 3, icon: "🏰", cost: 3500, coinBonus: 0.90, mutBonus: 0.20, ru: "Звёздная вилла",     en: "Starlight Villa" },
+    { lv: 4, icon: "✨", cost: 9000, coinBonus: 1.60, mutBonus: 0.30, ru: "Дворец Луки",        en: "Luca Palace" }
+  ];
+
+  const GARDEN_DECOR = [
+    { id: "lantern",  icon: "🏮", cost: 140,  ru: "Садовый фонарик",   en: "Garden Lantern",   descRu: "Полив держится +50%",    descEn: "Water lasts +50% longer" },
+    { id: "fountain", icon: "⛲", cost: 450,  ru: "Каменный фонтан",   en: "Stone Fountain",   descRu: "Рост цветов +25%",       descEn: "Growth speed +25%" },
+    { id: "hive",     icon: "🐝", cost: 950,  ru: "Домик пчёл",        en: "Beehive",          descRu: "Шанс мутаций +15%",      descEn: "Mutation chance +15%" },
+    { id: "chime",    icon: "🎐", cost: 2000, ru: "Хрустальный ветерок", en: "Wind Chime",     descRu: "Награда за заказы +45%", descEn: "Order rewards +45%" },
+    { id: "lucatree", icon: "🌳", cost: 5500, ru: "Мини-Лука-дерево",  en: "Mini Luca Tree",   descRu: "+15⭐ каждые 5 сек",     descEn: "+15⭐ every 5s" }
+  ];
+
+  const ORDER_NEIGHBORS = [
+    { id: "yunguo",   ru: "Юньго",     en: "Yunguo" },
+    { id: "medowlyn", ru: "Мэдоулин",  en: "Medowlyn" },
+    { id: "izochi",   ru: "Исаки",     en: "Isaki" },
+    { id: "rebella",  ru: "Ребелла",   en: "Rebella" },
+    { id: "safiri",   ru: "Мсафири",   en: "Msafiri" },
+    { id: "heyu",     ru: "Хэюй",      en: "Heyu" },
+    { id: "tika",     ru: "Тика",      en: "Tika" },
+    { id: "manman",   ru: "Манна",     en: "Manna" }
+  ];
+
+  const STR = {
+    ru: {
+      gamesTitle: "Мини-игры",
+      gamesSub: "Слияние соседей и уютный мини-сад скрещивания цветов",
+      tabSuika: "Слияние соседей",
+      tabGarden: "Мини-сад",
+      // Suika
+      score: "Счёт",
+      best: "Рекорд",
+      next: "Следующий",
+      restart: "Заново",
+      suikaHint: "Наведи и кликни, чтобы бросить соседа. Одинаковые сливаются в следующего!",
+      suikaEvo: "Цепочка слияний",
+      suikaOver: "Стакан переполнен!",
+      suikaOverSub: "Попробуй побить рекорд",
+      suikaPlayAgain: "Играть снова",
+      suikaDanger: "Опасно! Стакан почти полон",
+      suikaMaxMerge: "ДВА ИСАКИ! +4096",
+      // Garden (Expanded 4x4 Tycoon)
+      gardenCoins: "Монеты",
+      gardenFound: "Гибриды",
+      gardenPlots: "Грядки",
+      gardenSpecies: "Вид",
+      gardenToolPlant: "Сажать / Полить",
+      gardenToolFert: "Удобрить (15⭐)",
+      gardenToolHarvest: "Собрать",
+      gardenSideHelpers: "Помощники",
+      gardenSideSeeds: "Семена",
+      gardenSideHouse: "Домик",
+      gardenOrderLbl: "Заказ соседа",
+      gardenOrderSkip: "Пропустить",
+      gardenOrderDone: "Заказ выполнен: +{c}⭐!",
+      gardenHouseLbl: "Дом сада",
+      gardenHouseUp: "Улучшить дом",
+      gardenHouseMax: "Максимум",
+      gardenDecorLbl: "Декор и бонусы",
+      gardenOwned: "Есть",
+      gardenUnlockPlot: "Открыть",
+      gardenUnlockSp: "Купить вид",
+      gardenLv: "Ур. {lv}/3",
+      gardenMax: "МАКС",
+      gardenNeedCoins: "Не хватает монет",
+      gardenNoWater: "Сухой! Полей",
+      gardenMature: "Готов",
+      gardenFertOn: "Удобрен",
+      gardenNewHybrid: "Новый гибрид: {name} (+{coins}⭐)!",
+      gardenHarvested: "+{coins}⭐",
+      gardenPassiveLine: "🌳 +{c}⭐ / 5с",
+      gardenHint: "Посади 2 цветка одного вида рядом и поливай их — только политые зрелые цветы дают гибриды! За монеты открывай новые грядки, виды, домик и декор.",
+      gardenReset: "Сбросить сад",
+      gardenRecipes: "Рецепты этого вида",
+      gardenResetConfirm: "Сбросить весь мини-сад (монеты, грядки, дом, декор, помощников и открытые гибриды)?",
+      gardenEmpty: "Посадить",
+      gardenFree: "беспл.",
+      gardenCost: "{c}⭐",
+      gardenTier0: "База",
+      gardenTier1: "2-е пок.",
+      gardenTier2: "Редкий",
+      gardenTier3: "Супер",
+      gardenBonusCoins: "Монеты +{p}%",
+      gardenBonusMut: "Мутации +{p}%",
+      gardenLocked: "Закрыто",
+      gardenUnlockToast: "Открыто: {name}!"
+    },
+    en: {
+      gamesTitle: "Mini-games",
+      gamesSub: "Neighbor Merge & cozy flower breeding mini-garden",
+      tabSuika: "Neighbor Merge",
+      tabGarden: "Mini Garden",
+      // Suika
+      score: "Score",
+      best: "Best",
+      next: "Next",
+      restart: "Restart",
+      suikaHint: "Aim and click/tap to drop a neighbor. Matching neighbors merge into the next one!",
+      suikaEvo: "Merge chain",
+      suikaOver: "Jar is full!",
+      suikaOverSub: "Try to beat your best score",
+      suikaPlayAgain: "Play again",
+      suikaDanger: "Danger! Almost full",
+      suikaMaxMerge: "TWO ISAKIS! +4096",
+      // Garden (Expanded 4x4 Tycoon)
+      gardenCoins: "Coins",
+      gardenFound: "Hybrids",
+      gardenPlots: "Plots",
+      gardenSpecies: "Species",
+      gardenToolPlant: "Plant / Water",
+      gardenToolFert: "Fertilize (15⭐)",
+      gardenToolHarvest: "Harvest",
+      gardenSideHelpers: "Helpers",
+      gardenSideSeeds: "Seeds",
+      gardenSideHouse: "House",
+      gardenOrderLbl: "Neighbor Order",
+      gardenOrderSkip: "Skip",
+      gardenOrderDone: "Order complete: +{c}⭐!",
+      gardenHouseLbl: "Garden House",
+      gardenHouseUp: "Upgrade",
+      gardenHouseMax: "Maxed",
+      gardenDecorLbl: "Decor & Bonuses",
+      gardenOwned: "Owned",
+      gardenUnlockPlot: "Unlock",
+      gardenUnlockSp: "Buy species",
+      gardenLv: "Lv {lv}/3",
+      gardenMax: "MAX",
+      gardenNeedCoins: "Not enough coins",
+      gardenNoWater: "Dry! Water me",
+      gardenMature: "Ready",
+      gardenFertOn: "Fertilized",
+      gardenNewHybrid: "New hybrid: {name} (+{coins}⭐)!",
+      gardenHarvested: "+{coins}⭐",
+      gardenPassiveLine: "🌳 +{c}⭐ / 5s",
+      gardenHint: "Plant 2 flowers of the same species adjacent and keep them watered — only watered mature pairs sprout hybrids!",
+      gardenReset: "Reset garden",
+      gardenRecipes: "Recipes for this species",
+      gardenResetConfirm: "Reset the mini garden (coins, plots, house, decor, helpers & discovered hybrids)?",
+      gardenEmpty: "Plant",
+      gardenFree: "free",
+      gardenCost: "{c}⭐",
+      gardenTier0: "Base",
+      gardenTier1: "Gen 2",
+      gardenTier2: "Rare",
+      gardenTier3: "Super",
+      gardenBonusCoins: "Coins +{p}%",
+      gardenBonusMut: "Mutations +{p}%",
+      gardenLocked: "Locked",
+      gardenUnlockToast: "Unlocked: {name}!"
+    }
+  };
+
+  let activeCtx = null;
+  let rootEl = null;
+  let activeSub = "suika";
+  let currentCleanup = null;
+
+  function lang() {
+    return (activeCtx && activeCtx.getLang && activeCtx.getLang() === "en") ? "en" : "ru";
+  }
+  function isEn() { return lang() === "en"; }
+  function gt(key, vars) {
+    let s = (STR[lang()] && STR[lang()][key]) || STR.ru[key] || key;
+    if (vars) {
+      for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
+    }
+    return s;
+  }
+  function esc(v) {
+    return activeCtx && activeCtx.esc ? activeCtx.esc(v) : String(v ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+  }
+  function safeGet(key, fallback) {
+    try {
+      const v = localStorage.getItem(key);
+      return v == null ? fallback : v;
+    } catch { return fallback; }
+  }
+  function fmtCoins(n) {
+    const v = Math.round(Number(n) || 0);
+    if (v >= 1e6) return `${(v / 1e6).toFixed(1).replace(/\.0$/, "")}M`;
+    if (v >= 1e4) return `${(v / 1e3).toFixed(1).replace(/\.0$/, "")}k`;
+    return String(v);
+  }
+  function safeSet(key, val) {
+    try { localStorage.setItem(key, val); } catch {}
+  }
+
+  function cleanupActiveGame() {
+    if (typeof currentCleanup === "function") {
+      try { currentCleanup(); } catch {}
+    }
+    currentCleanup = null;
+  }
+
+  function unmount() {
+    cleanupActiveGame();
+    rootEl = null;
+  }
+
+  function getSubTab() { return activeSub; }
+
+  function mount(containerEl, ctx, initialSubTab) {
+    cleanupActiveGame();
+    rootEl = containerEl;
+    activeCtx = ctx || activeCtx;
+    if (initialSubTab && ["suika", "garden"].includes(initialSubTab)) {
+      activeSub = initialSubTab;
+    }
+    renderShell();
+  }
+
+  function renderShell() {
+    if (!rootEl) return;
+    cleanupActiveGame();
+    const iconHtml = (activeCtx && activeCtx.renderCatIcon) ? activeCtx.renderCatIcon("games") : "";
+    rootEl.innerHTML = `
+      <div class="card games-head-card">
+        <div class="section-head" style="margin-bottom:10px">
+          <div class="cat-header">
+            <div class="cat-icon-box">${iconHtml}</div>
+            <div>
+              <h2>${esc(gt("gamesTitle"))}</h2>
+              <p>${esc(gt("gamesSub"))}</p>
+            </div>
+          </div>
+        </div>
+        <div class="games-tabs" role="tablist" aria-label="${esc(gt("gamesTitle"))}">
+          <button type="button" class="games-tab-btn${activeSub === "suika" ? " active" : ""}" data-gtag="suika" role="tab" aria-selected="${activeSub === "suika"}">
+            <span aria-hidden="true">🫧</span><span>${esc(gt("tabSuika"))}</span>
+          </button>
+          <button type="button" class="games-tab-btn${activeSub === "garden" ? " active" : ""}" data-gtag="garden" role="tab" aria-selected="${activeSub === "garden"}">
+            <span aria-hidden="true">🌻</span><span>${esc(gt("tabGarden"))}</span>
+          </button>
+        </div>
+      </div>
+      <div id="gamesStage"></div>
+    `;
+    rootEl.querySelectorAll("[data-gtag]").forEach(btn => {
+      btn.onclick = () => {
+        const next = btn.dataset.gtag;
+        if (next === activeSub) return;
+        activeSub = next;
+        renderShell();
+      };
+    });
+    const stage = rootEl.querySelector("#gamesStage");
+    if (!stage) return;
+    if (activeSub === "suika") currentCleanup = mountSuika(stage);
+    else currentCleanup = mountGarden(stage);
+  }
+
+  /* =========================================================================
+     GAME 1: SUIKA (Neighbor Merge)
+  ========================================================================= */
+  function mountSuika(stage) {
+    const W = 400;
+    const H = 520;
+    const DANGER_Y = 84;
+    const GRAVITY = 980;
+    const SUBSTEPS = 6;
+    const DROP_COOLDOWN_MS = 420;
+    const SPAWN_MAX_TIER = 4; // 0..4 (Tika..Yunguo)
+
+    let bestScore = Math.max(0, Number(safeGet(STORAGE_SUIKA_BEST, "0")) || 0);
+    let score = 0;
+    let gameOver = false;
+    let dangerTimer = 0;
+    let nextId = 1;
+    let balls = [];
+    let particles = [];
+    let popups = [];
+    let curTier = randSpawnTier();
+    let nextTier = randSpawnTier();
+    let aimX = W / 2;
+    let lastDropAt = 0;
+    let maxBannerText = "";
+    let maxBannerTimer = 0;
+    let rafId = 0;
+    let lastTs = 0;
+
+    function randSpawnTier() {
+      const r = Math.random();
+      if (r < 0.30) return 0;
+      if (r < 0.56) return 1;
+      if (r < 0.78) return 2;
+      if (r < 0.92) return 3;
+      return SPAWN_MAX_TIER;
+    }
+
+    const evoHtml = SUIKA_TIERS.map((trItem, idx) => `
+      <span class="suika-evo-item" title="${esc(isEn() ? trItem.en : trItem.ru)} (${trItem.pts})">
+        <img src="assets/neighbors/${esc(trItem.id)}.webp" alt="" loading="lazy">
+      </span>${idx < SUIKA_TIERS.length - 1 ? `<span class="suika-evo-arr" aria-hidden="true">›</span>` : ""}
+    `).join("");
+
+    stage.innerHTML = `
+      <div class="card suika-wrap">
+        <div class="suika-layout">
+          <div class="suika-board-col">
+            <div class="suika-canvas-box">
+              <canvas id="suikaCanvas" class="suika-canvas" width="${W}" height="${H}"></canvas>
+              <div id="suikaOverlay" class="suika-overlay hidden">
+                <div class="suika-over-card">
+                  <h3>${esc(gt("suikaOver"))}</h3>
+                  <p>${esc(gt("suikaOverSub"))}</p>
+                  <div class="suika-over-score num" id="suikaOverScore">0</div>
+                  <button type="button" class="btn btn-primary" id="suikaOverRestartBtn">${esc(gt("suikaPlayAgain"))}</button>
+                </div>
+              </div>
+            </div>
+            <div class="suika-hint">${esc(gt("suikaHint"))}</div>
+          </div>
+          <aside class="suika-side">
+            <div class="suika-stat-grid">
+              <div class="suika-stat">
+                <span>${esc(gt("score"))}</span>
+                <b class="num" id="suikaScoreVal">0</b>
+              </div>
+              <div class="suika-stat">
+                <span>${esc(gt("best"))}</span>
+                <b class="num" id="suikaBestVal">${bestScore}</b>
+              </div>
+            </div>
+            <div class="suika-next-box">
+              <span>${esc(gt("next"))}</span>
+              <div class="suika-next-preview" id="suikaNextPreview"></div>
+            </div>
+            <button type="button" class="btn" id="suikaRestartBtn" style="width:100%">${esc(gt("restart"))}</button>
+            <div class="suika-evo-box">
+              <div class="suika-evo-title">${esc(gt("suikaEvo"))}</div>
+              <div class="suika-evo">${evoHtml}</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    `;
+
+    const canvas = stage.querySelector("#suikaCanvas");
+    const ctx2d = canvas.getContext("2d");
+    const scoreEl = stage.querySelector("#suikaScoreVal");
+    const bestEl = stage.querySelector("#suikaBestVal");
+    const nextPrevEl = stage.querySelector("#suikaNextPreview");
+    const overEl = stage.querySelector("#suikaOverlay");
+    const overScoreEl = stage.querySelector("#suikaOverScore");
+
+    const imgCache = new Map();
+    SUIKA_TIERS.forEach(tObj => {
+      const im = new Image();
+      im.src = `assets/neighbors/${tObj.id}.webp`;
+      imgCache.set(tObj.id, im);
+    });
+
+    function setupDpr() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    setupDpr();
+
+    function renderNextPreview() {
+      const tObj = SUIKA_TIERS[nextTier];
+      if (!nextPrevEl || !tObj) return;
+      nextPrevEl.innerHTML = `
+        <span class="suika-next-ring" style="border-color:${tObj.color}">
+          <img src="assets/neighbors/${esc(tObj.id)}.webp" alt="${esc(isEn() ? tObj.en : tObj.ru)}">
+        </span>
+        <b>${esc(isEn() ? tObj.en : tObj.ru)}</b>
+      `;
+    }
+
+    function addScore(pts) {
+      score += pts;
+      if (scoreEl) scoreEl.textContent = String(score);
+      if (score > bestScore) {
+        bestScore = score;
+        safeSet(STORAGE_SUIKA_BEST, String(bestScore));
+        if (bestEl) bestEl.textContent = String(bestScore);
+      }
+    }
+
+    function spawnBurst(x, y, color, count) {
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const spd = 70 + Math.random() * 140;
+        particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 30,
+          r: 3 + Math.random() * 4,
+          color,
+          life: 0.45 + Math.random() * 0.25,
+          maxLife: 0.7
+        });
+      }
+    }
+
+    function addPopup(x, y, text, color) {
+      popups.push({ x, y, text, color: color || "#ffe8a3", life: 0.85, maxLife: 0.85 });
+    }
+
+    function resetGame() {
+      balls = [];
+      particles = [];
+      popups = [];
+      score = 0;
+      dangerTimer = 0;
+      gameOver = false;
+      maxBannerTimer = 0;
+      curTier = randSpawnTier();
+      nextTier = randSpawnTier();
+      aimX = W / 2;
+      lastDropAt = 0;
+      if (scoreEl) scoreEl.textContent = "0";
+      if (overEl) overEl.classList.add("hidden");
+      renderNextPreview();
+    }
+
+    function getPointerLogicalX(e) {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width) return W / 2;
+      return ((e.clientX - rect.left) / rect.width) * W;
+    }
+
+    function clampAim(x, tier) {
+      const r = SUIKA_TIERS[tier].r;
+      return Math.max(r + 6, Math.min(W - r - 6, x));
+    }
+
+    function dropBall() {
+      if (gameOver) return;
+      const now = performance.now();
+      if (now - lastDropAt < DROP_COOLDOWN_MS) return;
+      lastDropAt = now;
+      const tObj = SUIKA_TIERS[curTier];
+      const x = clampAim(aimX, curTier);
+      balls.push({
+        id: nextId++,
+        tier: curTier,
+        x,
+        y: 44,
+        vx: (Math.random() - 0.5) * 8,
+        vy: 15,
+        r: tObj.r,
+        rot: 0,
+        vrot: 0,
+        age: 0,
+        scale: 1
+      });
+      curTier = nextTier;
+      nextTier = randSpawnTier();
+      aimX = clampAim(aimX, curTier);
+      renderNextPreview();
+    }
+
+    const onPointerMove = e => {
+      aimX = clampAim(getPointerLogicalX(e), curTier);
+    };
+    const onPointerDown = e => {
+      if (e.button !== undefined && e.button !== 0) return;
+      aimX = clampAim(getPointerLogicalX(e), curTier);
+      try { canvas.setPointerCapture(e.pointerId); } catch {}
+    };
+    const onPointerUp = e => {
+      if (e.button !== undefined && e.button !== 0) return;
+      aimX = clampAim(getPointerLogicalX(e), curTier);
+      dropBall();
+    };
+
+    canvas.addEventListener("pointermove", onPointerMove);
+    canvas.addEventListener("pointerdown", onPointerDown);
+    canvas.addEventListener("pointerup", onPointerUp);
+
+    stage.querySelector("#suikaRestartBtn").onclick = resetGame;
+    stage.querySelector("#suikaOverRestartBtn").onclick = resetGame;
+
+    function stepPhysics(dt) {
+      const subDt = dt / SUBSTEPS;
+      for (const b of balls) {
+        b.age += dt;
+        if (b.scale > 1) b.scale = Math.max(1, b.scale - dt * 3.2);
+      }
+
+      const mergedIds = new Set();
+      const pendingSpawns = [];
+
+      for (let s = 0; s < SUBSTEPS; s++) {
+        for (const b of balls) {
+          b.vy += GRAVITY * subDt;
+          b.vx *= Math.pow(0.992, subDt * 60);
+          b.vy *= Math.pow(0.996, subDt * 60);
+          b.x += b.vx * subDt;
+          b.y += b.vy * subDt;
+          b.rot += b.vrot * subDt;
+          b.vrot *= Math.pow(0.96, subDt * 60);
+
+          if (b.x - b.r < 4) {
+            b.x = 4 + b.r;
+            b.vx = Math.abs(b.vx) * 0.28;
+          } else if (b.x + b.r > W - 4) {
+            b.x = W - 4 - b.r;
+            b.vx = -Math.abs(b.vx) * 0.28;
+          }
+          if (b.y + b.r > H - 4) {
+            b.y = H - 4 - b.r;
+            if (Math.abs(b.vy) > 45) b.vy = -b.vy * 0.22;
+            else b.vy = 0;
+            b.vx *= 0.90;
+            b.vrot = b.vx / b.r;
+          }
+        }
+
+        for (let i = 0; i < balls.length; i++) {
+          const a = balls[i];
+          if (mergedIds.has(a.id)) continue;
+          for (let j = i + 1; j < balls.length; j++) {
+            const b = balls[j];
+            if (mergedIds.has(b.id)) continue;
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const distSq = dx * dx + dy * dy;
+            const minDist = a.r + b.r;
+            if (distSq >= minDist * minDist) continue;
+
+            if (a.tier === b.tier) {
+              mergedIds.add(a.id);
+              mergedIds.add(b.id);
+              const mx = (a.x + b.x) / 2;
+              const my = (a.y + b.y) / 2;
+              if (a.tier < SUIKA_TIERS.length - 1) {
+                const nt = a.tier + 1;
+                pendingSpawns.push({ tier: nt, x: mx, y: my, vx: (a.vx + b.vx) * 0.25, vy: Math.min(a.vy, b.vy) * 0.2 - 80 });
+                addScore(SUIKA_TIERS[nt].pts);
+                spawnBurst(mx, my, SUIKA_TIERS[nt].color, 12);
+                addPopup(mx, my - 10, `+${SUIKA_TIERS[nt].pts}`, SUIKA_TIERS[nt].color);
+              } else {
+                addScore(4096);
+                spawnBurst(mx, my, "#ffe8a3", 28);
+                addPopup(mx, my - 12, "+4096!", "#ffe8a3");
+                maxBannerText = gt("suikaMaxMerge");
+                maxBannerTimer = 2.6;
+              }
+              break;
+            }
+
+            const dist = Math.sqrt(distSq) || 0.001;
+            const nx = dx / dist;
+            const ny = dy / dist;
+            const overlap = minDist - dist;
+            const ma = a.r * a.r;
+            const mb = b.r * b.r;
+            const invSum = 1 / (ma + mb);
+            a.x -= nx * overlap * (mb * invSum);
+            a.y -= ny * overlap * (mb * invSum);
+            b.x += nx * overlap * (ma * invSum);
+            b.y += ny * overlap * (ma * invSum);
+
+            const rvx = b.vx - a.vx;
+            const rvy = b.vy - a.vy;
+            const vn = rvx * nx + rvy * ny;
+            if (vn < 0) {
+              const e = 0.22;
+              const imp = (-(1 + e) * vn) / (1 / ma + 1 / mb);
+              a.vx -= (imp * nx) / ma;
+              a.vy -= (imp * ny) / ma;
+              b.vx += (imp * nx) / mb;
+              b.vy += (imp * ny) / mb;
+
+              const tx = -ny;
+              const ty = nx;
+              const vt = rvx * tx + rvy * ty;
+              const fric = Math.max(-0.08 * imp, Math.min(0.08 * imp, -vt * 0.25));
+              a.vx -= (fric * tx) / ma;
+              a.vy -= (fric * ty) / ma;
+              b.vx += (fric * tx) / mb;
+              b.vy += (fric * ty) / mb;
+              a.vrot -= (fric / ma) * 0.12;
+              b.vrot += (fric / mb) * 0.12;
+            }
+          }
+        }
+      }
+
+      if (mergedIds.size) {
+        balls = balls.filter(b => !mergedIds.has(b.id));
+      }
+      for (const sp of pendingSpawns) {
+        const tObj = SUIKA_TIERS[sp.tier];
+        balls.push({
+          id: nextId++,
+          tier: sp.tier,
+          x: Math.max(tObj.r + 4, Math.min(W - tObj.r - 4, sp.x)),
+          y: Math.max(tObj.r + 4, Math.min(H - tObj.r - 4, sp.y)),
+          vx: sp.vx,
+          vy: sp.vy,
+          r: tObj.r,
+          rot: 0,
+          vrot: 0,
+          age: 0.4,
+          scale: 1.24
+        });
+      }
+
+      // Danger check
+      let breaching = false;
+      for (const b of balls) {
+        if (b.age > 0.85 && b.y - b.r < DANGER_Y) {
+          breaching = true;
+          break;
+        }
+      }
+      if (breaching) {
+        dangerTimer += dt;
+        if (dangerTimer >= 2.0) {
+          gameOver = true;
+          if (overScoreEl) overScoreEl.textContent = String(score);
+          if (overEl) overEl.classList.remove("hidden");
+        }
+      } else {
+        dangerTimer = Math.max(0, dangerTimer - dt * 2.2);
+      }
+
+      for (const p of particles) {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 260 * dt;
+        p.life -= dt;
+      }
+      particles = particles.filter(p => p.life > 0);
+      for (const pp of popups) {
+        pp.y -= 36 * dt;
+        pp.life -= dt;
+      }
+      popups = popups.filter(pp => pp.life > 0);
+      if (maxBannerTimer > 0) maxBannerTimer = Math.max(0, maxBannerTimer - dt);
+    }
+
+    function drawNeighborCircle(x, y, r, tier, rot, alpha) {
+      const tObj = SUIKA_TIERS[tier];
+      const img = imgCache.get(tObj.id);
+      ctx2d.save();
+      ctx2d.globalAlpha = alpha == null ? 1 : alpha;
+      ctx2d.translate(x, y);
+      if (rot) ctx2d.rotate(rot);
+
+      ctx2d.beginPath();
+      ctx2d.arc(0, 0, r, 0, Math.PI * 2);
+      ctx2d.fillStyle = "rgba(255,250,240,0.92)";
+      ctx2d.fill();
+      ctx2d.lineWidth = 3;
+      ctx2d.strokeStyle = tObj.color;
+      ctx2d.stroke();
+
+      if (img && img.complete && img.naturalWidth > 0) {
+        ctx2d.save();
+        ctx2d.beginPath();
+        ctx2d.arc(0, 0, r - 2.5, 0, Math.PI * 2);
+        ctx2d.clip();
+        const s = (r - 1.5) * 2;
+        ctx2d.drawImage(img, -s / 2, -s / 2, s, s);
+        ctx2d.restore();
+      } else {
+        ctx2d.fillStyle = tObj.color;
+        ctx2d.beginPath();
+        ctx2d.arc(0, 0, r * 0.72, 0, Math.PI * 2);
+        ctx2d.fill();
+        ctx2d.fillStyle = "#1c1c20";
+        ctx2d.font = `700 ${Math.max(11, Math.round(r * 0.72))}px sans-serif`;
+        ctx2d.textAlign = "center";
+        ctx2d.textBaseline = "middle";
+        ctx2d.fillText((tObj.ru || "?")[0], 0, 1);
+      }
+      ctx2d.restore();
+    }
+
+    function draw() {
+      const isLight = document.documentElement.dataset.theme === "light" || document.documentElement.dataset.tone === "light";
+      ctx2d.clearRect(0, 0, W, H);
+
+      // Soft jar background
+      const grad = ctx2d.createLinearGradient(0, 0, 0, H);
+      if (isLight) {
+        grad.addColorStop(0, "rgba(255,252,244,0.85)");
+        grad.addColorStop(1, "rgba(241,234,218,0.92)");
+      } else {
+        grad.addColorStop(0, "rgba(26,30,44,0.72)");
+        grad.addColorStop(1, "rgba(18,21,32,0.88)");
+      }
+      ctx2d.fillStyle = grad;
+      ctx2d.fillRect(0, 0, W, H);
+
+      // Danger line
+      const dangerRatio = Math.min(1, dangerTimer / 2.0);
+      ctx2d.save();
+      ctx2d.setLineDash([7, 6]);
+      ctx2d.lineWidth = dangerRatio > 0 ? 2.5 : 1.5;
+      ctx2d.strokeStyle = dangerRatio > 0
+        ? `rgba(244,63,94,${0.55 + Math.sin(performance.now() * 0.015) * 0.35})`
+        : (isLight ? "rgba(90,82,66,0.28)" : "rgba(255,255,255,0.18)");
+      ctx2d.beginPath();
+      ctx2d.moveTo(6, DANGER_Y);
+      ctx2d.lineTo(W - 6, DANGER_Y);
+      ctx2d.stroke();
+      ctx2d.restore();
+
+      if (dangerRatio > 0.08 && !gameOver) {
+        ctx2d.fillStyle = "rgba(244,63,94,0.92)";
+        ctx2d.font = "600 11px sans-serif";
+        ctx2d.textAlign = "center";
+        ctx2d.fillText(`${gt("suikaDanger")} (${Math.max(0.1, 2.0 - dangerTimer).toFixed(1)}s)`, W / 2, DANGER_Y - 8);
+      }
+
+      // Drop guide & preview
+      if (!gameOver && performance.now() - lastDropAt >= DROP_COOLDOWN_MS * 0.65) {
+        const px = clampAim(aimX, curTier);
+        ctx2d.save();
+        ctx2d.setLineDash([4, 5]);
+        ctx2d.lineWidth = 1.5;
+        ctx2d.strokeStyle = isLight ? "rgba(90,82,66,0.24)" : "rgba(255,255,255,0.18)";
+        ctx2d.beginPath();
+        ctx2d.moveTo(px, 44);
+        ctx2d.lineTo(px, H - 8);
+        ctx2d.stroke();
+        ctx2d.restore();
+        drawNeighborCircle(px, 44, SUIKA_TIERS[curTier].r, curTier, 0, 0.92);
+      }
+
+      // Balls
+      for (const b of balls) {
+        drawNeighborCircle(b.x, b.y, b.r * b.scale, b.tier, b.rot, 1);
+      }
+
+      // Particles
+      for (const p of particles) {
+        ctx2d.save();
+        ctx2d.globalAlpha = Math.max(0, p.life / p.maxLife);
+        ctx2d.fillStyle = p.color;
+        ctx2d.beginPath();
+        ctx2d.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx2d.fill();
+        ctx2d.restore();
+      }
+
+      // Popups
+      for (const pp of popups) {
+        ctx2d.save();
+        ctx2d.globalAlpha = Math.max(0, pp.life / pp.maxLife);
+        ctx2d.font = "700 15px sans-serif";
+        ctx2d.textAlign = "center";
+        ctx2d.lineWidth = 3;
+        ctx2d.strokeStyle = "rgba(16,18,28,0.85)";
+        ctx2d.strokeText(pp.text, pp.x, pp.y);
+        ctx2d.fillStyle = pp.color;
+        ctx2d.fillText(pp.text, pp.x, pp.y);
+        ctx2d.restore();
+      }
+
+      if (maxBannerTimer > 0 && maxBannerText) {
+        ctx2d.save();
+        ctx2d.fillStyle = "rgba(234,179,84,0.95)";
+        ctx2d.font = "800 18px sans-serif";
+        ctx2d.textAlign = "center";
+        ctx2d.fillText(maxBannerText, W / 2, 130);
+        ctx2d.restore();
+      }
+    }
+
+    function loop(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.033, Math.max(0.001, (ts - lastTs) / 1000));
+      lastTs = ts;
+      if (!gameOver && !document.hidden) stepPhysics(dt);
+      draw();
+      rafId = requestAnimationFrame(loop);
+    }
+
+    renderNextPreview();
+    rafId = requestAnimationFrame(loop);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      canvas.removeEventListener("pointermove", onPointerMove);
+      canvas.removeEventListener("pointerdown", onPointerDown);
+      canvas.removeEventListener("pointerup", onPointerUp);
+    };
+  }
+
+  /* =========================================================================
+     GAME 3: EXPANDED MINI FLOWER GARDEN (2×2 -> 4×4 Cozy Tycoon)
+  ========================================================================= */
+  function defaultGardenState() {
+    return {
+      coins: 45,
+      unlockedPlots: [5, 6, 9, 10], // 2×2 center of 4×4
+      unlockedSpecies: [0],
+      discovered: {},
+      helpers: { medowlyn: 0, izochi: 0, yunguo: 0, safiri: 0 },
+      houseLv: 0,
+      decor: {},
+      plots: Array.from({ length: 16 }, () => null),
+      selectedSpecies: 0,
+      selectedColor: "",
+      tool: "plant",
+      sideTab: "helpers",
+      order: null
+    };
+  }
+
+  function loadGardenState(maxSpecies) {
+    const base = defaultGardenState();
+    try {
+      const raw = JSON.parse(safeGet(STORAGE_GARDEN, "null"));
+      if (!raw || typeof raw !== "object") return base;
+      base.coins = Math.max(0, Math.round(Number(raw.coins) || 45));
+      if (Array.isArray(raw.unlockedPlots) && raw.unlockedPlots.length >= 4) {
+        base.unlockedPlots = [...new Set(raw.unlockedPlots.filter(i => i >= 0 && i < 16))];
+      }
+      if (Array.isArray(raw.unlockedSpecies) && raw.unlockedSpecies.length >= 1) {
+        base.unlockedSpecies = [...new Set(raw.unlockedSpecies.filter(i => i >= 0 && i < maxSpecies))];
+      }
+      base.discovered = (raw.discovered && typeof raw.discovered === "object") ? raw.discovered : {};
+      if (raw.helpers && typeof raw.helpers === "object") {
+        for (const h of GARDEN_HELPERS) {
+          base.helpers[h.id] = Math.max(0, Math.min(3, Math.round(Number(raw.helpers[h.id]) || 0)));
+        }
+      }
+      base.houseLv = Math.max(0, Math.min(GARDEN_HOUSES.length - 1, Math.round(Number(raw.houseLv) || 0)));
+      base.decor = (raw.decor && typeof raw.decor === "object") ? raw.decor : {};
+      base.selectedSpecies = base.unlockedSpecies.includes(Number(raw.selectedSpecies)) ? Number(raw.selectedSpecies) : base.unlockedSpecies[0];
+      base.selectedColor = typeof raw.selectedColor === "string" ? raw.selectedColor : "";
+      base.tool = ["plant", "fert", "harvest"].includes(raw.tool) ? raw.tool : "plant";
+      base.sideTab = ["helpers", "seeds", "house"].includes(raw.sideTab) ? raw.sideTab : "helpers";
+      if (Array.isArray(raw.plots) && raw.plots.length === 16) {
+        base.plots = raw.plots.map(p => (p && typeof p === "object" && typeof p.color === "string") ? p : null);
+      }
+      if (raw.order && typeof raw.order === "object" && typeof raw.order.color === "string") {
+        base.order = raw.order;
+      }
+      return base;
+    } catch { return base; }
+  }
+
+  function mountGarden(stage) {
+    const fData = (activeCtx && activeCtx.flowerData) || [];
+    const fMeta = (activeCtx && activeCtx.FLOWER_META) || [];
+    const getSteps = activeCtx?.getRecipeSteps || (() => ({ steps: [] }));
+    const getIconUrl = activeCtx?.flowerIconUrl || (() => "");
+    const swatches = activeCtx?.COLOR_SWATCH || {};
+
+    const totalHybrids = fData.reduce((n, f) => n + f[3].length, 0);
+    const gs = loadGardenState(fData.length);
+    let toastMsg = "";
+    let toastTimer = 0;
+    let tickId = 0;
+    let autoWaterAccum = 0;
+    let mutAccum = 0;
+    let treeAccum = 0;
+
+    const saveG = () => safeSet(STORAGE_GARDEN, JSON.stringify(gs));
+    const colorLabel = c => (activeCtx?.tr ? activeCtx.tr(c) : c);
+    const spLabel = si => fData[si] ? (isEn() ? fData[si][1] : fData[si][0]) : "";
+
+    function getSpeciesColors(si) {
+      const f = fData[si];
+      if (!f) return { bases: [], hybrids: [], steps: [] };
+      const recipes = f[3];
+      const { steps } = getSteps(recipes);
+      const produced = new Set(recipes.map(r => r[2]));
+      const baseSet = new Set();
+      for (const [p1, p2] of recipes) {
+        if (!produced.has(p1)) baseSet.add(p1);
+        if (!produced.has(p2)) baseSet.add(p2);
+      }
+      const hybMap = new Map();
+      recipes.forEach((r, j) => {
+        if (gs.discovered[`${si}-${j}`]) {
+          const prev = hybMap.get(r[2]);
+          const tNum = Math.min(steps[j] || 1, 3);
+          if (!prev || tNum > prev) hybMap.set(r[2], tNum);
+        }
+      });
+      return {
+        bases: [...baseSet],
+        hybrids: [...hybMap.entries()].map(([color, tier]) => ({ color, tier })),
+        steps
+      };
+    }
+
+    function getTierOfColor(si, color) {
+      const f = fData[si];
+      if (!f) return 0;
+      const { steps } = getSteps(f[3]);
+      let best = 0;
+      f[3].forEach((r, j) => {
+        if (r[2] === color) best = Math.max(best, Math.min(steps[j] || 1, 3));
+      });
+      return best;
+    }
+
+    function ensureSelectedColor() {
+      if (!gs.unlockedSpecies.includes(gs.selectedSpecies)) gs.selectedSpecies = gs.unlockedSpecies[0] || 0;
+      const info = getSpeciesColors(gs.selectedSpecies);
+      const all = [...info.bases, ...info.hybrids.map(h => h.color)];
+      if (!all.includes(gs.selectedColor)) gs.selectedColor = all[0] || "";
+    }
+    ensureSelectedColor();
+
+    function getCoinMultiplier() {
+      const safLv = gs.helpers.safiri || 0;
+      const safBonus = [0, 0.35, 0.75, 1.25][safLv] || 0;
+      const hBonus = GARDEN_HOUSES[gs.houseLv]?.coinBonus || 0;
+      return 1 + safBonus + hBonus;
+    }
+    function getGrowthMultiplier() {
+      const izLv = gs.helpers.izochi || 0;
+      const izBonus = [0, 0.40, 0.80, 1.30][izLv] || 0;
+      const dBonus = gs.decor.fountain ? 0.25 : 0;
+      return 1 + izBonus + dBonus;
+    }
+    function getMutationBonus() {
+      const yLv = gs.helpers.yunguo || 0;
+      const yBonus = [0, 0.15, 0.30, 0.50][yLv] || 0;
+      const hBonus = GARDEN_HOUSES[gs.houseLv]?.mutBonus || 0;
+      const dBonus = gs.decor.hive ? 0.15 : 0;
+      return yBonus + hBonus + dBonus;
+    }
+    function nextPlotCost() {
+      const bought = Math.max(0, gs.unlockedPlots.length - 4);
+      return PLOT_UNLOCK_COSTS[Math.min(bought, PLOT_UNLOCK_COSTS.length - 1)];
+    }
+
+    function rollOrder() {
+      const si = gs.unlockedSpecies[Math.floor(Math.random() * gs.unlockedSpecies.length)] || 0;
+      const info = getSpeciesColors(si);
+      const pool = [
+        ...info.bases.map(c => ({ c, tier: 0 })),
+        ...info.hybrids.map(h => ({ c: h.color, tier: h.tier }))
+      ];
+      const pick = (pool.length && info.hybrids.length && Math.random() < 0.5)
+        ? info.hybrids.map(h => ({ c: h.color, tier: h.tier }))[Math.floor(Math.random() * info.hybrids.length)]
+        : pool[Math.floor(Math.random() * pool.length)];
+      if (!pick) return null;
+      const nb = ORDER_NEIGHBORS[Math.floor(Math.random() * ORDER_NEIGHBORS.length)];
+      const need = pick.tier === 0 ? 3 : (pick.tier === 1 ? 2 : 1);
+      const baseRew = [8, 22, 52, 120][pick.tier] * (SPECIES_MULTS[si] || 1);
+      const chimeMult = gs.decor.chime ? 1.45 : 1;
+      const reward = Math.max(6, Math.round(baseRew * chimeMult * getCoinMultiplier()));
+      return { nbId: nb.id, nbRu: nb.ru, nbEn: nb.en, si, color: pick.c, tier: pick.tier, need, have: 0, reward };
+    }
+    if (!gs.order) gs.order = rollOrder();
+
+    function showToast(msg) {
+      toastMsg = msg;
+      toastTimer = 3.2;
+      const el = stage.querySelector("#gardenToast");
+      if (el) {
+        el.textContent = msg;
+        el.classList.remove("hidden");
+      }
+    }
+
+    function flowerImgHtml(si, color) {
+      const slug = fMeta[si]?.[0] || "";
+      const url = getIconUrl(slug, color);
+      const bg = swatches[`${slug}:${color}`] || swatches[color] || "#8ec5b0";
+      return `<span class="garden-fl-ico">
+        <span class="swatch-lg" style="background:${bg}" aria-hidden="true"></span>
+        ${url ? `<img src="${esc(url)}" alt="" loading="lazy" onload="this.style.opacity='1';if(this.previousElementSibling)this.previousElementSibling.remove()" onerror="this.remove()">` : ""}
+      </span>`;
+    }
+
+    function getNeighbors8(idx) {
+      const r = Math.floor(idx / 4);
+      const c = idx % 4;
+      const out = [];
+      for (let dr = -1; dr <= 1; dr++) {
+        for (let dc = -1; dc <= 1; dc++) {
+          if (dr === 0 && dc === 0) continue;
+          const nr = r + dr, nc = c + dc;
+          if (nr >= 0 && nr < 4 && nc >= 0 && nc < 4) out.push(nr * 4 + nc);
+        }
+      }
+      return out;
+    }
+
+    function render() {
+      ensureSelectedColor();
+      const si = gs.selectedSpecies;
+      const f = fData[si] || ["", "", "", []];
+      const info = getSpeciesColors(si);
+      const discCount = Object.keys(gs.discovered).length;
+      const tierNames = [gt("gardenTier0"), gt("gardenTier1"), gt("gardenTier2"), gt("gardenTier3")];
+      const curHouse = GARDEN_HOUSES[gs.houseLv] || GARDEN_HOUSES[0];
+      const nextHouse = GARDEN_HOUSES[gs.houseLv + 1] || null;
+      const plotPrice = nextPlotCost();
+
+      // House & Decor visual scene strip
+      const decorIcons = GARDEN_DECOR.filter(d => !!gs.decor[d.id]).map(d => `<span class="garden-scene-dec" title="${esc(isEn() ? d.en : d.ru)}">${d.icon}</span>`).join("");
+      const bonusTags = [];
+      const totalCoinPct = Math.round((getCoinMultiplier() - 1) * 100);
+      const totalMutPct = Math.round(getMutationBonus() * 100);
+      if (totalCoinPct > 0) bonusTags.push(`<span class="tag">${esc(gt("gardenBonusCoins", { p: totalCoinPct }))}</span>`);
+      if (totalMutPct > 0) bonusTags.push(`<span class="tag">${esc(gt("gardenBonusMut", { p: totalMutPct }))}</span>`);
+      if (gs.decor.lucatree) bonusTags.push(`<span class="tag tag-accent">${esc(gt("gardenPassiveLine", { c: 15 }))}</span>`);
+
+      // Order card
+      const ord = gs.order;
+      const orderHtml = ord ? `
+        <div class="garden-order-card">
+          <img src="assets/neighbors/${esc(ord.nbId)}.webp" alt="">
+          <div class="garden-order-info">
+            <span class="garden-order-lbl">${esc(gt("gardenOrderLbl"))} · <b>${esc(isEn() ? ord.nbEn : ord.nbRu)}</b></span>
+            <div class="garden-order-req">
+              ${flowerImgHtml(ord.si, ord.color)}
+              <span>${esc(colorLabel(ord.color))} ${esc(spLabel(ord.si))}</span>
+              <b class="num">${ord.have}/${ord.need}</b>
+            </div>
+          </div>
+          <div class="garden-order-end">
+            <span class="garden-order-rew num">+${fmtCoins(ord.reward)}⭐</span>
+            <button type="button" class="btn btn-sm" id="gardenSkipOrderBtn">${esc(gt("gardenOrderSkip"))}</button>
+          </div>
+        </div>
+      ` : "";
+
+      const seedPillsHtml = [
+        ...info.bases.map(c => ({ c, tier: 0, cost: 0 })),
+        ...info.hybrids.map(h => ({ c: h.color, tier: h.tier, cost: 2 }))
+      ].map(item => `
+        <button type="button" class="garden-seed-btn${gs.selectedColor === item.c ? " active" : ""}${item.tier > 0 ? ` t-${item.tier}` : ""}" data-seed-color="${esc(item.c)}">
+          ${flowerImgHtml(si, item.c)}
+          <span>${esc(colorLabel(item.c))}</span>
+          <small>${item.cost > 0 ? gt("gardenCost", { c: item.cost }) : gt("gardenFree")}</small>
+        </button>
+      `).join("");
+
+      const plotsHtml = Array.from({ length: 16 }, (_, idx) => {
+        if (!gs.unlockedPlots.includes(idx)) {
+          const canBuy = gs.coins >= plotPrice;
+          return `
+            <button type="button" class="garden-plot is-locked${canBuy ? " can-buy" : ""}" data-unlock-plot="${idx}" title="${esc(gt("gardenUnlockPlot"))}">
+              <span class="garden-lock-ico" aria-hidden="true">🔒</span>
+              <span class="garden-lock-cost num">${fmtCoins(plotPrice)}⭐</span>
+            </button>
+          `;
+        }
+        const p = gs.plots[idx];
+        if (!p) {
+          return `
+            <button type="button" class="garden-plot is-empty" data-plot="${idx}">
+              <span class="garden-empty-plus" aria-hidden="true">+</span>
+              <span class="garden-empty-lbl">${esc(gt("gardenEmpty"))}</span>
+            </button>
+          `;
+        }
+        const pct = Math.min(100, Math.round(p.progress || 0));
+        const wPct = Math.min(100, Math.round(p.water || 0));
+        const mature = pct >= 100;
+        const tier = p.tier || 0;
+        const fertOn = (p.fertTimer || 0) > 0;
+        return `
+          <button type="button" class="garden-plot${mature ? " is-mature" : ""}${wPct > 0 ? " is-watered" : " is-dry"}${fertOn ? " is-fert" : ""}${tier > 0 ? ` tier-${tier}` : ""}" data-plot="${idx}" title="${esc(spLabel(p.si))} · ${esc(colorLabel(p.color))}">
+            ${tier > 0 ? `<span class="garden-tier-pill t-${tier}">${esc(tierNames[tier])}</span>` : ""}
+            <span class="garden-drop" aria-hidden="true">${fertOn ? "✨" : (wPct > 0 ? "💧" : "🥀")}</span>
+            ${flowerImgHtml(p.si, p.color)}
+            <span class="garden-plot-name">${esc(colorLabel(p.color))}</span>
+            <span class="garden-plot-bar"><i style="width:${pct}%"></i></span>
+            <span class="garden-plot-wbar"><i style="width:${wPct}%"></i></span>
+            <span class="garden-plot-state">${mature ? esc(gt("gardenMature")) : (wPct > 0 ? `${pct}%` : `${pct}% · ${esc(gt("gardenNoWater"))}`)}</span>
+          </button>
+        `;
+      }).join("");
+
+      // Sidebar Content
+      let sideHtml = "";
+      if (gs.sideTab === "helpers") {
+        sideHtml = `<div class="garden-helpers">${GARDEN_HELPERS.map(h => {
+          const lv = gs.helpers[h.id] || 0;
+          const maxed = lv >= 3;
+          const cost = maxed ? 0 : h.costs[lv];
+          const canBuy = !maxed && gs.coins >= cost;
+          const vStr = h.vals[Math.max(0, lv - 1)];
+          const nextV = h.vals[Math.min(2, lv)];
+          const desc = isEn() ? h.descEn : h.descRu;
+          return `
+            <div class="garden-helper-row${lv > 0 ? " is-hired" : ""}">
+              <img src="${esc(h.img)}" alt="">
+              <div class="garden-helper-info">
+                <b>${esc(isEn() ? h.en : h.ru)} <small class="num">${esc(gt("gardenLv", { lv }))}</small></b>
+                <small>${esc(desc.replace("{v}", maxed ? vStr : nextV))}</small>
+              </div>
+              ${maxed
+                ? `<span class="tag tag-accent">${esc(gt("gardenMax"))}</span>`
+                : `<button type="button" class="btn btn-sm${canBuy ? " btn-primary" : ""}" data-hire="${esc(h.id)}" ${canBuy ? "" : "disabled"}>${fmtCoins(cost)}⭐</button>`}
+            </div>
+          `;
+        }).join("")}</div>`;
+      } else if (gs.sideTab === "seeds") {
+        sideHtml = `<div class="garden-helpers">${fData.map((sp, i) => {
+          const owned = gs.unlockedSpecies.includes(i);
+          const cost = SPECIES_COSTS[i] || 0;
+          const canBuy = !owned && gs.coins >= cost;
+          const mult = SPECIES_MULTS[i] || 1;
+          return `
+            <div class="garden-helper-row${owned ? " is-hired" : ""}">
+              <span class="garden-sp-thumb">${flowerImgHtml(i, getSpeciesColors(i).bases[0] || "")}</span>
+              <div class="garden-helper-info">
+                <b>${esc(isEn() ? sp[1] : sp[0])}</b>
+                <small class="num">×${mult.toFixed(1)} ⭐</small>
+              </div>
+              ${owned
+                ? `<span class="tag tag-accent">${esc(gt("gardenOwned"))}</span>`
+                : `<button type="button" class="btn btn-sm${canBuy ? " btn-primary" : ""}" data-buy-sp="${i}" ${canBuy ? "" : "disabled"}>${fmtCoins(cost)}⭐</button>`}
+            </div>
+          `;
+        }).join("")}</div>`;
+      } else {
+        const canUpHouse = !!nextHouse && gs.coins >= nextHouse.cost;
+        sideHtml = `
+          <div class="garden-house-box">
+            <div class="garden-house-cur">
+              <span class="garden-house-big">${curHouse.icon}</span>
+              <div>
+                <b>${esc(isEn() ? curHouse.en : curHouse.ru)}</b>
+                <small class="num">Lv ${curHouse.lv + 1}/${GARDEN_HOUSES.length}</small>
+              </div>
+            </div>
+            ${nextHouse
+              ? `<button type="button" class="btn btn-sm${canUpHouse ? " btn-primary" : ""}" id="gardenUpHouseBtn" style="width:100%" ${canUpHouse ? "" : "disabled"}>${nextHouse.icon} ${esc(isEn() ? nextHouse.en : nextHouse.ru)} · ${fmtCoins(nextHouse.cost)}⭐</button>`
+              : `<span class="tag tag-accent" style="align-self:center">${esc(gt("gardenHouseMax"))}</span>`}
+          </div>
+          <div class="garden-side-title" style="margin-top:12px">${esc(gt("gardenDecorLbl"))}</div>
+          <div class="garden-helpers">${GARDEN_DECOR.map(d => {
+            const owned = !!gs.decor[d.id];
+            const canBuy = !owned && gs.coins >= d.cost;
+            return `
+              <div class="garden-helper-row${owned ? " is-hired" : ""}">
+                <span class="garden-dec-ico">${d.icon}</span>
+                <div class="garden-helper-info">
+                  <b>${esc(isEn() ? d.en : d.ru)}</b>
+                  <small>${esc(isEn() ? d.descEn : d.descRu)}</small>
+                </div>
+                ${owned
+                  ? `<span class="tag tag-accent">${esc(gt("gardenOwned"))}</span>`
+                  : `<button type="button" class="btn btn-sm${canBuy ? " btn-primary" : ""}" data-buy-dec="${esc(d.id)}" ${canBuy ? "" : "disabled"}>${fmtCoins(d.cost)}⭐</button>`}
+              </div>
+            `;
+          }).join("")}</div>
+        `;
+      }
+
+      const recipesHtml = f[3].map((r, j) => {
+        const done = !!gs.discovered[`${si}-${j}`];
+        const tNum = Math.min(info.steps[j] || 1, 3);
+        return `
+          <div class="garden-rec-chip${done ? " is-done" : ""} t-${tNum}">
+            ${flowerImgHtml(si, r[0])}
+            <span>×</span>
+            ${flowerImgHtml(si, r[1])}
+            <span>→</span>
+            ${flowerImgHtml(si, r[2])}
+            <b>${esc(colorLabel(r[2]))}${done ? " ✓" : ""}</b>
+          </div>
+        `;
+      }).join("");
+
+      stage.innerHTML = `
+        <div class="card garden-wrap">
+          <div class="garden-hud">
+            <div class="garden-hud-stats">
+              <span class="garden-stat">⭐ <b class="num" id="gardenCoinsVal">${fmtCoins(gs.coins)}</b> <small>${esc(gt("gardenCoins"))}</small></span>
+              <span class="garden-stat">🧬 <b class="num" id="gardenFoundVal">${discCount}/${totalHybrids}</b> <small>${esc(gt("gardenFound"))}</small></span>
+              <span class="garden-stat">🟫 <b class="num">${gs.unlockedPlots.length}/16</b> <small>${esc(gt("gardenPlots"))}</small></span>
+            </div>
+            <div class="garden-tool-toggle" role="group">
+              <button type="button" class="home-pill${gs.tool === "plant" ? " active" : ""}" data-gtool="plant">🌱 ${esc(gt("gardenToolPlant"))}</button>
+              <button type="button" class="home-pill${gs.tool === "fert" ? " active" : ""}" data-gtool="fert">✨ ${esc(gt("gardenToolFert"))}</button>
+              <button type="button" class="home-pill${gs.tool === "harvest" ? " active" : ""}" data-gtool="harvest">✂️ ${esc(gt("gardenToolHarvest"))}</button>
+            </div>
+          </div>
+
+          <div class="garden-scene-bar">
+            <div class="garden-scene-left">
+              <span class="garden-house-ico">${curHouse.icon}</span>
+              <b>${esc(isEn() ? curHouse.en : curHouse.ru)}</b>
+              <div class="garden-scene-decs">${decorIcons}</div>
+            </div>
+            <div class="garden-scene-bonuses">${bonusTags.join("")}</div>
+          </div>
+
+          ${orderHtml}
+
+          <div id="gardenToast" class="garden-toast${toastMsg && toastTimer > 0 ? "" : " hidden"}">${esc(toastMsg)}</div>
+
+          <div class="garden-layout">
+            <div class="garden-main">
+              <div class="garden-controls">
+                <select id="gardenSpeciesSel" class="select" aria-label="${esc(gt("gardenSpecies"))}">
+                  ${gs.unlockedSpecies.map(idx => `<option value="${idx}" ${idx === si ? "selected" : ""}>${esc(spLabel(idx))} (×${(SPECIES_MULTS[idx] || 1).toFixed(1)})</option>`).join("")}
+                </select>
+                <div class="garden-seeds">${seedPillsHtml}</div>
+              </div>
+              <div class="garden-grid grid-4" id="gardenGrid">${plotsHtml}</div>
+              <div class="suika-hint" style="max-width:none">${esc(gt("gardenHint"))}</div>
+            </div>
+
+            <aside class="garden-side">
+              <div class="garden-side-tabs">
+                <button type="button" class="home-pill${gs.sideTab === "helpers" ? " active" : ""}" data-gside="helpers">🤝 ${esc(gt("gardenSideHelpers"))}</button>
+                <button type="button" class="home-pill${gs.sideTab === "seeds" ? " active" : ""}" data-gside="seeds">🌱 ${esc(gt("gardenSideSeeds"))}</button>
+                <button type="button" class="home-pill${gs.sideTab === "house" ? " active" : ""}" data-gside="house">🏡 ${esc(gt("gardenSideHouse"))}</button>
+              </div>
+              ${sideHtml}
+              <button type="button" class="btn btn-sm btn-danger" id="gardenResetBtn" style="margin-top:12px;width:100%">${esc(gt("gardenReset"))}</button>
+            </aside>
+          </div>
+
+          <div class="garden-recipes-box">
+            <div class="garden-side-title">${esc(gt("gardenRecipes"))} · ${esc(spLabel(si))}</div>
+            <div class="garden-recipes">${recipesHtml}</div>
+          </div>
+        </div>
+      `;
+
+      stage.querySelector("#gardenSpeciesSel").onchange = e => {
+        gs.selectedSpecies = Number(e.target.value) || 0;
+        gs.selectedColor = "";
+        ensureSelectedColor();
+        saveG();
+        render();
+      };
+      stage.querySelectorAll("[data-seed-color]").forEach(btn => {
+        btn.onclick = () => { gs.selectedColor = btn.dataset.seedColor; gs.tool = "plant"; saveG(); render(); };
+      });
+      stage.querySelectorAll("[data-gtool]").forEach(btn => {
+        btn.onclick = () => { gs.tool = btn.dataset.gtool; saveG(); render(); };
+      });
+      stage.querySelectorAll("[data-gside]").forEach(btn => {
+        btn.onclick = () => { gs.sideTab = btn.dataset.gside; saveG(); render(); };
+      });
+      stage.querySelectorAll("[data-unlock-plot]").forEach(btn => {
+        btn.onclick = () => {
+          const idx = Number(btn.dataset.unlockPlot);
+          const cost = nextPlotCost();
+          if (gs.unlockedPlots.includes(idx)) return;
+          if (gs.coins < cost) { showToast(gt("gardenNeedCoins")); return; }
+          gs.coins -= cost;
+          gs.unlockedPlots.push(idx);
+          saveG();
+          render();
+        };
+      });
+      stage.querySelectorAll("[data-plot]").forEach(btn => {
+        btn.onclick = () => onPlotClick(Number(btn.dataset.plot));
+      });
+      const skipBtn = stage.querySelector("#gardenSkipOrderBtn");
+      if (skipBtn) skipBtn.onclick = () => { gs.order = rollOrder(); saveG(); render(); };
+      stage.querySelectorAll("[data-hire]").forEach(btn => {
+        btn.onclick = () => {
+          const h = GARDEN_HELPERS.find(x => x.id === btn.dataset.hire);
+          const lv = h ? (gs.helpers[h.id] || 0) : 99;
+          if (!h || lv >= 3) return;
+          const cost = h.costs[lv];
+          if (gs.coins < cost) return;
+          gs.coins -= cost;
+          gs.helpers[h.id] = lv + 1;
+          saveG();
+          render();
+        };
+      });
+      stage.querySelectorAll("[data-buy-sp]").forEach(btn => {
+        btn.onclick = () => {
+          const idx = Number(btn.dataset.buySp);
+          const cost = SPECIES_COSTS[idx] || 0;
+          if (gs.unlockedSpecies.includes(idx) || gs.coins < cost) return;
+          gs.coins -= cost;
+          gs.unlockedSpecies.push(idx);
+          gs.selectedSpecies = idx;
+          gs.selectedColor = "";
+          ensureSelectedColor();
+          showToast(gt("gardenUnlockToast", { name: spLabel(idx) }));
+          saveG();
+          render();
+        };
+      });
+      const upHouseBtn = stage.querySelector("#gardenUpHouseBtn");
+      if (upHouseBtn) upHouseBtn.onclick = () => {
+        const nxt = GARDEN_HOUSES[gs.houseLv + 1];
+        if (!nxt || gs.coins < nxt.cost) return;
+        gs.coins -= nxt.cost;
+        gs.houseLv += 1;
+        showToast(gt("gardenUnlockToast", { name: isEn() ? nxt.en : nxt.ru }));
+        saveG();
+        render();
+      };
+      stage.querySelectorAll("[data-buy-dec]").forEach(btn => {
+        btn.onclick = () => {
+          const d = GARDEN_DECOR.find(x => x.id === btn.dataset.buyDec);
+          if (!d || gs.decor[d.id] || gs.coins < d.cost) return;
+          gs.coins -= d.cost;
+          gs.decor[d.id] = true;
+          showToast(gt("gardenUnlockToast", { name: isEn() ? d.en : d.ru }));
+          saveG();
+          render();
+        };
+      });
+      stage.querySelector("#gardenResetBtn").onclick = () => {
+        if (!confirm(gt("gardenResetConfirm"))) return;
+        Object.assign(gs, defaultGardenState());
+        gs.order = rollOrder();
+        saveG();
+        render();
+      };
+    }
+
+    function onPlotClick(idx) {
+      const p = gs.plots[idx];
+      if (!p) {
+        if (gs.tool !== "plant") return;
+        ensureSelectedColor();
+        const tier = getTierOfColor(gs.selectedSpecies, gs.selectedColor);
+        const cost = tier > 0 ? 2 : 0;
+        if (cost > 0 && gs.coins >= cost) gs.coins -= cost;
+        // Starts DRY (water: 0) so watering & Medowlyn actually matter!
+        gs.plots[idx] = {
+          si: gs.selectedSpecies,
+          color: gs.selectedColor,
+          tier,
+          progress: 0,
+          water: 0,
+          fertTimer: 0
+        };
+        saveG();
+        render();
+        return;
+      }
+
+      const mature = (p.progress || 0) >= 100;
+      if (gs.tool === "fert") {
+        if (gs.coins < 15) { showToast(gt("gardenNeedCoins")); return; }
+        gs.coins -= 15;
+        p.fertTimer = 35;
+        p.water = 100;
+        if (!mature) p.progress = Math.min(100, (p.progress || 0) + 35);
+        saveG();
+        render();
+        return;
+      }
+
+      if (gs.tool === "harvest" && mature) {
+        const baseRew = [6, 18, 42, 95][Math.min(p.tier || 0, 3)];
+        const spMult = SPECIES_MULTS[p.si] || 1;
+        const gain = Math.round(baseRew * spMult * getCoinMultiplier());
+        gs.coins += gain;
+        let msg = gt("gardenHarvested", { coins: fmtCoins(gain) });
+        if (gs.order && gs.order.si === p.si && gs.order.color === p.color) {
+          gs.order.have += 1;
+          if (gs.order.have >= gs.order.need) {
+            gs.coins += gs.order.reward;
+            msg = gt("gardenOrderDone", { c: fmtCoins(gs.order.reward) });
+            gs.order = rollOrder();
+          }
+        }
+        gs.plots[idx] = null;
+        showToast(msg);
+        saveG();
+        render();
+        return;
+      }
+
+      // Water!
+      p.water = 100;
+      if (!mature) p.progress = Math.min(100, (p.progress || 0) + 15);
+      saveG();
+      patchPlotsUi();
+    }
+
+    function patchPlotsUi() {
+      const cEl = stage.querySelector("#gardenCoinsVal");
+      const fEl = stage.querySelector("#gardenFoundVal");
+      if (cEl) cEl.textContent = fmtCoins(gs.coins);
+      if (fEl) fEl.textContent = `${Object.keys(gs.discovered).length}/${totalHybrids}`;
+      for (const idx of gs.unlockedPlots) {
+        const p = gs.plots[idx];
+        const btn = stage.querySelector(`[data-plot="${idx}"]`);
+        if (!p || !btn || btn.classList.contains("is-empty")) continue;
+        const pct = Math.min(100, Math.round(p.progress || 0));
+        const wPct = Math.min(100, Math.round(p.water || 0));
+        const mature = pct >= 100;
+        const fertOn = (p.fertTimer || 0) > 0;
+        btn.classList.toggle("is-mature", mature);
+        btn.classList.toggle("is-watered", wPct > 0);
+        btn.classList.toggle("is-dry", wPct <= 0);
+        btn.classList.toggle("is-fert", fertOn);
+        const bar = btn.querySelector(".garden-plot-bar i");
+        if (bar) bar.style.width = `${pct}%`;
+        const wbar = btn.querySelector(".garden-plot-wbar i");
+        if (wbar) wbar.style.width = `${wPct}%`;
+        const drop = btn.querySelector(".garden-drop");
+        if (drop) drop.textContent = fertOn ? "✨" : (wPct > 0 ? "💧" : "🥀");
+        const st = btn.querySelector(".garden-plot-state");
+        if (st) st.textContent = mature ? gt("gardenMature") : (wPct > 0 ? `${pct}%` : `${pct}% · ${gt("gardenNoWater")}`);
+      }
+      // Keep locked plot affordability crisp
+      const pCost = nextPlotCost();
+      stage.querySelectorAll("[data-unlock-plot]").forEach(btn => {
+        btn.classList.toggle("can-buy", gs.coins >= pCost);
+      });
+    }
+
+    function tick() {
+      if (document.hidden) return;
+      let changed = false;
+      let structuralChange = false;
+      const dt = 0.5;
+      const growMult = getGrowthMultiplier();
+      const waterDrain = gs.decor.lantern ? (100 / 24) : (100 / 16);
+
+      // Medowlyn auto-water
+      const medLv = gs.helpers.medowlyn || 0;
+      if (medLv > 0) {
+        const interval = [999, 6.0, 3.5, 2.0][medLv];
+        autoWaterAccum += dt;
+        if (autoWaterAccum >= interval) {
+          autoWaterAccum = 0;
+          const dryIdx = gs.unlockedPlots.find(i => gs.plots[i] && (gs.plots[i].water || 0) < 35);
+          if (dryIdx !== undefined) {
+            gs.plots[dryIdx].water = 100;
+            changed = true;
+          }
+        }
+      }
+
+      // Passive Luca Tree
+      if (gs.decor.lucatree) {
+        treeAccum += dt;
+        if (treeAccum >= 5.0) {
+          treeAccum -= 5.0;
+          gs.coins += 15;
+          changed = true;
+        }
+      }
+
+      for (const i of gs.unlockedPlots) {
+        const p = gs.plots[i];
+        if (!p) continue;
+        if ((p.water || 0) > 0) {
+          p.water = Math.max(0, p.water - waterDrain * dt);
+          changed = true;
+        }
+        if ((p.fertTimer || 0) > 0) {
+          p.fertTimer = Math.max(0, p.fertTimer - dt);
+          changed = true;
+        }
+        if ((p.progress || 0) < 100) {
+          // Dry flowers grow very slowly (~90s); watered flowers grow in ~22s (faster with Isaki/Fountain)
+          const baseSec = (p.water || 0) > 0 ? 22.0 : 90.0;
+          p.progress = Math.min(100, (p.progress || 0) + (100 / baseSec) * dt * growMult);
+          changed = true;
+        }
+      }
+
+      // Mutation check every 3.5s on EMPTY unlocked plots next to 2 WATERED mature same-species parents
+      mutAccum += dt;
+      if (mutAccum >= 3.5) {
+        mutAccum = 0;
+        const emptyIdxs = gs.unlockedPlots.filter(i => !gs.plots[i]);
+        for (const ei of emptyIdxs) {
+          const adj = getNeighbors8(ei)
+            .filter(ni => gs.unlockedPlots.includes(ni))
+            .map(ni => gs.plots[ni])
+            .filter(p => p && (p.progress || 0) >= 100 && (p.water || 0) > 0);
+          if (adj.length < 2) continue;
+          const candidates = [];
+          for (let a = 0; a < adj.length; a++) {
+            for (let b = a + 1; b < adj.length; b++) {
+              const pa = adj[a], pb = adj[b];
+              if (pa.si !== pb.si) continue;
+              const f = fData[pa.si];
+              if (!f) continue;
+              const { steps } = getSteps(f[3]);
+              f[3].forEach((r, j) => {
+                if ((r[0] === pa.color && r[1] === pb.color) || (r[0] === pb.color && r[1] === pa.color)) {
+                  candidates.push({
+                    si: pa.si, j, color: r[2],
+                    tier: Math.min(steps[j] || 1, 3),
+                    fert: (pa.fertTimer || 0) > 0 || (pb.fertTimer || 0) > 0
+                  });
+                }
+              });
+            }
+          }
+          if (!candidates.length) continue;
+          const undisc = candidates.filter(c => !gs.discovered[`${c.si}-${c.j}`]);
+          const pick = (undisc.length && Math.random() < 0.72)
+            ? undisc[Math.floor(Math.random() * undisc.length)]
+            : candidates[Math.floor(Math.random() * candidates.length)];
+          const tierBase = [0.14, 0.14, 0.07, 0.035][pick.tier] || 0.07;
+          const chance = Math.min(0.85, (tierBase + getMutationBonus() * 0.28) * (pick.fert ? 2.5 : 1));
+          if (Math.random() < chance) {
+            gs.plots[ei] = {
+              si: pick.si,
+              color: pick.color,
+              tier: pick.tier,
+              progress: 10,
+              water: 65,
+              fertTimer: 0
+            };
+            const dk = `${pick.si}-${pick.j}`;
+            if (!gs.discovered[dk]) {
+              gs.discovered[dk] = true;
+              const bonus = Math.round(([10, 20, 50, 110][pick.tier] || 20) * (SPECIES_MULTS[pick.si] || 1));
+              gs.coins += bonus;
+              showToast(gt("gardenNewHybrid", { name: `${colorLabel(pick.color)} ${spLabel(pick.si)}`, coins: fmtCoins(bonus) }));
+            }
+            changed = true;
+            structuralChange = true;
+          }
+        }
+      }
+
+      if (toastTimer > 0) {
+        toastTimer = Math.max(0, toastTimer - dt);
+        if (toastTimer === 0) {
+          const el = stage.querySelector("#gardenToast");
+          if (el) el.classList.add("hidden");
+        }
+      }
+
+      if (changed) {
+        saveG();
+        if (structuralChange && document.activeElement?.id !== "gardenSpeciesSel") render();
+        else patchPlotsUi();
+      }
+    }
+
+    render();
+    tickId = setInterval(tick, 500);
+
+    return () => clearInterval(tickId);
+  }
+
+  window.PPT_GAMES = { mount, unmount, getSubTab };
+})();

@@ -5994,6 +5994,422 @@ footer{
   .add-form .select,.add-form .btn{width:100%}
   .toolbar-sub .select,.toolbar .select{flex:1 1 140px;min-width:0}
 }
+/* Mini-Games Tab */
+.games-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.games-tab-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  height:38px;
+  padding:0 14px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  background-color:var(--surface-raised);
+  color:var(--ink-secondary);
+  font-size:13px;
+  font-weight:500;
+  cursor:pointer;
+  transition:border-color 140ms var(--ease),background-color 140ms var(--ease),color 140ms var(--ease);
+}
+.games-tab-btn:hover{border-color:var(--border-strong);color:var(--ink)}
+.games-tab-btn.active{
+  background-color:var(--accent-soft);
+  border-color:var(--accent-border);
+  color:var(--accent);
+  font-weight:600;
+}
+
+/* Suika Game */
+.suika-layout{
+  display:grid;
+  grid-template-columns:minmax(0,400px) minmax(220px,1fr);
+  gap:20px;
+  align-items:start;
+  justify-content:center;
+}
+.suika-board-col{display:flex;flex-direction:column;gap:10px;align-items:center}
+.suika-canvas-box{
+  position:relative;
+  width:100%;
+  max-width:400px;
+  border-radius:var(--radius-md);
+  border:2px solid var(--border-strong);
+  overflow:hidden;
+  background-color:var(--surface-deep);
+  box-shadow:var(--shadow-sm);
+}
+.suika-canvas{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:400 / 520;
+  cursor:crosshair;
+  touch-action:none;
+}
+.suika-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(10,12,20,0.72);
+  backdrop-filter:blur(4px);
+  display:grid;
+  place-items:center;
+  padding:20px;
+}
+.suika-over-card{
+  background-color:var(--surface);
+  border:1px solid var(--border-strong);
+  border-radius:var(--radius-lg);
+  padding:22px 24px;
+  text-align:center;
+  width:min(100%,280px);
+  box-shadow:var(--shadow-float);
+}
+.suika-over-card h3{margin:0 0 6px;font-size:18px}
+.suika-over-card p{margin:0 0 12px;font-size:13px;color:var(--ink-secondary)}
+.suika-over-score{font-size:32px;font-weight:700;color:var(--accent);margin-bottom:14px}
+.suika-hint{
+  font-size:12px;
+  color:var(--ink-muted);
+  text-align:center;
+  line-height:1.45;
+  max-width:440px;
+}
+.suika-side{display:flex;flex-direction:column;gap:12px}
+.suika-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.suika-stat{
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  background-color:var(--surface-raised);
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.suika-stat span,.suika-next-box>span,.suika-evo-title{
+  font-size:11.5px;
+  color:var(--ink-muted);
+  font-weight:500;
+}
+.suika-stat b{font-size:22px;color:var(--ink);line-height:1.1}
+.suika-next-box{
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  background-color:var(--surface-raised);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.suika-next-preview{display:flex;align-items:center;gap:10px}
+.suika-next-ring{
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  border:3px solid var(--accent);
+  background:#fffaf0;
+  overflow:hidden;
+  flex-shrink:0;
+}
+.suika-next-ring img{width:100%;height:100%;object-fit:cover;display:block}
+.suika-evo-box{
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  background-color:var(--surface-deep);
+}
+.suika-evo-title{margin-bottom:8px}
+.suika-evo{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.suika-evo-item{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  border:1px solid var(--border-strong);
+  background:#fffaf0;
+  overflow:hidden;
+  display:inline-flex;
+  flex-shrink:0;
+}
+.suika-evo-item img{width:100%;height:100%;object-fit:cover;display:block}
+.suika-evo-arr{color:var(--ink-muted);font-size:12px;line-height:1}
+
+/* Expanded Mini Flower Garden 4x4 */
+.garden-hud{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.garden-hud-stats{display:flex;gap:8px;flex-wrap:wrap}
+.garden-stat{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 10px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+  font-size:12.5px;
+}
+.garden-stat small{color:var(--ink-muted);font-size:11px}
+.garden-tool-toggle{
+  display:inline-flex;
+  gap:4px;
+  padding:3px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+  flex-wrap:wrap;
+}
+.garden-scene-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:9px 12px;
+  margin-bottom:10px;
+  border-radius:var(--radius-md);
+  border:1px solid var(--border);
+  background:linear-gradient(90deg,var(--surface-deep),var(--surface-raised));
+}
+.garden-scene-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.garden-house-ico{font-size:20px;line-height:1}
+.garden-scene-decs{display:inline-flex;gap:4px;font-size:16px}
+.garden-scene-bonuses{display:flex;gap:6px;flex-wrap:wrap}
+.garden-order-card{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 12px;
+  margin-bottom:12px;
+  border-radius:var(--radius-md);
+  border:1px solid var(--accent-border);
+  background-color:var(--accent-soft);
+  flex-wrap:wrap;
+}
+.garden-order-card>img{width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.garden-order-info{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.garden-order-lbl{font-size:11.5px;color:var(--ink-secondary)}
+.garden-order-req{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500}
+.garden-order-end{display:flex;align-items:center;gap:8px;margin-left:auto}
+.garden-order-rew{font-size:14px;font-weight:700;color:#eab308}
+.garden-toast{
+  margin-bottom:12px;
+  padding:9px 12px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--accent-border);
+  background-color:var(--accent-soft);
+  color:var(--accent);
+  font-size:13px;
+  font-weight:600;
+  text-align:center;
+}
+.garden-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 290px;
+  gap:16px;
+  align-items:start;
+}
+.garden-main{display:flex;flex-direction:column;gap:12px;align-items:center}
+.garden-controls{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.garden-controls .select{width:100%;max-width:300px;height:38px;padding:8px 12px;line-height:20px}
+.garden-seeds{display:flex;flex-wrap:wrap;gap:6px}
+.garden-seed-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 10px 4px 6px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background-color:var(--surface-raised);
+  color:var(--ink-secondary);
+  font-size:12px;
+  cursor:pointer;
+  transition:border-color 130ms var(--ease),background-color 130ms var(--ease);
+}
+.garden-seed-btn:hover{border-color:var(--border-strong);color:var(--ink)}
+.garden-seed-btn.active{border-color:var(--accent);background-color:var(--accent-soft);color:var(--ink);font-weight:600}
+.garden-seed-btn small{font-size:10.5px;color:var(--ink-muted)}
+.garden-fl-ico{
+  position:relative;
+  width:24px;
+  height:24px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.garden-fl-ico .swatch-lg{width:18px;height:18px;border-radius:50%;border:1px solid var(--swatch-border)}
+.garden-fl-ico img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  opacity:0;
+  transition:opacity 180ms var(--ease);
+}
+.garden-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  width:100%;
+  max-width:460px;
+}
+.garden-plot{
+  position:relative;
+  aspect-ratio:1 / 1;
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-md);
+  background-color:var(--surface-deep);
+  color:var(--ink);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  padding:6px 4px;
+  cursor:pointer;
+  min-width:0;
+  transition:border-color 140ms var(--ease),transform 120ms var(--ease),background-color 140ms var(--ease);
+}
+.garden-plot:hover{border-color:var(--border-strong);transform:translateY(-1px)}
+.garden-plot.is-empty{border-style:dashed;color:var(--ink-muted)}
+.garden-plot.is-locked{
+  border-style:dashed;
+  opacity:0.6;
+  background-color:var(--surface);
+  color:var(--ink-muted);
+}
+.garden-plot.is-locked.can-buy{
+  opacity:0.95;
+  border-color:rgba(234,179,8,0.55);
+  color:#eab308;
+}
+.garden-lock-ico{font-size:16px;line-height:1}
+.garden-lock-cost{font-size:11px;font-weight:700}
+.garden-plot.is-dry:not(.is-mature){border-color:rgba(217,119,6,0.45)}
+.garden-plot.is-mature{border-color:var(--accent-border);background-color:var(--surface-raised)}
+.garden-plot.is-fert{box-shadow:0 0 0 2px rgba(234,179,8,0.35),0 0 12px rgba(234,179,8,0.18)}
+.garden-plot.tier-1.is-mature{border-color:rgba(104,174,210,0.65)}
+.garden-plot.tier-2.is-mature{border-color:rgba(166,128,224,0.7)}
+.garden-plot.tier-3.is-mature{border-color:rgba(234,179,8,0.85)}
+.garden-plot .garden-fl-ico{width:34px;height:34px}
+.garden-plot .garden-fl-ico .swatch-lg{width:24px;height:24px}
+.garden-empty-plus{font-size:20px;line-height:1;opacity:0.65}
+.garden-empty-lbl{font-size:10px}
+.garden-drop{position:absolute;top:4px;right:5px;font-size:10px;line-height:1}
+.garden-tier-pill{
+  position:absolute;
+  top:4px;
+  left:4px;
+  font-size:8.5px;
+  font-weight:700;
+  padding:1px 4px;
+  border-radius:999px;
+  background:rgba(104,174,210,0.22);
+  color:#7dd3fc;
+}
+.garden-tier-pill.t-2{background:rgba(166,128,224,0.24);color:#d8b4fe}
+.garden-tier-pill.t-3{background:rgba(234,179,84,0.24);color:#fde047}
+.garden-plot-name{font-size:9.5px;font-weight:600;line-height:1.15;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.garden-plot-bar{width:84%;height:4px;border-radius:999px;background:var(--track);overflow:hidden;margin-top:2px}
+.garden-plot-bar i{display:block;height:100%;background:var(--accent);transition:width 240ms linear}
+.garden-plot-wbar{width:84%;height:3px;border-radius:999px;background:var(--track);overflow:hidden}
+.garden-plot-wbar i{display:block;height:100%;background:#38bdf8;transition:width 240ms linear}
+.garden-plot-state{font-size:8.5px;color:var(--ink-muted);font-family:var(--font-mono);text-align:center;line-height:1.1}
+.garden-side{
+  padding:10px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  background-color:var(--surface-deep);
+}
+.garden-side-tabs{
+  display:flex;
+  gap:4px;
+  padding:3px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+  margin-bottom:10px;
+}
+.garden-side-tabs .home-pill{flex:1;padding:5px 6px;font-size:11px;text-align:center}
+.garden-side-title{font-size:12px;font-weight:600;color:var(--ink-secondary);margin-bottom:8px}
+.garden-helpers{display:flex;flex-direction:column;gap:7px;max-height:360px;overflow-y:auto}
+.garden-helper-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 8px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+}
+.garden-helper-row.is-hired{border-color:var(--accent-border);background-color:var(--accent-soft)}
+.garden-helper-row>img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.garden-sp-thumb{width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.garden-dec-ico{width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.garden-helper-info{display:flex;flex-direction:column;min-width:0;flex:1}
+.garden-helper-info b{font-size:12px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.garden-helper-info small{font-size:10.5px;color:var(--ink-muted)}
+.garden-house-box{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:10px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+}
+.garden-house-cur{display:flex;align-items:center;gap:10px}
+.garden-house-big{font-size:28px;line-height:1}
+.garden-house-cur b{display:block;font-size:13px}
+.garden-house-cur small{font-size:11px;color:var(--ink-muted)}
+.garden-recipes-box{
+  margin-top:14px;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  background-color:var(--surface-deep);
+}
+.garden-recipes{display:flex;flex-wrap:wrap;gap:8px}
+.garden-rec-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 10px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+  font-size:11.5px;
+}
+.garden-rec-chip.is-done{border-color:var(--accent-border);background-color:var(--accent-soft)}
+.garden-rec-chip b{font-weight:600;margin-left:2px}
+.garden-rec-chip span{color:var(--ink-muted)}
+
+@media (max-width:860px){
+  .suika-layout{grid-template-columns:1fr}
+  .garden-layout{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .garden-grid{gap:6px}
+  .garden-plot{padding:4px 2px}
+  .garden-plot .garden-fl-ico{width:28px;height:28px}
+  .garden-plot-name{font-size:8.5px}
+  .garden-plot-state{font-size:8px}
+}
+
 </style>
 </head>
 <body>
@@ -6455,6 +6871,7 @@ footer{
 <script src="data/details.js"></script>
 <script src="data/neighbors.js"></script>
 <script src="data/events.js"></script>
+<script src="data/games.js"></script>
 <script>
 const SUPABASE_URL = "https://rcryjeoxfbxkltwglzyq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_d3oEXZo2OyTSxrhsubwZIA_q6am6aX2";
@@ -6497,6 +6914,7 @@ const ICONS = {
   achievements: '<svg viewBox="0 0 24 24" class="icon-chunky" fill="currentColor" aria-hidden="true"><ellipse cx="5.2" cy="10.4" rx="2.15" ry="2.7" transform="rotate(-24 5.2 10.4)"/><ellipse cx="9.45" cy="6.4" rx="2.3" ry="2.85" transform="rotate(-10 9.45 6.4)"/><ellipse cx="14.55" cy="6.4" rx="2.3" ry="2.85" transform="rotate(10 14.55 6.4)"/><ellipse cx="18.8" cy="10.4" rx="2.15" ry="2.7" transform="rotate(24 18.8 10.4)"/><path d="M12 10.9c2.5 0 4.2 1.8 5.1 3.7.7 1.5 1.1 3.4-.3 4.5-1.1.9-2.5.4-3.7.1a4 4 0 0 0-2.2 0c-1.2.3-2.6.8-3.7-.1-1.4-1.1-1-3-.3-4.5.9-1.9 2.6-3.7 5.1-3.7Z"/></svg>',
   sources: '<svg viewBox="0 0 24 24" class="icon-chunky" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M6.6 3.5h10.8a2.8 2.8 0 0 1 2.8 2.8v11.4a2.8 2.8 0 0 1-2.8 2.8H6.8A3 3 0 0 1 3.8 17.5V6.3a2.8 2.8 0 0 1 2.8-2.8Zm.4 2.7a.8.8 0 0 1 1.6 0v7.6a.8.8 0 0 1-1.6 0V6.2Zm6.2-.5h3.2v5.4l-1.6-1.3-1.6 1.3V5.7Zm-6 10.1h10.3a1 1 0 1 1 0 2H7.2a1 1 0 0 1 0-2Z"/></svg>',
   share: '<svg viewBox="0 0 24 24" class="icon-chunky" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.6 5.2h12.8a3.2 3.2 0 0 1 3.2 3.2v7.2a3.2 3.2 0 0 1-3.2 3.2H5.6a3.2 3.2 0 0 1-3.2-3.2V8.4a3.2 3.2 0 0 1 3.2-3.2Zm2.5 4.3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 1 0 0-5Zm4.8 0h5.2a.85.85 0 1 1 0 1.7h-5.2a.85.85 0 1 1 0-1.7Zm0 3.3h3.7a.85.85 0 1 1 0 1.7h-3.7a.85.85 0 1 1 0-1.7Z"/></svg>',
+  games: '<svg viewBox="0 0 24 24" class="icon-chunky" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.2 6.8h9.6c2.6 0 4.6 2 4.9 4.6l.5 4.2c.2 1.8-1 3.2-2.7 3.2-1 0-1.9-.5-2.5-1.3l-1.1-1.5H8.1l-1.1 1.5c-.6.8-1.5 1.3-2.5 1.3-1.7 0-2.9-1.4-2.7-3.2l.5-4.2C2.6 8.8 4.6 6.8 7.2 6.8Zm.4 3.2a.9.9 0 0 0-.9.9v.9h-.9a.9.9 0 1 0 0 1.8h.9v.9a.9.9 0 1 0 1.8 0v-.9h.9a.9.9 0 1 0 0-1.8h-.9v-.9a.9.9 0 0 0-.9-.9Zm9.3.1a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 1 0 0-2.3Zm-2.1 2.2a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 1 0 0-2.3Z"/></svg>',
   search: '<svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
   info: '<svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
   plus: '<svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
@@ -6676,6 +7094,7 @@ const I18N = {
     kpiHybrids:"Гибриды",
     tabFlowers:"Цветы",
     tabSources:"Источники",
+    tabGames:"Игры",
     modalTitle:"Облачная синхронизация",
     notSignedIn:"Не выполнен вход",
     signedInBadge:"Подключено",
@@ -7137,6 +7556,7 @@ const I18N = {
     kpiHybrids:"Hybrids",
     tabFlowers:"Flowers",
     tabSources:"Sources",
+    tabGames:"Games",
     modalTitle:"Cloud sync",
     notSignedIn:"Not signed in",
     signedInBadge:"Connected",
@@ -7753,7 +8173,7 @@ function sanitizeProfile(raw) {
   return { nick, avatar, starCode, cardBg, favNeighbor, galaxy, planetName };
 }
 
-const DEFAULT_PHONE_ORDER = ["flowers", "creatures", "plants", "cooking", "furniture", "clothing", "neighbors", "other", "achievements", "sources", "share"];
+const DEFAULT_PHONE_ORDER = ["flowers", "creatures", "plants", "cooking", "furniture", "clothing", "neighbors", "other", "achievements", "sources", "share", "games"];
 function normalizePhoneOrder(rawArr) {
   const valid = new Set(DEFAULT_PHONE_ORDER);
   const out = [];
@@ -8899,6 +9319,9 @@ function goBackPhone() {
 }
 
 function switchActiveTab(tabId, skipHistory) {
+  if (active === "games" && tabId !== "games" && window.PPT_GAMES) {
+    window.PPT_GAMES.unmount();
+  }
   colRenderToken++;
   if (!skipHistory && tabId !== active) {
     tabHistory.push({ tab: active, neighborId: activeNeighborId });
@@ -9009,7 +9432,8 @@ const PHONE_APP_COLORS = {
   other: ["#9eb9cd", "#1c2d3a"],
   achievements: ["#d7bd68", "#3a2f12"],
   sources: ["#99a7d6", "#1f2642"],
-  share: ["#c9a8d4", "#33213d"]
+  share: ["#c9a8d4", "#33213d"],
+  games: ["#8ec5b0", "#17332a"]
 };
 function renderCatIcon(id) {
   const url = GAME_ICONS[id];
@@ -9027,7 +9451,8 @@ function renderTabs() {
 
   const appById = {
     sources: { id: "sources", label: t("tabSources"), showBadge: false },
-    share: { id: "share", label: t("shareCardBtn"), showBadge: false, isAction: true }
+    share: { id: "share", label: t("shareCardBtn"), showBadge: false, isAction: true },
+    games: { id: "games", label: t("tabGames"), showBadge: false }
   };
   for (const id of ["flowers", "creatures", "plants", "cooking", "furniture", "clothing", "neighbors", "other", "achievements"]) {
     const it = byId.get(id);
@@ -12816,11 +13241,33 @@ function renderNeighborsView() {
   bindNeighborEvents();
 }
 
+function renderGamesView() {
+  const host = document.getElementById("content");
+  if (!host || !window.PPT_GAMES) return;
+  window.PPT_GAMES.mount(host, {
+    getLang: () => language,
+    esc,
+    tr,
+    resolveImg,
+    renderCatIcon,
+    flowerData,
+    FLOWER_META,
+    flowerIconUrl,
+    getRecipeSteps,
+    COLOR_SWATCH,
+    getOmnidex: () => window.OMNIDEX_DATA,
+    getItemDetails: () => window.ITEM_DETAILS,
+    getNeighbors: () => window.NEIGHBORS_DATA
+  });
+}
+
 function renderContent() {
+  if (active !== "games" && window.PPT_GAMES) window.PPT_GAMES.unmount();
   const cat = categories.find(c => c.id === active);
   if (active === "home") renderHomeView();
   else if (active === "flowers") renderFlowerView();
   else if (active === "neighbors") renderNeighborsView();
+  else if (active === "games") renderGamesView();
   else if (cat) renderCategoryView(cat);
   else if (active === "sources") renderSourcesView();
   else { active = "home"; renderHomeView(); }
