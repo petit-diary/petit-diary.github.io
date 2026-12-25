@@ -2560,6 +2560,12 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   font-size:18px;
   color:var(--ink);
 }
+.calc-stat small{
+  display:block;
+  margin-top:2px;
+  font-size:10.5px;
+  color:var(--ink-muted);
+}
 .calc-note{
   margin:0;
   font-size:12px;
@@ -9333,7 +9339,7 @@ function getBannerCalcMetrics(b) {
   const perPull = b.mode === "produce" ? 3.5 : 10;
   const estPullsRaw = done >= total ? 0 : (b.mode === "produce" ? Math.ceil(needAfterTokens / perPull) : Math.ceil(Math.max(0, (total - done)) * 4));
   const pullsAfterWhistles = Math.max(0, estPullsRaw - homeCalcWhistles);
-  return { total, done, estNeedTotal, needAfterTokens, estPullsRaw, pullsAfterWhistles };
+  return { total, done, cap, estNeedTotal, needAfterTokens, estPullsRaw, pullsAfterWhistles };
 }
 
 function updateHomeCalcStats() {
@@ -9343,7 +9349,7 @@ function updateHomeCalcStats() {
   const m = getBannerCalcMetrics(b);
   const elNeed = document.getElementById("calcNeedVal");
   const elPulls = document.getElementById("calcPullsVal");
-  if (elNeed) elNeed.textContent = String(m.needAfterTokens);
+  if (elNeed) elNeed.textContent = fmtSp(m.needAfterTokens);
   if (elPulls) elPulls.textContent = m.done >= m.total ? "0 ✓" : `~${m.pullsAfterWhistles}`;
 }
 
@@ -9424,26 +9430,37 @@ function renderHomeToolsHtml() {
     if (!homeCalcBannerId || !banners.some(x => x.id === homeCalcBannerId)) homeCalcBannerId = banners[0].id;
     const b = banners.find(x => x.id === homeCalcBannerId) || banners[0];
     const m = getBannerCalcMetrics(b);
+    const tokName = isEn ? (b.tokEn || "Tokens") : (b.tokRu || "Жетоны");
+    const currName = isEn ? (b.currEn || "Whistles") : (b.currRu || "Рожки");
+    const calcNote = m.done >= m.total
+      ? t("calcDone")
+      : (b.mode === "produce"
+        ? (isEn
+          ? `Produce spends "${currName}" and yields "${tokName}" (full set: ${fmtSp(m.cap)}). Every 10 pulls guarantee at least one drop of 20+ (avg ~35 per 10).`
+          : `В «Чудо-крафте» тратится «${currName}» и выпадает «${tokName}» (полный комплект — ${fmtSp(m.cap)}). За каждые 10 попыток хотя бы раз гарантированно выпадает ≥ 20 ед. (в среднем ~35 за 10).`)
+        : (isEn
+          ? `Starsea Call spends "${currName}"; duplicates turn into "${tokName}" for direct exchange (full set: ${fmtSp(m.cap)}). Every 10 calls guarantee at least one Stellar+ piece.`
+          : `В «Призыве» тратится «${currName}», а дубликаты превращаются в «${tokName}» для выкупа (полный комплект — ${fmtSp(m.cap)}). За каждые 10 призывов гарантирована минимум 1 вещь особого качества или выше.`));
     body = `
       <div class="tools-controls">
         <select id="homeCalcBannerSel" class="select" aria-label="Banner">
           ${banners.map(x => `<option value="${esc(x.id)}"${x.id === b.id ? " selected" : ""}>${esc(isEn ? x.en : x.ru)} (${esc(isEn ? x.modeEn : x.modeRu)})</option>`).join("")}
         </select>
         <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-secondary)">
-          <span>${esc(t("calcTokensLbl"))}:</span>
+          <span>${isEn ? "Have" : "Есть"} «${esc(tokName)}»:</span>
           <input id="homeCalcTokensInp" class="input" type="number" min="0" value="${homeCalcTokens}" style="width:92px">
         </label>
         <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-secondary)">
-          <span>${esc(t("calcWhistlesLbl"))}:</span>
+          <span>${isEn ? "Have" : "Есть"} «${esc(currName)}»:</span>
           <input id="homeCalcWhistlesInp" class="input" type="number" min="0" value="${homeCalcWhistles}" style="width:92px">
         </label>
       </div>
       <div class="calc-summary">
         <div class="calc-stat"><span>${esc(t("calcOwned"))}</span><b>${m.done} / ${m.total}</b></div>
-        <div class="calc-stat"><span>${esc(t("calcLeftCost"))}</span><b id="calcNeedVal">${m.needAfterTokens}</b></div>
-        <div class="calc-stat"><span>${esc(t("calcPullsEst"))}</span><b id="calcPullsVal">${m.done >= m.total ? "0 ✓" : `~${m.pullsAfterWhistles}`}</b></div>
+        <div class="calc-stat"><span>${isEn ? "Needed" : "Осталось"} (${esc(tokName)})</span><b id="calcNeedVal">${fmtSp(m.needAfterTokens)}</b><small>${isEn ? "Full set" : "Полный комплект"}: ${fmtSp(m.cap)}</small></div>
+        <div class="calc-stat"><span>${isEn ? "Est. needed" : "Ещё нужно"} (${esc(currName)})</span><b id="calcPullsVal">${m.done >= m.total ? "0 ✓" : `~${m.pullsAfterWhistles}`}</b></div>
       </div>
-      <p class="calc-note">${esc(m.done >= m.total ? t("calcDone") : (b.mode === "produce" ? t("calcProducedHint") : t("calcCallHint")))}</p>
+      <p class="calc-note">${esc(calcNote)}</p>
     `;
   } else {
     const nbs = (window.NEIGHBORS_DATA && window.NEIGHBORS_DATA.neighbors) || [];
