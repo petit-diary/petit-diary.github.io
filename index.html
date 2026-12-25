@@ -12454,11 +12454,15 @@ function openItemModal(catId, setId, key) {
       </div>`
     : "";
 
-  const relSetHtml = ((catId === "furniture" || catId === "clothing") && setObj.items.length > 1 && setObj.items.length <= 32)
+  const itemBn = (catId === "furniture" || catId === "clothing") ? (window.ITEM_META?.[key]?.bn || "") : "";
+  const bnObj = itemBn && window.GACHA_BANNERS?.[itemBn] ? window.GACHA_BANNERS[itemBn] : null;
+  const relItems = bnObj ? getBannerItems(itemBn, catId) : ((catId === "furniture" || catId === "clothing") ? setObj.items : []);
+  const relTitleBase = bnObj ? `${t("bannerLabel")}: ${isEn ? bnObj.en : bnObj.ru}` : t("relSetItems");
+  const relSetHtml = (relItems.length > 1 && relItems.length <= 32)
     ? `<div class="modal-rel-sec">
-        <div class="modal-rel-title">${esc(t("relSetItems"))} (${setObj.items.filter(it => !!state.owned[`col-${it[0]}`]).length} / ${setObj.items.length})</div>
+        <div class="modal-rel-title" id="modalRelSetTitle">${esc(relTitleBase)} (${relItems.filter(it => !!state.owned[`col-${it[0]}`]).length} / ${relItems.length})</div>
         <div class="modal-set-strip">
-          ${setObj.items.map(it => {
+          ${relItems.map(it => {
             const k = it[0];
             const d = !!state.owned[`col-${k}`];
             return `<button type="button" class="set-strip-tile${d ? " done" : ""}${k === key ? " current" : ""}" data-rel-sibling="${esc(k)}" title="${esc(isEn ? it[2] : it[1])}"><img src="${esc(resolveImg(it[3]))}" alt="" loading="lazy" onerror="this.remove()"></button>`;
@@ -12517,6 +12521,12 @@ function openItemModal(catId, setId, key) {
       btn.textContent = next ? t("unmarkCollected") : t("markCollected");
       btn.classList.toggle("btn-primary", !next);
     }
+    const sibTile = document.querySelector(`[data-rel-sibling="${key}"]`);
+    if (sibTile) sibTile.classList.toggle("done", next);
+    const relTitleEl = document.getElementById("modalRelSetTitle");
+    if (relTitleEl && relItems.length) {
+      relTitleEl.textContent = `${relTitleBase} (${relItems.filter(it => !!state.owned[`col-${it[0]}`]).length} / ${relItems.length})`;
+    }
   };
   document.getElementById("itemModalWish").onclick = () => {
     state.wish = state.wish || {};
@@ -12574,7 +12584,7 @@ function openItemModal(catId, setId, key) {
     b.onclick = () => openItemModal("cooking", "", b.dataset.relDish);
   });
   document.querySelectorAll("[data-rel-sibling]").forEach(b => {
-    b.onclick = () => openItemModal(catId, setObj.id, b.dataset.relSibling);
+    b.onclick = () => openItemModal(catId, bnObj ? "" : setObj.id, b.dataset.relSibling);
   });
 
   itemModal.classList.remove("hidden");
