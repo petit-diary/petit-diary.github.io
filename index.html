@@ -1347,9 +1347,20 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   color:var(--ink-secondary);
 }
 @media (max-width:900px){
+  html.sidebar-open,
+  body.sidebar-open{
+    overflow:hidden;
+    overscroll-behavior:none;
+  }
+  body.sidebar-open{
+    position:fixed;
+    left:0;
+    right:0;
+    width:100%;
+  }
   .mobile-nav-btn{display:inline-flex}
   .phone-close-btn{display:inline-flex}
-  .sidebar-backdrop{inset:0;z-index:90}
+  .sidebar-backdrop{inset:0;z-index:90;touch-action:none}
   .app-shell{grid-template-columns:1fr;padding:16px 16px 48px}
   :root[data-theme="dynamic"] .set-card,
   :root[data-theme="dynamic"] .species-card{
@@ -1365,8 +1376,13 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
     width:276px;
     max-width:calc(100vw - 20px);
     max-height:calc(100vh - 20px);
+    max-height:calc(100dvh - 20px);
+    padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));
     z-index:95;
     overflow-y:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-y;
     transform:translateX(calc(100% + 24px));
     transition:transform 220ms var(--ease);
   }
@@ -5962,11 +5978,32 @@ function swapPhoneIcons(a, b) {
   setPhoneOrder(order);
 }
 
+let sidebarSavedScrollY = 0;
+
+function openMobileSidebar() {
+  const sb = document.getElementById("sidebar");
+  const bd = document.getElementById("sidebarBackdrop");
+  if (!sb || sb.classList.contains("open")) return;
+  sidebarSavedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  document.documentElement.classList.add("sidebar-open");
+  document.body.classList.add("sidebar-open");
+  document.body.style.top = `-${sidebarSavedScrollY}px`;
+  sb.classList.add("open");
+  if (bd) bd.classList.remove("hidden");
+}
+
 function closeMobileSidebar() {
   const sb = document.getElementById("sidebar");
   const bd = document.getElementById("sidebarBackdrop");
+  const wasLocked = document.body.classList.contains("sidebar-open");
   if (sb) sb.classList.remove("open");
   if (bd) bd.classList.add("hidden");
+  document.documentElement.classList.remove("sidebar-open");
+  document.body.classList.remove("sidebar-open");
+  document.body.style.top = "";
+  if (wasLocked) {
+    window.scrollTo({ top: sidebarSavedScrollY, behavior: "instant" });
+  }
   if (phoneEditMode) {
     phoneEditMode = false;
     phonePickedId = "";
@@ -9616,11 +9653,14 @@ if (brandEl) {
 
 document.getElementById("mobileNavBtn").onclick = () => {
   const sb = document.getElementById("sidebar");
-  const bd = document.getElementById("sidebarBackdrop");
-  const open = !sb.classList.contains("open");
-  sb.classList.toggle("open", open);
-  bd.classList.toggle("hidden", !open);
+  if (sb && sb.classList.contains("open")) closeMobileSidebar();
+  else openMobileSidebar();
 };
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 900 && document.body.classList.contains("sidebar-open")) {
+    closeMobileSidebar();
+  }
+});
 document.getElementById("sidebarBackdrop").onclick = closeMobileSidebar;
 const closeSidebarBtn = document.getElementById("closeSidebarBtn");
 if (closeSidebarBtn) closeSidebarBtn.onclick = closeMobileSidebar;
@@ -9671,7 +9711,8 @@ initCloud();
 
 // PWA Install button & Service Worker
 let deferredInstallPrompt = null;
-const isStandaloneApp = () => window.matchMedia?.("(display-mode: standalone)")?.matches || window.navigator.standalone === true;
+const isTauriApp = () => Boolean(window.__TAURI__ || window.__TAURI_INTERNALS__);
+const isStandaloneApp = () => isTauriApp() || window.matchMedia?.("(display-mode: standalone)")?.matches || window.navigator.standalone === true;
 const installWrap = document.getElementById("sidebarInstall");
 const installBtn = document.getElementById("installAppBtn");
 const installHintEl = document.getElementById("installHint");
@@ -9699,7 +9740,7 @@ if (installBtn) {
     installHintEl.classList.toggle("hidden");
   };
 }
-if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+if (!isTauriApp() && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
 }
 </script>
