@@ -8,6 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2319191b'/%3E%3Crect x='.5' y='.5' width='31' height='31' rx='7.5' fill='none' stroke='%23ededed' stroke-opacity='.12'/%3E%3Cg transform='translate(4 4)' fill='none' stroke='%23ededed' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 16.5V9.5'/%3E%3Cpath d='M12 11.5C9.4 11.5 8 9.9 8 8C9.9 8 11.5 9.1 12 11.5Z'/%3E%3Cpath d='M12 10.5C14.6 10.5 16 8.9 16 7C14.1 7 12.5 8.1 12 10.5Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://mumu-petitplanet.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -435,6 +436,7 @@ a:hover{text-decoration:underline}
   backdrop-filter:blur(12px);
   -webkit-backdrop-filter:blur(12px);
 }
+html.page-hidden #skyScene *{animation-play-state:paused!important}
 .sky-glow{
   position:absolute;
   inset:0;
@@ -1222,6 +1224,11 @@ a:hover{text-decoration:underline}
   .phone-close-btn{display:inline-flex}
   .sidebar-backdrop{inset:0;z-index:90}
   .app-shell{grid-template-columns:1fr;padding:16px 16px 48px}
+  :root[data-theme="dynamic"] .set-card,
+  :root[data-theme="dynamic"] .species-card{
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
   .sidebar{
     position:fixed;
     top:10px;
@@ -1638,6 +1645,8 @@ a:hover{text-decoration:underline}
   padding:20px;
   margin-bottom:16px;
   box-shadow:var(--shadow-sm);
+  content-visibility:auto;
+  contain-intrinsic-size:auto 320px;
 }
 .set-head{
   display:flex;
@@ -2055,6 +2064,8 @@ a:hover{text-decoration:underline}
   padding:14px 16px;
   margin-bottom:10px;
   box-shadow:var(--shadow-sm);
+  content-visibility:auto;
+  contain-intrinsic-size:auto 220px;
 }
 .species-head{
   display:flex;
@@ -3786,14 +3797,34 @@ footer{
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="data/collections.js"></script>
 <script src="data/details.js"></script>
 <script src="data/neighbors.js"></script>
 <script>
 const SUPABASE_URL = "https://rcryjeoxfbxkltwglzyq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_d3oEXZo2OyTSxrhsubwZIA_q6am6aX2";
-const cloud = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY);
+let cloud = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY) || null;
+let _supaLoadPromise = null;
+function loadSupabaseSdk() {
+  if (cloud) return Promise.resolve(cloud);
+  if (window.supabase) {
+    cloud = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    return Promise.resolve(cloud);
+  }
+  if (_supaLoadPromise) return _supaLoadPromise;
+  _supaLoadPromise = new Promise(resolve => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+    s.async = true;
+    s.onload = () => {
+      cloud = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY) || null;
+      resolve(cloud);
+    };
+    s.onerror = () => resolve(null);
+    document.head.appendChild(s);
+  });
+  return _supaLoadPromise;
+}
 
 /* ----------------------------------------------------------
    Icons (uniform 16px, stroke 1.5)
@@ -4632,6 +4663,14 @@ function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 }
 
+function debounce(fn, ms) {
+  let timer = null;
+  return function(...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), ms);
+  };
+}
+
 /* ----------------------------------------------------------
    Botanical SVG Fallback Artwork
 ---------------------------------------------------------- */
@@ -5005,6 +5044,7 @@ function queueCloudSave() {
 }
 
 async function initCloud() {
+  await loadSupabaseSdk();
   if (!cloud) { setCloudStatus(t("cloudNoSdk"), ""); return; }
   setCloudStatus(t("cloudReady"), "");
   const { data: { session } } = await cloud.auth.getSession();
@@ -5301,7 +5341,9 @@ function getOmnidexSets(catId) {
   return (window.OMNIDEX_DATA && Array.isArray(window.OMNIDEX_DATA[catId])) ? window.OMNIDEX_DATA[catId] : null;
 }
 
+let _allOmnidexKeysCache = null;
 function getAllOmnidexItemKeys() {
+  if (_allOmnidexKeysCache) return _allOmnidexKeysCache;
   const keys = new Set();
   if (window.OMNIDEX_DATA) {
     for (const sets of Object.values(window.OMNIDEX_DATA)) {
@@ -5310,6 +5352,7 @@ function getAllOmnidexItemKeys() {
         for (const it of s.items) keys.add(it[0]);
       }
     }
+    _allOmnidexKeysCache = keys;
   }
   return keys;
 }
@@ -5419,6 +5462,7 @@ function goBackPhone() {
 }
 
 function switchActiveTab(tabId, skipHistory) {
+  colRenderToken++;
   if (!skipHistory && tabId !== active) {
     tabHistory.push({ tab: active, neighborId: activeNeighborId });
     if (tabHistory.length > 25) tabHistory.shift();
@@ -5530,6 +5574,20 @@ function renderTabs() {
 
   updatePhoneNavButtons();
 
+  if (nav.dataset.builtLang === language && nav.querySelector(".phone-grid")) {
+    for (const app of apps) {
+      const btn = nav.querySelector(`[data-tab="${app.id}"]`);
+      if (!btn) continue;
+      const isActive = !app.isAction && active === app.id;
+      const tip = app.showBadge ? `${app.label} · ${app.done} / ${app.total} (${app.pct}%)` : app.label;
+      btn.classList.toggle("active", isActive);
+      if (btn.title !== tip) btn.title = tip;
+      if (btn.getAttribute("aria-label") !== tip) btn.setAttribute("aria-label", tip);
+    }
+    return;
+  }
+
+  nav.dataset.builtLang = language;
   nav.innerHTML = `<div class="phone-grid">${apps.map(app => {
     const isActive = !app.isAction && active === app.id;
     const tip = app.showBadge ? `${app.label} · ${app.done} / ${app.total} (${app.pct}%)` : app.label;
@@ -6040,10 +6098,17 @@ function renderFlowerView() {
     <div id="flowerList">${renderFlowerListHtml()}</div>
   `;
 
+  const updateFlowerList = () => {
+    const listEl = document.getElementById("flowerList");
+    if (!listEl) return;
+    listEl.innerHTML = renderFlowerListHtml();
+    bindFlowerCards();
+  };
+  const debouncedFlowerSearch = debounce(updateFlowerList, 100);
   document.getElementById("flowerSearch").oninput = e => {
     flowerQuery = e.target.value;
-    document.getElementById("flowerList").innerHTML = renderFlowerListHtml();
-    bindFlowerCards();
+    if (!flowerQuery) updateFlowerList();
+    else debouncedFlowerSearch();
   };
   document.getElementById("flowerSortSelect").onchange = e => {
     flowerSort = e.target.value;
@@ -6134,22 +6199,21 @@ function bindCategoryItems(catId) {
 
 function getOmnidexCatStats(sets) {
   let doneSets = 0;
-  const uniqueKeys = new Set();
-  let doneItems = 0;
   for (const s of sets) {
-    let setDone = 0;
-    for (const it of s.items) {
-      const k = it[0];
-      const own = !!state.owned[`col-${k}`];
-      if (own) setDone++;
-      if (!uniqueKeys.has(k)) {
-        uniqueKeys.add(k);
-        if (own) doneItems++;
-      }
+    const items = s.items;
+    if (!items.length) continue;
+    let allDone = true;
+    for (let i = 0; i < items.length; i++) {
+      if (!state.owned[`col-${items[i][0]}`]) { allDone = false; break; }
     }
-    if (s.items.length && setDone === s.items.length) doneSets++;
+    if (allDone) doneSets++;
   }
-  const totalItems = uniqueKeys.size;
+  const uniqueItems = getAllUniqueItems(sets);
+  let doneItems = 0;
+  for (let i = 0; i < uniqueItems.length; i++) {
+    if (state.owned[`col-${uniqueItems[i][0]}`]) doneItems++;
+  }
+  const totalItems = uniqueItems.length;
   const pct = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
   return { doneSets, totalSets: sets.length, doneItems, totalItems, pct };
 }
@@ -6166,7 +6230,9 @@ function updateOmnidexKpis(sets) {
   if (barEl) barEl.style.transform = `scaleX(${st.totalItems ? st.doneItems / st.totalItems : 0})`;
 }
 
+const _origGrpCache = new WeakMap();
 function getItemOrigGrpMap(sets) {
+  if (_origGrpCache.has(sets)) return _origGrpCache.get(sets);
   const m = new Map();
   for (const s of sets) {
     const g = s.grp || "sets";
@@ -6174,10 +6240,13 @@ function getItemOrigGrpMap(sets) {
       if (!m.has(it[0])) m.set(it[0], g);
     }
   }
+  _origGrpCache.set(sets, m);
   return m;
 }
 
+const _uniqueItemsCache = new WeakMap();
 function getAllUniqueItems(sets) {
+  if (_uniqueItemsCache.has(sets)) return _uniqueItemsCache.get(sets);
   const seen = new Set();
   const out = [];
   for (const s of sets) {
@@ -6187,6 +6256,7 @@ function getAllUniqueItems(sets) {
       out.push(it);
     }
   }
+  _uniqueItemsCache.set(sets, out);
   return out;
 }
 
@@ -6548,28 +6618,38 @@ function fmtCountdown(ms) {
 }
 
 function tickServerTimer() {
+  if (document.hidden) return;
   const clk = getServerClock();
   const timerEl = document.getElementById("resetTimerVal");
-  if (timerEl) timerEl.textContent = fmtCountdown(clk.msToReset);
+  if (timerEl) {
+    const nextTimer = fmtCountdown(clk.msToReset);
+    if (timerEl.textContent !== nextTimer) timerEl.textContent = nextTimer;
+  }
   const badgeEl = document.getElementById("serverPhaseBadge");
   if (badgeEl) {
     const hm = `${String(clk.hour).padStart(2, "0")}:${String(clk.minute).padStart(2, "0")}`;
     const phaseTxt = clk.isDay ? t("phaseDay") : t("phaseNight");
-    badgeEl.textContent = `${phaseTxt} · ${hm}`;
+    const nextBadge = `${phaseTxt} · ${hm}`;
+    if (badgeEl.textContent !== nextBadge) badgeEl.textContent = nextBadge;
   }
   const phoneClock = document.getElementById("phoneClock");
   if (phoneClock) {
+    let nextClock = "";
     if (theme === "dynamic" && dynPreview && PHASE_PREVIEW_TIMES[dynPreview]) {
       const [ph, pm] = PHASE_PREVIEW_TIMES[dynPreview];
-      phoneClock.textContent = `${String(ph).padStart(2, "0")}:${String(pm).padStart(2, "0")}`;
+      nextClock = `${String(ph).padStart(2, "0")}:${String(pm).padStart(2, "0")}`;
     } else {
       const now = new Date();
-      phoneClock.textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      nextClock = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
     }
+    if (phoneClock.textContent !== nextClock) phoneClock.textContent = nextClock;
   }
 }
 
-function renderOmnidexSetsHtml(catId, sets) {
+let colRenderToken = 0;
+let colActiveCtx = null;
+
+function collectOmnidexBlocks(catId, sets) {
   const q = itemQuery.trim().toLowerCase();
   const isCooking = catId === "cooking" && !!window.COOKING_RECIPES;
   const isCreatures = catId === "creatures" && !!window.ITEM_DETAILS;
@@ -6674,131 +6754,175 @@ function renderOmnidexSetsHtml(catId, sets) {
       return false;
     });
 
-    if (!visibleItems.length) continue;
-
-    const doneCount = s.items.filter(it => !!state.owned[`col-${it[0]}`]).length;
-    const allDone = s.items.length > 0 && doneCount === s.items.length;
-    const ratio = s.items.length ? doneCount / s.items.length : 0;
-    const setTitle = isEn ? s.en : s.ru;
-    const setSub = isEn ? s.ru : s.en;
-    const reward = isEn ? s.rwEn : s.rwRu;
-    const metaLabel = s.isBanner ? t("bannerLabel") : t("rewardLabel");
-
-    const gridHtml = isCooking
-      ? `<div class="dish-grid">
-          ${visibleItems.map(it => {
-            const [key, ruName, enName, imgPath] = it;
-            const done = !!state.owned[`col-${key}`];
-            const name = isEn ? enName : ruName;
-            const rec = recs[key];
-            const tool = rec ? (isEn ? rec.toolEn : rec.toolRu) : "";
-            const lv = rec ? (isEn ? rec.lvEn : rec.lvRu) : "";
-            const isRareLv = rec && (rec.lvRu === "Секретные" || rec.lvRu === "Чудесное");
-            const buff = rec ? (isEn ? rec.buffEn : rec.buffRu) : "";
-            const note = rec ? (isEn ? rec.noteEn : rec.noteRu) : "";
-            const ingsHtml = rec && rec.ings && rec.ings.length
-              ? `<div class="dish-ings">${rec.ings.map(ig => renderIngChip(ig, isEn)).join("")}</div>`
-              : (note ? `<div class="dish-note">${esc(note)}</div>` : "");
-            const metaParts = [];
-            if (rec && rec.pwr) metaParts.push(`<span class="num">${esc(t("staminaShort"))}: ${rec.pwr}</span>`);
-            if (rec && rec.cl) metaParts.push(`<span class="num">${esc(t("levelShort"))} ${rec.cl}</span>`);
-            if (buff) metaParts.push(`<span class="dish-buff">${esc(buff)}</span>`);
-            return `
-              <div class="dish-card ${done ? "done" : ""}" data-col-item="${esc(key)}" data-open-cat="${esc(catId)}" data-open-set="${esc(s.id)}" data-open-key="${esc(key)}" role="button" tabindex="0">
-                <div class="dish-top">
-                  <span class="check-hit" onclick="event.stopPropagation()">
-                    <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
-                  </span>
-                  <span class="dish-icon" aria-hidden="true">
-                    <img src="${esc(resolveImg(imgPath))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
-                  </span>
-                  <div class="dish-head-text">
-                    <div class="dish-name">${esc(name)}</div>
-                    <div class="dish-sub">
-                      ${tool ? `<span>${esc(tool)}</span>` : ""}
-                      ${lv ? (isRareLv ? `<span class="tag tag-rare">${esc(lv)}</span>` : `<span>· ${esc(lv)}</span>`) : ""}
-                    </div>
-                  </div>
-                </div>
-                ${ingsHtml}
-                ${metaParts.length ? `<div class="dish-meta">${metaParts.join("")}</div>` : ""}
-              </div>
-            `;
-          }).join("")}
-        </div>`
-      : `<div class="col-grid">
-          ${visibleItems.map(it => {
-            const [key, ruName, enName, imgPath] = it;
-            const done = !!state.owned[`col-${key}`];
-            const name = isEn ? enName : ruName;
-            const achDet = (catId === "achievements" && window.ITEM_DETAILS) ? window.ITEM_DETAILS[key] : null;
-            const achSub = (achDet && achDet.t === "a") ? ((isEn ? achDet.en[0] : achDet.ru[0]) || "") : "";
-            const tags = [];
-            if (isCreatures && window.ITEM_DETAILS && window.ITEM_DETAILS[key]?.t === "c") {
-              const cd = window.ITEM_DETAILS[key];
-              const sRu = cd.ru[2] || "";
-              const tRu = cd.ru[3] || "";
-              const wRu = cd.ru[4] || "";
-              if (tRu === "Ночь") tags.push(`<span class="col-tag t-night">${esc(t("timeNight"))}</span>`);
-              else if (tRu === "День") tags.push(`<span class="col-tag t-day">${esc(t("timeDay"))}</span>`);
-              if (wRu === "Дождь") tags.push(`<span class="col-tag t-weather">${esc(t("weatherRain"))}</span>`);
-              else if (wRu === "Снег") tags.push(`<span class="col-tag t-weather">${esc(t("weatherSnow"))}</span>`);
-              if (sRu && sRu !== "Весь год" && sRu !== "Нет данных") {
-                const sTxt = isEn ? (cd.en[2] || sRu) : sRu;
-                tags.push(`<span class="col-tag">${esc(sTxt)}</span>`);
-              }
-              if (showPriceBadge && cd.pr) tags.push(`<span class="col-tag t-price num">${cd.pr}</span>`);
-            }
-            if ((isClothing || isFurniture) && metaMap[key]) {
-              const m = metaMap[key];
-              if (m.cx === "event") tags.push(`<span class="col-tag t-event">${esc(t("tagEvent"))}</span>`);
-              if (!hideBannerTag && m.bn && banners[m.bn]) {
-                const bnName = isEn ? banners[m.bn].en : banners[m.bn].ru;
-                tags.push(`<span class="col-tag t-gacha">${esc(bnName)}</span>`);
-              }
-              if (showPriceBadge && m.pr) tags.push(`<span class="col-tag t-price num">${m.pr}</span>`);
-            }
-            const tagsHtml = tags.length ? `<span class="col-tags">${tags.join("")}</span>` : "";
-            return `
-              <div class="col-item ${done ? "done" : ""}" data-col-item="${esc(key)}" data-open-cat="${esc(catId)}" data-open-set="${esc(s.id)}" data-open-key="${esc(key)}" role="button" tabindex="0">
-                <span class="check-hit" onclick="event.stopPropagation()">
-                  <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
-                </span>
-                <span class="col-icon" aria-hidden="true">
-                  <img src="${esc(resolveImg(imgPath))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
-                </span>
-                <span class="col-text">
-                  <span class="col-name">${esc(name)}</span>
-                  ${achSub ? `<span class="col-sub">${esc(achSub)}</span>` : ""}
-                  ${tagsHtml}
-                </span>
-              </div>
-            `;
-          }).join("")}
-        </div>`;
-
-    blocks.push(`
-      <article class="set-card" data-set-card="${esc(s.id)}">
-        <div class="set-head">
-          <div>
-            <h3 class="set-title">${esc(setTitle)}</h3>
-            <div class="set-meta">
-              ${setSub && setSub !== setTitle ? `<span>${esc(setSub)}</span><span>·</span>` : ""}
-              ${reward ? `<span class="set-reward">${esc(metaLabel)}: ${esc(reward)}</span>` : ""}
-            </div>
-          </div>
-          <div class="set-actions">
-            <div class="mini-bar"><i style="transform:scaleX(${ratio})"></i></div>
-            <span class="species-count num ${allDone ? "complete" : ""}" data-set-badge="${esc(s.id)}">${doneCount} / ${s.items.length}</span>
-            <button type="button" class="btn btn-sm" data-toggle-set="${esc(s.id)}">${esc(allDone ? t("unmarkSet") : t("markSet"))}</button>
-          </div>
-        </div>
-        ${gridHtml}
-      </article>
-    `);
+    if (visibleItems.length) blocks.push({ set: s, visibleItems });
   }
 
-  return blocks.join("") || `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("nothingFound"))}</div></div>`;
+  return {
+    viewSets,
+    blocks,
+    ctx: { isCooking, isCreatures, isClothing, isFurniture, isEn, showPriceBadge, hideBannerTag, recs, metaMap, banners }
+  };
+}
+
+function renderSetCardHtml(catId, s, visibleItems, ctx) {
+  const { isCooking, isCreatures, isClothing, isFurniture, isEn, showPriceBadge, hideBannerTag, recs, metaMap, banners } = ctx;
+  const doneCount = s.items.filter(it => !!state.owned[`col-${it[0]}`]).length;
+  const allDone = s.items.length > 0 && doneCount === s.items.length;
+  const ratio = s.items.length ? doneCount / s.items.length : 0;
+  const setTitle = isEn ? s.en : s.ru;
+  const setSub = isEn ? s.ru : s.en;
+  const reward = isEn ? s.rwEn : s.rwRu;
+  const metaLabel = s.isBanner ? t("bannerLabel") : t("rewardLabel");
+
+  const gridHtml = isCooking
+    ? `<div class="dish-grid">
+        ${visibleItems.map(it => {
+          const [key, ruName, enName, imgPath] = it;
+          const done = !!state.owned[`col-${key}`];
+          const name = isEn ? enName : ruName;
+          const rec = recs[key];
+          const tool = rec ? (isEn ? rec.toolEn : rec.toolRu) : "";
+          const lv = rec ? (isEn ? rec.lvEn : rec.lvRu) : "";
+          const isRareLv = rec && (rec.lvRu === "Секретные" || rec.lvRu === "Чудесное");
+          const buff = rec ? (isEn ? rec.buffEn : rec.buffRu) : "";
+          const note = rec ? (isEn ? rec.noteEn : rec.noteRu) : "";
+          const ingsHtml = rec && rec.ings && rec.ings.length
+            ? `<div class="dish-ings">${rec.ings.map(ig => renderIngChip(ig, isEn)).join("")}</div>`
+            : (note ? `<div class="dish-note">${esc(note)}</div>` : "");
+          const metaParts = [];
+          if (rec && rec.pwr) metaParts.push(`<span class="num">${esc(t("staminaShort"))}: ${rec.pwr}</span>`);
+          if (rec && rec.cl) metaParts.push(`<span class="num">${esc(t("levelShort"))} ${rec.cl}</span>`);
+          if (buff) metaParts.push(`<span class="dish-buff">${esc(buff)}</span>`);
+          return `
+            <div class="dish-card ${done ? "done" : ""}" data-col-item="${esc(key)}" data-open-cat="${esc(catId)}" data-open-set="${esc(s.id)}" data-open-key="${esc(key)}" role="button" tabindex="0">
+              <div class="dish-top">
+                <span class="check-hit">
+                  <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
+                </span>
+                <span class="dish-icon" aria-hidden="true">
+                  <img src="${esc(resolveImg(imgPath))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+                </span>
+                <div class="dish-head-text">
+                  <div class="dish-name">${esc(name)}</div>
+                  <div class="dish-sub">
+                    ${tool ? `<span>${esc(tool)}</span>` : ""}
+                    ${lv ? (isRareLv ? `<span class="tag tag-rare">${esc(lv)}</span>` : `<span>· ${esc(lv)}</span>`) : ""}
+                  </div>
+                </div>
+              </div>
+              ${ingsHtml}
+              ${metaParts.length ? `<div class="dish-meta">${metaParts.join("")}</div>` : ""}
+            </div>
+          `;
+        }).join("")}
+      </div>`
+    : `<div class="col-grid">
+        ${visibleItems.map(it => {
+          const [key, ruName, enName, imgPath] = it;
+          const done = !!state.owned[`col-${key}`];
+          const name = isEn ? enName : ruName;
+          const achDet = (catId === "achievements" && window.ITEM_DETAILS) ? window.ITEM_DETAILS[key] : null;
+          const achSub = (achDet && achDet.t === "a") ? ((isEn ? achDet.en[0] : achDet.ru[0]) || "") : "";
+          const tags = [];
+          if (isCreatures && window.ITEM_DETAILS && window.ITEM_DETAILS[key]?.t === "c") {
+            const cd = window.ITEM_DETAILS[key];
+            const sRu = cd.ru[2] || "";
+            const tRu = cd.ru[3] || "";
+            const wRu = cd.ru[4] || "";
+            if (tRu === "Ночь") tags.push(`<span class="col-tag t-night">${esc(t("timeNight"))}</span>`);
+            else if (tRu === "День") tags.push(`<span class="col-tag t-day">${esc(t("timeDay"))}</span>`);
+            if (wRu === "Дождь") tags.push(`<span class="col-tag t-weather">${esc(t("weatherRain"))}</span>`);
+            else if (wRu === "Снег") tags.push(`<span class="col-tag t-weather">${esc(t("weatherSnow"))}</span>`);
+            if (sRu && sRu !== "Весь год" && sRu !== "Нет данных") {
+              const sTxt = isEn ? (cd.en[2] || sRu) : sRu;
+              tags.push(`<span class="col-tag">${esc(sTxt)}</span>`);
+            }
+            if (showPriceBadge && cd.pr) tags.push(`<span class="col-tag t-price num">${cd.pr}</span>`);
+          }
+          if ((isClothing || isFurniture) && metaMap[key]) {
+            const m = metaMap[key];
+            if (m.cx === "event") tags.push(`<span class="col-tag t-event">${esc(t("tagEvent"))}</span>`);
+            if (!hideBannerTag && m.bn && banners[m.bn]) {
+              const bnName = isEn ? banners[m.bn].en : banners[m.bn].ru;
+              tags.push(`<span class="col-tag t-gacha">${esc(bnName)}</span>`);
+            }
+            if (showPriceBadge && m.pr) tags.push(`<span class="col-tag t-price num">${m.pr}</span>`);
+          }
+          const tagsHtml = tags.length ? `<span class="col-tags">${tags.join("")}</span>` : "";
+          return `
+            <div class="col-item ${done ? "done" : ""}" data-col-item="${esc(key)}" data-open-cat="${esc(catId)}" data-open-set="${esc(s.id)}" data-open-key="${esc(key)}" role="button" tabindex="0">
+              <span class="check-hit">
+                <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
+              </span>
+              <span class="col-icon" aria-hidden="true">
+                <img src="${esc(resolveImg(imgPath))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+              </span>
+              <span class="col-text">
+                <span class="col-name">${esc(name)}</span>
+                ${achSub ? `<span class="col-sub">${esc(achSub)}</span>` : ""}
+                ${tagsHtml}
+              </span>
+            </div>
+          `;
+        }).join("")}
+      </div>`;
+
+  return `
+    <article class="set-card" data-set-card="${esc(s.id)}">
+      <div class="set-head">
+        <div>
+          <h3 class="set-title">${esc(setTitle)}</h3>
+          <div class="set-meta">
+            ${setSub && setSub !== setTitle ? `<span>${esc(setSub)}</span><span>·</span>` : ""}
+            ${reward ? `<span class="set-reward">${esc(metaLabel)}: ${esc(reward)}</span>` : ""}
+          </div>
+        </div>
+        <div class="set-actions">
+          <div class="mini-bar"><i style="transform:scaleX(${ratio})"></i></div>
+          <span class="species-count num ${allDone ? "complete" : ""}" data-set-badge="${esc(s.id)}">${doneCount} / ${s.items.length}</span>
+          <button type="button" class="btn btn-sm" data-toggle-set="${esc(s.id)}">${esc(allDone ? t("unmarkSet") : t("markSet"))}</button>
+        </div>
+      </div>
+      ${gridHtml}
+    </article>
+  `;
+}
+
+function renderOmnidexList(catId, sets) {
+  const token = ++colRenderToken;
+  const listEl = document.getElementById("colList");
+  if (!listEl) return;
+  const { viewSets, blocks, ctx } = collectOmnidexBlocks(catId, sets);
+  colActiveCtx = { catId, sets, viewSets, byId: new Map(viewSets.map(s => [s.id, s])) };
+
+  if (!blocks.length) {
+    listEl.innerHTML = `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("nothingFound"))}</div></div>`;
+    return;
+  }
+
+  let idx = 0;
+  const buildChunk = (minSets, minItems) => {
+    const parts = [];
+    let setsAdded = 0;
+    let itemsAdded = 0;
+    while (idx < blocks.length && (setsAdded < minSets || itemsAdded < minItems)) {
+      const blk = blocks[idx++];
+      parts.push(renderSetCardHtml(catId, blk.set, blk.visibleItems, ctx));
+      setsAdded++;
+      itemsAdded += blk.visibleItems.length;
+    }
+    return parts.join("");
+  };
+
+  listEl.innerHTML = buildChunk(4, 140);
+  if (idx < blocks.length) {
+    const appendNext = () => {
+      if (token !== colRenderToken || !listEl.isConnected) return;
+      listEl.insertAdjacentHTML("beforeend", buildChunk(4, 160));
+      if (idx < blocks.length) requestAnimationFrame(appendNext);
+    };
+    requestAnimationFrame(appendNext);
+  }
 }
 
 function updateSetCardUi(setObj) {
@@ -6818,49 +6942,17 @@ function updateSetCardUi(setObj) {
   if (btn) btn.textContent = allDone ? t("unmarkSet") : t("markSet");
 }
 
-function bindOmnidexEvents(catId, sets) {
-  const viewSets = getEffectiveSets(catId, sets);
-  const byId = new Map(viewSets.map(s => [s.id, s]));
+function bindOmnidexDelegation() {
+  const listEl = document.getElementById("colList");
+  if (!listEl || listEl.dataset.delegated === "1") return;
+  listEl.dataset.delegated = "1";
 
-  document.querySelectorAll("[data-open-key]").forEach(card => {
-    card.onclick = () => openItemModal(card.dataset.openCat, card.dataset.openSet, card.dataset.openKey);
-    card.onkeydown = e => {
-      if (e.key === "Enter" || e.key === " ") {
-        if (e.target.tagName === "INPUT") return;
-        e.preventDefault();
-        openItemModal(card.dataset.openCat, card.dataset.openSet, card.dataset.openKey);
-      }
-    };
-  });
-
-  document.querySelectorAll("[data-col-key]").forEach(el => {
-    el.onchange = () => {
-      const key = el.dataset.colKey;
-      const checked = el.checked;
-      state.owned[`col-${key}`] = checked;
-      save();
-
-      document.querySelectorAll(`[data-col-item="${key}"]`).forEach(lbl => {
-        lbl.classList.toggle("done", checked);
-        const inp = lbl.querySelector("input");
-        if (inp) inp.checked = checked;
-      });
-
-      for (const s of viewSets) {
-        if (s.items.some(it => it[0] === key)) updateSetCardUi(s);
-      }
-      updateOmnidexKpis(sets);
-
-      if (colStatus !== "all") {
-        document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(catId, sets);
-        bindOmnidexEvents(catId, sets);
-      }
-    };
-  });
-
-  document.querySelectorAll("[data-toggle-set]").forEach(btn => {
-    btn.onclick = () => {
-      const s = byId.get(btn.dataset.toggleSet);
+  listEl.addEventListener("click", e => {
+    const ctx = colActiveCtx;
+    if (!ctx) return;
+    const toggleBtn = e.target.closest("[data-toggle-set]");
+    if (toggleBtn) {
+      const s = ctx.byId.get(toggleBtn.dataset.toggleSet);
       if (!s) return;
       const allDone = s.items.length > 0 && s.items.every(it => !!state.owned[`col-${it[0]}`]);
       const next = !allDone;
@@ -6870,24 +6962,53 @@ function bindOmnidexEvents(catId, sets) {
         affectedKeys.add(it[0]);
       }
       save();
-
       for (const k of affectedKeys) {
-        document.querySelectorAll(`[data-col-item="${k}"]`).forEach(lbl => {
+        listEl.querySelectorAll(`[data-col-item="${k}"]`).forEach(lbl => {
           lbl.classList.toggle("done", next);
           const inp = lbl.querySelector("input");
           if (inp) inp.checked = next;
         });
       }
-      for (const other of viewSets) {
+      for (const other of ctx.viewSets) {
         if (other.items.some(it => affectedKeys.has(it[0]))) updateSetCardUi(other);
       }
-      updateOmnidexKpis(sets);
+      updateOmnidexKpis(ctx.sets);
+      if (colStatus !== "all") renderOmnidexList(ctx.catId, ctx.sets);
+      return;
+    }
+    if (e.target.closest(".check-hit") || e.target.matches("[data-col-key]")) return;
+    const card = e.target.closest("[data-open-key]");
+    if (card) openItemModal(card.dataset.openCat, card.dataset.openSet, card.dataset.openKey);
+  });
 
-      if (colStatus !== "all") {
-        document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(catId, sets);
-        bindOmnidexEvents(catId, sets);
-      }
-    };
+  listEl.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.target.tagName === "INPUT" || e.target.tagName === "BUTTON") return;
+    const card = e.target.closest("[data-open-key]");
+    if (!card) return;
+    e.preventDefault();
+    openItemModal(card.dataset.openCat, card.dataset.openSet, card.dataset.openKey);
+  });
+
+  listEl.addEventListener("change", e => {
+    const inp = e.target.closest("input[data-col-key]");
+    if (!inp) return;
+    const ctx = colActiveCtx;
+    if (!ctx) return;
+    const key = inp.dataset.colKey;
+    const checked = inp.checked;
+    state.owned[`col-${key}`] = checked;
+    save();
+    listEl.querySelectorAll(`[data-col-item="${key}"]`).forEach(lbl => {
+      lbl.classList.toggle("done", checked);
+      const box = lbl.querySelector("input");
+      if (box) box.checked = checked;
+    });
+    for (const s of ctx.viewSets) {
+      if (s.items.some(it => it[0] === key)) updateSetCardUi(s);
+    }
+    updateOmnidexKpis(ctx.sets);
+    if (colStatus !== "all") renderOmnidexList(ctx.catId, ctx.sets);
   });
 }
 
@@ -7197,20 +7318,21 @@ function renderOmnidexCategoryView(c, sets) {
       ${subBarHtml}
     </div>
 
-    <div id="colList">${renderOmnidexSetsHtml(c.id, sets)}</div>
+    <div id="colList"></div>
     ${legacyHtml}
   `;
 
   const refreshList = () => {
-    document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(c.id, sets);
-    bindOmnidexEvents(c.id, sets);
+    renderOmnidexList(c.id, sets);
     const rb = document.getElementById("colResetFilters");
     if (rb) rb.classList.toggle("hidden", !hasActiveCatFilters(c.id));
   };
+  const debouncedColRefresh = debounce(refreshList, 130);
 
   document.getElementById("colSearch").oninput = e => {
     itemQuery = e.target.value;
-    refreshList();
+    if (!itemQuery) refreshList();
+    else debouncedColRefresh();
   };
   document.getElementById("colSortSelect").onchange = e => {
     setColSort(c.id, e.target.value);
@@ -7274,7 +7396,8 @@ function renderOmnidexCategoryView(c, sets) {
     document.getElementById("plantKindSelect").onchange = e => { plantKind = e.target.value; refreshList(); };
   }
 
-  bindOmnidexEvents(c.id, sets);
+  bindOmnidexDelegation();
+  renderOmnidexList(c.id, sets);
   if (legacyList.length) bindCategoryItems(c.id);
 }
 
@@ -7343,10 +7466,17 @@ function renderCategoryView(c) {
     document.getElementById("items").innerHTML = renderItemGridHtml(c.id);
     bindCategoryItems(c.id);
   };
+  const updateCatItems = () => {
+    const itemsEl = document.getElementById("items");
+    if (!itemsEl) return;
+    itemsEl.innerHTML = renderItemGridHtml(c.id);
+    bindCategoryItems(c.id);
+  };
+  const debouncedCatSearch = debounce(updateCatItems, 100);
   document.getElementById("itemSearch").oninput = e => {
     itemQuery = e.target.value;
-    document.getElementById("items").innerHTML = renderItemGridHtml(c.id);
-    bindCategoryItems(c.id);
+    if (!itemQuery) updateCatItems();
+    else debouncedCatSearch();
   };
   document.getElementById("subFilter").onchange = e => {
     itemSub = e.target.value;
@@ -7784,10 +7914,17 @@ function renderNeighborsView() {
     </div>
   `;
 
+  const updateNeighborsList = () => {
+    const listEl = document.getElementById("neighborsList");
+    if (!listEl) return;
+    listEl.innerHTML = renderNeighborsListHtml();
+    bindNeighborEvents();
+  };
+  const debouncedNbSearch = debounce(updateNeighborsList, 100);
   document.getElementById("neighborSearch").oninput = e => {
     neighborQuery = e.target.value;
-    document.getElementById("neighborsList").innerHTML = renderNeighborsListHtml();
-    bindNeighborEvents();
+    if (!neighborQuery) updateNeighborsList();
+    else debouncedNbSearch();
   };
   bindNeighborEvents();
 }
@@ -7812,8 +7949,16 @@ function render() {
    Global Events
 ---------------------------------------------------------- */
 setInterval(() => {
+  if (document.hidden) return;
   if (theme === "dynamic" && !dynPreview) applyTheme();
 }, 30000);
+document.addEventListener("visibilitychange", () => {
+  document.documentElement.classList.toggle("page-hidden", document.hidden);
+  if (!document.hidden) {
+    tickServerTimer();
+    if (theme === "dynamic" && !dynPreview) applyTheme();
+  }
+});
 
 document.getElementById("languageSelect").addEventListener("change", e => {
   language = e.target.value;
@@ -7986,8 +8131,7 @@ function openItemModal(catId, setId, key) {
     }
     updateOmnidexKpis(sets);
     if (colStatus !== "all") {
-      document.getElementById("colList").innerHTML = renderOmnidexSetsHtml(catId, sets);
-      bindOmnidexEvents(catId, sets);
+      renderOmnidexList(catId, sets);
     }
     const btn = document.getElementById("itemModalToggle");
     if (btn) {
@@ -8353,7 +8497,11 @@ function runGlobalSearch(qRaw) {
 }
 
 const gsInput = document.getElementById("globalSearchInput");
-gsInput.addEventListener("input", e => runGlobalSearch(e.target.value));
+const debouncedGlobalSearch = debounce(val => runGlobalSearch(val), 100);
+gsInput.addEventListener("input", e => {
+  if (!e.target.value.trim()) runGlobalSearch("");
+  else debouncedGlobalSearch(e.target.value);
+});
 gsInput.addEventListener("focus", e => { if (e.target.value.trim()) runGlobalSearch(e.target.value); });
 document.addEventListener("click", e => {
   if (!e.target.closest("#globalSearchWrap")) {
