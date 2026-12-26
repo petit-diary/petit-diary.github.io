@@ -7877,7 +7877,7 @@ const I18N = {
     flowersTitle:"Скрещивание цветов",
     flowersSub:"Отмечайте выращенные гибриды: родитель 1 × родитель 2 → результат",
     plannerTitle:"Планировщик скрещивания",
-    plannerSub:"Интерактивный граф всех скрещиваний вида — кликайте по рецептам, чтобы отмечать прогресс",
+    plannerSub:"Интерактивное дерево скрещиваний — кликайте по любым цветам, чтобы отмечать прогресс",
     plannerAllTargets:"Все гибриды вида",
     plannerBaseCol:"Базовые",
     plannerOr:"или",
@@ -8357,7 +8357,7 @@ const I18N = {
     flowersTitle:"Flower breeding",
     flowersSub:"Check off obtained hybrids: parent 1 × parent 2 → result",
     plannerTitle:"Breeding path planner",
-    plannerSub:"Interactive graph of all breeding paths — click any recipe node to track progress",
+    plannerSub:"Interactive breeding tree — click any flower to track progress",
     plannerAllTargets:"All species hybrids",
     plannerBaseCol:"Base",
     plannerOr:"or",
@@ -11989,15 +11989,16 @@ function renderBreedPlannerBody() {
     const nd = nodeMap.get(id);
     const lbl = trColor(slug, color);
     const isRecipe = recipeIdx !== undefined && recipeIdx !== null;
-    const ownedId = isRecipe ? `fl-${plannerSpeciesIdx}-${recipeIdx}` : "";
-    const done = isRecipe && !!state.owned[ownedId];
+    const baseColorSlug = COLOR_SLUG[`${slug}:${color}`] || COLOR_SLUG[color] || color;
+    const ownedId = isRecipe ? `fl-${plannerSpeciesIdx}-${recipeIdx}` : `flb-${plannerSpeciesIdx}-${baseColorSlug}`;
+    const done = !!state.owned[ownedId];
     const isTarget = !!(hi && isRecipe && color === hi.targetColor);
     const isDim = !!(hi && !hiNodeIds.has(id));
     const url = flowerIconUrl(slug, color);
     const img = url
       ? `<img src="${url}" alt="" loading="lazy" onload="this.style.opacity='1';if(this.previousElementSibling)this.previousElementSibling.remove()" onerror="this.remove()">`
       : "";
-    const cls = `btree-node${isRecipe ? " is-click" : ""}${done ? " is-done" : ""}${isTarget ? " is-target" : ""}${isDim ? " is-dim" : ""}`;
+    const cls = `btree-node is-click${done ? " is-done" : ""}${isTarget ? " is-target" : ""}${isDim ? " is-dim" : ""}`;
     const style = `left:${nd.px.toFixed(1)}px;top:${nd.py.toFixed(1)}px`;
     const inner = `
       <span class="btree-circle gen-${Math.min(gen, 3)}">
@@ -12006,10 +12007,7 @@ function renderBreedPlannerBody() {
       </span>
       <span class="btree-lbl">${esc(lbl)}</span>
     `;
-    if (isRecipe) {
-      return `<button type="button" class="${cls}" style="${style}" data-btree-fl="${ownedId}" data-sp="${plannerSpeciesIdx}" data-j="${recipeIdx}" aria-pressed="${done ? "true" : "false"}" title="${esc(lbl)}">${inner}</button>`;
-    }
-    return `<div class="${cls}" style="${style}">${inner}</div>`;
+    return `<button type="button" class="${cls}" style="${style}" data-btree-fl="${esc(ownedId)}"${isRecipe ? ` data-sp="${plannerSpeciesIdx}" data-j="${recipeIdx}"` : ` data-btree-base="1"`} aria-pressed="${done ? "true" : "false"}" title="${esc(lbl)}">${inner}</button>`;
   }).join("");
 
   const prevIdx = (plannerSpeciesIdx - 1 + flowerData.length) % flowerData.length;
@@ -12074,10 +12072,14 @@ function bindPlannerChecks() {
   document.querySelectorAll("[data-btree-fl]").forEach(btn => {
     btn.onclick = () => {
       const id = btn.dataset.btreeFl;
-      const si = Number(btn.dataset.sp);
       const next = !state.owned[id];
       state.owned[id] = next;
       save();
+      if (btn.dataset.btreeBase === "1") {
+        refreshBreedPlanner();
+        return;
+      }
+      const si = Number(btn.dataset.sp);
       refreshFlowerTopProg();
 
       const cardInput = document.querySelector(`[data-fl-id="${id}"]`);
