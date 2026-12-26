@@ -753,6 +753,15 @@
     return isEn ? en : ru;
   }
 
+  const CRE_MINI_SVG = '<svg viewBox="0 0 24 24" class="vy-pill-ico" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-5.5 9.5-5.5S20 12 20 12s-2.5 5.5-8.5 5.5S2 12 2 12Z"/><path d="M20 12l2.5-3v6L20 12Z"/><circle cx="7.5" cy="11" r="1" fill="currentColor" stroke="none"/></svg>';
+  function renderCrePill(st, isEn) {
+    if (!st.total) return "";
+    if (st.missing > 0) {
+      return `<span class="vy-pill-miss num" title="${tLocal(isEn, `Существа: собрано ${st.done} из ${st.total} (осталось ${st.missing})`, `Creatures: ${st.done}/${st.total} collected (${st.missing} left)`)}">${CRE_MINI_SVG}${st.done}/${st.total}</span>`;
+    }
+    return `<span class="vy-pill-all num" title="${tLocal(isEn, `Все существа собраны (${st.total}/${st.total})`, `All creatures collected (${st.total}/${st.total})`)}">${CRE_MINI_SVG}${st.done}/${st.total}</span>`;
+  }
+
   function renderHtml(api) {
     const isEn = api.getLang() === "en";
     const esc = api.esc;
@@ -804,7 +813,7 @@
         st.visited ? "is-visited" : "",
         isLocked ? "is-locked" : ""
       ].filter(Boolean).join(" ");
-      const tip = `${isEn ? isl.en : isl.ru} · ${isEn ? tp.en : tp.ru}${st.missing > 0 ? ` · +${st.missing}` : ""}`;
+      const tip = `${isEn ? isl.en : isl.ru} · ${isEn ? tp.en : tp.ru}${st.missing > 0 ? ` · ${tLocal(isEn, `осталось существ: ${st.missing}`, `${st.missing} creatures left`)}` : ""}`;
       return `
         <button type="button" class="${cls}" data-vy-select="${esc(isl.id)}" style="left:${isl.pos[0]}%;top:${isl.pos[1]}%;--pin-color:${tp.color}" title="${esc(tip)}" aria-label="${esc(tip)}">
           <img class="vy-pin-img" src="assets/voyage/pin-${esc(isl.type)}.webp" alt="" draggable="false" onerror="this.remove()">
@@ -844,7 +853,7 @@
             </span>
             <span class="vy-row-badges">
               ${st.wished > 0 ? `<span class="vy-pill-wish" title="${tLocal(isEn, "Есть избранное", "Wishlist creature")}">♥ ${st.wished}</span>` : ""}
-              ${st.missing > 0 ? `<span class="vy-pill-miss num">+${st.missing}</span>` : `<span class="vy-pill-all">✓</span>`}
+              ${renderCrePill(st, isEn)}
               <button type="button" class="vy-row-act vy-act-visit${st.visited ? " is-on" : ""}" data-vy-row-visit="${esc(isl.id)}" title="${tLocal(isEn, st.visited ? "Снять посещение" : "Отметить посещение", st.visited ? "Unmark visited" : "Mark visited")}" aria-pressed="${st.visited ? "true" : "false"}">${st.visited ? "✓" : "○"}</button>
               <button type="button" class="vy-row-act vy-act-star${st.starsDone ? " is-on" : ""}" data-vy-row-star="${esc(isl.id)}" title="${tLocal(isEn, st.starsDone ? "Снять звёзды" : "Отметить звёзды", st.starsDone ? "Unmark stars" : "Mark stars")}" aria-pressed="${st.starsDone ? "true" : "false"}">★${isl.stars}</button>
             </span>
@@ -973,7 +982,7 @@
               <div class="vy-map-legend">
                 <span><i class="lg-done"></i>${tLocal(isEn, "Посещён", "Visited")}</span>
                 <span><i class="lg-star"></i>${tLocal(isEn, "Звезда", "Star")}</span>
-                <span><i class="lg-miss"></i>${tLocal(isEn, "Новые существа", "Missing")}</span>
+                <span><i class="lg-miss"></i>${tLocal(isEn, "Осталось существ", "Creatures left")}</span>
                 <span><i class="lg-lock"></i>${tLocal(isEn, "После 8", "After 8")}</span>
               </div>
             </div>
@@ -1335,14 +1344,15 @@
       const badges = row.querySelector(".vy-row-badges");
       if (badges) {
         const missEl = badges.querySelector(".vy-pill-miss, .vy-pill-all");
-        if (st.missing > 0) {
-          if (missEl) {
+        if (st.total > 0 && missEl) {
+          if (st.missing > 0) {
             missEl.className = "vy-pill-miss num";
-            missEl.textContent = `+${st.missing}`;
+            missEl.title = tLocal(isEn, `Существа: собрано ${st.done} из ${st.total} (осталось ${st.missing})`, `Creatures: ${st.done}/${st.total} collected (${st.missing} left)`);
+          } else {
+            missEl.className = "vy-pill-all num";
+            missEl.title = tLocal(isEn, `Все существа собраны (${st.total}/${st.total})`, `All creatures collected (${st.total}/${st.total})`);
           }
-        } else if (missEl) {
-          missEl.className = "vy-pill-all";
-          missEl.textContent = "✓";
+          missEl.innerHTML = `${CRE_MINI_SVG}${st.done}/${st.total}`;
         }
         let wishEl = badges.querySelector(".vy-pill-wish");
         if (st.wished > 0) {
