@@ -346,6 +346,159 @@ function applySliderStop(stopIdx) {
   tickServerTimer();
 }
 
+const STORAGE_NOTIF_READ = "ppt_notif_read_v1";
+let phoneNotifOpen = false;
+
+function loadNotifReadMap() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_NOTIF_READ) || "{}");
+    return (raw && typeof raw === "object" && !Array.isArray(raw)) ? raw : {};
+  } catch { return {}; }
+}
+
+function saveNotifReadMap(map) {
+  try { localStorage.setItem(STORAGE_NOTIF_READ, JSON.stringify(map)); } catch {}
+}
+
+function getPhoneNotifItems() {
+  const data = window.EVENTS_DATA;
+  const now = Date.now();
+  const readMap = loadNotifReadMap();
+  const used = (typeof state !== "undefined" && state.usedCodes) || {};
+  const all = [];
+
+  if (data && Array.isArray(data.codes)) {
+    for (const c of data.codes) {
+      if (!c || !c.code) continue;
+      if (c.end && Date.parse(c.end) <= now) continue;
+      if (used[c.code]) continue;
+      const id = `code:${c.code}`;
+      all.push({
+        id,
+        kind: "code",
+        title: c.code,
+        sub: pickText(c.rwRu, c.rwEn) || "",
+        date: c.added || "",
+        read: !!readMap[id]
+      });
+    }
+  }
+
+  if (data && Array.isArray(data.news)) {
+    for (const n of data.news) {
+      if (!n) continue;
+      const id = `news:${n.urlEn || n.urlRu || `${n.date || ""}:${n.en || ""}`}`;
+      all.push({
+        id,
+        kind: "news",
+        title: pickText(n.ru, n.en) || "",
+        sub: n.date || "",
+        date: n.date || "",
+        read: !!readMap[id]
+      });
+    }
+  }
+
+  all.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  const unread = all.filter(it => !it.read);
+  return { unread, all };
+}
+
+function renderPhoneNotifs() {
+  const box = document.getElementById("phoneNotifBox");
+  if (!box) return;
+  const { unread, all } = getPhoneNotifItems();
+  const count = unread.length;
+  const bellSvg = `<svg viewBox="0 0 24 24" class="phone-notif-bell" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`;
+
+  const panelHtml = phoneNotifOpen
+    ? `<div class="phone-notif-panel">
+        <div class="phone-notif-head">
+          <span>${esc(t("Notifications"))}</span>
+          ${count > 0 ? `<button type="button" class="phone-notif-readall" id="phoneNotifReadAll">${esc(t("Mark all read"))}</button>` : ""}
+        </div>
+        <div class="phone-notif-list">
+          ${count > 0
+            ? unread.map(it => `
+                <button type="button" class="phone-notif-item" data-notif-id="${esc(it.id)}" data-notif-kind="${esc(it.kind)}">
+                  <span class="phone-notif-meta">
+                    <span class="phone-notif-tag is-${esc(it.kind)}">${esc(it.kind === "code" ? t("Promo code") : t("News item"))}</span>
+                    ${it.date ? `<span class="phone-notif-date">${esc(it.date)}</span>` : ""}
+                  </span>
+                  <span class="phone-notif-title">${esc(it.title)}</span>
+                  ${it.sub && it.sub !== it.date ? `<span class="phone-notif-sub">${esc(it.sub)}</span>` : ""}
+                </button>
+              `).join("")
+            : `<div class="phone-notif-empty">${esc(t("No new notifications"))}</div>`}
+        </div>
+      </div>`
+    : "";
+
+  box.innerHTML = `
+    <button type="button" class="phone-notif-toggle${phoneNotifOpen ? " open" : ""}" id="phoneNotifToggle" aria-expanded="${phoneNotifOpen ? "true" : "false"}">
+      <span class="phone-notif-left">
+        ${bellSvg}
+        <span>${esc(t("Notifications"))}</span>
+        <span class="phone-notif-badge${count > 0 ? " has-unread" : ""}">${count}</span>
+      </span>
+      <span class="phone-notif-chev" aria-hidden="true">▾</span>
+    </button>
+    ${panelHtml}
+  `;
+
+  const toggleBtn = document.getElementById("phoneNotifToggle");
+  if (toggleBtn) {
+    toggleBtn.onclick = () => {
+      phoneNotifOpen = !phoneNotifOpen;
+      renderPhoneNotifs();
+    };
+  }
+  const readAllBtn = document.getElementById("phoneNotifReadAll");
+  if (readAllBtn) {
+    readAllBtn.onclick = () => {
+      const readMap = loadNotifReadMap();
+      all.forEach(it => { readMap[it.id] = true; });
+      saveNotifReadMap(readMap);
+      renderPhoneNotifs();
+    };
+  }
+  box.querySelectorAll("[data-notif-id]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.notifId;
+      const kind = btn.dataset.notifKind;
+      const readMap = loadNotifReadMap();
+      readMap[id] = true;
+      saveNotifReadMap(readMap);
+      phoneNotifOpen = false;
+      renderPhoneNotifs();
+
+      if (kind === "code") {
+        homeCodesOpen = true;
+        if (active !== "home") {
+          switchActiveTab("home");
+        } else if (typeof rerenderHomePromoAreas === "function") {
+          rerenderHomePromoAreas();
+        }
+        setTimeout(() => {
+          const target = document.getElementById("homeCodesSec") || document.getElementById("quickCodesToggle");
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 60);
+      } else if (kind === "news") {
+        homeEventsTab = "news";
+        if (active !== "home") {
+          switchActiveTab("home");
+        } else if (typeof replaceHomePart === "function" && typeof renderHomeEventsHtml === "function") {
+          replaceHomePart("homeEventsSec", renderHomeEventsHtml(Date.now()));
+        }
+        setTimeout(() => {
+          const target = document.getElementById("homeEventsSec");
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 60);
+      }
+    };
+  });
+}
+
 function updateSkyWidgetUi() {
   const el = document.getElementById("skyWidget");
   if (!el) return;
@@ -353,19 +506,13 @@ function updateSkyWidgetUi() {
   if (card) card.classList.toggle("is-dynamic", true);
   const lbl = el.querySelector(".bright-label");
   if (lbl) {
-    const txt = (skyPos > 6 && skyPos < 94)
-      ? `${getSkyLabelAtPos(skyPos)} · ${getSkySimulatedTime(skyPos)}`
-      : getSkyLabelAtPos(skyPos);
-    lbl.textContent = txt;
+    lbl.textContent = t("Screen brightness");
   }
   const autoBtn = document.getElementById("themeAutoBtn");
   if (autoBtn) autoBtn.classList.toggle("active", skyAuto);
   const rangeEl = document.getElementById("themeBrightness");
   if (rangeEl && !_draggingSky) rangeEl.value = String(skyPos);
-  const activeIdx = getActiveStopIndex(skyPos);
-  el.querySelectorAll("[data-theme-stop]").forEach(btn => {
-    btn.classList.toggle("active", Number(btn.dataset.themeStop) === activeIdx);
-  });
+  renderPhoneNotifs();
 }
 
 function renderSkyWidget() {
@@ -377,14 +524,6 @@ function renderSkyWidget() {
     return;
   }
   el.dataset.builtLang = language;
-  const ticks = [
-    [0, t("Dark"), t("Dark theme")],
-    [1, t("Night"), t("Night")],
-    [2, t("Eve"), t("Evening")],
-    [3, t("Day"), t("Day")],
-    [4, t("Morn"), t("Morning")],
-    [5, t("Light"), t("Light theme")]
-  ];
   el.innerHTML = `
     <div class="bright-card is-dynamic">
       <div class="bright-head">
@@ -393,13 +532,11 @@ function renderSkyWidget() {
       </div>
       <div class="bright-slider-row">
         <button type="button" class="bright-icon-btn" id="themeMinBtn" title="${esc(t("Dark theme"))}" aria-label="${esc(t("Dark theme"))}">${ICONS.moon}</button>
-        <input type="range" id="themeBrightness" class="bright-range" min="0" max="100" step="0.2" value="${skyPos}" aria-label="${esc(t("Dynamic theme"))}">
+        <input type="range" id="themeBrightness" class="bright-range" min="0" max="100" step="0.2" value="${skyPos}" aria-label="${esc(t("Screen brightness"))}">
         <button type="button" class="bright-icon-btn" id="themeMaxBtn" title="${esc(t("Light theme"))}" aria-label="${esc(t("Light theme"))}">${ICONS.sun}</button>
       </div>
-      <div class="bright-ticks">
-        ${ticks.map(([v, lbl, full]) => `<button type="button" class="bright-tick" data-theme-stop="${v}" title="${esc(full)}">${esc(lbl)}</button>`).join("")}
-      </div>
     </div>
+    <div class="phone-notif-box" id="phoneNotifBox"></div>
   `;
   const rangeEl = document.getElementById("themeBrightness");
   const startDrag = () => {
@@ -439,9 +576,6 @@ function renderSkyWidget() {
   if (minBtn) minBtn.onclick = () => applySliderStop(0);
   const maxBtn = document.getElementById("themeMaxBtn");
   if (maxBtn) maxBtn.onclick = () => applySliderStop(5);
-  el.querySelectorAll("[data-theme-stop]").forEach(btn => {
-    btn.onclick = () => applySliderStop(btn.dataset.themeStop);
-  });
   updateSkyWidgetUi();
 }
 

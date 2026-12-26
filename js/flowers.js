@@ -704,8 +704,9 @@ function getBtreeAncestorKeys(si, startNodeId) {
   const f = flowerData[si];
   const [slug] = FLOWER_META[si] || [""];
   if (!tree || !startNodeId) return { sameColorRecipeKeys: [], recipeKeys: [], baseKeys: [] };
-  const node = tree.nodes.find(n => n[0] === startNodeId);
-  const targetColor = node?.[1];
+  const nodeById = new Map(tree.nodes.map(n => [n[0], n]));
+  const startNode = nodeById.get(startNodeId);
+  const targetColor = startNode?.[1];
   if (!targetColor) return { sameColorRecipeKeys: [], recipeKeys: [], baseKeys: [] };
 
   const sameColorSet = new Set();
@@ -715,22 +716,39 @@ function getBtreeAncestorKeys(si, startNodeId) {
     });
   }
 
-  const { paths } = solveAllBreedingPaths(si, targetColor);
-  const unionRecipes = new Set();
-  const unionBases = new Set();
-  paths.forEach(p => {
-    p.steps.forEach(s => {
-      if (s.res !== targetColor) unionRecipes.add(`fl-${si}-${s.j}`);
-    });
-    p.baseSeeds.forEach(c => {
-      unionBases.add(`flb-${si}-${COLOR_SLUG[`${slug}:${c}`] || COLOR_SLUG[c] || c}`);
-    });
-  });
+  const ancestorRecipes = new Set();
+  const ancestorBases = new Set();
+  const visited = new Set([startNodeId]);
+  const queue = [startNodeId];
+  while (queue.length) {
+    const nid = queue.shift();
+    const cur = nodeById.get(nid);
+    if (!cur) continue;
+    const incoming = tree.edges.filter(([,, childId, ri]) =>
+      childId === nid || (nid !== startNodeId && cur[5] !== undefined && cur[5] !== null && ri === cur[5])
+    );
+    for (const [p1Id, p2Id] of incoming) {
+      for (const pid of [p1Id, p2Id]) {
+        const pNode = nodeById.get(pid);
+        if (!pNode) continue;
+        if (pNode[5] !== undefined && pNode[5] !== null) {
+          const rKey = `fl-${si}-${pNode[5]}`;
+          if (!sameColorSet.has(rKey)) ancestorRecipes.add(rKey);
+        } else {
+          ancestorBases.add(`flb-${si}-${COLOR_SLUG[`${slug}:${pNode[1]}`] || COLOR_SLUG[pNode[1]] || pNode[1]}`);
+        }
+        if (!visited.has(pid)) {
+          visited.add(pid);
+          queue.push(pid);
+        }
+      }
+    }
+  }
 
   return {
     sameColorRecipeKeys: [...sameColorSet],
-    recipeKeys: [...unionRecipes],
-    baseKeys: [...unionBases]
+    recipeKeys: [...ancestorRecipes],
+    baseKeys: [...ancestorBases]
   };
 }
 

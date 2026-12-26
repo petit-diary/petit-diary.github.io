@@ -536,7 +536,8 @@ function tickServerTimer() {
   }
   const phoneClock = document.getElementById("phoneClock");
   if (phoneClock) {
-    const nextClock = getSkySimulatedTime(skyPos);
+    const now = new Date();
+    const nextClock = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
     if (phoneClock.textContent !== nextClock) phoneClock.textContent = nextClock;
   }
   const accClock = document.getElementById("accSrvClock");

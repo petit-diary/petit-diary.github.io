@@ -18,6 +18,7 @@ function rerenderHomePromoAreas() {
   const ban = document.getElementById("homePromoBannerArea");
   if (ban) ban.innerHTML = renderHomePromoBannerHtml(now);
   bindHomeHubEvents();
+  if (typeof renderPhoneNotifs === "function") renderPhoneNotifs();
 }
 
 function renderHomeIntroAndPromoHtml(nowMs) {
