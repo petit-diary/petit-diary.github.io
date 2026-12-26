@@ -710,11 +710,12 @@
     const isDay = timeMode === "day";
     if (c.timeFlag === "day" && !isDay) return { txt: "", offTime: true };
     if (c.timeFlag === "night" && isDay) return { txt: "", offTime: true };
-    if (qualityMode === "rare" && islet.quality !== "usual") {
-      if (c.nightRare > 0) return { txt: `${c.nightRare}%`, offTime: false, isRare: true };
+    const baseVal = isDay ? c.dayUsual : c.nightUsual;
+    if (qualityMode === "rare" && islet.quality !== "usual" && c.nightRare > 0) {
+      const boosted = c.nightRare > baseVal;
+      return { txt: boosted ? `↑ ${c.nightRare}%` : `${c.nightRare}%`, offTime: false, isRare: true };
     }
-    const val = isDay ? c.dayUsual : c.nightUsual;
-    return { txt: val > 0 ? `${val}%` : "—", offTime: false, isRare: false };
+    return { txt: baseVal > 0 ? `${baseVal}%` : "—", offTime: false, isRare: false };
   }
 
   function matchesFilters(islet, api) {
@@ -828,7 +829,7 @@
         const zInfo = ZONES.find(z => z.id === isl.zone);
         const isSel = isl.id === selected.id;
         return `
-          <button type="button" class="vy-row${isSel ? " is-selected" : ""}${st.visited ? " is-visited" : ""}" data-vy-select="${esc(isl.id)}" data-vy-zone-of="${esc(isl.zone)}">
+          <div class="vy-row${isSel ? " is-selected" : ""}${st.visited ? " is-visited" : ""}" role="button" tabindex="0" data-vy-select="${esc(isl.id)}" data-vy-zone-of="${esc(isl.zone)}">
             <span class="vy-row-thumb-wrap">
               <img class="vy-row-thumb" src="assets/voyage/islet-${esc(isl.id)}.webp" alt="" loading="lazy" onerror="this.remove()">
               <span class="vy-row-type-dot" aria-hidden="true"><img src="assets/voyage/pin-${esc(isl.type)}.webp" alt="" loading="lazy"></span>
@@ -844,9 +845,10 @@
             <span class="vy-row-badges">
               ${st.wished > 0 ? `<span class="vy-pill-wish" title="${tLocal(isEn, "Есть избранное", "Wishlist creature")}">♥ ${st.wished}</span>` : ""}
               ${st.missing > 0 ? `<span class="vy-pill-miss num">+${st.missing}</span>` : `<span class="vy-pill-all">✓</span>`}
-              <span class="vy-pill-star${st.starsDone ? " is-on" : ""}" title="${tLocal(isEn, "Странствующие звёзды", "Wandering Stars")}">★${isl.stars}</span>
+              <button type="button" class="vy-row-act vy-act-visit${st.visited ? " is-on" : ""}" data-vy-row-visit="${esc(isl.id)}" title="${tLocal(isEn, st.visited ? "Снять посещение" : "Отметить посещение", st.visited ? "Unmark visited" : "Mark visited")}" aria-pressed="${st.visited ? "true" : "false"}">${st.visited ? "✓" : "○"}</button>
+              <button type="button" class="vy-row-act vy-act-star${st.starsDone ? " is-on" : ""}" data-vy-row-star="${esc(isl.id)}" title="${tLocal(isEn, st.starsDone ? "Снять звёзды" : "Отметить звёзды", st.starsDone ? "Unmark stars" : "Mark stars")}" aria-pressed="${st.starsDone ? "true" : "false"}">★${isl.stars}</button>
             </span>
-          </button>
+          </div>
         `;
       }).join("")
       : `<div class="vy-empty">${tLocal(isEn, "Ничего не найдено по фильтрам", "No islets match filters")}</div>`;
@@ -985,6 +987,14 @@
           <div class="vy-list-col">
             <div class="vy-list-head">
               <b>${searchingAll ? tLocal(isEn, `Найдено: ${listCandidates.length}`, `Matches: ${listCandidates.length}`) : esc(isEn ? zone.fullEn : zone.fullRu)}</b>
+              ${!searchingAll ? (() => {
+                const allVisited = zoneIslets.every(x => !!owned[`vy-visit-${x.id}`]);
+                const allStars = zoneIslets.every(x => !!owned[`vy-star-${x.id}`]);
+                return `<span class="vy-list-actions">
+                  <button type="button" class="vy-bulk-btn${allVisited ? " is-on" : ""}" data-vy-zone-visit-all="${esc(zone.id)}">${allVisited ? tLocal(isEn, "Снять все", "Unmark all") : tLocal(isEn, "Отметить все", "Mark all")}</button>
+                  <button type="button" class="vy-bulk-btn is-star${allStars ? " is-on" : ""}" data-vy-zone-star-all="${esc(zone.id)}">${allStars ? tLocal(isEn, "Снять ★", "Clear ★") : tLocal(isEn, "Все ★", "All ★")}</button>
+                </span>`;
+              })() : ""}
             </div>
             <div class="vy-list" id="vyList">${listHtml}</div>
           </div>
@@ -1047,12 +1057,18 @@
       : "";
 
     // Local specialties (mats + flowers)
+    const owned = api.getState().owned || {};
+    const wish = api.getState().wish || {};
     const specs = getIsletSpecs(islet, api);
     const matsHtml = specs.map(sp => {
       const clickable = !!(sp.key && sp.setId && sp.catId);
+      const isDone = sp.key ? !!owned[`col-${sp.key}`] : false;
       const inner = `${sp.img ? `<img src="${esc(api.resolveImg(sp.img))}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span>${esc(isEn ? sp.en : sp.ru)}</span>`;
       if (clickable) {
-        return `<button type="button" class="vy-spec-chip is-link" data-vy-open-cat="${esc(sp.catId)}" data-vy-open-set="${esc(sp.setId)}" data-vy-open-key="${esc(sp.key)}">${inner}</button>`;
+        return `<span class="vy-spec-chip is-checkable${isDone ? " is-done" : ""}">
+          <button type="button" class="vy-spec-main" data-vy-open-cat="${esc(sp.catId)}" data-vy-open-set="${esc(sp.setId)}" data-vy-open-key="${esc(sp.key)}">${inner}</button>
+          <button type="button" class="vy-spec-chk" data-vy-spec-key="${esc(sp.key)}" aria-pressed="${isDone ? "true" : "false"}" title="${tLocal(isEn, isDone ? "Снять отметку ресурса" : "Отметить ресурс", isDone ? "Unmark resource" : "Mark resource")}">✓</button>
+        </span>`;
       }
       return `<span class="vy-spec-chip">${inner}</span>`;
     }).join("");
@@ -1065,15 +1081,18 @@
       const url = api.flowerIconUrl(slug, colRu);
       const colLbl = api.trColor ? api.trColor(slug, colRu) : colRu;
       const spLbl = isEn ? f[1] : f[0];
-      return `<button type="button" class="vy-spec-chip is-link is-flower" data-vy-flower="${si}" title="${tLocal(isEn, "Открыть в планировщике", "Open in planner")}">
-        ${url ? `<img src="${esc(url)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
-        <span>${esc(colLbl)} ${esc(spLbl)}</span>
-      </button>`;
+      const flKey = api.getBaseFlowerKey ? api.getBaseFlowerKey(si, colRu) : "";
+      const isDone = flKey ? !!owned[flKey] : false;
+      return `<span class="vy-spec-chip is-flower is-checkable${isDone ? " is-done" : ""}">
+        <button type="button" class="vy-spec-main" data-vy-flower="${si}" title="${tLocal(isEn, "Открыть в планировщике", "Open in planner")}">
+          ${url ? `<img src="${esc(url)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
+          <span>${esc(colLbl)} ${esc(spLbl)}</span>
+        </button>
+        ${flKey ? `<button type="button" class="vy-spec-chk" data-vy-fl-key="${esc(flKey)}" aria-pressed="${isDone ? "true" : "false"}" title="${tLocal(isEn, isDone ? "Снять отметку цветка" : "Отметить цветок", isDone ? "Unmark flower" : "Mark flower")}">✓</button>` : ""}
+      </span>`;
     }).join("");
 
     // Creatures
-    const owned = api.getState().owned || {};
-    const wish = api.getState().wish || {};
     const allCre = getIsletCreatures(islet, api);
     const shownCre = allCre.filter(c => {
       const isDone = c.key ? !!owned[`col-${c.key}`] : false;
@@ -1153,13 +1172,29 @@
             <button type="button" class="vy-seg-btn${vyTime === "night" ? " active" : ""}" data-vy-time="night">🌙 ${tLocal(isEn, "Ночь", "Night")}${!clk.isDay && isLiveTime && vyTime === "night" ? ` <small>${tLocal(isEn, "сейчас", "now")}</small>` : ""}</button>
           </div>
           ${islet.quality !== "usual" ? `
-            <div class="vy-seg" role="group" aria-label="Quality">
+            <div class="vy-seg" role="group" aria-label="${tLocal(isEn, "Качество островка", "Islet quality")}" title="${tLocal(isEn, "Показать шансы существ для обычного или редкого островка", "Show creature odds for usual or rare islet")}">
               <button type="button" class="vy-seg-btn${vyQuality === "usual" ? " active" : ""}" data-vy-qual="usual">${tLocal(isEn, "Обычный", "Usual")}</button>
               <button type="button" class="vy-seg-btn${vyQuality === "rare" ? " active" : ""}" data-vy-qual="rare">${tLocal(isEn, "Редкий", "Rare")}</button>
             </div>
           ` : ""}
         </div>
       </div>
+
+      ${islet.quality !== "usual" ? (() => {
+        const hasRareDiff = allCre.some(c => c.nightRare > 0);
+        const hasRareVisibleNow = shownCre.some(c => formatOdds(c, vyTime, "rare", islet).isRare);
+        let noteTxt = "";
+        let isRareTone = false;
+        if (vyQuality === "rare") {
+          isRareTone = true;
+          if (hasRareDiff && hasRareVisibleNow) noteTxt = tLocal(isEn, "Редкий островок — показаны повышенные шансы редких существ (фиолетовые ↑ %).", "Rare islet — showing boosted rare creature odds (purple ↑ %).");
+          else if (hasRareDiff && vyTime === "day") noteTxt = tLocal(isEn, "На этом островке бонус редкого качества работает для ночных существ — переключите время на «Ночь».", "Rare quality boosts nocturnal creatures here — switch time to Night.");
+          else noteTxt = tLocal(isEn, "Редкий островок даёт больше ресурсов, но таблица шансов существ здесь такая же, как на обычном.", "Rare islet yields extra resources, while creature drop odds stay the same here.");
+        } else {
+          noteTxt = tLocal(isEn, "Переключатель «Обычный / Редкий» меняет шансы появления существ ниже (у редкого островка выше шанс редких видов).", "The Usual / Rare switch changes creature spawn odds below (rare islets boost rare species).");
+        }
+        return `<div class="vy-qual-note${isRareTone ? " is-rare" : ""}">${esc(noteTxt)}</div>`;
+      })() : ""}
 
       ${compsHtml ? `
         <div class="vy-sec">
@@ -1277,22 +1312,89 @@
       }
     });
 
-    // Update list row badges
+    // Update list row badges & inline toggles in-place (preserving button listeners)
+    const isEn = api.getLang() === "en";
     root.querySelectorAll(".vy-row[data-vy-select]").forEach(row => {
       const isl = ISLETS.find(x => x.id === row.dataset.vySelect);
       if (!isl) return;
       const st = getIsletStats(isl, api);
       row.classList.toggle("is-visited", st.visited);
+      const vb = row.querySelector("[data-vy-row-visit]");
+      if (vb) {
+        vb.classList.toggle("is-on", st.visited);
+        vb.setAttribute("aria-pressed", st.visited ? "true" : "false");
+        vb.title = tLocal(isEn, st.visited ? "Снять посещение" : "Отметить посещение", st.visited ? "Unmark visited" : "Mark visited");
+        vb.textContent = st.visited ? "✓" : "○";
+      }
+      const sb = row.querySelector("[data-vy-row-star]");
+      if (sb) {
+        sb.classList.toggle("is-on", st.starsDone);
+        sb.setAttribute("aria-pressed", st.starsDone ? "true" : "false");
+        sb.title = tLocal(isEn, st.starsDone ? "Снять звёзды" : "Отметить звёзды", st.starsDone ? "Unmark stars" : "Mark stars");
+      }
       const badges = row.querySelector(".vy-row-badges");
       if (badges) {
-        const isEn = api.getLang() === "en";
-        badges.innerHTML = `
-          ${st.wished > 0 ? `<span class="vy-pill-wish" title="${tLocal(isEn, "Есть избранное", "Wishlist creature")}">♥ ${st.wished}</span>` : ""}
-          ${st.missing > 0 ? `<span class="vy-pill-miss num">+${st.missing}</span>` : `<span class="vy-pill-all">✓</span>`}
-          <span class="vy-pill-star${st.starsDone ? " is-on" : ""}" title="${tLocal(isEn, "Странствующие звёзды", "Wandering Stars")}">★${isl.stars}</span>
-        `;
+        const missEl = badges.querySelector(".vy-pill-miss, .vy-pill-all");
+        if (st.missing > 0) {
+          if (missEl) {
+            missEl.className = "vy-pill-miss num";
+            missEl.textContent = `+${st.missing}`;
+          }
+        } else if (missEl) {
+          missEl.className = "vy-pill-all";
+          missEl.textContent = "✓";
+        }
+        let wishEl = badges.querySelector(".vy-pill-wish");
+        if (st.wished > 0) {
+          if (!wishEl) {
+            wishEl = document.createElement("span");
+            wishEl.className = "vy-pill-wish";
+            wishEl.title = tLocal(isEn, "Есть избранное", "Wishlist creature");
+            badges.insertBefore(wishEl, badges.firstChild);
+          }
+          wishEl.textContent = `♥ ${st.wished}`;
+        } else if (wishEl) {
+          wishEl.remove();
+        }
       }
     });
+
+    // Update unlock bar & bulk zone buttons
+    const zoneIslets = ISLETS.filter(x => x.zone === zone.id);
+    const zoneVisited = getZoneVisitedCount(zone.id, api);
+    const unlockBar = root.querySelector(".vy-unlock-bar");
+    if (unlockBar) {
+      unlockBar.innerHTML = zoneVisited >= 8
+        ? `<span class="vy-unlock-ok">✓ ${tLocal(isEn, `Все 12 островков сектора ${zone.code} открыты`, `All 12 islets in ${zone.code} unlocked`)}</span>`
+        : `<span>${tLocal(isEn, `До открытия редких 4 островков: ${zoneVisited} / 8 посещено`, `Unlock 4 late islets: ${zoneVisited} / 8 visited`)}</span>`;
+    }
+    const bulkV = root.querySelector(`[data-vy-zone-visit-all="${zone.id}"]`);
+    if (bulkV) {
+      const allV = zoneIslets.every(x => !!owned[`vy-visit-${x.id}`]);
+      bulkV.classList.toggle("is-on", allV);
+      bulkV.textContent = allV ? tLocal(isEn, "Снять все", "Unmark all") : tLocal(isEn, "Отметить все", "Mark all");
+    }
+    const bulkS = root.querySelector(`[data-vy-zone-star-all="${zone.id}"]`);
+    if (bulkS) {
+      const allS = zoneIslets.every(x => !!owned[`vy-star-${x.id}`]);
+      bulkS.classList.toggle("is-on", allS);
+      bulkS.textContent = allS ? tLocal(isEn, "Снять ★", "Clear ★") : tLocal(isEn, "Все ★", "All ★");
+    }
+    if (sel) {
+      const selSt = getIsletStats(sel, api);
+      const insV = root.querySelector(`#vyInspector [data-vy-visit="${sel.id}"]`);
+      if (insV) {
+        insV.classList.toggle("is-on", selSt.visited);
+        const ico = insV.querySelector("span");
+        if (ico) ico.textContent = selSt.visited ? "✓" : "○";
+      }
+      const insS = root.querySelector(`#vyInspector [data-vy-star="${sel.id}"]`);
+      if (insS) {
+        insS.classList.toggle("is-on", selSt.starsDone);
+        const ico = insS.querySelector("span");
+        if (ico) ico.textContent = selSt.starsDone ? "★" : "☆";
+      }
+    }
   }
 
   function bind(root, api) {
@@ -1348,12 +1450,76 @@
       };
     });
     root.querySelectorAll("[data-vy-select]").forEach(btn => {
-      btn.onclick = () => {
+      btn.onclick = e => {
+        if (e.target.closest("[data-vy-row-visit]") || e.target.closest("[data-vy-row-star]")) return;
         const id = btn.dataset.vySelect;
         const zOf = btn.dataset.vyZoneOf;
         if (zOf && zOf !== vyZone) vyZone = zOf;
         vySelectedId = id;
         remount();
+      };
+      if (btn.classList.contains("vy-row")) {
+        btn.onkeydown = e => {
+          if (e.key === "Enter" || e.key === " ") {
+            if (e.target.closest("button")) return;
+            e.preventDefault();
+            btn.click();
+          }
+        };
+      }
+    });
+
+    root.querySelectorAll("[data-vy-row-visit]").forEach(btn => {
+      btn.onclick = e => {
+        e.stopPropagation();
+        const id = btn.dataset.vyRowVisit;
+        const st = api.getState();
+        st.owned[`vy-visit-${id}`] = !st.owned[`vy-visit-${id}`];
+        api.save();
+        api.refreshStats();
+        refreshInPlaceCounters(root, api);
+      };
+    });
+    root.querySelectorAll("[data-vy-row-star]").forEach(btn => {
+      btn.onclick = e => {
+        e.stopPropagation();
+        const id = btn.dataset.vyRowStar;
+        const st = api.getState();
+        const next = !st.owned[`vy-star-${id}`];
+        st.owned[`vy-star-${id}`] = next;
+        if (next) st.owned[`vy-visit-${id}`] = true;
+        api.save();
+        api.refreshStats();
+        refreshInPlaceCounters(root, api);
+      };
+    });
+    root.querySelectorAll("[data-vy-zone-visit-all]").forEach(btn => {
+      btn.onclick = () => {
+        const zId = btn.dataset.vyZoneVisitAll;
+        const list = ISLETS.filter(x => x.zone === zId);
+        const st = api.getState();
+        const allDone = list.every(x => !!st.owned[`vy-visit-${x.id}`]);
+        const next = !allDone;
+        list.forEach(x => { st.owned[`vy-visit-${x.id}`] = next; });
+        api.save();
+        api.refreshStats();
+        refreshInPlaceCounters(root, api);
+      };
+    });
+    root.querySelectorAll("[data-vy-zone-star-all]").forEach(btn => {
+      btn.onclick = () => {
+        const zId = btn.dataset.vyZoneStarAll;
+        const list = ISLETS.filter(x => x.zone === zId);
+        const st = api.getState();
+        const allDone = list.every(x => !!st.owned[`vy-star-${x.id}`]);
+        const next = !allDone;
+        list.forEach(x => {
+          st.owned[`vy-star-${x.id}`] = next;
+          if (next) st.owned[`vy-visit-${x.id}`] = true;
+        });
+        api.save();
+        api.refreshStats();
+        refreshInPlaceCounters(root, api);
       };
     });
 
@@ -1481,6 +1647,32 @@
     });
     ins.querySelectorAll("[data-vy-flower]").forEach(btn => {
       btn.onclick = () => api.openFlowerSpecies(Number(btn.dataset.vyFlower) || 0);
+    });
+    ins.querySelectorAll("[data-vy-spec-key]").forEach(btn => {
+      btn.onclick = e => {
+        e.stopPropagation();
+        const key = btn.dataset.vySpecKey;
+        const st = api.getState();
+        const next = !st.owned[`col-${key}`];
+        st.owned[`col-${key}`] = next;
+        api.save();
+        api.refreshStats();
+        btn.setAttribute("aria-pressed", next ? "true" : "false");
+        btn.closest(".vy-spec-chip")?.classList.toggle("is-done", next);
+      };
+    });
+    ins.querySelectorAll("[data-vy-fl-key]").forEach(btn => {
+      btn.onclick = e => {
+        e.stopPropagation();
+        const key = btn.dataset.vyFlKey;
+        const st = api.getState();
+        const next = !st.owned[key];
+        st.owned[key] = next;
+        api.save();
+        api.refreshStats();
+        btn.setAttribute("aria-pressed", next ? "true" : "false");
+        btn.closest(".vy-spec-chip")?.classList.toggle("is-done", next);
+      };
     });
 
     // Wishlist button on creature cards
