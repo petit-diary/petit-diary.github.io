@@ -16,6 +16,20 @@ function findFlowerRecipeByEn(enName) {
   return "";
 }
 
+function renderItemHeroHtml(imgPath, altTitle, title, setText) {
+  return `
+    <div class="detail-hero">
+      <div class="detail-icon">
+        <img src="${esc(resolveImg(imgPath))}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+      </div>
+      <div class="detail-titles">
+        ${altTitle && altTitle !== title ? `<div class="detail-sub">${esc(altTitle)}</div>` : ""}
+        <div class="detail-set">${esc(setText)}</div>
+      </div>
+    </div>
+  `;
+}
+
 let activeModalCtx = null;
 function openItemModal(catId, setId, key) {
   const sets = getOmnidexSets(catId);
@@ -36,6 +50,16 @@ function openItemModal(catId, setId, key) {
   const addRow = (label, value, isHtml) => {
     if (!value) return;
     rows.push(`<span class="detail-k">${esc(label)}</span><span class="detail-v">${isHtml ? value : esc(value)}</span>`);
+  };
+  const addBannerMetaRows = () => {
+    const meta = window.ITEM_META && window.ITEM_META[key];
+    if (meta && meta.cx === "event") addRow(t("eventStatusLabel"), t("eventOnlyLabel"));
+    if (meta && meta.bn && window.GACHA_BANNERS && window.GACHA_BANNERS[meta.bn]) {
+      const b = window.GACHA_BANNERS[meta.bn];
+      const modeTxt = pickText(b.modeRu, b.modeEn);
+      const bTxt = pickText(b.ru, b.en) + (modeTxt ? ` (${modeTxt})` : "");
+      addRow(t("bannerLabel"), bTxt);
+    }
   };
 
   if (catId === "cooking" && window.COOKING_RECIPES && window.COOKING_RECIPES[key]) {
@@ -77,13 +101,7 @@ function openItemModal(catId, setId, key) {
       if (det.pr) addRow(t("sellPrice"), `${det.pr} ${t("doughUnit")}`);
     } else if (det && det.t === "f") {
       const arr = isEn ? det.en : det.ru;
-      const meta = window.ITEM_META && window.ITEM_META[key];
-      if (meta && meta.cx === "event") addRow(t("eventStatusLabel"), t("eventOnlyLabel"));
-      if (meta && meta.bn && window.GACHA_BANNERS && window.GACHA_BANNERS[meta.bn]) {
-        const b = window.GACHA_BANNERS[meta.bn];
-        const bTxt = (isEn ? b.en : b.ru) + ((isEn ? b.modeEn : b.modeRu) ? ` (${isEn ? b.modeEn : b.modeRu})` : "");
-        addRow(t("bannerLabel"), bTxt);
-      }
+      addBannerMetaRows();
       addRow(t("whereToFind"), arr[0]);
       addRow(t("itemType"), arr[1]);
       if (det.diy) addRow(t("craftable"), t("yes"));
@@ -91,13 +109,7 @@ function openItemModal(catId, setId, key) {
       addRow(t("sellPrice"), arr[3]);
     } else if (det && det.t === "o") {
       const arr = isEn ? det.en : det.ru;
-      const meta = window.ITEM_META && window.ITEM_META[key];
-      if (meta && meta.cx === "event") addRow(t("eventStatusLabel"), t("eventOnlyLabel"));
-      if (meta && meta.bn && window.GACHA_BANNERS && window.GACHA_BANNERS[meta.bn]) {
-        const b = window.GACHA_BANNERS[meta.bn];
-        const bTxt = (isEn ? b.en : b.ru) + ((isEn ? b.modeEn : b.modeRu) ? ` (${isEn ? b.modeEn : b.modeRu})` : "");
-        addRow(t("bannerLabel"), bTxt);
-      }
+      addBannerMetaRows();
       addRow(t("whereToFind"), arr[0]);
       addRow(t("itemType"), arr[1]);
       addRow(t("buyPrice"), arr[2]);
@@ -146,15 +158,7 @@ function openItemModal(catId, setId, key) {
         </button>`;
       }).join("");
       document.getElementById("itemModalBody").innerHTML = `
-        <div class="detail-hero">
-          <div class="detail-icon">
-            <img src="${esc(resolveImg(imgPath))}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
-          </div>
-          <div class="detail-titles">
-            ${altTitle && altTitle !== title ? `<div class="detail-sub">${esc(altTitle)}</div>` : ""}
-            <div class="detail-set">${esc(setTitle)} · ${tot.lv}/${tot.max}</div>
-          </div>
-        </div>
+        ${renderItemHeroHtml(imgPath, altTitle, title, `${setTitle} · ${tot.lv}/${tot.max}`)}
         <div class="detail-list">
           ${rows.join("")}
           <span class="detail-k">${esc(t("achLucaLabel"))}</span><span class="detail-v"><span class="ach-luca-pill">${LUCA_BOTTLE_SVG}<span>${tot.doneLuca} / ${tot.maxLuca}</span></span></span>
@@ -206,7 +210,7 @@ function openItemModal(catId, setId, key) {
 
   const extBarHtml = isCreature
     ? `<div class="modal-ext-bar">
-        <button type="button" class="btn btn-sm${donated ? " btn-primary" : ""}" id="itemModalDonated">${donated ? "🏛 ✓ " : "🏛 "}${esc(t("donatedLabel"))}</button>
+        <button type="button" class="btn btn-sm${donated ? " btn-primary" : ""}" id="itemModalDonated">${donated ? "✓ " : ""}${esc(t("donatedLabel"))}</button>
         <div class="star-picker" role="group" aria-label="${esc(t("bestStarLabel"))}">
           ${[0, 1, 2, 3].map(sv => `<button type="button" class="star-btn${starVal === sv ? " active" : ""}" data-modal-star="${sv}">${sv === 0 ? "—" : "★".repeat(sv)}</button>`).join("")}
         </div>
@@ -281,15 +285,7 @@ function openItemModal(catId, setId, key) {
 
   document.getElementById("itemModalTitle").textContent = title;
   document.getElementById("itemModalBody").innerHTML = `
-    <div class="detail-hero">
-      <div class="detail-icon">
-        <img src="${esc(resolveImg(imgPath))}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
-      </div>
-      <div class="detail-titles">
-        ${altTitle && altTitle !== title ? `<div class="detail-sub">${esc(altTitle)}</div>` : ""}
-        <div class="detail-set">${esc(setTitle)}</div>
-      </div>
-    </div>
+    ${renderItemHeroHtml(imgPath, altTitle, title, setTitle)}
     <div class="detail-list">${rows.join("")}</div>
     ${extBarHtml}
     <div class="actions">
@@ -354,7 +350,7 @@ function openItemModal(catId, setId, key) {
       const next = !state.donated[`col-${key}`];
       state.donated[`col-${key}`] = next;
       save();
-      donBtn.textContent = (next ? "🏛 ✓ " : "🏛 ") + t("donatedLabel");
+      donBtn.textContent = (next ? "✓ " : "") + t("donatedLabel");
       donBtn.classList.toggle("btn-primary", next);
       if (active === catId) renderOmnidexList(catId, sets);
     };

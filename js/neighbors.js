@@ -20,6 +20,25 @@ function getNearestBirthday() {
   return best;
 }
 
+function renderBirthdayBanner(attrs) {
+  const nearest = getNearestBirthday();
+  if (!nearest) return "";
+  const isEn = language === "en";
+  return `
+    <div class="bday-banner"${attrs ? ` ${attrs}` : ""}>
+      <img src="${esc(nearest.person.img)}" alt="">
+      <span>${esc(nearest.days === 0 ? t("todayBirthday") : t("nextBirthday"))}: <b>${esc(pickText(nearest.person.ru, nearest.person.en))}</b></span>
+      <small>${isEn ? `${nearest.m}/${nearest.d}` : `${nearest.d}.${nearest.m}`}${nearest.days > 0 ? ` · ${nearest.days}d` : ""}</small>
+    </div>
+  `;
+}
+
+function formatNeighborBirthday(bday) {
+  const [m, d] = (bday || "").split("-");
+  if (!m || !d) return "";
+  return pickText(`${d}.${m}`, `${m}/${d}`);
+}
+
 function findOmnidexItemLoc(key) {
   if (!key || !window.OMNIDEX_DATA) return null;
   for (const [catId, sets] of Object.entries(window.OMNIDEX_DATA)) {
@@ -115,10 +134,9 @@ function renderNeighborsListHtml() {
     const isLoved = n.id === lovedId;
     const isStar = starSet.has(n.id);
     const isRes = !!res[n.id];
-    const name = isEn ? n.en : n.ru;
-    const altName = isEn ? n.ru : n.en;
-    const [bm, bd] = (n.bday || "").split("-");
-    const bdayFmt = (bm && bd) ? (isEn ? `${bm}/${bd}` : `${bd}.${bm}`) : "";
+    const name = pickText(n.ru, n.en);
+    const altName = pickText(n.en, n.ru);
+    const bdayFmt = formatNeighborBirthday(n.bday);
     const lv = state.neighbors?.[n.id] || 0;
     const specialHelps = (n.helps || []).filter(h => h.own && h.lv > 0 && h.titleRu);
     const specialHtml = specialHelps.length
@@ -157,6 +175,16 @@ function renderNeighborsListHtml() {
   }).join("")}</div>`;
 }
 
+function openNeighborDetail(nbId) {
+  tabHistory.push({ tab: "neighbors", neighborId: activeNeighborId });
+  if (tabHistory.length > 25) tabHistory.shift();
+  activeNeighborId = nbId;
+  pushAppHistory("neighbors", activeNeighborId);
+  renderNeighborDetailView(activeNeighborId);
+  updatePhoneNavButtons();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
 function renderNeighborDetailView(nbId) {
   const data = window.NEIGHBORS_DATA;
   const idx = data ? data.neighbors.findIndex(x => x.id === nbId) : -1;
@@ -165,10 +193,9 @@ function renderNeighborDetailView(nbId) {
   const prevNb = data.neighbors[(idx - 1 + data.neighbors.length) % data.neighbors.length];
   const nextNb = data.neighbors[(idx + 1) % data.neighbors.length];
   const isEn = language === "en";
-  const name = isEn ? n.en : n.ru;
-  const altName = isEn ? n.ru : n.en;
-  const [bm, bd] = (n.bday || "").split("-");
-  const bdayFmt = (bm && bd) ? (isEn ? `${bm}/${bd}` : `${bd}.${bm}`) : "";
+  const name = pickText(n.ru, n.en);
+  const altName = pickText(n.en, n.ru);
+  const bdayFmt = formatNeighborBirthday(n.bday);
   const lv = state.neighbors?.[n.id] || 0;
   const ratio = lv / 8;
   const quote = isEn ? n.quoteEn : n.quoteRu;
@@ -291,49 +318,19 @@ function renderNeighborDetailView(nbId) {
     activeNeighborId = "";
     renderNeighborsView();
   };
-  document.getElementById("nbPrevBtn").onclick = () => {
-    tabHistory.push({ tab: "neighbors", neighborId: activeNeighborId });
-    if (tabHistory.length > 25) tabHistory.shift();
-    activeNeighborId = prevNb.id;
-    pushAppHistory("neighbors", activeNeighborId);
-    renderNeighborDetailView(prevNb.id);
-    updatePhoneNavButtons();
-    window.scrollTo({ top: 0, behavior: "instant" });
-  };
-  document.getElementById("nbNextBtn").onclick = () => {
-    tabHistory.push({ tab: "neighbors", neighborId: activeNeighborId });
-    if (tabHistory.length > 25) tabHistory.shift();
-    activeNeighborId = nextNb.id;
-    pushAppHistory("neighbors", activeNeighborId);
-    renderNeighborDetailView(nextNb.id);
-    updatePhoneNavButtons();
-    window.scrollTo({ top: 0, behavior: "instant" });
-  };
+  document.getElementById("nbPrevBtn").onclick = () => openNeighborDetail(prevNb.id);
+  document.getElementById("nbNextBtn").onclick = () => openNeighborDetail(nextNb.id);
   bindNeighborEvents();
 }
 
 function bindNeighborEvents() {
   document.querySelectorAll("[data-open-nb]").forEach(card => {
-    card.onclick = () => {
-      tabHistory.push({ tab: "neighbors", neighborId: activeNeighborId });
-      if (tabHistory.length > 25) tabHistory.shift();
-      activeNeighborId = card.dataset.openNb;
-      pushAppHistory("neighbors", activeNeighborId);
-      renderNeighborDetailView(activeNeighborId);
-      updatePhoneNavButtons();
-      window.scrollTo({ top: 0, behavior: "instant" });
-    };
+    card.onclick = () => openNeighborDetail(card.dataset.openNb);
     card.onkeydown = e => {
       if (e.key === "Enter" || e.key === " ") {
         if (e.target.tagName === "BUTTON") return;
         e.preventDefault();
-        tabHistory.push({ tab: "neighbors", neighborId: activeNeighborId });
-        if (tabHistory.length > 25) tabHistory.shift();
-        activeNeighborId = card.dataset.openNb;
-        pushAppHistory("neighbors", activeNeighborId);
-        renderNeighborDetailView(activeNeighborId);
-        updatePhoneNavButtons();
-        window.scrollTo({ top: 0, behavior: "instant" });
+        openNeighborDetail(card.dataset.openNb);
       }
     };
   });
@@ -452,22 +449,15 @@ function renderNeighborsView() {
   const curTotal = data.neighbors.reduce((sum, n) => sum + (state.neighbors?.[n.id] || 0), 0);
   const nbRatio = maxTotal ? curTotal / maxTotal : 0;
   const nbPct = Math.round(nbRatio * 100);
-  const nearest = getNearestBirthday();
-  const bdayBanner = nearest ? `
-    <div class="bday-banner">
-      <img src="${esc(nearest.person.img)}" alt="">
-      <span>${esc(nearest.days === 0 ? t("todayBirthday") : t("nextBirthday"))}: <b>${esc(isEn ? nearest.person.en : nearest.person.ru)}</b></span>
-      <small>${isEn ? `${nearest.m}/${nearest.d}` : `${nearest.d}.${nearest.m}`}${nearest.days > 0 ? ` · ${nearest.days}d` : ""}</small>
-    </div>
-  ` : "";
+  const bdayBanner = renderBirthdayBanner();
 
   const npcsHtml = data.npcs.map(np => `
     <div class="npc-card">
       <img src="${esc(np.img)}" alt="" loading="lazy">
       <div>
-        <div class="npc-name">${esc(isEn ? np.en : np.ru)}</div>
-        <div class="npc-role">${esc(isEn ? np.roleEn : np.roleRu)}</div>
-        ${np.bday ? `<div class="npc-bday">${isEn ? np.bday.replace("-", "/") : np.bday.split("-").reverse().join(".")}</div>` : ""}
+        <div class="npc-name">${esc(pickText(np.ru, np.en))}</div>
+        <div class="npc-role">${esc(pickText(np.roleRu, np.roleEn))}</div>
+        ${np.bday ? `<div class="npc-bday">${formatNeighborBirthday(np.bday)}</div>` : ""}
       </div>
     </div>
   `).join("");

@@ -9,6 +9,20 @@ function hasActiveCatFilters(catId) {
   return false;
 }
 
+function renderCategoryHeader(iconId, title, desc) {
+  return `
+    <div class="section-head">
+      <div class="cat-header">
+        <div class="cat-icon-box">${renderCatIcon(iconId)}</div>
+        <div>
+          <h2>${esc(title)}</h2>
+          <p>${esc(desc)}</p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 function renderOmnidexCategoryView(c, sets) {
   const st = getOmnidexCatStats(sets);
   const isEn = language === "en";
@@ -262,15 +276,7 @@ function renderOmnidexCategoryView(c, sets) {
 
   document.getElementById("content").innerHTML = `
     <div class="card">
-      <div class="section-head">
-        <div class="cat-header">
-          <div class="cat-icon-box">${renderCatIcon(c.id)}</div>
-          <div>
-            <h2>${esc(tr(c.name))}</h2>
-            <p>${esc(tr(c.desc))}</p>
-          </div>
-        </div>
-      </div>
+      ${renderCategoryHeader(c.id, tr(c.name), tr(c.desc))}
 
       ${statsHtml}
 
@@ -425,15 +431,7 @@ function renderCategoryView(c) {
   const pct = Math.round(ratio * 100);
   document.getElementById("content").innerHTML = `
     <div class="card">
-      <div class="section-head">
-        <div class="cat-header">
-          <div class="cat-icon-box">${renderCatIcon(c.id)}</div>
-          <div>
-            <h2>${esc(tr(c.name))}</h2>
-            <p>${esc(tr(c.desc))}</p>
-          </div>
-        </div>
-      </div>
+      ${renderCategoryHeader(c.id, tr(c.name), tr(c.desc))}
 
       <div class="cat-view-prog-row">
         <b class="num"><span id="catDoneCount">${doneCnt}</span> / <span id="catAddedCount">${list.length}</span></b>
@@ -503,15 +501,7 @@ function renderCategoryView(c) {
 function renderSourcesView() {
   document.getElementById("content").innerHTML = `
     <div class="card">
-      <div class="section-head">
-        <div class="cat-header">
-          <div class="cat-icon-box">${renderCatIcon("sources")}</div>
-          <div>
-            <h2>${esc(t("sourcesTitle"))}</h2>
-            <p>${esc(t("sourcesSub"))}</p>
-          </div>
-        </div>
-      </div>
+      ${renderCategoryHeader("sources", t("sourcesTitle"), t("sourcesSub"))}
 
       <div class="source-grid">
         ${sources.map(([title, url, desc, domain]) => {

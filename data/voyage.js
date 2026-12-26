@@ -916,7 +916,7 @@
         </div>
 
         <div class="vy-prep-strip">
-          <span class="vy-prep-chip">${clk.isDay ? "☀️ " + tLocal(isEn, "Сейчас день", "Daytime now") : "🌙 " + tLocal(isEn, "Сейчас ночь", "Nighttime now")}</span>
+          <span class="vy-prep-chip">${clk.isDay ? tLocal(isEn, "Сейчас день", "Daytime now") : tLocal(isEn, "Сейчас ночь", "Nighttime now")}</span>
           <span class="vy-prep-chip">${tLocal(isEn, "Якоря:", "Anchors:")} <b>${tLocal(isEn, "3/день · макс. 10", "3/day · max 10")}</b></span>
           <span class="vy-prep-chip">${tLocal(isEn, "Инструменты:", "Tools:")} <b>${tLocal(isEn, "Кирка · Лопата · Сачок", "Pickaxe · Shovel · Net")}</b></span>
           ${zoneExtraHtml}
@@ -1177,8 +1177,8 @@
         <div class="vy-odds-group">${oddsHtml}</div>
         <div class="vy-switch-group">
           <div class="vy-seg" role="group" aria-label="Time">
-            <button type="button" class="vy-seg-btn${vyTime === "day" ? " active" : ""}" data-vy-time="day">☀️ ${tLocal(isEn, "День", "Day")}${clk.isDay && isLiveTime && vyTime === "day" ? ` <small>${tLocal(isEn, "сейчас", "now")}</small>` : ""}</button>
-            <button type="button" class="vy-seg-btn${vyTime === "night" ? " active" : ""}" data-vy-time="night">🌙 ${tLocal(isEn, "Ночь", "Night")}${!clk.isDay && isLiveTime && vyTime === "night" ? ` <small>${tLocal(isEn, "сейчас", "now")}</small>` : ""}</button>
+            <button type="button" class="vy-seg-btn${vyTime === "day" ? " active" : ""}" data-vy-time="day">${tLocal(isEn, "День", "Day")}${clk.isDay && isLiveTime && vyTime === "day" ? ` <small>${tLocal(isEn, "сейчас", "now")}</small>` : ""}</button>
+            <button type="button" class="vy-seg-btn${vyTime === "night" ? " active" : ""}" data-vy-time="night">${tLocal(isEn, "Ночь", "Night")}${!clk.isDay && isLiveTime && vyTime === "night" ? ` <small>${tLocal(isEn, "сейчас", "now")}</small>` : ""}</button>
           </div>
           ${islet.quality !== "usual" ? `
             <div class="vy-seg" role="group" aria-label="${tLocal(isEn, "Качество островка", "Islet quality")}" title="${tLocal(isEn, "Показать шансы существ для обычного или редкого островка", "Show creature odds for usual or rare islet")}">

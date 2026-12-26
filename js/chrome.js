@@ -1,3 +1,21 @@
+function syncServerPickButtons() {
+  document.querySelectorAll("[data-srv-pick]").forEach(b => {
+    const isOn = b.dataset.srvPick === serverId;
+    b.classList.toggle("active", isOn);
+    if (b.getAttribute("role") === "menuitemradio") b.setAttribute("aria-checked", isOn ? "true" : "false");
+  });
+}
+
+function setServerChoice(id) {
+  serverId = id;
+  localStorage.setItem("ppt_server", serverId);
+  const sel = document.getElementById("serverSelect");
+  if (sel) sel.value = serverId;
+  syncServerPickButtons();
+  tickServerTimer();
+  if (active === "creatures" && creaNow) renderContent();
+}
+
 function applyChromeText() {
   document.documentElement.lang = language;
   document.getElementById("languageSelect").value = language;
@@ -27,11 +45,7 @@ function applyChromeText() {
   const tsEu = document.getElementById("topSrvEu"); if (tsEu) tsEu.textContent = t("serverEu");
   const tsAsia = document.getElementById("topSrvAsia"); if (tsAsia) tsAsia.textContent = t("serverAsia");
   const tsNa = document.getElementById("topSrvNa"); if (tsNa) tsNa.textContent = t("serverNa");
-  document.querySelectorAll("[data-srv-pick]").forEach(b => {
-    const isOn = b.dataset.srvPick === serverId;
-    b.classList.toggle("active", isOn);
-    if (b.getAttribute("role") === "menuitemradio") b.setAttribute("aria-checked", isOn ? "true" : "false");
-  });
+  syncServerPickButtons();
   document.getElementById("shareCardTitle").textContent = t("shareCardTitle");
   document.getElementById("downloadCardBtn").textContent = t("downloadPng");
   document.getElementById("copyCardTextBtn").textContent = t("copyText");
@@ -59,7 +73,6 @@ function applyChromeText() {
   const avToggle = document.getElementById("toggleAvatarPickerBtn");
   const avDrawer = document.getElementById("avatarPickerDrawer");
   if (avToggle && avDrawer) avToggle.textContent = avDrawer.classList.contains("hidden") ? t("changeAvatarBtn") : t("changeAvatarClose");
-  document.querySelectorAll("[data-srv-pick]").forEach(b => b.classList.toggle("active", b.dataset.srvPick === serverId));
   const magicEl = document.getElementById("signInMagic"); if (magicEl) magicEl.textContent = t("authMagicBtn");
   const genAuthEl = document.getElementById("genAuthPass"); if (genAuthEl) genAuthEl.textContent = t("passGenBtn");
   const genNewEl = document.getElementById("genNewPass"); if (genNewEl) genNewEl.textContent = t("passGenBtn");

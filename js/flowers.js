@@ -43,6 +43,24 @@ function getRecipeSteps(recipes) {
   return { steps, colorGen };
 }
 
+function flowerSpeciesMatchesQuery(ruName, enName, region, q) {
+  return !q ||
+    ruName.toLowerCase().includes(q) ||
+    enName.toLowerCase().includes(q) ||
+    region.toLowerCase().includes(q) ||
+    tr(region).toLowerCase().includes(q);
+}
+
+function flowerRecipeMatchesQuery(recipe, slug, q) {
+  return recipe.some(c => c.toLowerCase().includes(q) || trColor(slug, c).toLowerCase().includes(q));
+}
+
+function getFlowerStepMeta(step) {
+  const title = step === 1 ? t("step1Title") : (step === 2 ? t("step2Title") : t("step3Title"));
+  const reverts = step === 1 ? 7 : (step === 2 ? 6 : 5);
+  return { title, reverts };
+}
+
 function renderFlowerCardHtml({ i, j, r, step, slug, displayName, region, colorGen }, showSpecies) {
   const id = `fl-${i}-${j}`;
   const done = !!state.owned[id];
@@ -92,12 +110,8 @@ function renderFlowerListHtml() {
       const [ruName, enName, region, recipes] = f;
       const [slug] = FLOWER_META[i];
       if (flowerRegion && region !== flowerRegion) return;
-      const displayName = language === "en" ? enName : ruName;
-      const speciesMatches = !q ||
-        ruName.toLowerCase().includes(q) ||
-        enName.toLowerCase().includes(q) ||
-        region.toLowerCase().includes(q) ||
-        tr(region).toLowerCase().includes(q);
+      const displayName = pickText(ruName, enName);
+      const speciesMatches = flowerSpeciesMatchesQuery(ruName, enName, region, q);
       const { steps: recipeSteps, colorGen } = getRecipeSteps(recipes);
 
       recipes.forEach((r, j) => {
@@ -106,7 +120,7 @@ function renderFlowerListHtml() {
         if (flowerTier && tier !== flowerTier) return;
         if (flowerStatus === "todo" && done) return;
         if (flowerStatus === "done" && !done) return;
-        if (!speciesMatches && !r.some(c => c.toLowerCase().includes(q) || trColor(slug, c).toLowerCase().includes(q))) return;
+        if (!speciesMatches && !flowerRecipeMatchesQuery(r, slug, q)) return;
         flatItems.push({ i, j, r, step: recipeSteps[j], slug, displayName, region, colorGen, done, resName: trColor(slug, r[2]) });
       });
     });
@@ -153,12 +167,8 @@ function renderFlowerListHtml() {
       const [ruName, enName, region, recipes] = f;
       const [slug] = FLOWER_META[i];
       if (flowerRegion && region !== flowerRegion) return;
-      const displayName = language === "en" ? enName : ruName;
-      const speciesMatches = !q ||
-        ruName.toLowerCase().includes(q) ||
-        enName.toLowerCase().includes(q) ||
-        region.toLowerCase().includes(q) ||
-        tr(region).toLowerCase().includes(q);
+      const displayName = pickText(ruName, enName);
+      const speciesMatches = flowerSpeciesMatchesQuery(ruName, enName, region, q);
       const { steps: recipeSteps, colorGen } = getRecipeSteps(recipes);
 
       recipes.forEach((r, j) => {
@@ -172,7 +182,7 @@ function renderFlowerListHtml() {
         if (flowerTier && tier !== flowerTier) return;
         if (flowerStatus === "todo" && done) return;
         if (flowerStatus === "done" && !done) return;
-        if (!speciesMatches && !r.some(c => c.toLowerCase().includes(q) || trColor(slug, c).toLowerCase().includes(q))) return;
+        if (!speciesMatches && !flowerRecipeMatchesQuery(r, slug, q)) return;
         tierBuckets.get(tier).push({ i, j, r, step: recipeSteps[j], slug, displayName, region, colorGen });
       });
     });
@@ -183,8 +193,7 @@ function renderFlowerListHtml() {
       if (!items.length) continue;
       const tt = tierTotals.get(tier);
       const ratio = tt.total ? tt.done / tt.total : 0;
-      const stepTitle = tier === 1 ? t("step1Title") : (tier === 2 ? t("step2Title") : t("step3Title"));
-      const reverts = tier === 1 ? 7 : (tier === 2 ? 6 : 5);
+      const { title: stepTitle, reverts } = getFlowerStepMeta(tier);
       blocks.push(`
         <article class="species-card" data-tier-card="${tier}">
           <div class="species-head">
@@ -220,11 +229,7 @@ function renderFlowerListHtml() {
     const [slug, shape, stroke, , defaultColor] = FLOWER_META[i];
     if (flowerRegion && region !== flowerRegion) return;
 
-    const speciesMatches = !q ||
-      ruName.toLowerCase().includes(q) ||
-      enName.toLowerCase().includes(q) ||
-      region.toLowerCase().includes(q) ||
-      tr(region).toLowerCase().includes(q);
+    const speciesMatches = flowerSpeciesMatchesQuery(ruName, enName, region, q);
 
     const { steps: recipeSteps, colorGen } = getRecipeSteps(recipes);
     const visibleRecipes = recipes.map((r, j) => ({ r, j, step: recipeSteps[j] })).filter(({ r, j, step }) => {
@@ -234,7 +239,7 @@ function renderFlowerListHtml() {
       if (flowerStatus === "todo" && done) return false;
       if (flowerStatus === "done" && !done) return false;
       if (speciesMatches) return true;
-      return r.some(c => c.toLowerCase().includes(q) || trColor(slug, c).toLowerCase().includes(q));
+      return flowerRecipeMatchesQuery(r, slug, q);
     });
 
     if (!visibleRecipes.length) return;
@@ -253,8 +258,7 @@ function renderFlowerListHtml() {
 
     const stepsHtml = sortedSteps.map(step => {
       const stepItems = byStep.get(step);
-      const stepTitle = step === 1 ? t("step1Title") : (step === 2 ? t("step2Title") : t("step3Title"));
-      const reverts = step === 1 ? 7 : (step === 2 ? 6 : 5);
+      const { title: stepTitle, reverts } = getFlowerStepMeta(step);
       return `
         <div class="breed-step step-${Math.min(step, 3)}">
           <div class="breed-step-head">

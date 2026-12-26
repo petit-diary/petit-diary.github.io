@@ -1,3 +1,5 @@
+let colViewMode = localStorage.getItem("ppt_view_mode") === "rows" ? "rows" : "cards";
+
 function renderItemGridHtml(catId) {
   const list = state.custom[catId] || [];
   const q = itemQuery.trim().toLowerCase();
@@ -273,6 +275,9 @@ function getEffectiveSets(catId, sets) {
   const allItems = getAllUniqueItems(sets);
   const metaMap = window.ITEM_META || {};
   const banners = window.GACHA_BANNERS || {};
+  const makeGroup = (id, ru, en, items, extra = {}) => ({
+    id, ru, en, rwRu: "", rwEn: "", ...extra, items
+  });
 
   // Keep sets intact but reorder sets & items for todoFirst / doneFirst
   if (sort === "todoFirst" || sort === "doneFirst") {
@@ -307,14 +312,8 @@ function getEffectiveSets(catId, sets) {
       : sort === "pwrDesc" ? "sortCookPwrDesc"
       : sort === "lucaDesc" ? "sortLucaDesc"
       : "sortCookClAsc";
-    return [{
-      id: `flat-${catId}-${sort}`,
-      ru: t(titleKey),
-      en: t(titleKey),
-      rwRu: "",
-      rwEn: "",
-      items: sortItemsArray([...allItems], sort, catId)
-    }];
+    const title = t(titleKey);
+    return [makeGroup(`flat-${catId}-${sort}`, title, title, sortItemsArray([...allItems], sort, catId))];
   }
 
   // Gacha banners grouping (clothing & furniture)
@@ -333,25 +332,13 @@ function getEffectiveSets(catId, sets) {
       const arr = buckets.get(poolId);
       if (!arr.length) continue;
       const b = banners[poolId];
-      out.push({
-        id: `banner-${poolId}`,
-        ru: b.ru,
-        en: b.en,
-        rwRu: b.modeRu || "",
-        rwEn: b.modeEn || "",
-        isBanner: true,
-        items: sortItemsArray(arr, "az", catId)
-      });
+      out.push(makeGroup(
+        `banner-${poolId}`, b.ru, b.en, sortItemsArray(arr, "az", catId),
+        { rwRu: b.modeRu || "", rwEn: b.modeEn || "", isBanner: true }
+      ));
     }
     if (other.length) {
-      out.push({
-        id: `banner-${catId}-other`,
-        ru: t("bannerGroupOther"),
-        en: t("bannerGroupOther"),
-        rwRu: "",
-        rwEn: "",
-        items: sortItemsArray(other, "az", catId)
-      });
+      out.push(makeGroup(`banner-${catId}-other`, t("bannerGroupOther"), t("bannerGroupOther"), sortItemsArray(other, "az", catId)));
     }
     return out;
   }
@@ -369,24 +356,10 @@ function getEffectiveSets(catId, sets) {
     for (const sl of CLOTH_SLOTS) {
       const arr = buckets.get(sl.id);
       if (!arr.length) continue;
-      out.push({
-        id: `cloth-slot-${sl.id}`,
-        ru: sl.ru,
-        en: sl.en,
-        rwRu: "",
-        rwEn: "",
-        items: sortItemsArray(arr, "az", catId)
-      });
+      out.push(makeGroup(`cloth-slot-${sl.id}`, sl.ru, sl.en, sortItemsArray(arr, "az", catId)));
     }
     if (other.length) {
-      out.push({
-        id: "cloth-slot-other",
-        ru: t("slotOther"),
-        en: t("slotOther"),
-        rwRu: "",
-        rwEn: "",
-        items: sortItemsArray(other, "az", catId)
-      });
+      out.push(makeGroup("cloth-slot-other", t("slotOther"), t("slotOther"), sortItemsArray(other, "az", catId)));
     }
     return out;
   }
@@ -406,23 +379,12 @@ function getEffectiveSets(catId, sets) {
     }
     const out = [...buckets.values()]
       .sort((a, b) => (isEn ? a.en : a.ru).localeCompare(isEn ? b.en : b.ru, loc))
-      .map(b => ({
-        id: `cloth-style-${b.en.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
-        ru: b.ru,
-        en: b.en,
-        rwRu: "",
-        rwEn: "",
-        items: sortItemsArray(b.items, "az", catId)
-      }));
+      .map(b => makeGroup(
+        `cloth-style-${b.en.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+        b.ru, b.en, sortItemsArray(b.items, "az", catId)
+      ));
     if (noStyle.length) {
-      out.push({
-        id: "cloth-style-none",
-        ru: t("noStyle"),
-        en: t("noStyle"),
-        rwRu: "",
-        rwEn: "",
-        items: sortItemsArray(noStyle, "az", catId)
-      });
+      out.push(makeGroup("cloth-style-none", t("noStyle"), t("noStyle"), sortItemsArray(noStyle, "az", catId)));
     }
     return out;
   }
@@ -439,14 +401,7 @@ function getEffectiveSets(catId, sets) {
     for (const fg of FURN_GROUPS) {
       const arr = buckets.get(fg.id);
       if (!arr.length) continue;
-      out.push({
-        id: `furn-type-${fg.id}`,
-        ru: fg.ru,
-        en: fg.en,
-        rwRu: "",
-        rwEn: "",
-        items: sortItemsArray(arr, "az", catId)
-      });
+      out.push(makeGroup(`furn-type-${fg.id}`, fg.ru, fg.en, sortItemsArray(arr, "az", catId)));
     }
     return out;
   }
@@ -471,14 +426,7 @@ function getEffectiveSets(catId, sets) {
         if (ca !== cb) return ca - cb;
         return (isEn ? a[2] : a[1]).localeCompare(isEn ? b[2] : b[1], loc);
       });
-      out.push({
-        id: `cook-lv-${lv.en.toLowerCase()}`,
-        ru: lv.ru,
-        en: lv.en,
-        rwRu: "",
-        rwEn: "",
-        items: arr
-      });
+      out.push(makeGroup(`cook-lv-${lv.en.toLowerCase()}`, lv.ru, lv.en, arr));
     }
     return out;
   }
@@ -495,14 +443,7 @@ function getEffectiveSets(catId, sets) {
     }
     return [...buckets.values()]
       .sort((a, b) => (isEn ? a.en : a.ru).localeCompare(isEn ? b.en : b.ru, loc))
-      .map((b, idx) => ({
-        id: `crea-reg-${idx}`,
-        ru: b.ru,
-        en: b.en,
-        rwRu: "",
-        rwEn: "",
-        items: sortItemsArray(b.items, "az", catId)
-      }));
+      .map((b, idx) => makeGroup(`crea-reg-${idx}`, b.ru, b.en, sortItemsArray(b.items, "az", catId)));
   }
 
   // Plants kind grouping
@@ -515,8 +456,8 @@ function getEffectiveSets(catId, sets) {
       else crops.push(it);
     }
     const out = [];
-    if (crops.length) out.push({ id: "plant-kind-crop", ru: t("plantCrops"), en: t("plantCrops"), rwRu: "", rwEn: "", items: sortItemsArray(crops, "az", catId) });
-    if (flowers.length) out.push({ id: "plant-kind-flower", ru: t("plantFlowers"), en: t("plantFlowers"), rwRu: "", rwEn: "", items: sortItemsArray(flowers, "az", catId) });
+    if (crops.length) out.push(makeGroup("plant-kind-crop", t("plantCrops"), t("plantCrops"), sortItemsArray(crops, "az", catId)));
+    if (flowers.length) out.push(makeGroup("plant-kind-flower", t("plantFlowers"), t("plantFlowers"), sortItemsArray(flowers, "az", catId)));
     return out;
   }
 
@@ -813,21 +754,29 @@ function updateAchCardUi(key) {
   });
 }
 
+function getSetProgressStats(setObj, isAch) {
+  if (!isAch) {
+    return {
+      doneCount: setObj.items.filter(it => !!state.owned[`col-${it[0]}`]).length,
+      totalCount: setObj.items.length,
+      secDoneLuca: 0,
+      secMaxLuca: 0
+    };
+  }
+  let doneCount = 0, totalCount = 0, secDoneLuca = 0, secMaxLuca = 0;
+  for (const it of setObj.items) {
+    const tot = getAchItemTotals(it[0]);
+    doneCount += tot.lv;
+    totalCount += tot.max;
+    secDoneLuca += tot.doneLuca;
+    secMaxLuca += tot.maxLuca;
+  }
+  return { doneCount, totalCount, secDoneLuca, secMaxLuca };
+}
+
 function renderSetCardHtml(catId, s, visibleItems, ctx) {
   const { isCooking, isCreatures, isClothing, isFurniture, isAch, isEn, showPriceBadge, hideBannerTag, recs, metaMap, banners } = ctx;
-  let doneCount = 0, totalCount = s.items.length, secDoneLuca = 0, secMaxLuca = 0;
-  if (isAch) {
-    totalCount = 0;
-    for (const it of s.items) {
-      const tot = getAchItemTotals(it[0]);
-      doneCount += tot.lv;
-      totalCount += tot.max;
-      secDoneLuca += tot.doneLuca;
-      secMaxLuca += tot.maxLuca;
-    }
-  } else {
-    doneCount = s.items.filter(it => !!state.owned[`col-${it[0]}`]).length;
-  }
+  const { doneCount, totalCount, secDoneLuca, secMaxLuca } = getSetProgressStats(s, isAch);
   const allDone = totalCount > 0 && doneCount === totalCount;
   const ratio = totalCount ? doneCount / totalCount : 0;
   const setTitle = isEn ? s.en : s.ru;
@@ -906,7 +855,7 @@ function renderSetCardHtml(catId, s, visibleItems, ctx) {
               const sTxt = isEn ? (cd.en[2] || sRu) : sRu;
               tags.push(`<span class="col-tag">${esc(sTxt)}</span>`);
             }
-            if (state.donated && state.donated[`col-${key}`]) tags.push(`<span class="col-tag t-donated" title="${esc(t("donatedLabel"))}">🏛</span>`);
+            if (state.donated && state.donated[`col-${key}`]) tags.push(`<span class="col-tag t-donated" title="${esc(t("donatedLabel"))}">✓</span>`);
             const stN = state.stars && state.stars[`col-${key}`];
             if (stN) tags.push(`<span class="col-tag t-star">${"★".repeat(stN)}</span>`);
             if (showPriceBadge && cd.pr) tags.push(`<span class="col-tag t-price num">${cd.pr}</span>`);
@@ -1014,20 +963,10 @@ function updateSetCardUi(setObj, catIdOpt) {
   const card = document.querySelector(`[data-set-card="${setObj.id}"]`);
   if (!card) return;
   const isAch = (catIdOpt || active) === "achievements";
-  let doneCount = 0, totalCount = setObj.items.length, secDoneLuca = 0, secMaxLuca = 0;
+  const { doneCount, totalCount, secDoneLuca, secMaxLuca } = getSetProgressStats(setObj, isAch);
   if (isAch) {
-    totalCount = 0;
-    for (const it of setObj.items) {
-      const tot = getAchItemTotals(it[0]);
-      doneCount += tot.lv;
-      totalCount += tot.max;
-      secDoneLuca += tot.doneLuca;
-      secMaxLuca += tot.maxLuca;
-    }
     const lc = card.querySelector(`[data-set-luca="${setObj.id}"]`);
     if (lc) lc.innerHTML = `${LUCA_BOTTLE_SVG}<span>${secDoneLuca}/${secMaxLuca}</span>`;
-  } else {
-    doneCount = setObj.items.filter(it => !!state.owned[`col-${it[0]}`]).length;
   }
   const allDone = totalCount > 0 && doneCount === totalCount;
   const ratio = totalCount ? doneCount / totalCount : 0;

@@ -552,6 +552,8 @@ html[data-tone="light"] .garden-grid.tool-plant .garden-plot.is-empty,html[data-
   line-height:1.1;
 }
 .garden-wallet-coins>span{font-size:20px;line-height:1}
+.garden-wallet-ico{display:inline-flex;align-items:center;align-self:center}
+.garden-wallet-ico .g-ic{width:22px;height:22px}
 .garden-wallet-coins b{font-size:24px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .garden-wallet-coins small{font-size:12px;font-weight:500;color:var(--ink-muted)}
 .garden-wallet-sub{

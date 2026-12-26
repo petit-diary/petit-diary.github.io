@@ -234,7 +234,7 @@ const I18N = {
     installHintIos:"В Safari нажми «Поделиться» (□↑) → «На экран „Домой“»",
     installHintOther:"Открой меню браузера (⋮) → «Установить приложение» или «На главный экран»",
     installHintDesktop:"Нажми значок установки в адресной строке или меню браузера (⋮) → «Установить приложение»",
-    installHintFirefoxDesk:"В Firefox перетащи значок замка (🔒) из адресной строки на рабочий стол — или скачай готовый ярлык:",
+    installHintFirefoxDesk:"В Firefox перетащи значок замка из адресной строки на рабочий стол — или скачай готовый ярлык:",
     installHintSafariDesk:"В Safari открой меню «Файл» → «Добавить в Dock»",
     installHintFirefoxMob:"В Firefox нажми меню (⋮) → «Установить» или «Добавить на главный экран»",
     installDownloadUrl:"Скачать ярлык (.url)",
@@ -717,7 +717,7 @@ filtersHide:"Скрыть фильтры",
     installHintIos:"In Safari tap Share (□↑) → \"Add to Home Screen\"",
     installHintOther:"Open browser menu (⋮) → \"Install app\" or \"Add to Home screen\"",
     installHintDesktop:"Click the install icon in the address bar or browser menu (⋮) → \"Install app\"",
-    installHintFirefoxDesk:"In Firefox drag the padlock (🔒) from the address bar to your desktop — or download a shortcut:",
+    installHintFirefoxDesk:"In Firefox drag the padlock from the address bar to your desktop — or download a shortcut:",
     installHintSafariDesk:"In Safari open File → \"Add to Dock\"",
     installHintFirefoxMob:"In Firefox tap the menu (⋮) → \"Install\" or \"Add to Home screen\"",
     installDownloadUrl:"Download shortcut (.url)",
@@ -1012,6 +1012,9 @@ function t(key, vars) {
 function tr(val) {
   if (language === "en") return TERMS_EN[val] ?? val;
   return val;
+}
+function pickText(ru, en) {
+  return language === "en" ? en : ru;
 }
 function trColor(slug, colorName) {
   if (language === "en" && slug === "purple-stock" && colorName === "Звёздный") return "Nightstar";

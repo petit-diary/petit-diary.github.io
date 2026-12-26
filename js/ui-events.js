@@ -30,12 +30,7 @@ if (phoneBackBtn) phoneBackBtn.onclick = goBackPhone;
 const phoneHomeBtn = document.getElementById("phoneHomeBtn");
 if (phoneHomeBtn) phoneHomeBtn.onclick = () => switchActiveTab("home");
 const phoneEditBtn = document.getElementById("phoneEditBtn");
-if (phoneEditBtn) phoneEditBtn.onclick = () => {
-  phoneEditMode = !phoneEditMode;
-  phonePickedId = "";
-  phoneDragId = "";
-  renderTabs();
-};
+if (phoneEditBtn) phoneEditBtn.onclick = () => setPhoneEditMode(!phoneEditMode);
 
 document.addEventListener("keydown", e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -50,12 +45,7 @@ document.addEventListener("keydown", e => {
     return;
   }
   if (e.key === "Escape") {
-    if (phoneEditMode) {
-      phoneEditMode = false;
-      phonePickedId = "";
-      phoneDragId = "";
-      renderTabs();
-    }
+    if (phoneEditMode) setPhoneEditMode(false);
     closeMobileSidebar();
     closeTopbarSrvDrop();
     modal.classList.add("hidden");

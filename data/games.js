@@ -33,6 +33,7 @@
 
   const GIC_PATHS = {
     merge: `<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>`,
+    coin: `<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/>`,
     garden: `<circle cx="12" cy="12" r="2.2"/><path d="M12 4.5a2.6 2.6 0 0 1 2.2 4 2.6 2.6 0 0 1 4 2.2 2.6 2.6 0 0 1-1.3 4.6 2.6 2.6 0 0 1-2.7 4 2.6 2.6 0 0 1-4.4 0 2.6 2.6 0 0 1-2.7-4 2.6 2.6 0 0 1-1.3-4.6 2.6 2.6 0 0 1 4-2.2 2.6 2.6 0 0 1 2.2-4Z"/>`,
     plant: `<path d="M12 20V11"/><path d="M12 11c-4.5 0-7-2.5-7-6 3.5 0 6 2 7 6Z"/><path d="M12 13c4 0 7-2 7-5.5-3.5 0-6 1.8-7 5.5Z"/>`,
     water: `<path d="M12 3.5c3.5 4.2 6.5 7.4 6.5 11a6.5 6.5 0 1 1-13 0c0-3.6 3-6.8 6.5-11Z"/>`,
@@ -78,7 +79,7 @@
     { id: "fountain", icon: "fountain", cost: 450,  ru: "Каменный фонтан",     en: "Stone Fountain", descRu: "Рост цветов +25%",       descEn: "Growth speed +25%" },
     { id: "hive",     icon: "hive",     cost: 950,  ru: "Домик пчёл",          en: "Beehive",        descRu: "Шанс мутаций +15%",      descEn: "Mutation chance +15%" },
     { id: "chime",    icon: "chime",    cost: 2000, ru: "Хрустальный ветерок", en: "Wind Chime",     descRu: "Награда за квесты +45%", descEn: "Quest rewards +45%" },
-    { id: "lucatree", icon: "tree",     cost: 5500, ru: "Мини-Лука-дерево",    en: "Mini Luca Tree", descRu: "+15🪙 каждые 5 сек",     descEn: "+15🪙 every 5s" }
+    { id: "lucatree", icon: "tree",     cost: 5500, ru: "Мини-Лука-дерево",    en: "Mini Luca Tree", descRu: "+15 монет каждые 5 сек", descEn: "+15 coins every 5s" }
   ];
 
   const ORDER_NEIGHBORS = [
@@ -139,12 +140,12 @@
       gardenSpecies: "Вид",
       gardenToolPlant: "Сажать",
       gardenToolWater: "Полить",
-      gardenToolFert: "Удобрить ({c}🪙)",
+      gardenToolFert: "Удобрить ({c} монет)",
       gardenToolHarvest: "Собрать",
       gardenToolRemove: "Удалить",
       gardenModePlant: "Посадка · клик по пустой грядке (на занятой — полив)",
       gardenModeWater: "Полив · клик по посаженному цветку",
-      gardenModeFert: "Удобрение ({c}🪙) · аура ×2.5 и +35% к росту",
+      gardenModeFert: "Удобрение ({c} монет) · аура ×2.5 и +35% к росту",
       gardenModeHarvest: "Сбор · клик по готовому цветку",
       gardenModeRemove: "Удаление · клик по цветку, чтобы выкопать и освободить грядку",
       gardenRemoved: "Цветок удалён",
@@ -152,7 +153,7 @@
       gardenSideHouse: "Домик",
       gardenQuestLbl: "Квест {step}/{total} · {sp}",
       gardenQuestBonusLbl: "Бонус-квест",
-      gardenQuestDone: "Квест выполнен · +{c}🪙",
+      gardenQuestDone: "Квест выполнен · +{c} монет",
       gardenQuestReadyTitle: "Все цветы вида «{sp}» сданы",
       gardenQuestReadySub: "Доступен следующий вид: {next}",
       gardenNextSpecies: "Следующий вид",
@@ -171,16 +172,16 @@
       gardenNoWater: "Сухой",
       gardenMature: "Готов",
       gardenFertOn: "Удобрен",
-      gardenNewHybrid: "Новый гибрид: {name} (+{coins}🪙)",
-      gardenHarvested: "+{coins}🪙",
-      gardenPassiveLine: "+{c}🪙 / 5с",
+      gardenNewHybrid: "Новый гибрид: {name} (+{coins} монет)",
+      gardenHarvested: "+{coins} монет",
+      gardenPassiveLine: "+{c} монет / 5с",
       gardenHint: "Два цветка одного вида рядом и полив дают гибриды. Квесты открывают новые виды, монеты идут на улучшения",
       gardenReset: "Сбросить сад",
       gardenRecipes: "Рецепты вида",
       gardenResetConfirm: "Сбросить мини-сад (монеты, грядки, дом, декор, помощников и открытые гибриды)?",
       gardenEmpty: "Посадить",
       gardenFree: "беспл.",
-      gardenCost: "{c}🪙",
+      gardenCost: "{c} монет",
       gardenTier0: "База",
       gardenTier1: "2-е пок.",
       gardenTier2: "Редкий",
@@ -236,12 +237,12 @@
       gardenSpecies: "Species",
       gardenToolPlant: "Plant",
       gardenToolWater: "Water",
-      gardenToolFert: "Fertilize ({c}🪙)",
+      gardenToolFert: "Fertilize ({c} coins)",
       gardenToolHarvest: "Harvest",
       gardenToolRemove: "Remove",
       gardenModePlant: "Plant · click an empty plot (waters planted ones)",
       gardenModeWater: "Water · click a planted flower",
-      gardenModeFert: "Fertilize ({c}🪙) · ×2.5 aura and +35% growth",
+      gardenModeFert: "Fertilize ({c} coins) · ×2.5 aura and +35% growth",
       gardenModeHarvest: "Harvest · click a ready flower",
       gardenModeRemove: "Remove · click any planted flower to clear the plot",
       gardenRemoved: "Flower removed",
@@ -249,7 +250,7 @@
       gardenSideHouse: "House",
       gardenQuestLbl: "Quest {step}/{total} · {sp}",
       gardenQuestBonusLbl: "Bonus Quest",
-      gardenQuestDone: "Quest complete · +{c}🪙",
+      gardenQuestDone: "Quest complete · +{c} coins",
       gardenQuestReadyTitle: "All {sp} flowers delivered",
       gardenQuestReadySub: "Next species ready: {next}",
       gardenNextSpecies: "Next species",
@@ -268,16 +269,16 @@
       gardenNoWater: "Dry",
       gardenMature: "Ready",
       gardenFertOn: "Fertilized",
-      gardenNewHybrid: "New hybrid: {name} (+{coins}🪙)",
-      gardenHarvested: "+{coins}🪙",
-      gardenPassiveLine: "+{c}🪙 / 5s",
+      gardenNewHybrid: "New hybrid: {name} (+{coins} coins)",
+      gardenHarvested: "+{coins} coins",
+      gardenPassiveLine: "+{c} coins / 5s",
       gardenHint: "Two watered adjacent flowers of the same species sprout hybrids. Quests unlock species; coins buy upgrades",
       gardenReset: "Reset garden",
       gardenRecipes: "Species recipes",
       gardenResetConfirm: "Reset the mini garden (coins, plots, house, decor, helpers & discovered hybrids)?",
       gardenEmpty: "Plant",
       gardenFree: "free",
-      gardenCost: "{c}🪙",
+      gardenCost: "{c} coins",
       gardenTier0: "Base",
       gardenTier1: "Gen 2",
       gardenTier2: "Rare",
@@ -1398,7 +1399,7 @@
               ${aq.isBonus ? "" : `<span class="garden-quest-prog"><i style="width:${qPct}%"></i></span>`}
             </div>
             <div class="garden-order-end">
-              <span class="garden-order-rew num">+${fmtCoins(aq.reward)}🪙</span>
+              <span class="garden-order-rew num">+${fmtCoins(aq.reward)} ${gic("coin")}</span>
             </div>
           </div>
         `;
@@ -1421,7 +1422,7 @@
           return `
             <button type="button" class="garden-plot is-locked${canBuy ? " can-buy" : ""}" data-unlock-plot="${idx}" title="${esc(gt("gardenUnlockPlot"))}">
               <span class="garden-lock-ico" aria-hidden="true">${gic("lock")}</span>
-              <span class="garden-lock-cost num">${fmtCoins(plotPrice)}🪙</span>
+              <span class="garden-lock-cost num">${fmtCoins(plotPrice)} ${gic("coin")}</span>
             </button>
           `;
         }
@@ -1473,7 +1474,7 @@
               </div>
               ${maxed
                 ? `<span class="tag tag-accent">${esc(gt("gardenMax"))}</span>`
-                : `<button type="button" class="btn btn-sm${canBuy ? " btn-primary" : ""}" data-hire="${esc(h.id)}" ${canBuy ? "" : "disabled"}>${fmtCoins(cost)}🪙</button>`}
+                : `<button type="button" class="btn btn-sm${canBuy ? " btn-primary" : ""}" data-hire="${esc(h.id)}" ${canBuy ? "" : "disabled"}>${fmtCoins(cost)} ${gic("coin")}</button>`}
             </div>
           `;
         }).join("")}</div>`;
@@ -1489,7 +1490,7 @@
               </div>
             </div>
             ${nextHouse
-              ? `<button type="button" class="btn btn-sm${canUpHouse ? " btn-primary" : ""}" id="gardenUpHouseBtn" style="width:100%" ${canUpHouse ? "" : "disabled"}>${gic(nextHouse.icon)} ${esc(isEn() ? nextHouse.en : nextHouse.ru)} · ${fmtCoins(nextHouse.cost)}🪙</button>`
+              ? `<button type="button" class="btn btn-sm${canUpHouse ? " btn-primary" : ""}" id="gardenUpHouseBtn" style="width:100%" ${canUpHouse ? "" : "disabled"}>${gic(nextHouse.icon)} ${esc(isEn() ? nextHouse.en : nextHouse.ru)} · ${fmtCoins(nextHouse.cost)} ${gic("coin")}</button>`
               : `<span class="tag tag-accent" style="align-self:center">${esc(gt("gardenHouseMax"))}</span>`}
           </div>
           <div class="garden-side-title" style="margin-top:12px">${esc(gt("gardenDecorLbl"))}</div>
@@ -1505,7 +1506,7 @@
                 </div>
                 ${owned
                   ? `<span class="tag tag-accent">${esc(gt("gardenOwned"))}</span>`
-                  : `<button type="button" class="btn btn-sm${canBuy ? " btn-primary" : ""}" data-buy-dec="${esc(d.id)}" ${canBuy ? "" : "disabled"}>${fmtCoins(d.cost)}🪙</button>`}
+                  : `<button type="button" class="btn btn-sm${canBuy ? " btn-primary" : ""}" data-buy-dec="${esc(d.id)}" ${canBuy ? "" : "disabled"}>${fmtCoins(d.cost)} ${gic("coin")}</button>`}
               </div>
             `;
           }).join("")}</div>
@@ -1545,7 +1546,7 @@
               <span class="garden-sp-thumb">${flowerImgHtml(nextSpIdx, getSpeciesColors(nextSpIdx).bases[0] || "")}</span>
               <div class="garden-helper-info">
                 <b>${esc(isEn() ? nsp[1] : nsp[0])}</b>
-                <small class="num">${fmtMult(nMult)} 🪙</small>
+                <small class="num">${fmtMult(nMult)} ${gic("coin")}</small>
               </div>
             </div>
             <div class="garden-next-sp-hint">${esc(gt("gardenNextLockedHint", { sp: spLabel(gs.questSp < fData.length ? gs.questSp : Math.max(0, nextSpIdx - 1)), done: doneSteps, total: totalSteps }))}</div>
@@ -1609,7 +1610,7 @@
             <aside class="garden-side-col">
               <div class="garden-wallet-card">
                 <div class="garden-wallet-coins">
-                  <span aria-hidden="true">🪙</span>
+                  <span class="garden-wallet-ico" aria-hidden="true">${gic("coin")}</span>
                   <b class="num" id="gardenCoinsVal">${fmtCoins(gs.coins)}</b>
                   <small>${esc(gt("gardenCoins"))}</small>
                 </div>

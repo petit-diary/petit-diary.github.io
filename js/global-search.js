@@ -1,4 +1,5 @@
 // Global Search (compact topbar)
+let gsCatFilter = "all";
 const FISH_SETS = new Set(["s94001","s94003","s94004","s94005","s94006","s94007","s94009","s94010","s94011","s94026","s94027"]);
 const SHORE_SETS = new Set(["s94012","s94013","s94014","s94015","s94016","s94017","s94029"]);
 const BUG_SETS = new Set(["s94018","s94019","s94020","s94021","s94022","s94023","s94024","s94025","s94028"]);
@@ -329,10 +330,4 @@ document.getElementById("avatarFileInput").onchange = e => {
   e.target.value = "";
   if (file) handleAvatarFile(file);
 };
-document.getElementById("resetAvatarBtn").onclick = () => {
-  state.profile = { ...state.profile, avatar: "" };
-  save();
-  updateProfileUI();
-  setProfileMessage(t("profileSaved"));
-  setTimeout(() => setProfileMessage(""), 1800);
-};
+document.getElementById("resetAvatarBtn").onclick = () => applyProfileAvatar("");

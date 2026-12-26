@@ -24,6 +24,18 @@ function setProfileMessage(msg) {
   if (el) el.textContent = msg;
 }
 
+function flashProfileSaved() {
+  setProfileMessage(t("profileSaved"));
+  setTimeout(() => setProfileMessage(""), 1800);
+}
+
+function applyProfileAvatar(avatar) {
+  state.profile = { ...state.profile, avatar };
+  save();
+  updateProfileUI();
+  flashProfileSaved();
+}
+
 function updateProfileUI() {
   const prof = state.profile || { nick: "", avatar: "" };
   const avSrc = resolveAvatarSrc(prof.avatar);
@@ -81,13 +93,7 @@ function updateProfileUI() {
       return `<button type="button" class="avatar-opt${p.easter ? " is-easter" : ""}${isActive ? " active" : ""}" data-preset-av="${esc(p.id)}" title="${esc(label)}" aria-label="${esc(label)}"><img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>`;
     }).join("");
     grid.querySelectorAll("[data-preset-av]").forEach(btn => {
-      btn.onclick = () => {
-        state.profile = { ...state.profile, avatar: `preset:${btn.dataset.presetAv}` };
-        save();
-        updateProfileUI();
-        setProfileMessage(t("profileSaved"));
-        setTimeout(() => setProfileMessage(""), 1800);
-      };
+      btn.onclick = () => applyProfileAvatar(`preset:${btn.dataset.presetAv}`);
     });
   }
 }
@@ -119,11 +125,7 @@ function handleAvatarFile(file) {
           setProfileMessage(t("avatarTooLarge"));
           return;
         }
-        state.profile = { ...state.profile, avatar: dataUrl };
-        save();
-        updateProfileUI();
-        setProfileMessage(t("profileSaved"));
-        setTimeout(() => setProfileMessage(""), 1800);
+        applyProfileAvatar(dataUrl);
       } catch {
         setProfileMessage(t("avatarErr"));
       }

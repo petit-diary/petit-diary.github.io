@@ -1,6 +1,12 @@
 let phoneEditMode = false;
 let phonePickedId = "";
 let phoneDragId = "";
+function setPhoneEditMode(on) {
+  phoneEditMode = on;
+  phonePickedId = "";
+  phoneDragId = "";
+  renderTabs();
+}
 const PHONE_PENCIL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
 const PHONE_CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>';
 
@@ -51,12 +57,7 @@ function closeMobileSidebar() {
   if (wasLocked) {
     window.scrollTo({ top: sidebarSavedScrollY, behavior: "instant" });
   }
-  if (phoneEditMode) {
-    phoneEditMode = false;
-    phonePickedId = "";
-    phoneDragId = "";
-    renderTabs();
-  }
+  if (phoneEditMode) setPhoneEditMode(false);
 }
 
 const tabHistory = [];

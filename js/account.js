@@ -8,7 +8,7 @@ document.getElementById("openAccountBtn").onclick = () => {
   if (lv) lv.classList.add("hidden");
   if (dr) dr.classList.add("hidden");
   if (at) at.textContent = t("changeAvatarBtn");
-  document.querySelectorAll("[data-srv-pick]").forEach(b => b.classList.toggle("active", b.dataset.srvPick === serverId));
+  syncServerPickButtons();
   tickServerTimer();
   updateProfileUI();
   modal.classList.remove("hidden");
@@ -52,13 +52,7 @@ if (topbarTimerBtn) {
     const willOpen = drop.classList.contains("hidden");
     drop.classList.toggle("hidden", !willOpen);
     topbarTimerBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
-    if (willOpen) {
-      document.querySelectorAll("[data-srv-pick]").forEach(b => {
-        const isOn = b.dataset.srvPick === serverId;
-        b.classList.toggle("active", isOn);
-        if (b.getAttribute("role") === "menuitemradio") b.setAttribute("aria-checked", isOn ? "true" : "false");
-      });
-    }
+    if (willOpen) syncServerPickButtons();
   };
 }
 document.addEventListener("click", e => {
@@ -66,18 +60,8 @@ document.addEventListener("click", e => {
 });
 document.querySelectorAll("[data-srv-pick]").forEach(btn => {
   btn.onclick = () => {
-    serverId = btn.dataset.srvPick;
-    localStorage.setItem("ppt_server", serverId);
-    const sel = document.getElementById("serverSelect");
-    if (sel) sel.value = serverId;
-    document.querySelectorAll("[data-srv-pick]").forEach(b => {
-      const isOn = b.dataset.srvPick === serverId;
-      b.classList.toggle("active", isOn);
-      if (b.getAttribute("role") === "menuitemradio") b.setAttribute("aria-checked", isOn ? "true" : "false");
-    });
+    setServerChoice(btn.dataset.srvPick);
     closeTopbarSrvDrop();
-    tickServerTimer();
-    if (active === "creatures" && creaNow) renderContent();
   };
 });
 
@@ -95,8 +79,7 @@ const saveNick = () => {
   inp.value = state.profile.nick;
   if (starInp) starInp.value = state.profile.starCode;
   if (plInp) plInp.value = state.profile.planetName;
-  setProfileMessage(t("profileSaved"));
-  setTimeout(() => setProfileMessage(""), 1800);
+  flashProfileSaved();
 };
 document.getElementById("saveNickBtn").onclick = saveNick;
 const profGalEl = document.getElementById("profileGalaxySelect");
