@@ -4525,102 +4525,169 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   margin-bottom:12px;
 }
 .planner-controls .select{flex:1 1 200px;min-width:0;height:40px;padding:8px 12px;line-height:20px}
-.planner-bases{
+.btree-carousel{
   display:flex;
   align-items:center;
-  flex-wrap:wrap;
   gap:8px;
-  padding:8px 12px;
-  margin-bottom:12px;
-  border-radius:var(--radius-sm);
-  border:1px solid var(--border);
-  background-color:var(--surface-deep);
 }
-.planner-bases-lbl{font-size:12px;font-weight:500;color:var(--ink-muted);margin-right:4px}
-.planner-base-chip{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  padding:2px 8px 2px 4px;
-  border-radius:var(--radius-sm);
+.btree-carousel .btree-scroll{
+  flex:1 1 auto;
+  min-width:0;
+}
+.btree-nav-btn{
+  flex-shrink:0;
+  width:38px;
+  height:38px;
+  border-radius:50%;
   border:1px solid var(--border);
   background-color:var(--surface-raised);
-  font-size:12px;
-  color:var(--ink);
-}
-.planner-steps{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-.planner-step{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:10px 12px;
-  border-radius:var(--radius-sm);
-  border:1px solid var(--border);
-  background-color:var(--surface-deep);
-  cursor:pointer;
-  transition:border-color 140ms var(--ease),background-color 140ms var(--ease);
-}
-.planner-step:hover{border-color:var(--border-strong)}
-.planner-step.is-done{
-  border-color:var(--accent-border);
-  background-color:var(--accent-soft);
-}
-.planner-step.is-next{
-  border-left:3px solid var(--accent);
-}
-.planner-step input{
-  accent-color:var(--accent);
-  width:16px;
-  height:16px;
-  margin:0;
-  flex-shrink:0;
-  cursor:pointer;
-}
-.planner-step-num{
-  font-size:11.5px;
-  font-weight:600;
-  color:var(--ink-muted);
-  white-space:nowrap;
-  min-width:52px;
-}
-.planner-step.is-done .planner-step-num{color:var(--accent)}
-.planner-formula{
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:6px;
-  flex:1;
-  min-width:0;
-  font-size:12.5px;
-}
-.planner-token{
+  color:var(--ink-secondary);
   display:inline-flex;
   align-items:center;
-  gap:4px;
-  color:var(--ink-secondary);
+  justify-content:center;
+  cursor:pointer;
+  transition:border-color 140ms var(--ease),color 140ms var(--ease),background-color 140ms var(--ease),transform 120ms var(--ease);
 }
-.planner-token.is-res{color:var(--ink);font-weight:600}
-.planner-op{color:var(--ink-muted);font-size:12px}
-.planner-status{
-  margin-left:auto;
-  white-space:nowrap;
+.btree-nav-btn:hover{
+  border-color:var(--border-strong);
+  color:var(--ink);
+  background-color:var(--surface-deep);
 }
-.planner-alt{
-  margin-top:8px;
+.btree-nav-btn:active{transform:scale(0.95)}
+.btree-nav-btn svg{width:18px;height:18px;display:block}
+.planner-divider{
+  height:1px;
+  background:var(--border);
+  margin:14px 0;
+}
+@media (max-width:520px){
+  .btree-nav-btn{width:32px;height:32px}
+}
+.btree-scroll{
+  overflow-x:auto;
+  padding:6px 2px 10px;
+}
+.btree-stage{
+  position:relative;
+  margin:0 auto;
+}
+.btree-svg{
+  position:absolute;
+  top:0;
+  left:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:visible;
+}
+.btree-line{
+  fill:none;
+  stroke:var(--ink-muted);
+  stroke-width:2.2;
+  stroke-linecap:square;
+  stroke-linejoin:miter;
+  opacity:0.55;
+  transition:stroke 140ms var(--ease),opacity 140ms var(--ease),stroke-width 140ms var(--ease);
+}
+.btree-dot,.btree-arrow{
+  fill:var(--ink-muted);
+  opacity:0.72;
+  transition:fill 140ms var(--ease),opacity 140ms var(--ease);
+}
+.btree-line.is-done{stroke:var(--accent);opacity:0.85}
+.btree-dot.is-done,.btree-arrow.is-done{fill:var(--accent);opacity:0.9}
+.btree-line.is-hi{stroke:var(--accent);stroke-width:2.6;opacity:1}
+.btree-dot.is-hi,.btree-arrow.is-hi{fill:var(--accent);opacity:1}
+.btree-line.is-dim,.btree-dot.is-dim,.btree-arrow.is-dim{opacity:0.13}
+.btree-node{
+  position:absolute;
+  z-index:1;
+  width:108px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  background:none;
+  border:0;
+  padding:0;
+  margin:0;
+  font:inherit;
+  color:var(--ink);
+  text-align:center;
+  transform:translateX(-50%);
+  transition:opacity 140ms var(--ease);
+}
+.btree-node.is-click{cursor:pointer}
+.btree-node.is-dim{opacity:0.22}
+.btree-circle{
+  position:relative;
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background-color:#bdb5a8;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,0.08);
+  transition:transform 140ms var(--ease),box-shadow 140ms var(--ease);
+}
+.btree-circle.gen-0{background-color:#bdb5a8}
+.btree-circle.gen-1{background-color:#7ca6b6}
+.btree-circle.gen-2{background-color:#9c85aa}
+.btree-circle.gen-3{background-color:#c8a852}
+.btree-node.is-click:hover .btree-circle{
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(0,0,0,0.18),inset 0 -2px 0 rgba(0,0,0,0.08);
+}
+.btree-node.is-click:focus-visible{outline:none}
+.btree-node.is-click:focus-visible .btree-circle{
+  box-shadow:0 0 0 3px var(--accent);
+}
+.btree-node.is-target .btree-circle{
+  box-shadow:0 0 0 3px var(--accent),0 4px 12px rgba(0,0,0,0.14);
+}
+.btree-node.is-done .btree-circle{
+  box-shadow:0 0 0 2.5px #2e9a63,inset 0 -2px 0 rgba(0,0,0,0.08);
+}
+.btree-circle img{
+  width:52px;
+  height:52px;
+  object-fit:contain;
+  display:block;
+  opacity:0;
+  transition:opacity 180ms var(--ease);
+  pointer-events:none;
+}
+.btree-circle .swatch-lg{
+  width:24px;
+  height:24px;
+  border-radius:50%;
+}
+.btree-check{
+  position:absolute;
+  top:-2px;
+  right:-2px;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#2e9a63;
+  color:#fff;
   font-size:12px;
-  color:var(--ink-muted);
-  line-height:1.4;
+  font-weight:700;
+  line-height:20px;
+  text-align:center;
+  box-shadow:0 0 0 2px var(--surface);
+  pointer-events:none;
 }
-.planner-done-note{
-  margin-top:8px;
-  font-size:12.5px;
+.btree-lbl{
+  margin-top:4px;
+  min-height:27px;
+  max-width:108px;
+  font-size:11px;
   font-weight:500;
-  color:var(--accent);
+  line-height:1.18;
+  color:var(--ink);
+  overflow-wrap:break-word;
 }
+.btree-node.is-done .btree-lbl{color:var(--accent);font-weight:600}
 .recipe-check{
   display:flex;
   align-items:center;
@@ -7809,7 +7876,11 @@ const I18N = {
     flowersTitle:"Скрещивание цветов",
     flowersSub:"Отмечайте выращенные гибриды: родитель 1 × родитель 2 → результат",
     plannerTitle:"Планировщик скрещивания",
-    plannerSub:"Выберите целевой гибрид — покажет пошаговый путь от базовых семян",
+    plannerSub:"Интерактивный граф всех скрещиваний вида — кликайте по рецептам, чтобы отмечать прогресс",
+    plannerAllTargets:"Все гибриды вида",
+    plannerBaseCol:"Базовые",
+    plannerOr:"или",
+    plannerWays:"{n} способа",
     plannerSpecies:"Вид цветка",
     plannerTarget:"Целевой гибрид",
     plannerBaseSeeds:"Базовые семена",
@@ -7817,6 +7888,10 @@ const I18N = {
     plannerCurrent:"Следующий",
     plannerDoneAll:"Цель уже получена",
     plannerAlt:"Альтернативный рецепт",
+    plannerRoute:"Вариант {cur} / {total}",
+    plannerStepsCount:"{n} шаг.",
+    plannerPrev:"Предыдущий вариант",
+    plannerNext:"Следующий вариант",
     plannerPathBtn:"Путь",
     rulesTitle:"Правила посадки и увядания",
     rulesBody:"Сажайте два цветка одного вида рядом, оставляйте свободные клетки вокруг пары и поливайте ежедневно до сброса дня. Полив друзьями повышает шанс мутации. Если срывать слишком часто, гибриды возвращаются к обычной расцветке: после 7 сборов для синих, 6 для фиолетовых и 5 для золотых — берегите материнские растения.",
@@ -8281,7 +8356,11 @@ const I18N = {
     flowersTitle:"Flower breeding",
     flowersSub:"Check off obtained hybrids: parent 1 × parent 2 → result",
     plannerTitle:"Breeding path planner",
-    plannerSub:"Pick a target hybrid to see the step-by-step path from base seeds",
+    plannerSub:"Interactive graph of all breeding paths — click any recipe node to track progress",
+    plannerAllTargets:"All species hybrids",
+    plannerBaseCol:"Base",
+    plannerOr:"or",
+    plannerWays:"{n} ways",
     plannerSpecies:"Flower species",
     plannerTarget:"Target hybrid",
     plannerBaseSeeds:"Base seeds needed",
@@ -8289,6 +8368,10 @@ const I18N = {
     plannerCurrent:"Next",
     plannerDoneAll:"Target already obtained",
     plannerAlt:"Alternative recipe",
+    plannerRoute:"Route {cur} / {total}",
+    plannerStepsCount:"{n} steps",
+    plannerPrev:"Previous route",
+    plannerNext:"Next route",
     plannerPathBtn:"Path",
     rulesTitle:"Planting & wilting notes",
     rulesBody:"Plant two flowers of the same species side by side, leave adjacent tiles open, and water daily before reset. Friend watering can improve mutation odds. Harvesting too often reverts hybrids to a base color: after 7 harvests for blue, 6 for purple, and 5 for gold — keep spare parent plants.",
@@ -11194,7 +11277,7 @@ function renderFlowerCardHtml({ i, j, r, step, slug, displayName, region, colorG
           <span>${esc(t("obtained"))}</span>
         </span>
         <span class="recipe-top-right">
-          ${step >= 2 ? `<button type="button" class="recipe-path-btn" data-plan-sp="${i}" data-plan-col="${esc(r[2])}">${esc(t("plannerPathBtn"))}</button>` : ""}
+          ${step >= 2 ? `<button type="button" class="recipe-path-btn" data-plan-sp="${i}" data-plan-col="${esc(r[2])}" data-plan-j="${j}">${esc(t("plannerPathBtn"))}</button>` : ""}
           <span class="tag ${stepTagCls}">${esc(stepTag)}</span>
         </span>
       </div>
@@ -11437,8 +11520,8 @@ function renderFlowerListHtml() {
   return blocks.join("") || `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("nothingFound"))}</div></div>`;
 }
 
-let plannerSpeciesIdx = 0;
-let plannerTargetColor = "";
+let plannerSpeciesIdx = 6;
+let plannerTargetColor = "__all__";
 
 function refreshFlowerTopProg() {
   const flowerTotal = flowerData.reduce((n, f) => n + f[3].length, 0);
@@ -11470,9 +11553,9 @@ function getPlannerHybrids(si) {
   return [...map.values()].sort((a, b) => b.step - a.step);
 }
 
-function solveBreedingPath(si, targetColor) {
+function solveAllBreedingPaths(si, targetColor) {
   const f = flowerData[si];
-  if (!f) return { baseSeeds: new Set(), steps: [], alts: [] };
+  if (!f) return { paths: [], colorGen: new Map() };
   const recipes = f[3];
   const { steps, colorGen } = getRecipeSteps(recipes);
   const byOut = new Map();
@@ -11481,103 +11564,475 @@ function solveBreedingPath(si, targetColor) {
     byOut.get(r[2]).push({ j, p1: r[0], p2: r[1], res: r[2], step: Math.min(steps[j] || 1, 3) });
   });
 
-  function resolve(color, visiting) {
+  const CAP = 12;
+  function resolveAll(color, visiting) {
     const opts = byOut.get(color);
     if (!opts || !opts.length || visiting.has(color)) {
-      return { baseSeeds: new Set([color]), needMap: new Map(), cost: 0 };
+      return [{ baseSeeds: new Set([color]), needMap: new Map(), finalOpt: null }];
     }
     const nextVis = new Set(visiting);
     nextVis.add(color);
-    let best = null;
+    const seen = new Set();
+    const out = [];
     for (const opt of opts) {
-      const done = !!state.owned[`fl-${si}-${opt.j}`];
-      const needMap = new Map();
-      const baseSeeds = new Set();
-      if (done) {
-        needMap.set(opt.j, opt);
-        const cand = { baseSeeds, needMap, cost: 0, chosen: opt };
-        if (!best || cand.cost < best.cost) best = cand;
-        continue;
+      const p1Paths = resolveAll(opt.p1, nextVis);
+      const p2Paths = opt.p2 === opt.p1 ? [null] : resolveAll(opt.p2, nextVis);
+      for (const r1 of p1Paths) {
+        for (const r2Raw of p2Paths) {
+          const r2 = r2Raw === null ? r1 : r2Raw;
+          const needMap = new Map();
+          const baseSeeds = new Set();
+          r1.baseSeeds.forEach(s => baseSeeds.add(s));
+          r2.baseSeeds.forEach(s => baseSeeds.add(s));
+          r1.needMap.forEach((v, k) => needMap.set(k, v));
+          r2.needMap.forEach((v, k) => needMap.set(k, v));
+          needMap.set(opt.j, opt);
+          const sig = [...needMap.keys()].sort((a, b) => a - b).join(",") + "|" + opt.j;
+          if (seen.has(sig)) continue;
+          seen.add(sig);
+          out.push({ baseSeeds, needMap, finalOpt: opt });
+          if (out.length >= CAP) break;
+        }
+        if (out.length >= CAP) break;
       }
-      const r1 = resolve(opt.p1, nextVis);
-      const r2 = opt.p2 === opt.p1 ? r1 : resolve(opt.p2, nextVis);
-      r1.baseSeeds.forEach(s => baseSeeds.add(s));
-      r2.baseSeeds.forEach(s => baseSeeds.add(s));
-      r1.needMap.forEach((v, k) => needMap.set(k, v));
-      r2.needMap.forEach((v, k) => needMap.set(k, v));
-      needMap.set(opt.j, opt);
-      let unowned = 0;
-      needMap.forEach((_v, k) => { if (!state.owned[`fl-${si}-${k}`]) unowned++; });
-      const cost = unowned * 10 + opt.step;
-      const cand = { baseSeeds, needMap, cost, chosen: opt };
-      if (!best || cand.cost < best.cost) best = cand;
+      if (out.length >= CAP) break;
     }
-    return best || { baseSeeds: new Set([color]), needMap: new Map(), cost: 0 };
+    return out.length ? out : [{ baseSeeds: new Set([color]), needMap: new Map(), finalOpt: null }];
   }
 
-  const res = resolve(targetColor, new Set());
-  const ordered = [...res.needMap.values()].sort((a, b) => a.step - b.step || a.j - b.j);
-  const allTarget = byOut.get(targetColor) || [];
-  const chosenJ = res.chosen ? res.chosen.j : -1;
-  const alts = allTarget.filter(x => x.j !== chosenJ);
-  return { baseSeeds: res.baseSeeds, steps: ordered, alts, colorGen };
+  const rawPaths = resolveAll(targetColor, new Set());
+  const paths = rawPaths.map(p => ({
+    baseSeeds: p.baseSeeds,
+    steps: [...p.needMap.values()].sort((a, b) => a.step - b.step || a.j - b.j),
+    finalOpt: p.finalOpt
+  })).sort((a, b) =>
+    a.steps.length - b.steps.length ||
+    a.baseSeeds.size - b.baseSeeds.size ||
+    ((a.finalOpt?.j ?? 0) - (b.finalOpt?.j ?? 0))
+  );
+  return { paths, colorGen };
+}
+
+// Top-down pedigree layouts for all 13 species (nodes: [id, color, x, y, gen, recipeIdx, isCopy?], edges: [p1Id, p2Id, childId, recipeIdx])
+const BREED_TREES = [
+  // 0: Маргаритка (Daisy)
+  {
+    nodes: [
+      ["w", "Белый", 0, 0, 0],
+      ["y", "Жёлтый", 1, 0, 0],
+      ["t1", "Бирюзовый", 2, 0, 0],
+      ["t2", "Бирюзовый", 3, 0, 0],
+      ["pp", "Бледно-розовый", 0.5, 1, 1, 0],
+      ["az", "Лазурный", 2.5, 1, 1, 1],
+      ["am", "Аметистовый", 1.5, 2, 2, 2]
+    ],
+    edges: [
+      ["w", "y", "pp", 0],
+      ["t1", "t2", "az", 1],
+      ["pp", "az", "am", 2]
+    ]
+  },
+  // 1: Подсолнух (Sunflower)
+  {
+    nodes: [
+      ["r", "Красный", 0, 0, 0],
+      ["y", "Жёлтый", 1, 0, 0],
+      ["g1", "Зелёный", 2, 0, 0],
+      ["g2", "Зелёный", 3, 0, 0],
+      ["fo", "Огненно-оранжевый", 0.5, 1, 1, 0],
+      ["cy", "Кремово-жёлтый", 2.5, 1, 1, 1],
+      ["pp", "Бледно-розовый", 1.5, 2, 2, 2]
+    ],
+    edges: [
+      ["r", "y", "fo", 0],
+      ["g1", "g2", "cy", 1],
+      ["fo", "cy", "pp", 2]
+    ]
+  },
+  // 2: Лилия (Lily)
+  {
+    nodes: [
+      ["w", "Белый", 0, 0, 0],
+      ["y", "Жёлтый", 1, 0, 0],
+      ["t1", "Бирюзовый", 2, 0, 0],
+      ["t2", "Бирюзовый", 3, 0, 0],
+      ["su", "Солнечный", 0.5, 1, 1, 0],
+      ["dp1", "Сумеречно-пурпурный", 2.5, 1, 1, 1],
+      ["dp2", "Сумеречно-пурпурный", 3.6, 1, 1, 1, true],
+      ["bv", "Бархатно-чёрный", 3.05, 2, 2, 2]
+    ],
+    edges: [
+      ["w", "y", "su", 0],
+      ["t1", "t2", "dp1", 1],
+      ["dp1", "dp2", "bv", 2]
+    ]
+  },
+  // 3: Протея (King Protea)
+  {
+    nodes: [
+      ["w", "Белый", 0, 0, 0],
+      ["pu", "Фиолетовый", 1, 0, 0],
+      ["r1", "Красный", 2, 0, 0],
+      ["r2", "Красный", 3, 0, 0],
+      ["cp", "Кремово-персиковый", 0.5, 1, 1, 0],
+      ["te1", "Чайный", 2.5, 1, 1, 1],
+      ["te2", "Чайный", 3.6, 1, 1, 1, true],
+      ["df", "Сумеречно-огненный", 3.05, 2, 2, 2]
+    ],
+    edges: [
+      ["w", "pu", "cp", 0],
+      ["r1", "r2", "te1", 1],
+      ["te1", "te2", "df", 2]
+    ]
+  },
+  // 4: Чайная роза (Mooncycle Rose)
+  {
+    nodes: [
+      ["t1", "Бирюзовый", 0, 0, 0],
+      ["t2", "Бирюзовый", 1, 0, 0],
+      ["bl", "Синий", 2, 0, 0],
+      ["pk", "Розовый", 3, 0, 0],
+      ["cy", "Кремово-жёлтый", 0.5, 1, 1, 0],
+      ["dp1", "Сумеречно-пурпурный", 2.5, 1, 1, 1],
+      ["dp2", "Сумеречно-пурпурный", 3.6, 1, 1, 1, true],
+      ["bv", "Бархатно-чёрный", 3.05, 2, 2, 2]
+    ],
+    edges: [
+      ["t1", "t2", "cy", 0],
+      ["bl", "pk", "dp1", 1],
+      ["dp1", "dp2", "bv", 2]
+    ]
+  },
+  // 5: Амариллис (Amaryllis)
+  {
+    nodes: [
+      ["w", "Белый", 0, 0, 0],
+      ["r", "Красный", 1, 0, 0],
+      ["o1", "Оранжевый", 2, 0, 0],
+      ["o2", "Оранжевый", 3, 0, 0],
+      ["cp", "Кремово-персиковый", 0.5, 1, 1, 0],
+      ["cy1", "Канареечно-жёлтый", 2.5, 1, 1, 1],
+      ["cy2", "Канареечно-жёлтый", 3.6, 1, 1, 1, true],
+      ["az", "Лазурный", 3.05, 2, 2, 2]
+    ],
+    edges: [
+      ["w", "r", "cp", 0],
+      ["o1", "o2", "cy1", 1],
+      ["cy1", "cy2", "az", 2]
+    ]
+  },
+  // 6: Колокольчик (Bellflower)
+  {
+    nodes: [
+      ["w1", "Белый", 0, 0, 0],
+      ["w2", "Белый", 1, 0, 0],
+      ["y2", "Жёлтый", 2, 0, 0],
+      ["t1", "Бирюзовый", 3, 0, 0],
+      ["lp", "Светло-розовый", 0.5, 1, 1, 0],
+      ["y1", "Жёлтый", 1.5, 1, 0],
+      ["rp2", "Нежно-розовый", 0, 2, 2, 1, true],
+      ["rp1", "Нежно-розовый", 1, 2, 2, 1],
+      ["sb", "Небесно-голубой", 2.5, 2, 1, 2],
+      ["st1", "Звёздный", 0.5, 3, 3, 3],
+      ["st2", "Звёздный", 1.75, 3, 3, 4]
+    ],
+    edges: [
+      ["w1", "w2", "lp", 0],
+      ["y2", "t1", "sb", 2],
+      ["lp", "y1", "rp1", 1],
+      ["rp2", "rp1", "st1", 3],
+      ["rp1", "sb", "st2", 4]
+    ]
+  },
+  // 7: Георгин (Dwarf Dahlia)
+  {
+    nodes: [
+      ["t1", "Бирюзовый", 0, 0, 0],
+      ["y1", "Жёлтый", 1, 0, 0],
+      ["y2", "Жёлтый", 2, 0, 0],
+      ["o1", "Оранжевый", 3, 0, 0],
+      ["cr", "Кремово-жёлтый", 0.5, 1, 1, 1],
+      ["pp1", "Бледно-розовый", 1.5, 1, 1, 0, true],
+      ["pp2", "Бледно-розовый", 2.5, 1, 1, 0],
+      ["cp", "Кремово-персиковый", 1.0, 2, 2, 3],
+      ["am", "Ярко-малиновый", 2.0, 2, 2, 2]
+    ],
+    edges: [
+      ["t1", "y1", "cr", 1],
+      ["y2", "o1", "pp2", 0],
+      ["cr", "pp1", "cp", 3],
+      ["pp1", "pp2", "am", 2]
+    ]
+  },
+  // 8: Фиалка (Stock)
+  {
+    nodes: [
+      ["pu1", "Фиолетовый", 0, 0, 0],
+      ["pk1", "Розовый", 1, 0, 0],
+      ["pk2", "Розовый", 2, 0, 0],
+      ["t1", "Бирюзовый", 3, 0, 0],
+      ["cr", "Пунцовый", 0.5, 1, 1, 0],
+      ["pu2", "Фиолетовый", 1.5, 1, 0],
+      ["mp2", "Полуночно-пурпурный", 0, 2, 2, 1, true],
+      ["mp1", "Полуночно-пурпурный", 1, 2, 2, 1],
+      ["ly", "Светло-жёлтый", 2.5, 2, 1, 2],
+      ["vs", "Бархатно-дымчатый", 0.5, 3, 3, 3],
+      ["st", "Звёздный", 1.75, 3, 3, 4]
+    ],
+    edges: [
+      ["pu1", "pk1", "cr", 0],
+      ["pk2", "t1", "ly", 2],
+      ["pu2", "cr", "mp1", 1],
+      ["mp2", "mp1", "vs", 3],
+      ["mp1", "ly", "st", 4]
+    ]
+  },
+  // 9: Канна (Canna)
+  {
+    nodes: [
+      ["r", "Красный", 0, 0, 0],
+      ["o", "Оранжевый", 1, 0, 0],
+      ["y1", "Жёлтый", 2, 0, 0],
+      ["y2", "Жёлтый", 3, 0, 0],
+      ["sf1", "Шафрановый", 2.5, 1, 1, 1],
+      ["sf2", "Шафрановый", 3.55, 1, 1, 1, true],
+      ["cp", "Кремово-персиковый", 0.5, 2, 1, 0],
+      ["jg", "Нефритово-золотой", 3.0, 2, 2, 2],
+      ["ch", "Цвет шампань", 1.75, 3, 3, 3]
+    ],
+    edges: [
+      ["r", "o", "cp", 0],
+      ["y1", "y2", "sf1", 1],
+      ["sf1", "sf2", "jg", 2],
+      ["cp", "jg", "ch", 3]
+    ]
+  },
+  // 10: Портулак (Moss Rose)
+  {
+    nodes: [
+      ["w1", "Белый", 0, 0, 0],
+      ["pu1", "Фиолетовый", 1, 0, 0],
+      ["y1", "Жёлтый", 2.5, 0, 0],
+      ["pu2", "Фиолетовый", 3.5, 0, 0],
+      ["cr", "Пунцовый", 0.5, 1, 1, 0],
+      ["w2", "Белый", 1.5, 1, 0],
+      ["fo", "Огненно-оранжевый", 3.0, 1, 1, 2],
+      ["cp2", "Кремово-персиковый", 0, 2, 2, 1, true],
+      ["cp1", "Кремово-персиковый", 1, 2, 2, 1],
+      ["y2", "Жёлтый", 2.1, 2, 0],
+      ["sp", "Закатно-розовый", 0.5, 3, 3, 3],
+      ["sc", "Закатно-багряный", 1.55, 3, 3, 4]
+    ],
+    edges: [
+      ["w1", "pu1", "cr", 0],
+      ["y1", "pu2", "fo", 2],
+      ["w2", "cr", "cp1", 1],
+      ["cp2", "cp1", "sp", 3],
+      ["y2", "cp1", "sc", 4]
+    ]
+  },
+  // 11: Агапантус (Agapanthus)
+  {
+    nodes: [
+      ["w1", "Белый", 0, 0, 0],
+      ["bl", "Синий", 1, 0, 0],
+      ["w3", "Белый", 2.3, 0, 0],
+      ["pu1", "Фиолетовый", 3.3, 0, 0],
+      ["bi", "Сине-белый", 0.5, 1, 1, 0],
+      ["w2", "Белый", 1.5, 1, 0],
+      ["cp", "Кремово-персиковый", 2.8, 1, 1, 2],
+      ["pu2", "Фиолетовый", 3.8, 1, 0],
+      ["bb", "Нежно-синий", 1.0, 2, 2, 1],
+      ["bv", "Бархатно-чёрный", 3.3, 2, 2, 3]
+    ],
+    edges: [
+      ["w1", "bl", "bi", 0],
+      ["bi", "w2", "bb", 1],
+      ["w3", "pu1", "cp", 2],
+      ["cp", "pu2", "bv", 3]
+    ]
+  },
+  // 12: Горицвет (Winter Adonis)
+  {
+    nodes: [
+      ["w1", "Белый", 0, 0, 0],
+      ["o", "Оранжевый", 1, 0, 0],
+      ["w4", "Белый", 2.5, 0, 0],
+      ["r", "Красный", 3.5, 0, 0],
+      ["cy", "Кремово-жёлтый", 0.5, 1, 1, 0],
+      ["w2", "Белый", 1.5, 1, 0],
+      ["cp", "Кремово-персиковый", 3.0, 1, 1, 3],
+      ["sky", "Голубой", 1.0, 2, 2, 1],
+      ["w3", "Белый", 2.0, 2, 0],
+      ["sw", "Белоснежный", 1.5, 3, 3, 2]
+    ],
+    edges: [
+      ["w1", "o", "cy", 0],
+      ["w4", "r", "cp", 3],
+      ["w2", "cy", "sky", 1],
+      ["w3", "sky", "sw", 2]
+    ]
+  }
+];
+
+function getTargetHighlight(si, targetColor) {
+  if (!targetColor || targetColor === "__all__") return null;
+  const { paths } = solveAllBreedingPaths(si, targetColor);
+  const hiBases = new Set();
+  const hiRecipes = new Set();
+  const hiColors = new Set([targetColor]);
+  paths.forEach(p => {
+    p.baseSeeds.forEach(b => { hiBases.add(b); hiColors.add(b); });
+    p.steps.forEach(s => { hiRecipes.add(s.j); hiColors.add(s.res); });
+  });
+  return { hiBases, hiRecipes, hiColors, targetColor };
 }
 
 function renderBreedPlannerBody() {
   const f = flowerData[plannerSpeciesIdx];
-  if (!f) return "";
-  const hybrids = getPlannerHybrids(plannerSpeciesIdx);
-  if (!hybrids.length) return "";
-  if (!hybrids.some(h => h.color === plannerTargetColor)) {
-    plannerTargetColor = hybrids[0].color;
-  }
+  const tree = BREED_TREES[plannerSpeciesIdx];
+  if (!f || !tree) return "";
   const [slug] = FLOWER_META[plannerSpeciesIdx];
-  const { baseSeeds, steps, alts, colorGen } = solveBreedingPath(plannerSpeciesIdx, plannerTargetColor);
-  const baseList = [...baseSeeds];
-  const firstPendingIdx = steps.findIndex(s => !state.owned[`fl-${plannerSpeciesIdx}-${s.j}`]);
-  const targetDone = steps.length > 0 && !!state.owned[`fl-${plannerSpeciesIdx}-${steps[steps.length - 1].j}`];
+  const hi = getTargetHighlight(plannerSpeciesIdx, plannerTargetColor);
 
-  const basesHtml = baseList.map(c => {
-    const lbl = trColor(slug, c);
-    return `<span class="planner-base-chip">${variantIconHtml(slug, c, false, 0)}<span>${esc(lbl)}</span></span>`;
-  }).join("");
+  const DX = 114;
+  const DY = 148;
+  const PAD_X = 64;
+  const PAD_TOP = 10;
+  const CIRCLE = 64;
+  const ANCHOR_Y_OFF = 99;
+  const NODE_BOTTOM_OFF = 99;
 
-  const stepsHtml = steps.map((s, idx) => {
-    const id = `fl-${plannerSpeciesIdx}-${s.j}`;
-    const done = !!state.owned[id];
-    const isNext = !done && idx === firstPendingIdx;
-    const g1 = colorGen.has(s.p1) ? colorGen.get(s.p1) : 0;
-    const g2 = colorGen.has(s.p2) ? colorGen.get(s.p2) : 0;
-    const p1Lbl = trColor(slug, s.p1);
-    const p2Lbl = trColor(slug, s.p2);
-    const resLbl = trColor(slug, s.res);
-    return `
-      <label class="planner-step${done ? " is-done" : ""}${isNext ? " is-next" : ""}">
-        <input type="checkbox" data-planner-fl="${id}" data-sp="${plannerSpeciesIdx}" data-j="${s.j}" data-tier="${s.step}" ${done ? "checked" : ""}>
-        <span class="planner-step-num num">${esc(t("plannerStep", { n: idx + 1 }))}</span>
-        <span class="planner-formula">
-          <span class="planner-token">${variantIconHtml(slug, s.p1, false, g1)}<span>${esc(p1Lbl)}</span></span>
-          <span class="planner-op" aria-hidden="true">×</span>
-          <span class="planner-token">${variantIconHtml(slug, s.p2, false, g2)}<span>${esc(p2Lbl)}</span></span>
-          <span class="planner-op" aria-hidden="true">→</span>
-          <span class="planner-token is-res">${variantIconHtml(slug, s.res, true, s.step)}<span>${esc(resLbl)}</span></span>
-        </span>
-        ${done
-          ? `<span class="tag tag-accent planner-status">${esc(t("obtained"))}</span>`
-          : (isNext ? `<span class="tag planner-status">${esc(t("plannerCurrent"))}</span>` : "")}
-      </label>
+  let maxX = 0;
+  let maxY = 0;
+  const nodeMap = new Map();
+  tree.nodes.forEach(n => {
+    const [id, color, x, y, gen, recipeIdx, isCopy] = n;
+    if (x > maxX) maxX = x;
+    if (y > maxY) maxY = y;
+    nodeMap.set(id, { id, color, x, y, gen, recipeIdx, isCopy: !!isCopy, px: PAD_X + x * DX, py: PAD_TOP + y * DY });
+  });
+  const stageW = Math.ceil(PAD_X * 2 + maxX * DX);
+  const stageH = Math.ceil(PAD_TOP + maxY * DY + NODE_BOTTOM_OFF + 8);
+
+  // Track which parent IDs branch into multiple edges so their square anchor dots split left/right
+  const parentUses = new Map();
+  tree.edges.forEach(([p1Id, p2Id, childId, ri], eIdx) => {
+    const n1 = nodeMap.get(p1Id);
+    const n2 = nodeMap.get(p2Id);
+    const nc = nodeMap.get(childId);
+    if (!n1 || !n2 || !nc) return;
+    if (!parentUses.has(p1Id)) parentUses.set(p1Id, []);
+    if (!parentUses.has(p2Id)) parentUses.set(p2Id, []);
+    parentUses.get(p1Id).push({ eIdx, targetX: nc.px });
+    parentUses.get(p2Id).push({ eIdx, targetX: nc.px });
+  });
+  parentUses.forEach(list => list.sort((a, b) => a.targetX - b.targetX));
+
+  function getAnchorOffset(parentId, eIdx) {
+    const list = parentUses.get(parentId) || [];
+    if (list.length <= 1) return 0;
+    const pos = list.findIndex(item => item.eIdx === eIdx);
+    const step = 18 / (list.length - 1);
+    return -9 + pos * step;
+  }
+
+  // Determine which nodes are highlighted when a target is selected
+  const hiNodeIds = new Set();
+  if (hi) {
+    tree.nodes.forEach(n => {
+      if (n[5] !== undefined && hi.hiRecipes.has(n[5])) hiNodeIds.add(n[0]);
+    });
+    tree.edges.forEach(([p1Id, p2Id, childId, ri]) => {
+      if (hi.hiRecipes.has(ri)) {
+        hiNodeIds.add(p1Id);
+        hiNodeIds.add(p2Id);
+        hiNodeIds.add(childId);
+      }
+    });
+  }
+
+  const svgParts = [];
+  tree.edges.forEach(([p1Id, p2Id, childId, ri], eIdx) => {
+    const n1 = nodeMap.get(p1Id);
+    const n2 = nodeMap.get(p2Id);
+    const nc = nodeMap.get(childId);
+    if (!n1 || !n2 || !nc) return;
+
+    const x1 = n1.px + getAnchorOffset(p1Id, eIdx);
+    const x2 = n2.px + getAnchorOffset(p2Id, eIdx);
+    const y1 = n1.py + ANCHOR_Y_OFF;
+    const y2 = n2.py + ANCHOR_Y_OFF;
+    const yBar = Math.max(y1, y2) + 15;
+    const yChildTop = nc.py;
+    const xDrop = nc.px;
+    const done = !!state.owned[`fl-${plannerSpeciesIdx}-${ri}`];
+
+    let stateCls = "";
+    if (hi) stateCls = hi.hiRecipes.has(ri) ? " is-hi" : " is-dim";
+    else if (done) stateCls = " is-done";
+
+    const barL = Math.min(x1, x2, xDrop);
+    const barR = Math.max(x1, x2, xDrop);
+    const d = `M${x1.toFixed(1)},${y1.toFixed(1)} V${yBar.toFixed(1)} M${x2.toFixed(1)},${y2.toFixed(1)} V${yBar.toFixed(1)} M${barL.toFixed(1)},${yBar.toFixed(1)} H${barR.toFixed(1)} M${xDrop.toFixed(1)},${yBar.toFixed(1)} V${(yChildTop - 7).toFixed(1)}`;
+    const tri = `${xDrop.toFixed(1)},${(yChildTop - 1).toFixed(1)} ${(xDrop - 4.8).toFixed(1)},${(yChildTop - 8.5).toFixed(1)} ${(xDrop + 4.8).toFixed(1)},${(yChildTop - 8.5).toFixed(1)}`;
+
+    svgParts.push(`<path class="btree-line${stateCls}" d="${d}"/>`);
+    svgParts.push(`<rect class="btree-dot${stateCls}" x="${(x1 - 3).toFixed(1)}" y="${(y1 - 3).toFixed(1)}" width="6" height="6"/>`);
+    svgParts.push(`<rect class="btree-dot${stateCls}" x="${(x2 - 3).toFixed(1)}" y="${(y2 - 3).toFixed(1)}" width="6" height="6"/>`);
+    svgParts.push(`<polygon class="btree-arrow${stateCls}" points="${tri}"/>`);
+  });
+
+  const nodesHtml = tree.nodes.map(n => {
+    const [id, color, , , gen, recipeIdx] = n;
+    const nd = nodeMap.get(id);
+    const lbl = trColor(slug, color);
+    const isRecipe = recipeIdx !== undefined && recipeIdx !== null;
+    const ownedId = isRecipe ? `fl-${plannerSpeciesIdx}-${recipeIdx}` : "";
+    const done = isRecipe && !!state.owned[ownedId];
+    const isTarget = !!(hi && isRecipe && color === hi.targetColor);
+    const isDim = !!(hi && !hiNodeIds.has(id));
+    const url = flowerIconUrl(slug, color);
+    const img = url
+      ? `<img src="${url}" alt="" loading="lazy" onload="this.style.opacity='1';if(this.previousElementSibling)this.previousElementSibling.remove()" onerror="this.remove()">`
+      : "";
+    const cls = `btree-node${isRecipe ? " is-click" : ""}${done ? " is-done" : ""}${isTarget ? " is-target" : ""}${isDim ? " is-dim" : ""}`;
+    const style = `left:${nd.px.toFixed(1)}px;top:${nd.py.toFixed(1)}px`;
+    const inner = `
+      <span class="btree-circle gen-${Math.min(gen, 3)}">
+        ${swatchHtml(color, true, slug)}${img}
+        ${done ? `<span class="btree-check" aria-hidden="true">✓</span>` : ""}
+      </span>
+      <span class="btree-lbl">${esc(lbl)}</span>
     `;
+    if (isRecipe) {
+      return `<button type="button" class="${cls}" style="${style}" data-btree-fl="${ownedId}" data-sp="${plannerSpeciesIdx}" data-j="${recipeIdx}" aria-pressed="${done ? "true" : "false"}" title="${esc(lbl)}">${inner}</button>`;
+    }
+    return `<div class="${cls}" style="${style}">${inner}</div>`;
   }).join("");
 
-  const altsHtml = alts.length
-    ? `<div class="planner-alt">${esc(t("plannerAlt"))}: ${alts.map(a => `${esc(trColor(slug, a.p1))} × ${esc(trColor(slug, a.p2))} → ${esc(trColor(slug, a.res))}`).join(" · ")}</div>`
-    : "";
+  const prevIdx = (plannerSpeciesIdx - 1 + flowerData.length) % flowerData.length;
+  const nextIdx = (plannerSpeciesIdx + 1) % flowerData.length;
+  const prevName = language === "en" ? flowerData[prevIdx][1] : flowerData[prevIdx][0];
+  const nextName = language === "en" ? flowerData[nextIdx][1] : flowerData[nextIdx][0];
 
   return `
-    ${baseList.length ? `<div class="planner-bases"><span class="planner-bases-lbl">${esc(t("plannerBaseSeeds"))}:</span>${basesHtml}</div>` : ""}
-    <div class="planner-steps">${stepsHtml}</div>
-    ${targetDone ? `<div class="planner-done-note">${esc(t("plannerDoneAll"))}</div>` : ""}
-    ${altsHtml}
+    <div class="btree-carousel">
+      <button type="button" class="btree-nav-btn" data-btree-step="-1" aria-label="${esc(prevName)}" title="${esc(prevName)}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="btree-scroll">
+        <div class="btree-stage" style="width:${stageW}px;height:${stageH}px">
+          <svg class="btree-svg" width="${stageW}" height="${stageH}" viewBox="0 0 ${stageW} ${stageH}" aria-hidden="true">
+            ${svgParts.join("")}
+          </svg>
+          ${nodesHtml}
+        </div>
+      </div>
+      <button type="button" class="btree-nav-btn" data-btree-step="1" aria-label="${esc(nextName)}" title="${esc(nextName)}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
   `;
 }
 
@@ -11585,13 +12040,14 @@ function updatePlannerTargetOptions() {
   const tgtSel = document.getElementById("plannerTargetSel");
   if (!tgtSel) return;
   const hybrids = getPlannerHybrids(plannerSpeciesIdx);
-  if (!hybrids.some(h => h.color === plannerTargetColor)) {
-    plannerTargetColor = hybrids[0]?.color || "";
+  if (plannerTargetColor !== "__all__" && !hybrids.some(h => h.color === plannerTargetColor)) {
+    plannerTargetColor = "__all__";
   }
   const [slug] = FLOWER_META[plannerSpeciesIdx];
-  tgtSel.innerHTML = hybrids.map(h =>
-    `<option value="${esc(h.color)}" ${h.color === plannerTargetColor ? "selected" : ""}>${esc(trColor(slug, h.color))}${h.done ? " ✓" : ""}</option>`
-  ).join("");
+  tgtSel.innerHTML = `<option value="__all__" ${plannerTargetColor === "__all__" ? "selected" : ""}>${esc(t("plannerAllTargets"))}</option>` +
+    hybrids.map(h =>
+      `<option value="${esc(h.color)}" ${h.color === plannerTargetColor ? "selected" : ""}>${esc(trColor(slug, h.color))}${h.done ? " ✓" : ""}</option>`
+    ).join("");
 }
 
 function refreshBreedPlanner() {
@@ -11604,18 +12060,29 @@ function refreshBreedPlanner() {
 }
 
 function bindPlannerChecks() {
-  document.querySelectorAll("[data-planner-fl]").forEach(el => {
-    el.onchange = () => {
-      const id = el.dataset.plannerFl;
-      const si = Number(el.dataset.sp);
-      state.owned[id] = el.checked;
+  document.querySelectorAll("[data-btree-step]").forEach(btn => {
+    btn.onclick = () => {
+      const delta = Number(btn.dataset.btreeStep) || 0;
+      plannerSpeciesIdx = (plannerSpeciesIdx + delta + flowerData.length) % flowerData.length;
+      plannerTargetColor = "__all__";
+      const spSel = document.getElementById("plannerSpeciesSel");
+      if (spSel) spSel.value = String(plannerSpeciesIdx);
+      refreshBreedPlanner();
+    };
+  });
+  document.querySelectorAll("[data-btree-fl]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.btreeFl;
+      const si = Number(btn.dataset.sp);
+      const next = !state.owned[id];
+      state.owned[id] = next;
       save();
       refreshFlowerTopProg();
 
       const cardInput = document.querySelector(`[data-fl-id="${id}"]`);
       if (cardInput) {
-        cardInput.checked = el.checked;
-        cardInput.closest("[data-recipe-card]")?.classList.toggle("done", el.checked);
+        cardInput.checked = next;
+        cardInput.closest("[data-recipe-card]")?.classList.toggle("done", next);
       }
       const recipes = flowerData[si][3];
       const doneCount = recipes.filter((_, j) => !!state.owned[`fl-${si}-${j}`]).length;
@@ -11638,7 +12105,7 @@ function bindFlowerCards() {
       e.preventDefault();
       e.stopPropagation();
       plannerSpeciesIdx = Number(btn.dataset.planSp) || 0;
-      plannerTargetColor = btn.dataset.planCol || "";
+      plannerTargetColor = btn.dataset.planCol || "__all__";
       const spSel = document.getElementById("plannerSpeciesSel");
       if (spSel) spSel.value = String(plannerSpeciesIdx);
       refreshBreedPlanner();
@@ -11711,7 +12178,7 @@ function renderFlowerView() {
   });
 
   document.getElementById("content").innerHTML = `
-    <div class="card">
+    <section class="card breed-planner" id="breedPlanner">
       <div class="section-head">
         <div class="cat-header">
           <div class="cat-icon-box">${renderCatIcon("flowers")}</div>
@@ -11728,6 +12195,31 @@ function renderFlowerView() {
         <span class="num" id="flowerProgPct">${flowerPct}%</span>
       </div>
 
+      <div class="planner-divider"></div>
+
+      <div class="planner-head">
+        <div>
+          <h3>${esc(t("plannerTitle"))}</h3>
+          <p>${esc(t("plannerSub"))}</p>
+        </div>
+      </div>
+      <div class="planner-controls">
+        <select id="plannerSpeciesSel" class="select" aria-label="${esc(t("plannerSpecies"))}">
+          ${flowerData.map((f, idx) => `<option value="${idx}" ${idx === plannerSpeciesIdx ? "selected" : ""}>${esc(language === "en" ? f[1] : f[0])}</option>`).join("")}
+        </select>
+        <select id="plannerTargetSel" class="select" aria-label="${esc(t("plannerTarget"))}"></select>
+      </div>
+      <div id="breedPlannerBody">${renderBreedPlannerBody()}</div>
+
+      <div class="breed-legend" aria-label="Color legend" style="margin-top:8px">
+        <span class="breed-legend-item"><span class="breed-legend-dot gen-0" aria-hidden="true"></span>${esc(t("legendBase"))}</span>
+        <span class="breed-legend-item"><span class="breed-legend-dot gen-1" aria-hidden="true"></span>${esc(t("legendGen2"))}</span>
+        <span class="breed-legend-item"><span class="breed-legend-dot gen-2" aria-hidden="true"></span>${esc(t("legendRare"))}</span>
+        <span class="breed-legend-item"><span class="breed-legend-dot gen-3" aria-hidden="true"></span>${esc(t("legendSuper"))}</span>
+      </div>
+    </section>
+
+    <div class="card">
       <div class="toolbar">
         <div class="search-box">
           ${ICONS.search}
@@ -11760,30 +12252,7 @@ function renderFlowerView() {
           <option value="3" ${flowerTier === 3 ? "selected" : ""}>${esc(t("legendSuper"))} (${tierCounts[3]})</option>
         </select>
       </div>
-
-      <div class="breed-legend" aria-label="Color legend">
-        <span class="breed-legend-item"><span class="breed-legend-dot gen-0" aria-hidden="true"></span>${esc(t("legendBase"))}</span>
-        <span class="breed-legend-item"><span class="breed-legend-dot gen-1" aria-hidden="true"></span>${esc(t("legendGen2"))}</span>
-        <span class="breed-legend-item"><span class="breed-legend-dot gen-2" aria-hidden="true"></span>${esc(t("legendRare"))}</span>
-        <span class="breed-legend-item"><span class="breed-legend-dot gen-3" aria-hidden="true"></span>${esc(t("legendSuper"))}</span>
-      </div>
     </div>
-
-    <section class="card breed-planner" id="breedPlanner">
-      <div class="planner-head">
-        <div>
-          <h3>${esc(t("plannerTitle"))}</h3>
-          <p>${esc(t("plannerSub"))}</p>
-        </div>
-      </div>
-      <div class="planner-controls">
-        <select id="plannerSpeciesSel" class="select" aria-label="${esc(t("plannerSpecies"))}">
-          ${flowerData.map((f, idx) => `<option value="${idx}" ${idx === plannerSpeciesIdx ? "selected" : ""}>${esc(language === "en" ? f[1] : f[0])}</option>`).join("")}
-        </select>
-        <select id="plannerTargetSel" class="select" aria-label="${esc(t("plannerTarget"))}"></select>
-      </div>
-      <div id="breedPlannerBody">${renderBreedPlannerBody()}</div>
-    </section>
 
     <div id="flowerList">${renderFlowerListHtml()}</div>
 
@@ -11824,20 +12293,15 @@ function renderFlowerView() {
     updateFlowerList();
   };
 
-  updatePlannerTargetOptions();
-  bindPlannerChecks();
+  refreshBreedPlanner();
   document.getElementById("plannerSpeciesSel").onchange = e => {
     plannerSpeciesIdx = Number(e.target.value) || 0;
-    plannerTargetColor = "";
+    plannerTargetColor = "__all__";
     refreshBreedPlanner();
   };
   document.getElementById("plannerTargetSel").onchange = e => {
     plannerTargetColor = e.target.value;
-    const body = document.getElementById("breedPlannerBody");
-    if (body) {
-      body.innerHTML = renderBreedPlannerBody();
-      bindPlannerChecks();
-    }
+    refreshBreedPlanner();
   };
 
   bindFlowerCards();
