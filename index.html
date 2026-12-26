@@ -2876,33 +2876,53 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   white-space:nowrap;
 }
 .wish-btn{
-  position:absolute;
-  top:6px;
-  right:6px;
-  z-index:2;
-  width:24px;
-  height:24px;
+  position:static;
+  width:26px;
+  height:26px;
   border:1px solid transparent;
   border-radius:999px;
   background:transparent;
   color:var(--ink-muted);
-  font-size:13px;
+  font-size:14px;
   line-height:1;
   display:grid;
   place-items:center;
   cursor:pointer;
-  opacity:.5;
+  flex-shrink:0;
+  opacity:.55;
   transition:opacity 130ms var(--ease),color 130ms var(--ease),transform 130ms var(--ease),background-color 130ms var(--ease);
 }
 .col-item,.dish-card{position:relative}
 .col-item:hover .wish-btn,.dish-card:hover .wish-btn,.wish-btn.active{opacity:1}
 .wish-btn:hover{background:var(--surface-raised);transform:scale(1.08)}
 .wish-btn.active{color:#f43f5e}
-.col-grid.is-rows .wish-btn,.dish-grid.is-rows .wish-btn{
+.col-right{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  flex-shrink:0;
+  margin-left:auto;
+}
+.dish-card > .col-right{
+  position:absolute;
+  top:12px;
+  right:12px;
+  z-index:2;
+  margin-left:0;
+}
+.col-grid.is-rows .col-right,.dish-grid.is-rows .col-right{
   position:static;
+  flex-direction:row;
+  align-items:center;
+  gap:4px;
   order:9;
   flex-shrink:0;
   margin-left:auto;
+}
+.dish-grid.is-rows .dish-top{
+  padding-right:0;
 }
 @media (max-width:720px){
   .col-grid.is-rows,.dish-grid.is-rows{grid-template-columns:1fr}
@@ -2938,15 +2958,16 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
     flex:1 1 0;
     min-width:0;
     gap:8px;
+    padding-right:0;
   }
-  .dish-grid.is-rows .wish-btn{
+  .dish-grid.is-rows .col-right{
     order:2;
     align-self:center;
   }
   .dish-grid.is-rows .dish-meta{
     order:3;
     flex:1 0 100%;
-    padding-left:72px;
+    padding-left:48px;
     margin-top:0;
     justify-content:flex-start;
     white-space:normal;
@@ -3814,10 +3835,10 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   border-color:var(--accent-border);
   box-shadow:var(--highlight);
 }
-.col-item input{
+.col-item input[type="checkbox"],.dish-card input[type="checkbox"],.item-row input[type="checkbox"]{
   accent-color:var(--accent);
-  width:16px;
-  height:16px;
+  width:28px;
+  height:28px;
   margin:0;
   cursor:pointer;
   flex-shrink:0;
@@ -3849,7 +3870,6 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   gap:4px;
   min-width:0;
   flex:1;
-  padding-right:22px;
 }
 .col-name{
   font-size:13px;
@@ -3896,14 +3916,7 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   align-items:flex-start;
   gap:12px;
   min-width:0;
-}
-.dish-top input{
-  accent-color:var(--accent);
-  width:16px;
-  height:16px;
-  margin:2px 0 0;
-  cursor:pointer;
-  flex-shrink:0;
+  padding-right:44px;
 }
 .dish-icon{
   width:72px;
@@ -3926,7 +3939,7 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   object-fit:contain;
   display:block;
 }
-.dish-head-text{min-width:0;flex:1;padding-right:22px}
+.dish-head-text{min-width:0;flex:1}
 .dish-name{
   font-size:14px;
   font-weight:500;
@@ -4904,19 +4917,11 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
 }
 .item-main{
   display:flex;
-  align-items:flex-start;
+  align-items:center;
   gap:12px;
   min-width:0;
   flex:1;
   cursor:pointer;
-}
-.item-main input{
-  accent-color:var(--accent);
-  width:16px;
-  height:16px;
-  margin-top:2px;
-  cursor:pointer;
-  flex-shrink:0;
 }
 .item-title{
   font-weight:500;
@@ -5501,10 +5506,17 @@ footer{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  padding:4px;
-  margin:-4px;
+  width:38px;
+  height:38px;
+  padding:0;
+  margin:0;
   cursor:pointer;
   flex-shrink:0;
+  border-radius:var(--radius-sm);
+}
+@media (max-width:520px){
+  .check-hit{width:34px;height:34px}
+  .col-item input[type="checkbox"],.dish-card input[type="checkbox"],.item-row input[type="checkbox"]{width:26px;height:26px}
 }
 
 /* Global Search (compact topbar) */
@@ -5687,6 +5699,35 @@ footer{
 .toolbar-sub .select,.toolbar .select{max-width:100%}
 .toolbar-sub .select{height:36px;padding:7px 12px;line-height:20px;border-radius:var(--radius-sm)}
 .toolbar-sub .btn{height:36px;padding:0 12px;font-size:13px;line-height:1;border-radius:var(--radius-sm)}
+.filter-toggle-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:40px;
+  padding:0 12px;
+  flex-shrink:0;
+  white-space:nowrap;
+}
+.filter-toggle-btn svg{width:15px;height:15px;flex-shrink:0}
+.filter-toggle-btn.active{
+  border-color:var(--accent-border);
+  background-color:var(--accent-soft);
+  color:var(--accent);
+}
+.filter-active-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--accent);
+  flex-shrink:0;
+}
+.filters-drawer{
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid var(--border);
+}
+.filters-drawer.hidden{display:none}
+.filters-drawer > .toolbar-sub:first-child{margin-top:0}
 .catch-now-btn{
   display:inline-flex;
   align-items:center;
@@ -8066,6 +8107,8 @@ const I18N = {
     eventStatusLabel:"Статус",
     eventOnlyLabel:"Только событие",
     resetFilters:"Сбросить",
+filtersBtn:"Фильтры",
+filtersHide:"Скрыть фильтры",
     bannerGroupOther:"Вне баннеров",
     slotOther:"Прочее",
     noStyle:"Без стиля",
@@ -8546,6 +8589,8 @@ const I18N = {
     eventStatusLabel:"Status",
     eventOnlyLabel:"Event only",
     resetFilters:"Reset",
+filtersBtn:"Filters",
+filtersHide:"Hide filters",
     bannerGroupOther:"Non-banner items",
     slotOther:"Other",
     noStyle:"No style",
@@ -8977,6 +9022,8 @@ let state = normalizeState(JSON.parse(localStorage.getItem("ppt_state") || "{}")
 let active = "home";
 let flowerQuery = "";
 let flowerRegion = "";
+let flowerFiltersOpen = false;
+let colFiltersOpen = false;
 let flowerStatus = "all";
 let flowerTier = 0;
 let flowerSort = "species";
@@ -11914,40 +11961,28 @@ function getPlannerSpeciesKeys(si) {
 function getBtreeAncestorKeys(si, startNodeId) {
   const tree = BREED_TREES[si];
   const [slug] = FLOWER_META[si] || [""];
-  const recipeSet = new Set();
-  const baseSet = new Set();
   if (!tree || !startNodeId) return { recipeKeys: [], baseKeys: [] };
+  const node = tree.nodes.find(n => n[0] === startNodeId);
+  const targetColor = node?.[1];
+  if (!targetColor) return { recipeKeys: [], baseKeys: [] };
 
-  const nodeById = new Map();
-  tree.nodes.forEach(n => nodeById.set(n[0], n));
+  const { paths } = solveAllBreedingPaths(si, targetColor);
+  if (!paths.length) return { recipeKeys: [], baseKeys: [] };
 
-  const visited = new Set([startNodeId]);
-  const queue = [startNodeId];
-  while (queue.length) {
-    const curId = queue.shift();
-    const curNode = nodeById.get(curId);
-    let incoming = tree.edges.filter(e => e[2] === curId);
-    if (!incoming.length && curNode && curNode[5] !== undefined && curNode[5] !== null) {
-      incoming = tree.edges.filter(e => e[3] === curNode[5]);
+  let commonRecipes = null;
+  let commonBases = null;
+  paths.forEach(p => {
+    const pRecipes = new Set(p.steps.filter(s => s.res !== targetColor).map(s => `fl-${si}-${s.j}`));
+    const pBases = new Set([...p.baseSeeds].map(c => `flb-${si}-${COLOR_SLUG[`${slug}:${c}`] || COLOR_SLUG[c] || c}`));
+    if (commonRecipes === null) {
+      commonRecipes = pRecipes;
+      commonBases = pBases;
+    } else {
+      commonRecipes = new Set([...commonRecipes].filter(k => pRecipes.has(k)));
+      commonBases = new Set([...commonBases].filter(k => pBases.has(k)));
     }
-    incoming.forEach(([p1Id, p2Id]) => {
-      [p1Id, p2Id].forEach(pId => {
-        if (visited.has(pId)) return;
-        visited.add(pId);
-        queue.push(pId);
-        const pNode = nodeById.get(pId);
-        if (!pNode) return;
-        if (pNode[5] !== undefined && pNode[5] !== null) {
-          recipeSet.add(`fl-${si}-${pNode[5]}`);
-        } else {
-          const color = pNode[1];
-          const baseColorSlug = COLOR_SLUG[`${slug}:${color}`] || COLOR_SLUG[color] || color;
-          baseSet.add(`flb-${si}-${baseColorSlug}`);
-        }
-      });
-    });
-  }
-  return { recipeKeys: [...recipeSet], baseKeys: [...baseSet] };
+  });
+  return { recipeKeys: [...(commonRecipes || [])], baseKeys: [...(commonBases || [])] };
 }
 
 function renderBreedPlannerBody() {
@@ -12409,32 +12444,39 @@ function renderFlowerView() {
           ${ICONS.search}
           <input id="flowerSearch" class="input" type="search" value="${esc(flowerQuery)}" placeholder="${esc(t("searchFlowers"))}">
         </div>
-        <select id="flowerSortSelect" class="select" aria-label="Sort">
-          <option value="species" ${flowerSort === "species" ? "selected" : ""}>${esc(t("flowerSortSpecies"))}</option>
-          <option value="tierAsc" ${flowerSort === "tierAsc" ? "selected" : ""}>${esc(t("flowerSortTierAsc"))}</option>
-          <option value="tierDesc" ${flowerSort === "tierDesc" ? "selected" : ""}>${esc(t("flowerSortTierDesc"))}</option>
-          <option value="az" ${flowerSort === "az" ? "selected" : ""}>${esc(t("flSortAZ"))}</option>
-          <option value="todoFirst" ${flowerSort === "todoFirst" ? "selected" : ""}>${esc(t("flSortTodo"))}</option>
-          <option value="doneFirst" ${flowerSort === "doneFirst" ? "selected" : ""}>${esc(t("flSortDone"))}</option>
-        </select>
-        <select id="statusFilter" class="select" aria-label="Status">
-          <option value="all" ${flowerStatus === "all" ? "selected" : ""}>${esc(t("filterAll"))}</option>
-          <option value="todo" ${flowerStatus === "todo" ? "selected" : ""}>${esc(t("filterTodo"))}</option>
-          <option value="done" ${flowerStatus === "done" ? "selected" : ""}>${esc(t("filterDone"))}</option>
-        </select>
+        <button type="button" class="btn filter-toggle-btn${flowerFiltersOpen ? " active" : ""}" id="flowerFiltersToggle" aria-expanded="${flowerFiltersOpen ? "true" : "false"}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          <span>${esc(flowerFiltersOpen ? t("filtersHide") : t("filtersBtn"))}</span>
+          <span class="filter-active-dot${(flowerSort !== "species" || flowerStatus !== "all" || flowerRegion !== "" || flowerTier !== 0) ? "" : " hidden"}" id="flowerFiltersDot"></span>
+        </button>
       </div>
 
-      <div class="toolbar toolbar-sub">
-        <select id="flowerRegionSelect" class="select" aria-label="Region">
-          <option value="" ${flowerRegion === "" ? "selected" : ""}>${esc(t("allRegions"))} (${flowerTotal})</option>
-          ${regions.map(r => `<option value="${esc(r)}" ${flowerRegion === r ? "selected" : ""}>${esc(tr(r))} (${regionCounts.get(r) || 0})</option>`).join("")}
-        </select>
-        <select id="flowerTierSelect" class="select" aria-label="Tier">
-          <option value="0" ${flowerTier === 0 ? "selected" : ""}>${esc(t("allTiers"))} (${flowerTotal})</option>
-          <option value="1" ${flowerTier === 1 ? "selected" : ""}>${esc(t("legendGen2"))} (${tierCounts[1]})</option>
-          <option value="2" ${flowerTier === 2 ? "selected" : ""}>${esc(t("legendRare"))} (${tierCounts[2]})</option>
-          <option value="3" ${flowerTier === 3 ? "selected" : ""}>${esc(t("legendSuper"))} (${tierCounts[3]})</option>
-        </select>
+      <div class="filters-drawer${flowerFiltersOpen ? "" : " hidden"}" id="flowerFiltersDrawer">
+        <div class="toolbar toolbar-sub">
+          <select id="flowerSortSelect" class="select" aria-label="Sort">
+            <option value="species" ${flowerSort === "species" ? "selected" : ""}>${esc(t("flowerSortSpecies"))}</option>
+            <option value="tierAsc" ${flowerSort === "tierAsc" ? "selected" : ""}>${esc(t("flowerSortTierAsc"))}</option>
+            <option value="tierDesc" ${flowerSort === "tierDesc" ? "selected" : ""}>${esc(t("flowerSortTierDesc"))}</option>
+            <option value="az" ${flowerSort === "az" ? "selected" : ""}>${esc(t("flSortAZ"))}</option>
+            <option value="todoFirst" ${flowerSort === "todoFirst" ? "selected" : ""}>${esc(t("flSortTodo"))}</option>
+            <option value="doneFirst" ${flowerSort === "doneFirst" ? "selected" : ""}>${esc(t("flSortDone"))}</option>
+          </select>
+          <select id="statusFilter" class="select" aria-label="Status">
+            <option value="all" ${flowerStatus === "all" ? "selected" : ""}>${esc(t("filterAll"))}</option>
+            <option value="todo" ${flowerStatus === "todo" ? "selected" : ""}>${esc(t("filterTodo"))}</option>
+            <option value="done" ${flowerStatus === "done" ? "selected" : ""}>${esc(t("filterDone"))}</option>
+          </select>
+          <select id="flowerRegionSelect" class="select" aria-label="Region">
+            <option value="" ${flowerRegion === "" ? "selected" : ""}>${esc(t("allRegions"))} (${flowerTotal})</option>
+            ${regions.map(r => `<option value="${esc(r)}" ${flowerRegion === r ? "selected" : ""}>${esc(tr(r))} (${regionCounts.get(r) || 0})</option>`).join("")}
+          </select>
+          <select id="flowerTierSelect" class="select" aria-label="Tier">
+            <option value="0" ${flowerTier === 0 ? "selected" : ""}>${esc(t("allTiers"))} (${flowerTotal})</option>
+            <option value="1" ${flowerTier === 1 ? "selected" : ""}>${esc(t("legendGen2"))} (${tierCounts[1]})</option>
+            <option value="2" ${flowerTier === 2 ? "selected" : ""}>${esc(t("legendRare"))} (${tierCounts[2]})</option>
+            <option value="3" ${flowerTier === 3 ? "selected" : ""}>${esc(t("legendSuper"))} (${tierCounts[3]})</option>
+          </select>
+        </div>
       </div>
     </div>
 
@@ -12458,22 +12500,43 @@ function renderFlowerView() {
     if (!flowerQuery) updateFlowerList();
     else debouncedFlowerSearch();
   };
+  const syncFlowerFiltersDot = () => {
+    const dot = document.getElementById("flowerFiltersDot");
+    const active = flowerSort !== "species" || flowerStatus !== "all" || flowerRegion !== "" || flowerTier !== 0;
+    if (dot) dot.classList.toggle("hidden", !active);
+  };
+  document.getElementById("flowerFiltersToggle").onclick = () => {
+    flowerFiltersOpen = !flowerFiltersOpen;
+    const btn = document.getElementById("flowerFiltersToggle");
+    const drawer = document.getElementById("flowerFiltersDrawer");
+    if (drawer) drawer.classList.toggle("hidden", !flowerFiltersOpen);
+    if (btn) {
+      btn.classList.toggle("active", flowerFiltersOpen);
+      btn.setAttribute("aria-expanded", flowerFiltersOpen ? "true" : "false");
+      const lbl = btn.querySelector("span");
+      if (lbl) lbl.textContent = flowerFiltersOpen ? t("filtersHide") : t("filtersBtn");
+    }
+  };
   document.getElementById("flowerSortSelect").onchange = e => {
     flowerSort = e.target.value;
+    syncFlowerFiltersDot();
     document.getElementById("flowerList").innerHTML = renderFlowerListHtml();
     bindFlowerCards();
   };
   document.getElementById("statusFilter").onchange = e => {
     flowerStatus = e.target.value;
+    syncFlowerFiltersDot();
     document.getElementById("flowerList").innerHTML = renderFlowerListHtml();
     bindFlowerCards();
   };
   document.getElementById("flowerRegionSelect").onchange = e => {
     flowerRegion = e.target.value;
+    syncFlowerFiltersDot();
     updateFlowerList();
   };
   document.getElementById("flowerTierSelect").onchange = e => {
     flowerTier = Number(e.target.value);
+    syncFlowerFiltersDot();
     updateFlowerList();
   };
 
@@ -12536,12 +12599,14 @@ function renderItemGridHtml(catId) {
 
   return filtered.map(({ x, idx }) => `
     <div class="item-row ${x.done ? "done" : ""}" data-item-row="${idx}">
-      <label class="item-main">
-        <input type="checkbox" data-custom-cat="${catId}" data-custom-idx="${idx}" ${x.done ? "checked" : ""}>
+      <label class="item-main" for="custom-chk-${esc(catId)}-${idx}">
         <div>
           <div class="item-title">${esc(x.name)}</div>
           <div class="item-sub"><span class="tag">${esc(x.sub ? tr(x.sub) : t("uncat"))}</span></div>
         </div>
+      </label>
+      <label class="check-hit">
+        <input id="custom-chk-${esc(catId)}-${idx}" type="checkbox" data-custom-cat="${catId}" data-custom-idx="${idx}" ${x.done ? "checked" : ""}>
       </label>
       <button type="button" class="btn btn-icon" data-del-cat="${catId}" data-del-idx="${idx}" title="${esc(t("del"))}" aria-label="${esc(t("del"))}">
         ${ICONS.trash}
@@ -13388,11 +13453,7 @@ function renderSetCardHtml(catId, s, visibleItems, ctx) {
           if (buff) metaParts.push(`<span class="dish-buff">${esc(buff)}</span>`);
           return `
             <div class="dish-card ${done ? "done" : ""}" data-col-item="${esc(key)}" data-open-cat="${esc(catId)}" data-open-set="${esc(s.id)}" data-open-key="${esc(key)}" role="button" tabindex="0">
-              <button type="button" class="wish-btn${wished ? " active" : ""}" data-wish-key="${esc(key)}" title="${esc(wished ? t("wishRemove") : t("wishAdd"))}" aria-label="${esc(t("wishAdd"))}">♥</button>
               <div class="dish-top">
-                <span class="check-hit">
-                  <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
-                </span>
                 <span class="dish-icon" aria-hidden="true">
                   <img src="${esc(resolveImg(imgPath))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
                 </span>
@@ -13403,6 +13464,12 @@ function renderSetCardHtml(catId, s, visibleItems, ctx) {
                     ${lv ? (isRareLv ? `<span class="tag tag-rare">${esc(lv)}</span>` : `<span>· ${esc(lv)}</span>`) : ""}
                   </div>
                 </div>
+              </div>
+              <div class="col-right">
+                <button type="button" class="wish-btn${wished ? " active" : ""}" data-wish-key="${esc(key)}" title="${esc(wished ? t("wishRemove") : t("wishAdd"))}" aria-label="${esc(t("wishAdd"))}">♥</button>
+                <label class="check-hit">
+                  <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
+                </label>
               </div>
               ${ingsHtml}
               ${metaParts.length ? `<div class="dish-meta">${metaParts.join("")}</div>` : ""}
@@ -13456,10 +13523,6 @@ function renderSetCardHtml(catId, s, visibleItems, ctx) {
           const tagsHtml = tags.length ? `<span class="col-tags">${tags.join("")}</span>` : "";
           return `
             <div class="col-item ${done ? "done" : ""}" data-col-item="${esc(key)}" data-open-cat="${esc(catId)}" data-open-set="${esc(s.id)}" data-open-key="${esc(key)}" role="button" tabindex="0">
-              <button type="button" class="wish-btn${wished ? " active" : ""}" data-wish-key="${esc(key)}" title="${esc(wished ? t("wishRemove") : t("wishAdd"))}" aria-label="${esc(t("wishAdd"))}">♥</button>
-              <span class="check-hit">
-                <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
-              </span>
               <span class="col-icon${icoAccent}" aria-hidden="true">
                 <img src="${esc(resolveImg(imgPath))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
               </span>
@@ -13467,6 +13530,12 @@ function renderSetCardHtml(catId, s, visibleItems, ctx) {
                 <span class="col-name">${esc(name)}</span>
                 ${achSub ? `<span class="col-sub">${esc(achSub)}</span>` : ""}
                 ${tagsHtml}
+              </span>
+              <span class="col-right">
+                <button type="button" class="wish-btn${wished ? " active" : ""}" data-wish-key="${esc(key)}" title="${esc(wished ? t("wishRemove") : t("wishAdd"))}" aria-label="${esc(t("wishAdd"))}">♥</button>
+                <label class="check-hit">
+                  <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
+                </label>
               </span>
             </div>
           `;
@@ -14005,12 +14074,11 @@ function renderOmnidexCategoryView(c, sets) {
           ${ICONS.search}
           <input id="colSearch" class="input" type="search" value="${esc(itemQuery)}" placeholder="${esc(isCooking ? t("searchCooking") : t("searchCollections"))}">
         </div>
-        <select id="colSortSelect" class="select" aria-label="Sort">
-          ${sortOpts.map(([v, label]) => `<option value="${esc(v)}" ${colSort === v ? "selected" : ""}>${esc(label)}</option>`).join("")}
-        </select>
-        <select id="colStatusFilter" class="select" aria-label="Status">
-          ${statusOptionsHtml}
-        </select>
+        <button type="button" class="btn filter-toggle-btn${colFiltersOpen ? " active" : ""}" id="colFiltersToggle" aria-expanded="${colFiltersOpen ? "true" : "false"}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          <span>${esc(colFiltersOpen ? t("filtersHide") : t("filtersBtn"))}</span>
+          <span class="filter-active-dot${showReset ? "" : " hidden"}" id="colFiltersDot"></span>
+        </button>
         ${!isAch ? `
           <div class="view-toggle" role="group" aria-label="View mode">
             <button type="button" class="view-btn${colViewMode === "cards" ? " active" : ""}" id="viewCardsBtn" title="${esc(t("viewCardsTitle"))}" aria-label="${esc(t("viewCardsTitle"))}">
@@ -14021,9 +14089,19 @@ function renderOmnidexCategoryView(c, sets) {
             </button>
           </div>
         ` : ""}
-        <button type="button" class="btn${showReset ? "" : " hidden"}" id="colResetFilters">${esc(t("resetFilters"))}</button>
       </div>
-      ${subBarHtml}
+      <div class="filters-drawer${colFiltersOpen ? "" : " hidden"}" id="colFiltersDrawer">
+        <div class="toolbar toolbar-sub">
+          <select id="colSortSelect" class="select" aria-label="Sort">
+            ${sortOpts.map(([v, label]) => `<option value="${esc(v)}" ${colSort === v ? "selected" : ""}>${esc(label)}</option>`).join("")}
+          </select>
+          <select id="colStatusFilter" class="select" aria-label="Status">
+            ${statusOptionsHtml}
+          </select>
+          <button type="button" class="btn${showReset ? "" : " hidden"}" id="colResetFilters">${esc(t("resetFilters"))}</button>
+        </div>
+        ${subBarHtml}
+      </div>
     </div>
 
     <div id="colList"></div>
@@ -14032,8 +14110,23 @@ function renderOmnidexCategoryView(c, sets) {
 
   const refreshList = () => {
     renderOmnidexList(c.id, sets);
+    const hasAct = hasActiveCatFilters(c.id);
     const rb = document.getElementById("colResetFilters");
-    if (rb) rb.classList.toggle("hidden", !hasActiveCatFilters(c.id));
+    if (rb) rb.classList.toggle("hidden", !hasAct);
+    const dot = document.getElementById("colFiltersDot");
+    if (dot) dot.classList.toggle("hidden", !hasAct);
+  };
+  document.getElementById("colFiltersToggle").onclick = () => {
+    colFiltersOpen = !colFiltersOpen;
+    const btn = document.getElementById("colFiltersToggle");
+    const drawer = document.getElementById("colFiltersDrawer");
+    if (drawer) drawer.classList.toggle("hidden", !colFiltersOpen);
+    if (btn) {
+      btn.classList.toggle("active", colFiltersOpen);
+      btn.setAttribute("aria-expanded", colFiltersOpen ? "true" : "false");
+      const lbl = btn.querySelector("span");
+      if (lbl) lbl.textContent = colFiltersOpen ? t("filtersHide") : t("filtersBtn");
+    }
   };
   const debouncedColRefresh = debounce(refreshList, 130);
 
