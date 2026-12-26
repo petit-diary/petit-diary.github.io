@@ -151,8 +151,8 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
 /* Celestial Body (Sun & Crescent Moon) */
 .sky-celestial{
   position:absolute;
-  left:var(--cel-x);
-  top:var(--cel-y);
+  left:var(--sun-x,var(--cel-x));
+  top:var(--sun-y,var(--cel-y));
   transform:translate(-50%,-50%);
   transition:left 420ms var(--ease),top 420ms var(--ease);
 }
