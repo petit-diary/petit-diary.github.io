@@ -417,6 +417,22 @@
 :root[data-theme="light"] .credits-list .credit-chip .credit-ava{
   border-color:rgba(214,92,146,0.72);
 }
+.credits-list .credit-chip.is-blue{
+  border-color:rgba(96,165,250,0.68);
+  background-color:rgba(96,165,250,0.14);
+}
+.credits-list .credit-chip.is-blue .credit-ava{
+  border-color:rgba(96,165,250,0.78);
+}
+:root[data-tone="light"] .credits-list .credit-chip.is-blue,
+:root[data-theme="light"] .credits-list .credit-chip.is-blue{
+  border-color:rgba(59,130,246,0.65);
+  background-color:rgba(59,130,246,0.12);
+}
+:root[data-tone="light"] .credits-list .credit-chip.is-blue .credit-ava,
+:root[data-theme="light"] .credits-list .credit-chip.is-blue .credit-ava{
+  border-color:rgba(59,130,246,0.75);
+}
 .credit-ava{
   width:22px;
   height:22px;
