@@ -8,44 +8,172 @@
 <link rel="stylesheet" href="styles/privacy.css">
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
   <a class="back" href="./">← Вернуться в Petit Diary / Back to Petit Diary</a>
 
-  <section class="card">
-    <h1>Политика конфиденциальности / Privacy Policy</h1>
-    <p class="meta">Petit Diary (<code>truepickptpl.github.io/petit-diary</code>) · Обновлено / Updated: 2026-12-26</p>
+  <article class="card policy">
+    <header class="policy-head">
+      <span class="eyebrow">Petit Diary · <code>truepickptpl.github.io/petit-diary</code></span>
+      <h1>Политика конфиденциальности <span class="slash">/</span> Privacy Policy</h1>
+      <p class="meta">Обновлено / Updated: 26 декабря 2026 / December 26, 2026</p>
+    </header>
+
+    <div class="summary">
+      <p><strong>Коротко:</strong> Petit Diary — неофициальный некоммерческий фанатский проект. Аккаунт не обязателен — прогресс хранится в вашем браузере. Облачная синхронизация работает только по вашему желанию через Supabase. Для подсчёта посещений используется обезличенный счётчик Abacus без рекламных трекеров и профилирования.</p>
+      <p style="margin-bottom:0"><strong>In short:</strong> Petit Diary is an unofficial, non-commercial fan project. No account is required — your progress stays in your browser. Cloud sync is optional and uses Supabase only when you sign in. Visits are counted with the anonymous Abacus counter; there are no ad trackers or profiling.</p>
+    </div>
+
+    <nav class="toc" aria-label="Содержание / Contents">
+      <a href="#ru">Русский</a>
+      <a href="#en">English</a>
+      <a href="#terms">Условия / Terms</a>
+    </nav>
 
     <div class="divider"></div>
 
+    <section id="ru" lang="ru">
+      <h2>Политика конфиденциальности</h2>
+
+      <h3>1. Кто мы и как связаться</h3>
+      <p>Petit Diary — фанатский некоммерческий дневник и справочник прогресса по игре Petit Planet. Проект не связан с HoYoverse / Cognosphere и не одобрен ими. Ответственный за обработку данных в рамках этого проекта — автор Petit Diary (true_pick). По любым вопросам о приватности пишите на <a href="mailto:228egiregir@gmail.com">228egiregir@gmail.com</a>.</p>
+
+      <h3>2. Локальное хранение без регистрации</h3>
+      <p>Без входа на сайт все ваши данные остаются на вашем устройстве в <code>localStorage</code> браузера и не отправляются нам. Мы храним:</p>
+      <ul>
+        <li><code>ppt_state</code> — отметки коллекций, прогресс скрещивания цветов, вишлист, избранное, промокоды, настройки профиля и аватар (если загружен), а также другие данные трекера;</li>
+        <li><code>ppt_language</code>, <code>ppt_theme</code>, <code>ppt_sky_mode</code>, <code>ppt_sky_pos</code>, <code>ppt_dyn_preview</code>, <code>ppt_server</code>, <code>ppt_view_mode</code>, <code>ppt_phone_order</code>, <code>ppt_card_prefs</code> — выбранный язык, тема, сервер, вид списка, порядок иконок и настройки визитки.</li>
+      </ul>
+      <p>Вы можете удалить эти данные в любой момент в настройках браузера или кнопкой сброса в разделе «Источники». Экспортированные вами JSON-файлы резервных копий хранятся только там, куда вы их сохранили.</p>
+
+      <h3>3. Облачная синхронизация (по желанию)</h3>
+      <p>Если вы добровольно создаёте аккаунт или входите, мы используем сервис <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a> для аутентификации и синхронизации. Доступны вход по электронной почте и паролю, ссылка для входа и Google OAuth. При этом обрабатываются:</p>
+      <ul>
+        <li>адрес электронной почты и идентификатор пользователя Supabase — для входа и привязки данных к аккаунту;</li>
+        <li>JSON-данные вашего прогресса и настроек профиля, включая загруженный аватар, — для синхронизации между устройствами;</li>
+        <li>технические токены сессии, которые Supabase сохраняет в браузере, чтобы вы оставались в аккаунте.</li>
+      </ul>
+      <p>Пароль обрабатывается Supabase; мы не видим его в открытом виде. Мы не используем данные аккаунта для рекламы или аналитики. Серверы Supabase и других внешних сервисов могут находиться в других странах — используя вход и синхронизацию, вы понимаете эту передачу. Удалить облачные данные можно, написав на <a href="mailto:228egiregir@gmail.com">228egiregir@gmail.com</a>; локальную копию можно удалить отдельно в браузере.</p>
+
+      <h3>4. Обезличенный счётчик посещений</h3>
+      <p>Чтобы понимать, сколько людей заходит на сайт, мы используем открытый сервис <a href="https://github.com/JasonLovesDoggo/abacus" target="_blank" rel="noopener noreferrer">Abacus</a> (<code>abacus.jasoncameron.dev</code>). Счётчик увеличивается один раз за сессию вкладки браузера; повторные открытия в той же сессии только читают текущее значение. Для этого в <code>sessionStorage</code> под ключом <code>ppt_visit_counted</code> хранится техническая отметка «уже учтено».</p>
+      <p>Мы не передаём в счётчик email, профиль, прогресс или иные идентификаторы и не используем cookies. Как и при любом HTTP-запросе, сервис получает стандартные технические данные запроса (в том числе IP-адрес и User-Agent); мы не получаем и не храним их и используем только суммарное число посещений, которое может отображаться в подвале сайта. Запрос отправляется с <code>referrerPolicy: no-referrer</code>. Подробности работы сервиса доступны в его документации.</p>
+
+      <h3>5. Cookies и похожие технологии</h3>
+      <p>Мы не устанавливаем рекламные или аналитические cookies, не используем пиксели слежения, Google Analytics, Яндекс Метрику и не создаём рекламные профили. <code>localStorage</code> и <code>sessionStorage</code> используются только для работы сайта: сохранения прогресса, настроек, выбранного языка и защиты счётчика от повторного увеличения. При добровольном входе Supabase может сохранять токены сессии в хранилище браузера.</p>
+
+      <h3>6. Внешние сервисы и технические запросы</h3>
+      <p>Сайт размещён на GitHub Pages и использует следующие внешние сервисы. При обращении к ним браузер передаёт стандартные технические данные запроса (IP-адрес, User-Agent, запрошенный URL), которые обрабатываются соответствующим сервисом по его правилам:</p>
+      <ul>
+        <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Pages</a> — хостинг сайта и журналы запросов;</li>
+        <li><a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a> — вход и облачная синхронизация (только если вы ими пользуетесь);</li>
+        <li><a href="https://github.com/JasonLovesDoggo/abacus" target="_blank" rel="noopener noreferrer">Abacus</a> — обезличенный счётчик посещений;</li>
+        <li><a href="https://www.jsdelivr.com/privacy-policy-jsdelivr-net" target="_blank" rel="noopener noreferrer">jsDelivr</a> — загрузка библиотеки Supabase JS;</li>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Fonts</a> — шрифты интерфейса;</li>
+        <li>официальные сайты и CDN игры (например, <code>mumu-petitplanet.com</code>) — изображения предметов и новостей.</li>
+      </ul>
+      <p>Ссылки на HoYoLAB, официальные новости и другие внешние ресурсы открываются только по вашему нажатию; на них действуют политики соответствующих сайтов.</p>
+
+      <h3>7. Передача данных третьим лицам</h3>
+      <p>Мы не продаём, не сдаём в аренду и не передаём ваши данные для рекламы или маркетинга. Данные передаются только перечисленным выше поставщикам инфраструктуры в объёме, необходимом для работы выбранных вами функций, либо если это требуется по закону.</p>
+
+      <h3>8. Ваши права</h3>
+      <p>В зависимости от вашего региона (например, по GDPR в ЕС/ЕЭЗ или CCPA в Калифорнии) вы можете запросить доступ к своим данным, их исправление, удаление, ограничение обработки, перенос, а также возразить против обработки или отозвать согласие. Локальные данные вы контролируете сами через браузер. Для запросов по облачным данным или иным вопросам напишите на <a href="mailto:228egiregir@gmail.com">228egiregir@gmail.com</a>; мы ответим в срок, установленный применимым законодательством. Вы также можете подать жалобу в надзорный орган своей страны.</p>
+
+      <h3>9. Срок хранения</h3>
+      <p>Локальные данные хранятся, пока вы не удалите их в браузере. Облачные данные — пока существует аккаунт или пока вы не запросите их удаление. Суммарное число посещений хранится в обезличенном виде бессрочно.</p>
+
+      <h3>10. Дети</h3>
+      <p>Сайт не направлен на детей младше 13 лет (или 16 лет в ЕЭЗ/Великобритании), и мы сознательно не собираем их персональные данные. Если вы считаете, что ребёнок передал нам данные через облачный аккаунт, напишите на почту выше — мы удалим их.</p>
+
+      <h3>11. Изменения политики</h3>
+      <p>Мы можем обновлять эту политику при изменении сайта или требований закона. Актуальная версия всегда доступна на этой странице, дата обновления указана вверху. Существенные изменения будут отражены в новой редакции; продолжая пользоваться сайтом после обновления, вы соглашаетесь с ней.</p>
+
+      <h3>12. Контакты</h3>
+      <p>Email: <a href="mailto:228egiregir@gmail.com">228egiregir@gmail.com</a>. По вопросам работы сайта и удаления данных пишите на этот адрес.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="en" lang="en">
+      <h2>Privacy Policy</h2>
+
+      <h3>1. Who we are and how to contact us</h3>
+      <p>Petit Diary is a fan-made, non-commercial journal and progress tracker for Petit Planet. It is not affiliated with or endorsed by HoYoverse / Cognosphere. The person responsible for this project's data processing is the Petit Diary author (true_pick). For any privacy questions, email <a href="mailto:228egiregir@gmail.com">228egiregir@gmail.com</a>.</p>
+
+      <h3>2. Local storage without an account</h3>
+      <p>If you do not sign in, all your data stays on your device in your browser's <code>localStorage</code> and is not sent to us. We store:</p>
+      <ul>
+        <li><code>ppt_state</code> — collection marks, flower breeding progress, wishlist, favourites, promo codes, profile settings and avatar (if uploaded), and other tracker data;</li>
+        <li><code>ppt_language</code>, <code>ppt_theme</code>, <code>ppt_sky_mode</code>, <code>ppt_sky_pos</code>, <code>ppt_dyn_preview</code>, <code>ppt_server</code>, <code>ppt_view_mode</code>, <code>ppt_phone_order</code>, <code>ppt_card_prefs</code> — your language, theme, server, list view, icon order and share-card preferences.</li>
+      </ul>
+      <p>You can remove this data at any time via your browser settings or the reset button in the Sources section. Any JSON backup files you export are stored only where you save them.</p>
+
+      <h3>3. Optional cloud sync</h3>
+      <p>If you choose to create an account or sign in, we use <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a> for authentication and sync. You can sign in with email and password, a passwordless email link, or Google OAuth. This processes:</p>
+      <ul>
+        <li>your email address and Supabase user ID — to sign you in and associate data with your account;</li>
+        <li>your progress and profile preferences JSON, including an uploaded avatar — to sync them across devices;</li>
+        <li>technical session tokens that Supabase stores in your browser to keep you signed in.</li>
+      </ul>
+      <p>Passwords are handled by Supabase and are not visible to us in plain text. We do not use account data for advertising or analytics. Supabase and other third-party servers may be located in other countries; by choosing to sign in and sync, you understand that transfer. To delete cloud data, email <a href="mailto:228egiregir@gmail.com">228egiregir@gmail.com</a>; local data can be cleared separately in your browser.</p>
+
+      <h3>4. Anonymous visit counter</h3>
+      <p>To understand how many people visit the site, we use the open-source <a href="https://github.com/JasonLovesDoggo/abacus" target="_blank" rel="noopener noreferrer">Abacus</a> counter service (<code>abacus.jasoncameron.dev</code>). The counter is incremented once per browser tab session; further opens in that session only read the current value. A technical "already counted" flag is kept in <code>sessionStorage</code> under <code>ppt_visit_counted</code>.</p>
+      <p>We do not send your email, profile, progress or other identifiers to the counter, and we do not use cookies for it. As with any HTTP request, the service receives standard request metadata (including IP address and User-Agent); we do not receive or store that metadata and use only the aggregate visit count, which may be displayed in the site footer. Requests are sent with <code>referrerPolicy: no-referrer</code>. See the service's documentation for how it operates.</p>
+
+      <h3>5. Cookies and similar technologies</h3>
+      <p>We do not set advertising or analytics cookies, do not use tracking pixels, Google Analytics or Yandex Metrica, and do not build advertising profiles. <code>localStorage</code> and <code>sessionStorage</code> are used only to operate the site: saving progress, preferences, language, and preventing the visit counter from incrementing repeatedly. If you choose to sign in, Supabase may store session tokens in browser storage.</p>
+
+      <h3>6. Third-party services and technical requests</h3>
+      <p>The site is hosted on GitHub Pages and uses the following external services. When your browser contacts them, it sends standard request metadata (IP address, User-Agent, requested URL), which the relevant service processes under its own policies:</p>
+      <ul>
+        <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Pages</a> — site hosting and request logs;</li>
+        <li><a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a> — sign-in and cloud sync (only if you use them);</li>
+        <li><a href="https://github.com/JasonLovesDoggo/abacus" target="_blank" rel="noopener noreferrer">Abacus</a> — anonymous visit counter;</li>
+        <li><a href="https://www.jsdelivr.com/privacy-policy-jsdelivr-net" target="_blank" rel="noopener noreferrer">jsDelivr</a> — Supabase JS library delivery;</li>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Fonts</a> — interface fonts;</li>
+        <li>official game sites and CDNs (e.g. <code>mumu-petitplanet.com</code>) — item and news images.</li>
+      </ul>
+      <p>Links to HoYoLAB, official news and other external resources open only when you click them; their own policies apply on those sites.</p>
+
+      <h3>7. Sharing with third parties</h3>
+      <p>We do not sell, rent or share your data for advertising or marketing. Data is shared only with the infrastructure providers listed above to the extent needed for the features you choose to use, or where required by law.</p>
+
+      <h3>8. Your rights</h3>
+      <p>Depending on your region (for example, under the GDPR in the EU/EEA or the CCPA in California), you may request access to your data, correction, deletion, restriction of processing, portability, or object to processing or withdraw consent. You control local data directly in your browser. For cloud-data requests or any privacy questions, email <a href="mailto:228egiregir@gmail.com">228egiregir@gmail.com</a>; we will respond within the period required by applicable law. You may also lodge a complaint with your local data protection authority.</p>
+
+      <h3>9. Retention</h3>
+      <p>Local data remains until you clear it in your browser. Cloud data remains while your account exists or until you request deletion. The aggregate visit count is kept indefinitely in anonymised form.</p>
+
+      <h3>10. Children</h3>
+      <p>The site is not directed at children under 13 (or under 16 in the EEA/UK), and we do not knowingly collect their personal data. If you believe a child has submitted data through a cloud account, email us and we will delete it.</p>
+
+      <h3>11. Changes to this policy</h3>
+      <p>We may update this policy as the site or legal requirements change. The current version is always available on this page, with the update date at the top. Material changes will be reflected in a new revision; by continuing to use the site after an update, you accept it.</p>
+
+      <h3>12. Contact</h3>
+      <p>Email: <a href="mailto:228egiregir@gmail.com">228egiregir@gmail.com</a>. Contact us at this address for site or data-deletion questions.</p>
+    </section>
+  </article>
+
+  <article class="card" id="terms">
+    <h1>Условия использования <span class="slash">/</span> Terms of Service</h1>
+    <p class="meta">Petit Diary · Обновлено / Updated: 26 декабря 2026 / December 26, 2026</p>
+    <div class="divider"></div>
     <h2>Русский</h2>
-    <p><strong>1. Локальное хранение без входа.</strong> Все отметки коллекций, скрещивания цветов, вехи Люмикс, промокоды, настройки темы, сервера и профиля сохраняются локально в браузере (<code>localStorage</code>) на вашем устройстве. Для использования трекера регистрация не требуется.</p>
-    <p><strong>2. Облачная синхронизация (по желанию).</strong> Если вы добровольно входите через Google или по электронной почте, через сервис <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a> сохраняются только:</p>
-    <ul>
-      <li>ваш адрес электронной почты (для идентификации аккаунта);</li>
-      <li>JSON-данные вашего прогресса и настроек профиля (для синхронизации между устройствами).</li>
-    </ul>
-    <p><strong>3. Реклама и передача третьим лицам.</strong> Мы не продаём и не передаём ваши данные третьим лицам, не используем рекламные трекеры и не запрашиваем лишние разрешения Google.</p>
-    <p><strong>4. Удаление данных.</strong> Локальные данные можно удалить в любой момент в настройках браузера или кнопкой сброса в разделе «Источники». Для удаления облачного аккаунта и связанных данных напишите на <a href="mailto:228egiregir@gmail.com">228egiregir@gmail.com</a>.</p>
+    <p>Petit Diary — неофициальный некоммерческий фанатский дневник и справочник прогресса. Сайт не связан с HoYoverse / Cognosphere и не одобрен ими, предоставляется «как есть» (as is), без гарантий бесперебойной работы или абсолютной точности игровых данных.</p>
+    <p>Вы самостоятельно отвечаете за сохранность своих резервных копий и за соблюдение правил игры и применимого законодательства. Запрещено вмешиваться в работу сайта, создавать чрезмерную нагрузку, обходить ограничения доступа или использовать сайт противоправным способом.</p>
+    <p>Все названия, изображения персонажей, предметов и иные материалы игры принадлежат их правообладателям. Внешние ссылки открываются на ваш риск и регулируются условиями соответствующих сайтов.</p>
+    <p style="margin-bottom:0">По вопросам работы сайта, удаления данных и претензиям: <a href="mailto:228egiregir@gmail.com">228egiregir@gmail.com</a>.</p>
 
     <div class="divider"></div>
 
     <h2>English</h2>
-    <p><strong>1. Local-first storage.</strong> All checklist marks, flower breeding progress, Loomix Footprints, promo codes, theme/server preferences, and profile settings are stored locally in your browser (<code>localStorage</code>). No account is required to use the tracker.</p>
-    <p><strong>2. Optional cloud sync.</strong> If you choose to sign in using Google or email, <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a> stores only:</p>
-    <ul>
-      <li>your email address (used strictly to identify your account);</li>
-      <li>your tracker JSON progress and profile preferences (for syncing across devices).</li>
-    </ul>
-    <p><strong>3. No selling or ads.</strong> We do not sell or share your personal data with third parties, do not run advertising trackers, and do not request extra Google scopes beyond basic sign-in (email &amp; profile).</p>
-    <p><strong>4. Data deletion.</strong> You can clear local data anytime via your browser settings or the reset button inside the tracker. To delete your cloud account and synced data, email <a href="mailto:228egiregir@gmail.com">228egiregir@gmail.com</a>.</p>
-  </section>
-
-  <section class="card" id="terms">
-    <h1>Условия использования / Terms of Service</h1>
-    <div class="divider"></div>
-    <p><strong>RU:</strong> Petit Diary — фанатский некоммерческий дневник и справочник прогресса. Сайт не связан с HoYoverse / Cognosphere и предоставляется «как есть» (as is), без гарантий бесперебойной работы или абсолютной точности игровых данных. Все названия и изображения персонажей/предметов принадлежат их правообладателям.</p>
-    <p style="margin-bottom:0"><strong>EN:</strong> Petit Diary is an unofficial, fan-made, non-commercial journal and reference tool. It is not affiliated with or endorsed by HoYoverse / Cognosphere and is provided "as is" without warranties of any kind. Game assets and trademarks belong to their respective owners. Contact: <a href="mailto:228egiregir@gmail.com">228egiregir@gmail.com</a>.</p>
-  </section>
-</div>
+    <p>Petit Diary is an unofficial, non-commercial fan-made journal and progress reference. It is not affiliated with or endorsed by HoYoverse / Cognosphere and is provided "as is", without warranties of uninterrupted availability or absolute accuracy of game data.</p>
+    <p>You are responsible for keeping your own backups and for complying with the game's rules and applicable law. You must not interfere with the site, create excessive load, bypass access restrictions or use the site for unlawful purposes.</p>
+    <p>All game names, character and item images and other game materials belong to their respective rights holders. External links are opened at your own risk and are governed by the terms of those sites.</p>
+    <p style="margin-bottom:0">For site, data-deletion or other enquiries: <a href="mailto:228egiregir@gmail.com">228egiregir@gmail.com</a>.</p>
+  </article>
+</main>
 </body>
 </html>

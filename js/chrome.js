@@ -87,8 +87,10 @@ function applyChromeText() {
   document.getElementById("signOut").textContent = t("Sign out");
   document.getElementById("syncNow").textContent = t("Sync now");
   document.getElementById("authMessage").textContent = t("Email verification may be required after registration");
-  document.getElementById("footerNote").textContent = t("Flower breeding chart: v1.0 (verified Dec 2026). Progress saves locally and to the cloud.");
+  document.getElementById("footerNote").textContent = t("Fan-made companion for Petit Planet. Not affiliated with HoYoverse.");
   const fpEl = document.getElementById("footerPrivacyLink"); if (fpEl) fpEl.textContent = t("Privacy");
+  const ftEl = document.getElementById("footerTermsLink"); if (ftEl) ftEl.textContent = t("Terms");
+  if (typeof renderVisitCount === "function") renderVisitCount();
   const gLblEl = document.getElementById("signInGoogleLbl"); if (gLblEl) gLblEl.textContent = t("Continue with Google");
   applyTheme();
   updateAccountUI();

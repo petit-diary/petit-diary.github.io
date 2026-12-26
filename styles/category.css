@@ -144,13 +144,29 @@
 
 /* Footer */
 footer{
-  margin-top:32px;
-  padding-top:16px;
+  margin-top:36px;
+  padding:18px 2px 2px;
   border-top:1px solid var(--border);
   font-size:12px;
   color:var(--ink-muted);
   display:flex;
   justify-content:space-between;
-  gap:12px;
+  align-items:flex-start;
+  gap:14px 20px;
   flex-wrap:wrap;
+}
+.site-footer .footer-main{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 260px}
+.site-footer .footer-brand{font-size:13px;font-weight:700;letter-spacing:.03em;color:var(--ink-secondary)}
+.site-footer .footer-note{line-height:1.45;max-width:54ch}
+.site-footer .footer-right{display:flex;align-items:center;justify-content:flex-end;gap:8px 14px;flex-wrap:wrap;flex:0 1 auto}
+.site-footer .footer-links{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap}
+.site-footer .footer-cloud,.site-footer .footer-visits{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;color:var(--ink-muted)}
+.site-footer .footer-cloud:empty,.site-footer .footer-visits.hidden{display:none}
+.site-footer .footer-visits{color:var(--ink-secondary);padding:3px 9px;border:1px solid var(--border);border-radius:999px;background:var(--surface-deep)}
+.site-footer .footer-visits::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.8}
+.site-footer .footer-link:hover{text-decoration:none;color:var(--ink)}
+@media (max-width:720px){
+  .site-footer{align-items:stretch}
+  .site-footer .footer-main{flex-basis:100%}
+  .site-footer .footer-right{justify-content:flex-start}
 }

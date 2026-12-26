@@ -3,6 +3,7 @@ replaceAppHistory(active, activeNeighborId);
 render();
 tickServerTimer();
 initCloud();
+initVisitCounter();
 
 // PWA Install button & Service Worker
 let deferredInstallPrompt = null;
