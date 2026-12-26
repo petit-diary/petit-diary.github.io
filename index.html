@@ -11418,6 +11418,7 @@ function renderFlowerListHtml() {
             <div class="species-prog">
               <div class="mini-bar"><i style="transform:scaleX(${ratio})"></i></div>
               <span class="species-count num ${tt.done === tt.total && tt.total > 0 ? "complete" : ""}" data-tier-badge="${tier}">${tt.done} / ${tt.total}</span>
+              <button type="button" class="btn btn-sm" data-toggle-tier="${tier}">${esc(tt.done === tt.total && tt.total > 0 ? t("unmarkSet") : t("markSet"))}</button>
             </div>
           </div>
           <div class="recipe-grid">
@@ -11510,6 +11511,7 @@ function renderFlowerListHtml() {
           <div class="species-prog">
             <div class="mini-bar"><i style="transform:scaleX(${ratio})"></i></div>
             <span class="species-count num ${doneCount === recipes.length ? "complete" : ""}" data-species-badge="${i}">${doneCount} / ${recipes.length}</span>
+            <button type="button" class="btn btn-sm" data-toggle-species="${i}">${esc(doneCount === recipes.length ? t("unmarkSet") : t("markSet"))}</button>
           </div>
         </div>
 
@@ -11889,6 +11891,25 @@ function getTargetHighlight(si, targetColor) {
   return { hiBases, hiRecipes, hiColors, targetColor };
 }
 
+function getPlannerSpeciesKeys(si) {
+  const f = flowerData[si];
+  const tree = BREED_TREES[si];
+  const [slug] = FLOWER_META[si] || [""];
+  const recipeKeys = f ? f[3].map((_, j) => `fl-${si}-${j}`) : [];
+  const baseSet = new Set();
+  if (tree) {
+    tree.nodes.forEach(n => {
+      if (n[5] === undefined || n[5] === null) {
+        const color = n[1];
+        const baseColorSlug = COLOR_SLUG[`${slug}:${color}`] || COLOR_SLUG[color] || color;
+        baseSet.add(`flb-${si}-${baseColorSlug}`);
+      }
+    });
+  }
+  const baseKeys = [...baseSet];
+  return { recipeKeys, baseKeys, allKeys: [...baseKeys, ...recipeKeys] };
+}
+
 function renderBreedPlannerBody() {
   const f = flowerData[plannerSpeciesIdx];
   const tree = BREED_TREES[plannerSpeciesIdx];
@@ -12056,6 +12077,12 @@ function refreshBreedPlanner() {
     body.innerHTML = renderBreedPlannerBody();
     bindPlannerChecks();
   }
+  const toggleBtn = document.getElementById("plannerToggleAllBtn");
+  if (toggleBtn) {
+    const { allKeys } = getPlannerSpeciesKeys(plannerSpeciesIdx);
+    const allDone = allKeys.length > 0 && allKeys.every(k => !!state.owned[k]);
+    toggleBtn.textContent = allDone ? t("unmarkSet") : t("markSet");
+  }
 }
 
 function bindPlannerChecks() {
@@ -12096,6 +12123,8 @@ function bindPlannerChecks() {
       }
       const bar = document.querySelector(`[data-species="${si}"] .mini-bar i`);
       if (bar) bar.style.transform = `scaleX(${recipes.length ? doneCount / recipes.length : 0})`;
+      const spBtn = document.querySelector(`[data-toggle-species="${si}"]`);
+      if (spBtn) spBtn.textContent = doneCount === recipes.length ? t("unmarkSet") : t("markSet");
 
       refreshBreedPlanner();
     };
@@ -12113,6 +12142,41 @@ function bindFlowerCards() {
       if (spSel) spSel.value = String(plannerSpeciesIdx);
       refreshBreedPlanner();
       document.getElementById("breedPlanner")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+  });
+  document.querySelectorAll("[data-toggle-species]").forEach(btn => {
+    btn.onclick = () => {
+      const si = Number(btn.dataset.toggleSpecies);
+      const recipes = flowerData[si]?.[3] || [];
+      const allDone = recipes.length > 0 && recipes.every((_, j) => !!state.owned[`fl-${si}-${j}`]);
+      recipes.forEach((_, j) => { state.owned[`fl-${si}-${j}`] = !allDone; });
+      save();
+      refreshFlowerTopProg();
+      const listEl = document.getElementById("flowerList");
+      if (listEl) listEl.innerHTML = renderFlowerListHtml();
+      bindFlowerCards();
+      refreshBreedPlanner();
+    };
+  });
+  document.querySelectorAll("[data-toggle-tier]").forEach(btn => {
+    btn.onclick = () => {
+      const tier = Number(btn.dataset.toggleTier);
+      const keys = [];
+      flowerData.forEach((f, fi) => {
+        if (flowerRegion && f[2] !== flowerRegion) return;
+        const { steps } = getRecipeSteps(f[3]);
+        f[3].forEach((_, fj) => {
+          if (Math.min(steps[fj], 3) === tier) keys.push(`fl-${fi}-${fj}`);
+        });
+      });
+      const allDone = keys.length > 0 && keys.every(k => !!state.owned[k]);
+      keys.forEach(k => { state.owned[k] = !allDone; });
+      save();
+      refreshFlowerTopProg();
+      const listEl = document.getElementById("flowerList");
+      if (listEl) listEl.innerHTML = renderFlowerListHtml();
+      bindFlowerCards();
+      refreshBreedPlanner();
     };
   });
   document.querySelectorAll("[data-fl-id]").forEach(el => {
@@ -12137,6 +12201,8 @@ function bindFlowerCards() {
       }
       const bar = document.querySelector(`[data-species="${si}"] .mini-bar i`);
       if (bar) bar.style.transform = `scaleX(${recipes.length ? doneCount / recipes.length : 0})`;
+      const spBtn = document.querySelector(`[data-toggle-species="${si}"]`);
+      if (spBtn) spBtn.textContent = doneCount === recipes.length ? t("unmarkSet") : t("markSet");
 
       const tierBadge = document.querySelector(`[data-tier-badge="${ti}"]`);
       if (tierBadge) {
@@ -12156,6 +12222,8 @@ function bindFlowerCards() {
         tierBadge.classList.toggle("complete", tTotal > 0 && tDone === tTotal);
         const tBar = document.querySelector(`[data-tier-card="${ti}"] .mini-bar i`);
         if (tBar) tBar.style.transform = `scaleX(${tTotal ? tDone / tTotal : 0})`;
+        const tBtn = document.querySelector(`[data-toggle-tier="${ti}"]`);
+        if (tBtn) tBtn.textContent = tTotal > 0 && tDone === tTotal ? t("unmarkSet") : t("markSet");
       }
 
       if (flowerStatus !== "all") {
@@ -12205,6 +12273,7 @@ function renderFlowerView() {
           <h3>${esc(t("plannerTitle"))}</h3>
           <p>${esc(t("plannerSub"))}</p>
         </div>
+        <button type="button" class="btn btn-sm" id="plannerToggleAllBtn"></button>
       </div>
       <div class="planner-controls">
         <select id="plannerSpeciesSel" class="select" aria-label="${esc(t("plannerSpecies"))}">
@@ -12297,6 +12366,15 @@ function renderFlowerView() {
   };
 
   refreshBreedPlanner();
+  document.getElementById("plannerToggleAllBtn").onclick = () => {
+    const { allKeys } = getPlannerSpeciesKeys(plannerSpeciesIdx);
+    const allDone = allKeys.length > 0 && allKeys.every(k => !!state.owned[k]);
+    allKeys.forEach(k => { state.owned[k] = !allDone; });
+    save();
+    refreshFlowerTopProg();
+    updateFlowerList();
+    refreshBreedPlanner();
+  };
   document.getElementById("plannerSpeciesSel").onchange = e => {
     plannerSpeciesIdx = Number(e.target.value) || 0;
     plannerTargetColor = "__all__";
