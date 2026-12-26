@@ -1656,6 +1656,11 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   color:var(--ink);
 }
 .home-intro-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
   padding:16px 20px;
 }
 .home-lead{
@@ -1664,7 +1669,35 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   font-weight:700;
   line-height:1.45;
   color:var(--ink);
-  max-width:none;
+  flex:1 1 260px;
+  min-width:0;
+}
+.promo-mini-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:30px;
+  padding:0 12px;
+  border-radius:999px;
+  border:1px solid var(--border-strong);
+  background:var(--surface-raised);
+  color:var(--ink-secondary);
+  font:inherit;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  flex-shrink:0;
+  white-space:nowrap;
+  transition:border-color 140ms var(--ease),background-color 140ms var(--ease),color 140ms var(--ease);
+}
+.promo-mini-pill:hover,.promo-mini-pill.open{
+  border-color:var(--accent-border);
+  color:var(--ink);
+  background:var(--accent-soft);
+}
+.promo-mini-pill.open .quick-strip-chev{
+  transform:rotate(180deg);
+  color:var(--ink);
 }
 @media (max-width:600px){
   .home-intro-card{padding:14px 16px}
@@ -3225,6 +3258,114 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   flex-shrink:0;
 }
 .quick-strip-btn.open .quick-strip-chev{transform:rotate(180deg);color:var(--ink)}
+.promo-banner-btn{
+  width:100%;
+  margin-bottom:14px;
+  border-color:var(--accent-border);
+}
+.home-calc-wrap{
+  margin-bottom:16px;
+}
+.home-calc-toggle{
+  width:100%;
+}
+.home-calc-panel{
+  margin-top:8px;
+}
+.nb-gf-card{
+  margin-bottom:16px;
+}
+.nb-gf-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.nb-gf-head h3{
+  margin:0;
+  font-size:15px;
+  font-weight:700;
+  color:var(--ink);
+}
+.nb-gf-hint{
+  margin:8px 0 0;
+  font-size:12.5px;
+  color:var(--ink-muted);
+}
+.gf-item-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+  gap:10px;
+  margin-top:12px;
+}
+@media (max-width:640px){
+  .gf-item-list{grid-template-columns:1fr}
+}
+.gf-item-card{
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  background:var(--surface-raised);
+  padding:10px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.gf-item-top{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  min-width:0;
+}
+.gf-item-top:hover .gf-name{color:var(--accent)}
+.gf-item-cat{
+  font-size:11px;
+  color:var(--ink-muted);
+  margin-top:2px;
+}
+.gf-item-reacts{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding-top:8px;
+  border-top:1px solid var(--border);
+}
+.gf-react-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:5px;
+}
+.gf-react-lbl{
+  font-size:11px;
+  font-weight:700;
+  color:var(--ink-secondary);
+  margin-right:2px;
+}
+.gf-react-lbl.is-love{color:#f43f5e}
+.gf-react-lbl.is-like{color:var(--accent)}
+.gf-react-lbl.is-bad{color:var(--danger)}
+.gf-nobody-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink-muted);
+  padding:3px 9px;
+  border-radius:999px;
+  border:1px dashed var(--border-strong);
+  background:var(--surface);
+  width:fit-content;
+}
 #homeQuickPanel{margin-top:0;margin-bottom:16px}
 .gf-tag-strip{
   display:flex;
@@ -12115,42 +12256,66 @@ function bindHomeHubEvents() {
   });
   content.querySelectorAll("[data-used-code]").forEach(btn => {
     btn.onclick = () => {
+      const prev = getHomePromoStats(Date.now());
       const code = btn.dataset.usedCode;
       state.usedCodes = state.usedCodes || {};
       state.usedCodes[code] = !state.usedCodes[code];
       save();
-      rerenderHomeQuickArea();
+      const next = getHomePromoStats(Date.now());
+      if (prev.unredeemedCount > 0 && next.unredeemedCount === 0) {
+        homeCodesOpen = false;
+      }
+      rerenderHomePromoAreas();
     };
   });
+  const codesAllBtn = document.getElementById("codesToggleAllBtn");
+  if (codesAllBtn) {
+    codesAllBtn.onclick = () => {
+      const now = Date.now();
+      const st = getHomePromoStats(now);
+      state.usedCodes = state.usedCodes || {};
+      const markAllUsed = st.unredeemedCount > 0;
+      st.activeList.forEach(c => { state.usedCodes[c.code] = markAllUsed; });
+      save();
+      if (markAllUsed) homeCodesOpen = false;
+      rerenderHomePromoAreas();
+    };
+  }
 
+  const miniPromoBtn = document.getElementById("homePromoMiniBtn");
+  if (miniPromoBtn) {
+    miniPromoBtn.onclick = () => {
+      homeCodesOpen = !homeCodesOpen;
+      rerenderHomePromoAreas();
+    };
+  }
   const qCodesBtn = document.getElementById("quickCodesToggle");
   if (qCodesBtn) {
     qCodesBtn.onclick = () => {
-      homeQuickOpen = homeQuickOpen === "codes" ? "" : "codes";
-      rerenderHomeQuickArea();
+      homeCodesOpen = !homeCodesOpen;
+      rerenderHomePromoAreas();
     };
   }
-  const qToolsBtn = document.getElementById("quickToolsToggle");
-  if (qToolsBtn) {
-    qToolsBtn.onclick = () => {
-      homeQuickOpen = homeQuickOpen === "tools" ? "" : "tools";
-      rerenderHomeQuickArea();
+  const calcToggleBtn = document.getElementById("homeCalcToggle");
+  if (calcToggleBtn) {
+    calcToggleBtn.onclick = () => {
+      homeCalcOpen = !homeCalcOpen;
+      const area = document.getElementById("homeCalcArea");
+      if (area) {
+        area.outerHTML = `<div id="homeCalcArea">${renderHomeCalcAreaHtml()}</div>`;
+        bindHomeHubEvents();
+      }
     };
   }
-
-  content.querySelectorAll("[data-tool-tab]").forEach(btn => {
-    btn.onclick = () => {
-      const tab = btn.dataset.toolTab;
-      if (tab === homeToolsTab) return;
-      homeToolsTab = tab;
-      rerenderHomeQuickArea();
-    };
-  });
   const calcSel = document.getElementById("homeCalcBannerSel");
   if (calcSel) {
     calcSel.onchange = e => {
       homeCalcBannerId = e.target.value;
-      rerenderHomeQuickArea();
+      const area = document.getElementById("homeCalcArea");
+      if (area) {
+        area.outerHTML = `<div id="homeCalcArea">${renderHomeCalcAreaHtml()}</div>`;
+        bindHomeHubEvents();
+      }
     };
   }
   const calcTok = document.getElementById("homeCalcTokensInp");
@@ -12167,69 +12332,63 @@ function bindHomeHubEvents() {
       updateHomeCalcStats();
     };
   }
-  const gfSel = document.getElementById("homeGfNeighborSel");
-  if (gfSel) {
-    gfSel.onchange = e => {
-      homeGfNeighbor = e.target.value;
-      const list = document.getElementById("homeGfResults");
-      if (list) { list.innerHTML = renderGiftFinderGridHtml(); bindGiftFinderClicks(list); }
-    };
-  }
-  const gfInp = document.getElementById("homeGfQueryInp");
-  if (gfInp) {
-    gfInp.oninput = e => {
-      homeGfQuery = e.target.value;
-      const list = document.getElementById("homeGfResults");
-      if (list) { list.innerHTML = renderGiftFinderGridHtml(); bindGiftFinderClicks(list); }
-    };
-  }
-  const gfList = document.getElementById("homeGfResults");
-  if (gfList) bindGiftFinderClicks(gfList);
 }
 
 let colViewMode = localStorage.getItem("ppt_view_mode") === "rows" ? "rows" : "cards";
 let homeCodesExpanded = false;
-let homeToolsTab = "gifts";
-let homeQuickOpen = "";
+let homeCodesOpen = false;
+let homeCalcOpen = false;
 let homeCalcBannerId = "";
 
-function rerenderHomeQuickArea() {
-  const wrap = document.getElementById("homeQuickArea");
-  if (!wrap) return;
-  wrap.outerHTML = renderHomeQuickStripHtml(Date.now());
+function getHomePromoStats(nowMs) {
+  const codes = (window.EVENTS_DATA && window.EVENTS_DATA.codes) || [];
+  const used = state.usedCodes || {};
+  const activeList = codes.filter(c => !c.end || Date.parse(c.end) > nowMs);
+  const unredeemedCount = activeList.filter(c => !used[c.code]).length;
+  return { activeList, totalActive: activeList.length, unredeemedCount };
+}
+
+function rerenderHomePromoAreas() {
+  const now = Date.now();
+  const top = document.getElementById("homeTopArea");
+  if (top) top.innerHTML = renderHomeIntroAndPromoHtml(now);
+  const ban = document.getElementById("homePromoBannerArea");
+  if (ban) ban.innerHTML = renderHomePromoBannerHtml(now);
   bindHomeHubEvents();
 }
 
-function renderHomeQuickStripHtml(nowMs) {
-  const codes = (window.EVENTS_DATA && window.EVENTS_DATA.codes) || [];
-  const used = state.usedCodes || {};
-  const activeCount = codes.filter(c => (!c.end || Date.parse(c.end) > nowMs) && !used[c.code]).length;
-  const codesOpen = homeQuickOpen === "codes";
-  const toolsOpen = homeQuickOpen === "tools";
-  const panelHtml = codesOpen
-    ? renderHomeCodesHtml(nowMs)
-    : (toolsOpen ? renderHomeToolsHtml() : "");
+function renderHomeIntroAndPromoHtml(nowMs) {
+  const { totalActive, unredeemedCount } = getHomePromoStats(nowMs);
+  const allCollected = totalActive > 0 && unredeemedCount === 0;
+  const miniPillHtml = allCollected
+    ? `<button type="button" class="promo-mini-pill${homeCodesOpen ? " open" : ""}" id="homePromoMiniBtn" aria-expanded="${homeCodesOpen}">
+         <span>🎟</span>
+         <span>${esc(t("codesTitle"))} · ${totalActive}/${totalActive} ✓</span>
+         <span class="quick-strip-chev" aria-hidden="true">▾</span>
+       </button>`
+    : "";
   return `
-    <div id="homeQuickArea">
-      <div class="home-quick-strip">
-        <button type="button" class="quick-strip-btn${codesOpen ? " open" : ""}" id="quickCodesToggle" aria-expanded="${codesOpen}">
-          <span class="quick-strip-left">
-            <span>🎟</span>
-            <span class="quick-strip-title">${esc(t("codesTitle"))}</span>
-            <span class="quick-strip-badge">${esc(t("codesActiveCount").replace("{n}", String(activeCount)))}</span>
-          </span>
-          <span class="quick-strip-chev" aria-hidden="true">▾</span>
-        </button>
-        <button type="button" class="quick-strip-btn${toolsOpen ? " open" : ""}" id="quickToolsToggle" aria-expanded="${toolsOpen}">
-          <span class="quick-strip-left">
-            <span>🎁</span>
-            <span class="quick-strip-title">${esc(t("quickToolsShort"))}</span>
-          </span>
-          <span class="quick-strip-chev" aria-hidden="true">▾</span>
-        </button>
-      </div>
-      ${panelHtml ? `<div id="homeQuickPanel">${panelHtml}</div>` : ""}
+    <div class="card home-intro-card">
+      <p id="pageSub" class="home-lead">${esc(t("pageSub"))}</p>
+      ${miniPillHtml}
     </div>
+    ${allCollected && homeCodesOpen ? `<div id="homeQuickPanel">${renderHomeCodesHtml(nowMs)}</div>` : ""}
+  `;
+}
+
+function renderHomePromoBannerHtml(nowMs) {
+  const { unredeemedCount } = getHomePromoStats(nowMs);
+  if (unredeemedCount <= 0) return "";
+  return `
+    <button type="button" class="quick-strip-btn promo-banner-btn${homeCodesOpen ? " open" : ""}" id="quickCodesToggle" aria-expanded="${homeCodesOpen}">
+      <span class="quick-strip-left">
+        <span>🎟</span>
+        <span class="quick-strip-title">${esc(t("codesTitle"))}</span>
+        <span class="quick-strip-badge">${esc(t("codesActiveCount").replace("{n}", String(unredeemedCount)))}</span>
+      </span>
+      <span class="quick-strip-chev" aria-hidden="true">▾</span>
+    </button>
+    ${homeCodesOpen ? `<div id="homeQuickPanel">${renderHomeCodesHtml(nowMs)}</div>` : ""}
   `;
 }
 let homeCalcTokens = 0;
@@ -12272,11 +12431,16 @@ function renderHomeCodesHtml(nowMs) {
           <h2 class="home-sec-title">${esc(t("codesTitle"))}</h2>
           <p class="home-sec-sub">${esc(t("codesActiveCount").replace("{n}", String(unredeemedCount)))}</p>
         </div>
-        ${sorted.length > 4 ? `
-          <button type="button" class="btn btn-sm" id="codesExpandBtn">
-            ${esc(homeCodesExpanded ? t("codesCollapse") : t("codesShowAll").replace("{n}", String(sorted.length)))}
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn btn-sm" id="codesToggleAllBtn">
+            ${esc(unredeemedCount > 0 ? t("markSet") : t("unmarkSet"))}
           </button>
-        ` : ""}
+          ${sorted.length > 4 ? `
+            <button type="button" class="btn btn-sm" id="codesExpandBtn">
+              ${esc(homeCodesExpanded ? t("codesCollapse") : t("codesShowAll").replace("{n}", String(sorted.length)))}
+            </button>
+          ` : ""}
+        </div>
       </div>
       <div class="codes-grid">
         ${shown.map(c => {
@@ -12355,127 +12519,256 @@ function getItemCatIndex() {
   return map;
 }
 
-function renderGiftFinderGridHtml() {
-  const nbs = (window.NEIGHBORS_DATA && window.NEIGHBORS_DATA.neighbors) || [];
-  const isEn = language === "en";
-  const q = homeGfQuery.trim().toLowerCase();
-  const idxMap = getItemCatIndex();
-  const rows = [];
-  for (const n of nbs) {
-    if (homeGfNeighbor && n.id !== homeGfNeighbor) continue;
-    const nName = isEn ? n.en : n.ru;
-    for (const lv of ["loved", "liked"]) {
-      const arr = n[lv] || [];
-      for (const g of arr) {
-        if (q && !(g.ru.toLowerCase().includes(q) || g.en.toLowerCase().includes(q) || n.ru.toLowerCase().includes(q) || n.en.toLowerCase().includes(q))) continue;
-        const found = g.key ? idxMap.get(g.key) : null;
-        rows.push({ n, nName, lv, g, found });
+let _allGiftCatalogCache = null;
+const GIFT_CAT_ORDER = ["cooking", "furniture", "clothing", "creatures", "plants", "other"];
+function getGiftCatLabel(catId) {
+  const c = categories.find(x => x.id === catId);
+  return c ? tr(c.name) : catId;
+}
+function getAllGiftCatalog() {
+  if (_allGiftCatalogCache) return _allGiftCatalogCache;
+  const list = [];
+  const seen = new Set();
+  if (window.OMNIDEX_DATA) {
+    for (const catId of GIFT_CAT_ORDER) {
+      const sets = window.OMNIDEX_DATA[catId];
+      if (!Array.isArray(sets)) continue;
+      for (const s of sets) {
+        for (const it of s.items) {
+          if (seen.has(it[0])) continue;
+          seen.add(it[0]);
+          const ru = it[1] || "";
+          const en = it[2] || ru;
+          list.push({
+            catId,
+            setObj: s,
+            key: it[0],
+            ru,
+            en,
+            img: it[3] || "",
+            ruLow: ru.toLowerCase(),
+            enLow: en.toLowerCase()
+          });
+        }
       }
     }
   }
-  if (!rows.length) return `<div style="font-size:12.5px;color:var(--ink-muted);padding:8px 0">${esc(t("gfEmpty"))}</div>`;
-  return rows.slice(0, 24).map(r => {
-    const gName = isEn ? r.g.en : r.g.ru;
-    const owned = r.g.key && !!state.owned[`col-${r.g.key}`];
-    const attrs = r.found
-      ? `data-gf-cat="${esc(r.found.catId)}" data-gf-key="${esc(r.g.key)}"`
-      : `data-gf-nb="${esc(r.n.id)}"`;
-    return `
-      <button type="button" class="gf-card" ${attrs}>
-        <img class="gf-ico" src="${esc(resolveImg(r.g.img || ""))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="gf-body">
-          <div class="gf-name">${esc(gName)}${owned ? " ✓" : ""}</div>
-          <div class="gf-sub">
-            <img src="${esc(r.n.img)}" alt="" loading="lazy">
-            <span>${esc(r.nName)}</span>
-            <span class="${r.lv === "loved" ? "gf-heart" : ""}">${esc(r.lv === "loved" ? "♥ " + t("gfLoved") : t("gfLiked"))}</span>
-          </div>
-        </div>
-      </button>
-    `;
-  }).join("");
+  const nbs = (window.NEIGHBORS_DATA && window.NEIGHBORS_DATA.neighbors) || [];
+  for (const n of nbs) {
+    for (const lv of ["loved", "liked"]) {
+      for (const g of (n[lv] || [])) {
+        const key = g.key || `nb-${(g.en || g.ru || "").toLowerCase()}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const ru = g.ru || g.en || "";
+        const en = g.en || ru;
+        list.push({
+          catId: g.cat || "other",
+          setObj: null,
+          key: g.key || "",
+          ru,
+          en,
+          img: g.img || "",
+          ruLow: ru.toLowerCase(),
+          enLow: en.toLowerCase()
+        });
+      }
+    }
+  }
+  _allGiftCatalogCache = list;
+  return list;
 }
 
-function renderHomeToolsHtml() {
+function renderNeighborsGiftResultsHtml() {
+  const nbs = (window.NEIGHBORS_DATA && window.NEIGHBORS_DATA.neighbors) || [];
+  const isEn = language === "en";
+  const q = homeGfQuery.trim().toLowerCase();
+  const selNb = homeGfNeighbor ? nbs.find(n => n.id === homeGfNeighbor) : null;
+
+  if (!q && !selNb) {
+    return `<p class="nb-gf-hint">${esc(isEn ? "Type any item (dish, furniture, clothing, fish…) to see who loves or likes it." : "Введите любой предмет (блюдо, мебель, одежда, рыба…), чтобы узнать, кто его любит или кому он нравится.")}</p>`;
+  }
+
+  if (!q && selNb) {
+    const idxMap = getItemCatIndex();
+    const tagStripHtml = `<div class="gf-tag-strip" style="margin-top:10px">
+      ${((isEn ? selNb.likedEn : selNb.likedRu) || []).length ? `<span class="gf-tag-lbl">${esc(t("gfLikesTags"))}</span>${((isEn ? selNb.likedEn : selNb.likedRu) || []).map(tg => `<span class="gf-tag-pill">${esc(tg)}</span>`).join("")}` : ""}
+      ${((isEn ? selNb.disTagsEn : selNb.disTagsRu) || []).length ? `<span class="gf-tag-lbl" style="margin-left:6px">${esc(t("gfDislikesTags"))}</span>${((isEn ? selNb.disTagsEn : selNb.disTagsRu) || []).map(tg => `<span class="gf-tag-pill bad">${esc(tg)}</span>`).join("")}` : ""}
+    </div>`;
+    const rows = [];
+    for (const lv of ["loved", "liked"]) {
+      for (const g of (selNb[lv] || [])) {
+        rows.push({ lv, g, found: g.key ? idxMap.get(g.key) : null });
+      }
+    }
+    const cardsHtml = rows.length
+      ? `<div class="gf-grid">${rows.map(r => {
+          const gName = isEn ? r.g.en : r.g.ru;
+          const owned = r.g.key && !!state.owned[`col-${r.g.key}`];
+          const attrs = r.found ? `data-gf-cat="${esc(r.found.catId)}" data-gf-key="${esc(r.g.key)}"` : `data-gf-nb="${esc(selNb.id)}"`;
+          return `<button type="button" class="gf-card" ${attrs}>
+            <img class="gf-ico" src="${esc(resolveImg(r.g.img || ""))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+            <div class="gf-body">
+              <div class="gf-name">${esc(gName)}${owned ? " ✓" : ""}</div>
+              <div class="gf-sub">
+                <span class="${r.lv === "loved" ? "gf-heart" : ""}">${esc(r.lv === "loved" ? "♥ " + t("gfLoved") : "★ " + t("gfLiked"))}</span>
+              </div>
+            </div>
+          </button>`;
+        }).join("")}</div>`
+      : `<p class="nb-gf-hint">${esc(t("gfEmpty"))}</p>`;
+    return tagStripHtml + cardsHtml;
+  }
+
+  // Search full catalog by item name
+  const catalog = getAllGiftCatalog();
+  const scored = [];
+  for (let i = 0; i < catalog.length; i++) {
+    const it = catalog[i];
+    const rPos = it.ruLow.indexOf(q);
+    const ePos = it.enLow.indexOf(q);
+    if (rPos < 0 && ePos < 0) continue;
+    let rank = 2;
+    if (it.ruLow === q || it.enLow === q) rank = 0;
+    else if (rPos === 0 || ePos === 0) rank = 1;
+    scored.push({ it, rank });
+  }
+  scored.sort((a, b) => a.rank - b.rank || (isEn ? a.it.en : a.it.ru).localeCompare(isEn ? b.it.en : b.it.ru, isEn ? "en" : "ru"));
+  const hits = scored.slice(0, 16);
+  if (!hits.length) {
+    return `<p class="nb-gf-hint">${esc(isEn ? "No matching items found in catalog." : "Предмет не найден в каталоге.")}</p>`;
+  }
+
+  const renderNbChip = (r) => {
+    const cls = r.lv === "loved" ? "loved" : (r.lv === "disliked" ? "disliked" : "liked");
+    const reason = r.tag ? `<span class="rel-reason">· ${esc(r.tag)}</span>` : "";
+    return `<button type="button" class="rel-chip ${cls}" data-gf-nb="${esc(r.n.id)}"><img src="${esc(r.n.img)}" alt="" loading="lazy"><span>${esc(isEn ? r.n.en : r.n.ru)}</span>${reason}</button>`;
+  };
+
+  return `<div class="gf-item-list">${hits.map(({ it }) => {
+    let matches = getNeighborGiftMatches(it.catId, it.key, it.ru, it.en, it.setObj);
+    if (selNb) matches = matches.filter(m => m.n.id === selNb.id);
+    const loved = matches.filter(m => m.lv === "loved");
+    const liked = matches.filter(m => m.lv === "liked");
+    const bad = matches.filter(m => m.lv === "disliked");
+    const itemName = isEn ? it.en : it.ru;
+    const owned = it.key && !!state.owned[`col-${it.key}`];
+    const hasPositive = loved.length > 0 || liked.length > 0;
+    const nobodyTxt = selNb
+      ? (isEn ? "Not liked by this neighbor" : "Этому соседу не нравится")
+      : (isEn ? "Nobody likes this item" : "Никому не нравится");
+    const openAttrs = it.key ? `data-gf-cat="${esc(it.catId)}" data-gf-key="${esc(it.key)}"` : "";
+    return `
+      <div class="gf-item-card">
+        <button type="button" class="gf-item-top" ${openAttrs}>
+          <img class="gf-ico" src="${esc(resolveImg(it.img || ""))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+          <div class="gf-body">
+            <div class="gf-name">${esc(itemName)}${owned ? " ✓" : ""}</div>
+            <div class="gf-item-cat">${esc(getGiftCatLabel(it.catId))}</div>
+          </div>
+        </button>
+        <div class="gf-item-reacts">
+          ${loved.length ? `<div class="gf-react-row"><span class="gf-react-lbl is-love">♥ ${esc(t("relLovedTitle"))}:</span>${loved.map(renderNbChip).join("")}</div>` : ""}
+          ${liked.length ? `<div class="gf-react-row"><span class="gf-react-lbl is-like">★ ${esc(t("relLikedTitle"))}:</span>${liked.map(renderNbChip).join("")}</div>` : ""}
+          ${!hasPositive ? `<span class="gf-nobody-pill">${esc(nobodyTxt)}</span>` : ""}
+          ${bad.length ? `<div class="gf-react-row"><span class="gf-react-lbl is-bad">✕ ${esc(t("relDislikedTitle"))}:</span>${bad.map(renderNbChip).join("")}</div>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("")}</div>`;
+}
+
+function renderNeighborsGiftFinderHtml() {
+  const nbs = (window.NEIGHBORS_DATA && window.NEIGHBORS_DATA.neighbors) || [];
+  const isEn = language === "en";
+  return `
+    <div class="nb-gf-head">
+      <h3>🎁 ${esc(isEn ? "Gift Finder" : "Поиск подарков")}</h3>
+    </div>
+    <div class="tools-controls">
+      <div class="search-box" style="flex:1;min-width:200px">
+        ${ICONS.search}
+        <input id="nbGfQueryInp" class="input" type="search" value="${esc(homeGfQuery)}" placeholder="${esc(isEn ? "Search any item (dish, furniture, clothing, fish…)" : "Поиск любого предмета (блюдо, мебель, одежда, рыба…)")}">
+      </div>
+      <select id="nbGfNeighborSel" class="select" aria-label="Neighbor">
+        <option value="">${esc(t("gfAllNeighbors"))}</option>
+        ${nbs.map(n => `<option value="${esc(n.id)}"${homeGfNeighbor === n.id ? " selected" : ""}>${esc(isEn ? n.en : n.ru)}</option>`).join("")}
+      </select>
+    </div>
+    <div id="nbGfResults">${renderNeighborsGiftResultsHtml()}</div>
+  `;
+}
+
+function renderHomeCalcAreaHtml() {
   const data = window.EVENTS_DATA;
   const banners = (data && data.banners) || [];
+  if (!banners.length) return "";
   const isEn = language === "en";
-  let body = "";
-  if (homeToolsTab === "calc" && banners.length) {
-    if (!homeCalcBannerId || !banners.some(x => x.id === homeCalcBannerId)) homeCalcBannerId = banners[0].id;
-    const b = banners.find(x => x.id === homeCalcBannerId) || banners[0];
-    const m = getBannerCalcMetrics(b);
-    const tokName = isEn ? (b.tokEn || "Tokens") : (b.tokRu || "Жетоны");
-    const currName = isEn ? (b.currEn || "Whistles") : (b.currRu || "Рожки");
-    const calcNote = m.done >= m.total
-      ? t("calcDone")
-      : (b.mode === "produce"
-        ? (isEn
-          ? `Produce spends "${currName}" and yields "${tokName}" (full set: ${fmtSp(m.cap)}). Every 10 pulls guarantee at least one drop of 20+ (avg ~35 per 10).`
-          : `В «Чудо-крафте» тратится «${currName}» и выпадает «${tokName}» (полный комплект — ${fmtSp(m.cap)}). За каждые 10 попыток хотя бы раз гарантированно выпадает ≥ 20 ед. (в среднем ~35 за 10).`)
-        : (isEn
-          ? `Starsea Call spends "${currName}"; duplicates turn into "${tokName}" for direct exchange (full set: ${fmtSp(m.cap)}). Every 10 calls guarantee at least one Stellar+ piece.`
-          : `В «Призыве» тратится «${currName}», а дубликаты превращаются в «${tokName}» для выкупа (полный комплект — ${fmtSp(m.cap)}). За каждые 10 призывов гарантирована минимум 1 вещь особого качества или выше.`));
-    body = `
-      <div class="tools-controls">
-        <select id="homeCalcBannerSel" class="select" aria-label="Banner">
-          ${banners.map(x => `<option value="${esc(x.id)}"${x.id === b.id ? " selected" : ""}>${esc(isEn ? x.en : x.ru)} (${esc(isEn ? x.modeEn : x.modeRu)})</option>`).join("")}
-        </select>
-        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-secondary)">
-          <span>${isEn ? "Have" : "Есть"} «${esc(tokName)}»:</span>
-          <input id="homeCalcTokensInp" class="input" type="number" min="0" value="${homeCalcTokens}" style="width:92px">
-        </label>
-        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-secondary)">
-          <span>${isEn ? "Have" : "Есть"} «${esc(currName)}»:</span>
-          <input id="homeCalcWhistlesInp" class="input" type="number" min="0" value="${homeCalcWhistles}" style="width:92px">
-        </label>
+  if (!homeCalcBannerId || !banners.some(x => x.id === homeCalcBannerId)) homeCalcBannerId = banners[0].id;
+  const b = banners.find(x => x.id === homeCalcBannerId) || banners[0];
+  const bName = isEn ? b.en : b.ru;
+  if (!homeCalcOpen) {
+    return `
+      <div class="home-calc-wrap">
+        <button type="button" class="quick-strip-btn home-calc-toggle" id="homeCalcToggle" aria-expanded="false">
+          <span class="quick-strip-left">
+            <span>🎲</span>
+            <span class="quick-strip-title">${esc(t("toolCalcTab"))}</span>
+            <span class="quick-strip-badge">${esc(bName)}</span>
+          </span>
+          <span class="quick-strip-chev" aria-hidden="true">▾</span>
+        </button>
       </div>
-      <div class="calc-summary">
-        <div class="calc-stat"><span>${esc(t("calcOwned"))}</span><b>${m.done} / ${m.total}</b></div>
-        <div class="calc-stat"><span>${isEn ? "Needed" : "Осталось"} (${esc(tokName)})</span><b id="calcNeedVal">${fmtSp(m.needAfterTokens)}</b><small>${isEn ? "Full set" : "Полный комплект"}: ${fmtSp(m.cap)}</small></div>
-        <div class="calc-stat"><span>${isEn ? "Est. needed" : "Ещё нужно"} (${esc(currName)})</span><b id="calcPullsVal">${m.done >= m.total ? "0 ✓" : `~${m.pullsAfterWhistles}`}</b></div>
-      </div>
-      <p class="calc-note">${esc(calcNote)}</p>
-    `;
-  } else {
-    const nbs = (window.NEIGHBORS_DATA && window.NEIGHBORS_DATA.neighbors) || [];
-    const selNb = homeGfNeighbor ? nbs.find(n => n.id === homeGfNeighbor) : null;
-    const tagStripHtml = selNb
-      ? `<div class="gf-tag-strip">
-          ${((isEn ? selNb.likedEn : selNb.likedRu) || []).length ? `<span class="gf-tag-lbl">${esc(t("gfLikesTags"))}</span>${((isEn ? selNb.likedEn : selNb.likedRu) || []).map(tg => `<span class="gf-tag-pill">${esc(tg)}</span>`).join("")}` : ""}
-          ${((isEn ? selNb.disTagsEn : selNb.disTagsRu) || []).length ? `<span class="gf-tag-lbl" style="margin-left:6px">${esc(t("gfDislikesTags"))}</span>${((isEn ? selNb.disTagsEn : selNb.disTagsRu) || []).map(tg => `<span class="gf-tag-pill bad">${esc(tg)}</span>`).join("")}` : ""}
-        </div>`
-      : "";
-    body = `
-      <div class="tools-controls">
-        <select id="homeGfNeighborSel" class="select" aria-label="Neighbor">
-          <option value="">${esc(t("gfAllNeighbors"))}</option>
-          ${nbs.map(n => `<option value="${esc(n.id)}"${homeGfNeighbor === n.id ? " selected" : ""}>${esc(isEn ? n.en : n.ru)}</option>`).join("")}
-        </select>
-        <input id="homeGfQueryInp" class="input" type="search" value="${esc(homeGfQuery)}" placeholder="${esc(t("gfSearchPlaceholder"))}" style="flex:1;min-width:180px">
-      </div>
-      ${tagStripHtml}
-      <div class="gf-grid" id="homeGfResults">${renderGiftFinderGridHtml()}</div>
     `;
   }
+  const m = getBannerCalcMetrics(b);
+  const tokName = isEn ? (b.tokEn || "Tokens") : (b.tokRu || "Жетоны");
+  const currName = isEn ? (b.currEn || "Whistles") : (b.currRu || "Рожки");
+  const calcNote = m.done >= m.total
+    ? t("calcDone")
+    : (b.mode === "produce"
+      ? (isEn
+        ? `Produce spends "${currName}" and yields "${tokName}" (full set: ${fmtSp(m.cap)}). Every 10 pulls guarantee at least one drop of 20+ (avg ~35 per 10).`
+        : `В «Чудо-крафте» тратится «${currName}» и выпадает «${tokName}» (полный комплект — ${fmtSp(m.cap)}). За каждые 10 попыток хотя бы раз гарантированно выпадает ≥ 20 ед. (в среднем ~35 за 10).`)
+      : (isEn
+        ? `Starsea Call spends "${currName}"; duplicates turn into "${tokName}" for direct exchange (full set: ${fmtSp(m.cap)}). Every 10 calls guarantee at least one Stellar+ piece.`
+        : `В «Призыве» тратится «${currName}», а дубликаты превращаются в «${tokName}» для выкупа (полный комплект — ${fmtSp(m.cap)}). За каждые 10 призывов гарантирована минимум 1 вещь особого качества или выше.`));
   return `
-    <section class="card home-hub-sec" id="homeToolsSec" style="margin-top:0">
-      <div class="home-sec-head">
-        <div class="home-sec-head-left">
-          <h2 class="home-sec-title">${esc(t("toolsTitle"))}</h2>
+    <div class="home-calc-wrap">
+      <button type="button" class="quick-strip-btn home-calc-toggle open" id="homeCalcToggle" aria-expanded="true">
+        <span class="quick-strip-left">
+          <span>🎲</span>
+          <span class="quick-strip-title">${esc(t("toolCalcTab"))}</span>
+          <span class="quick-strip-badge">${esc(bName)}</span>
+        </span>
+        <span class="quick-strip-chev" aria-hidden="true">▾</span>
+      </button>
+      <section class="card home-hub-sec home-calc-panel" id="homeToolsSec">
+        <div class="tools-controls">
+          <select id="homeCalcBannerSel" class="select" aria-label="Banner">
+            ${banners.map(x => `<option value="${esc(x.id)}"${x.id === b.id ? " selected" : ""}>${esc(isEn ? x.en : x.ru)} (${esc(isEn ? x.modeEn : x.modeRu)})</option>`).join("")}
+          </select>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-secondary)">
+            <span>${isEn ? "Have" : "Есть"} «${esc(tokName)}»:</span>
+            <input id="homeCalcTokensInp" class="input" type="number" min="0" value="${homeCalcTokens}" style="width:92px">
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-secondary)">
+            <span>${isEn ? "Have" : "Есть"} «${esc(currName)}»:</span>
+            <input id="homeCalcWhistlesInp" class="input" type="number" min="0" value="${homeCalcWhistles}" style="width:92px">
+          </label>
         </div>
-        <div class="home-pills" role="tablist">
-          <button type="button" class="home-pill${homeToolsTab === "gifts" ? " active" : ""}" data-tool-tab="gifts">${esc(t("toolGiftTab"))}</button>
-          <button type="button" class="home-pill${homeToolsTab === "calc" ? " active" : ""}" data-tool-tab="calc">${esc(t("toolCalcTab"))}</button>
+        <div class="calc-summary">
+          <div class="calc-stat"><span>${esc(t("calcOwned"))}</span><b>${m.done} / ${m.total}</b></div>
+          <div class="calc-stat"><span>${isEn ? "Needed" : "Осталось"} (${esc(tokName)})</span><b id="calcNeedVal">${fmtSp(m.needAfterTokens)}</b><small>${isEn ? "Full set" : "Полный комплект"}: ${fmtSp(m.cap)}</small></div>
+          <div class="calc-stat"><span>${isEn ? "Est. needed" : "Ещё нужно"} (${esc(currName)})</span><b id="calcPullsVal">${m.done >= m.total ? "0 ✓" : `~${m.pullsAfterWhistles}`}</b></div>
         </div>
-      </div>
-      ${body}
-    </section>
+        <p class="calc-note">${esc(calcNote)}</p>
+      </section>
+    </div>
   `;
 }
 
 function renderHomeView() {
-  const { flowerTotal, flowerDone, tracked, collected, ratio, pct } = getOverallStats();
   const isEn = language === "en";
   const nowMs = Date.now();
   _lastHomeCdTick = nowMs;
@@ -12489,13 +12782,12 @@ function renderHomeView() {
   ` : "";
 
   document.getElementById("content").innerHTML = `
-    <div class="card home-intro-card">
-      <p id="pageSub" class="home-lead">${esc(t("pageSub"))}</p>
-    </div>
+    <div id="homeTopArea">${renderHomeIntroAndPromoHtml(nowMs)}</div>
 
     ${bdayBanner}
-    ${renderHomeQuickStripHtml(nowMs)}
+    <div id="homePromoBannerArea">${renderHomePromoBannerHtml(nowMs)}</div>
     ${renderHomeTimelineHtml(nowMs)}
+    <div id="homeCalcArea">${renderHomeCalcAreaHtml()}</div>
     ${renderHomeBannersHtml(nowMs)}
     ${renderHomeEventsHtml(nowMs)}
   `;
@@ -16193,6 +16485,8 @@ function renderNeighborsView() {
       ${renderNeighborsQuickPickerHtml()}
     </div>
 
+    <section class="card nb-gf-card" id="nbGiftFinderCard">${renderNeighborsGiftFinderHtml()}</section>
+
     <div id="neighborsList">${renderNeighborsListHtml()}</div>
 
     <div class="card" style="margin-top:16px">
@@ -16200,6 +16494,31 @@ function renderNeighborsView() {
       <div class="npc-grid">${npcsHtml}</div>
     </div>
   `;
+
+  const updateNbGiftResults = () => {
+    const res = document.getElementById("nbGfResults");
+    if (!res) return;
+    res.innerHTML = renderNeighborsGiftResultsHtml();
+    bindGiftFinderClicks(res);
+  };
+  const debouncedNbGfSearch = debounce(updateNbGiftResults, 100);
+  const nbGfInp = document.getElementById("nbGfQueryInp");
+  if (nbGfInp) {
+    nbGfInp.oninput = e => {
+      homeGfQuery = e.target.value;
+      if (!homeGfQuery) updateNbGiftResults();
+      else debouncedNbGfSearch();
+    };
+  }
+  const nbGfSel = document.getElementById("nbGfNeighborSel");
+  if (nbGfSel) {
+    nbGfSel.onchange = e => {
+      homeGfNeighbor = e.target.value;
+      updateNbGiftResults();
+    };
+  }
+  const nbGfRes = document.getElementById("nbGfResults");
+  if (nbGfRes) bindGiftFinderClicks(nbGfRes);
 
   const updateNeighborsList = () => {
     const listEl = document.getElementById("neighborsList");
@@ -17621,7 +17940,10 @@ function getNeighborGiftMatches(catId, key, ruName, enName, setObj) {
       if (itemTags.has(dRu[i])) { matchedBad = isEn ? (dEn[i] || dRu[i]) : dRu[i]; break; }
     }
     if (matchedBad) { out.push({ n, lv: "disliked", tag: matchedBad }); continue; }
-    // 4. Tag-based liked match
+    // 4. Exact liked item match
+    const likedHit = (n.liked || []).find(g => (g.key && g.key === key) || (kRu && (g.ru || "").toLowerCase() === kRu) || (kEn && (g.en || "").toLowerCase() === kEn));
+    if (likedHit) { out.push({ n, lv: "liked", tag: "" }); continue; }
+    // 5. Tag-based liked match
     let matchedGood = "";
     const lRu = n.likedRu || [];
     const lEn = n.likedEn || [];
