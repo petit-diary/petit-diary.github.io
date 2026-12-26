@@ -12,8 +12,8 @@ function slugifyFlowerToken(str) {
 }
 
 function getFlowerColorSlugForSync(speciesSlug, colorName) {
-  if (typeof FLOWER_COLOR_SLUG === "object" && FLOWER_COLOR_SLUG) {
-    const exact = FLOWER_COLOR_SLUG[`${speciesSlug}:${colorName}`] || FLOWER_COLOR_SLUG[colorName];
+  if (typeof COLOR_SLUG === "object" && COLOR_SLUG) {
+    const exact = COLOR_SLUG[`${speciesSlug}:${colorName}`] || COLOR_SLUG[colorName];
     if (exact) return exact;
   }
   return slugifyFlowerToken(colorName);

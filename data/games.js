@@ -2,6 +2,7 @@
   "use strict";
 
   const STORAGE_SUIKA_BEST = "ppt_game_suika_best";
+  const STORAGE_SUIKA_STATE = "ppt_game_suika_state_v1";
   const STORAGE_GARDEN = "ppt_game_garden_v2";
   const STORAGE_LB_UID = "ppt_lb_uid";
 
@@ -524,14 +525,13 @@
     let balls = [];
     let particles = [];
     let popups = [];
-    let curTier = randSpawnTier();
-    let nextTier = randSpawnTier();
-    let aimX = W / 2;
     let lastDropAt = 0;
     let maxBannerText = "";
     let maxBannerTimer = 0;
     let rafId = 0;
     let lastTs = 0;
+    let dirty = false;
+    let lastSavedAt = 0;
 
     function randSpawnTier() {
       const r = Math.random();
@@ -541,6 +541,113 @@
       if (r < 0.92) return 3;
       return SPAWN_MAX_TIER;
     }
+
+    function clampAim(x, tier) {
+      const r = SUIKA_TIERS[tier].r;
+      return Math.max(r + 6, Math.min(W - r - 6, x));
+    }
+
+    let curTier = randSpawnTier();
+    let nextTier = randSpawnTier();
+    let aimX = W / 2;
+
+    function parseSuikaState(rawStr) {
+      if (!rawStr) return null;
+      let raw;
+      try {
+        raw = JSON.parse(rawStr);
+      } catch {
+        return null;
+      }
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+      const clampNum = (val, min, max, fb) => {
+        const n = Number(val);
+        return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : fb;
+      };
+      const isValidInt = (val, max) => Number.isInteger(val) && val >= 0 && val <= max;
+
+      const parsedCurTier = isValidInt(raw.curTier, SPAWN_MAX_TIER) ? raw.curTier : randSpawnTier();
+      const parsedNextTier = isValidInt(raw.nextTier, SPAWN_MAX_TIER) ? raw.nextTier : randSpawnTier();
+      const parsedAimX = Number.isFinite(Number(raw.aimX)) ? clampAim(Number(raw.aimX), parsedCurTier) : W / 2;
+      const parsedBalls = [];
+      if (Array.isArray(raw.balls)) {
+        for (const item of raw.balls) {
+          if (parsedBalls.length >= 200) break;
+          if (!item || typeof item !== "object" || !isValidInt(item.tier, SUIKA_TIERS.length - 1)) continue;
+          const tObj = SUIKA_TIERS[item.tier];
+          const minY = Math.min(44, tObj.r + 4);
+          parsedBalls.push({
+            tier: item.tier,
+            x: clampNum(item.x, tObj.r + 4, W - tObj.r - 4, W / 2),
+            y: clampNum(item.y, minY, H - tObj.r - 4, minY),
+            vx: clampNum(item.vx, -2000, 2000, 0),
+            vy: clampNum(item.vy, -2000, 2000, 0),
+            rot: clampNum(item.rot, -1e6, 1e6, 0),
+            vrot: clampNum(item.vrot, -50, 50, 0),
+            age: clampNum(item.age, 0, 999, 1),
+            r: tObj.r,
+            scale: 1
+          });
+        }
+      }
+
+      return {
+        score: Math.max(0, Math.round(Number(raw.score) || 0)),
+        gameOver: !!raw.gameOver,
+        dangerTimer: clampNum(raw.dangerTimer, 0, 2.0, 0),
+        curTier: parsedCurTier,
+        nextTier: parsedNextTier,
+        aimX: parsedAimX,
+        balls: parsedBalls
+      };
+    }
+
+    function saveSuikaState() {
+      const payload = {
+        v: 1,
+        score,
+        curTier,
+        nextTier,
+        aimX: Math.round(aimX * 100) / 100,
+        dangerTimer: Math.round(dangerTimer * 1000) / 1000,
+        gameOver,
+        balls: balls.map(b => ({
+          tier: b.tier,
+          x: Math.round(b.x * 100) / 100,
+          y: Math.round(b.y * 100) / 100,
+          vx: Math.round(b.vx * 100) / 100,
+          vy: Math.round(b.vy * 100) / 100,
+          rot: Math.round(b.rot * 1000) / 1000,
+          vrot: Math.round(b.vrot * 1000) / 1000,
+          age: Math.round(Math.min(999, Math.max(0, b.age)) * 100) / 100
+        }))
+      };
+      safeSet(STORAGE_SUIKA_STATE, JSON.stringify(payload));
+      lastSavedAt = performance.now();
+      dirty = false;
+    }
+
+    function applySuikaState(st) {
+      score = st.score;
+      gameOver = st.gameOver;
+      dangerTimer = st.dangerTimer;
+      curTier = st.curTier;
+      nextTier = st.nextTier;
+      aimX = st.aimX;
+      balls = st.balls.map(b => ({ ...b, id: nextId++ }));
+      particles = [];
+      popups = [];
+      maxBannerTimer = 0;
+      dirty = false;
+      lastSavedAt = performance.now();
+      if (score > bestScore) {
+        bestScore = score;
+        safeSet(STORAGE_SUIKA_BEST, String(bestScore));
+      }
+    }
+
+    const saved = parseSuikaState(safeGet(STORAGE_SUIKA_STATE, "null"));
+    if (saved) applySuikaState(saved);
 
     const evoHtml = SUIKA_TIERS.map((trItem, idx) => `
       <span class="suika-evo-item" title="${esc(isEn() ? trItem.en : trItem.ru)} (${trItem.pts})">
@@ -554,11 +661,11 @@
           <div class="suika-board-col">
             <div class="suika-canvas-box">
               <canvas id="suikaCanvas" class="suika-canvas" width="${W}" height="${H}"></canvas>
-              <div id="suikaOverlay" class="suika-overlay hidden">
+              <div id="suikaOverlay" class="suika-overlay${gameOver ? "" : " hidden"}">
                 <div class="suika-over-card">
                   <h3>${esc(gt("suikaOver"))}</h3>
                   <p>${esc(gt("suikaOverSub"))}</p>
-                  <div class="suika-over-score num" id="suikaOverScore">0</div>
+                  <div class="suika-over-score num" id="suikaOverScore">${score}</div>
                   <button type="button" class="btn btn-primary" id="suikaOverRestartBtn">${esc(gt("suikaPlayAgain"))}</button>
                 </div>
               </div>
@@ -569,7 +676,7 @@
             <div class="suika-stat-grid">
               <div class="suika-stat">
                 <span>${esc(gt("score"))}</span>
-                <b class="num" id="suikaScoreVal">0</b>
+                <b class="num" id="suikaScoreVal">${score}</b>
               </div>
               <div class="suika-stat">
                 <span>${esc(gt("best"))}</span>
@@ -654,6 +761,14 @@
       popups.push({ x, y, text, color: color || "#ffe8a3", life: 0.85, maxLife: 0.85 });
     }
 
+    function syncSuikaUi() {
+      if (scoreEl) scoreEl.textContent = String(score);
+      if (bestEl) bestEl.textContent = String(bestScore);
+      if (overScoreEl) overScoreEl.textContent = String(score);
+      if (overEl) overEl.classList.toggle("hidden", !gameOver);
+      renderNextPreview();
+    }
+
     function resetGame() {
       balls = [];
       particles = [];
@@ -666,20 +781,14 @@
       nextTier = randSpawnTier();
       aimX = W / 2;
       lastDropAt = 0;
-      if (scoreEl) scoreEl.textContent = "0";
-      if (overEl) overEl.classList.add("hidden");
-      renderNextPreview();
+      syncSuikaUi();
+      saveSuikaState();
     }
 
     function getPointerLogicalX(e) {
       const rect = canvas.getBoundingClientRect();
       if (!rect.width) return W / 2;
       return ((e.clientX - rect.left) / rect.width) * W;
-    }
-
-    function clampAim(x, tier) {
-      const r = SUIKA_TIERS[tier].r;
-      return Math.max(r + 6, Math.min(W - r - 6, x));
     }
 
     function dropBall() {
@@ -706,6 +815,7 @@
       nextTier = randSpawnTier();
       aimX = clampAim(aimX, curTier);
       renderNextPreview();
+      saveSuikaState();
     }
 
     const onPointerMove = e => {
@@ -836,7 +946,9 @@
         }
       }
 
-      if (mergedIds.size) {
+      const hadMerge = mergedIds.size > 0;
+      const wasGameOver = gameOver;
+      if (hadMerge) {
         balls = balls.filter(b => !mergedIds.has(b.id));
       }
       for (const sp of pendingSpawns) {
@@ -874,6 +986,18 @@
         }
       } else {
         dangerTimer = Math.max(0, dangerTimer - dt * 2.2);
+      }
+
+      if (hadMerge || (!wasGameOver && gameOver)) {
+        saveSuikaState();
+      } else if (balls.length > 0) {
+        const anyMoving = balls.some(b => Math.abs(b.vx) > 2 || Math.abs(b.vy) > 2 || Math.abs(b.vrot) > 0.05);
+        if (anyMoving || dangerTimer > 0) {
+          dirty = true;
+          if (performance.now() - lastSavedAt >= 800) saveSuikaState();
+        } else if (dirty) {
+          saveSuikaState();
+        }
       }
 
       for (const p of particles) {
@@ -1030,14 +1154,41 @@
       rafId = requestAnimationFrame(loop);
     }
 
+    const onSaveIfDirty = () => { if (dirty) saveSuikaState(); };
+    const onVisibilityChange = () => { if (document.hidden && dirty) saveSuikaState(); };
+    const onStorage = e => {
+      if (e.key === STORAGE_SUIKA_STATE && e.newValue) {
+        const parsed = parseSuikaState(e.newValue);
+        if (parsed) {
+          applySuikaState(parsed);
+          syncSuikaUi();
+        }
+      } else if (e.key === STORAGE_SUIKA_BEST && e.newValue) {
+        bestScore = Math.max(bestScore, Math.max(0, Number(e.newValue) || 0));
+        if (bestEl) bestEl.textContent = String(bestScore);
+      }
+    };
+
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("blur", onSaveIfDirty);
+    window.addEventListener("pagehide", onSaveIfDirty);
+    window.addEventListener("beforeunload", onSaveIfDirty);
+    window.addEventListener("storage", onStorage);
+
     renderNextPreview();
     rafId = requestAnimationFrame(loop);
 
     return () => {
+      if (dirty) saveSuikaState();
       cancelAnimationFrame(rafId);
       canvas.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("pointerdown", onPointerDown);
       canvas.removeEventListener("pointerup", onPointerUp);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("blur", onSaveIfDirty);
+      window.removeEventListener("pagehide", onSaveIfDirty);
+      window.removeEventListener("beforeunload", onSaveIfDirty);
+      window.removeEventListener("storage", onStorage);
     };
   }
 
