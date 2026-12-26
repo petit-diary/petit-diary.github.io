@@ -161,35 +161,94 @@ function updateAccountUI() {
   updateProfileUI();
 }
 
+let cloudDirty = false;
+let cloudSaveInFlight = false;
+let cloudSyncInFlight = false;
+let cloudRetryTimer = null;
+let syncedUserId = null;
+let cloudListenersBound = false;
+
+function hasUserProgress(s) {
+  if (!s || typeof s !== "object") return false;
+  const mapKeys = ["owned", "wish", "donated", "stars", "diyLearned", "usedCodes", "custom", "harvests", "neighbors", "residents", "achStages"];
+  for (const k of mapKeys) {
+    if (s[k] && typeof s[k] === "object" && Object.keys(s[k]).length > 0) return true;
+  }
+  if (Array.isArray(s.favNeighbors) && s.favNeighbors.length > 0) return true;
+  const p = s.profile;
+  if (p && typeof p === "object") {
+    if (p.nick || p.avatar || p.starCode || p.planetName) return true;
+  }
+  return false;
+}
+
 async function syncFromCloud() {
-  if (!cloud || !currentUser) return;
-  setCloudStatus(t("Loading collection"), "syncing");
-  const { data, error } = await cloud.from("tracker_data").select("data").eq("user_id", currentUser.id).maybeSingle();
-  if (error) { setCloudStatus(t("Load error: ") + error.message, ""); return; }
-  if (data?.data) {
-    applyingRemote = true;
-    state = normalizeState(data.data);
-    if (!active) active = "home";
-    localStorage.setItem("ppt_state", JSON.stringify(state));
-    render();
-    applyingRemote = false;
-    setCloudStatus(t("Synced@@cloudSynced") + " · " + new Date().toLocaleTimeString(), "online");
-  } else {
-    await syncToCloud();
+  if (!cloud || !currentUser || cloudSyncInFlight) return;
+  cloudSyncInFlight = true;
+  try {
+    if (cloudDirty) await syncToCloud();
+    setCloudStatus(t("Loading collection"), "syncing");
+    const { data, error } = await cloud.from("tracker_data").select("data").eq("user_id", currentUser.id).maybeSingle();
+    if (error) { setCloudStatus(t("Load error: ") + error.message, ""); return; }
+    if (data?.data) {
+      const remoteState = normalizeState(data.data);
+      if (!hasUserProgress(remoteState) && hasUserProgress(state)) {
+        await syncToCloud();
+      } else {
+        applyingRemote = true;
+        state = remoteState;
+        if (!active) active = "home";
+        try { localStorage.setItem("ppt_state", JSON.stringify(state)); } catch {}
+        render();
+        applyingRemote = false;
+        setCloudStatus(t("Synced@@cloudSynced") + " · " + new Date().toLocaleTimeString(), "online");
+      }
+    } else if (hasUserProgress(state)) {
+      await syncToCloud();
+    } else {
+      setCloudStatus(t("Synced@@cloudSynced") + " · " + new Date().toLocaleTimeString(), "online");
+    }
+    syncedUserId = currentUser.id;
+  } finally {
+    cloudSyncInFlight = false;
   }
 }
 
 async function syncToCloud() {
   if (!cloud || !currentUser) return;
-  setCloudStatus(t("Pending sync"), "syncing");
-  const payload = { user_id: currentUser.id, data: state, updated_at: new Date().toISOString() };
-  const { error } = await cloud.from("tracker_data").upsert(payload, { onConflict: "user_id" });
-  if (error) setCloudStatus(t("Save error: ") + error.message, "");
-  else setCloudStatus(t("Saved") + " · " + new Date().toLocaleTimeString(), "online");
+  clearTimeout(saveTimer);
+  clearTimeout(cloudRetryTimer);
+  cloudRetryTimer = null;
+  if (cloudSaveInFlight) {
+    cloudDirty = true;
+    return;
+  }
+  cloudSaveInFlight = true;
+  cloudDirty = false;
+  try {
+    setCloudStatus(t("Pending sync"), "syncing");
+    const payload = { user_id: currentUser.id, data: state, updated_at: new Date().toISOString() };
+    const { error } = await cloud.from("tracker_data").upsert(payload, { onConflict: "user_id" });
+    if (error) {
+      cloudDirty = true;
+      setCloudStatus(t("Save error: ") + error.message, "");
+      if (currentUser) {
+        cloudRetryTimer = setTimeout(() => {
+          if (cloudDirty && currentUser) syncToCloud();
+        }, 5000);
+      }
+    } else {
+      setCloudStatus(t("Saved") + " · " + new Date().toLocaleTimeString(), "online");
+    }
+  } finally {
+    cloudSaveInFlight = false;
+    if (cloudDirty && currentUser) syncToCloud();
+  }
 }
 
 function queueCloudSave() {
   if (!currentUser || applyingRemote) return;
+  cloudDirty = true;
   clearTimeout(saveTimer);
   setCloudStatus(t("Pending sync"), "syncing");
   saveTimer = setTimeout(syncToCloud, 700);
@@ -199,16 +258,40 @@ async function initCloud() {
   await loadSupabaseSdk();
   if (!cloud) { setCloudStatus(t("Supabase SDK unavailable, local save active"), ""); return; }
   setCloudStatus(t("Ready to sign in"), "");
+
+  if (!cloudListenersBound) {
+    cloudListenersBound = true;
+    window.addEventListener("online", () => {
+      if (cloudDirty && currentUser) syncToCloud();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden" && cloudDirty && currentUser) syncToCloud();
+    });
+    window.addEventListener("pagehide", () => {
+      if (cloudDirty && currentUser) syncToCloud();
+    });
+  }
+
   const { data: { session } } = await cloud.auth.getSession();
   currentUser = session?.user || null;
   updateAccountUI();
   if (currentUser) await syncFromCloud();
 
-  cloud.auth.onAuthStateChange(async (_event, session) => {
+  cloud.auth.onAuthStateChange(async (event, session) => {
     currentUser = session?.user || null;
     updateAccountUI();
-    if (currentUser) await syncFromCloud();
-    else setCloudStatus(t("Signed out, local copy remains in this browser"), "");
+    if (currentUser) {
+      if (event === "SIGNED_IN" || currentUser.id !== syncedUserId) {
+        await syncFromCloud();
+      }
+    } else {
+      syncedUserId = null;
+      cloudDirty = false;
+      clearTimeout(saveTimer);
+      clearTimeout(cloudRetryTimer);
+      cloudRetryTimer = null;
+      setCloudStatus(t("Signed out, local copy remains in this browser"), "");
+    }
   });
 
   document.getElementById("signIn").onclick = async () => {
