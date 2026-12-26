@@ -3,23 +3,8 @@
 ---------------------------------------------------------- */
 const VALID_THEMES = ["dark", "light", "dynamic"];
 const VALID_PHASES = ["dawn", "morning", "day", "sunset", "night"];
-const PHASE_LABEL_KEYS = {
-  dawn: "phaseDawn",
-  morning: "phaseMorning",
-  day: "phaseDaySky",
-  sunset: "phaseSunset",
-  night: "phaseNightSky"
-};
-const PHASE_PREVIEW_TIMES = {
-  dawn: [6, 20],
-  morning: [9, 30],
-  day: [14, 0],
-  sunset: [19, 15],
-  night: [23, 30]
-};
 let theme = VALID_THEMES.includes(localStorage.getItem("ppt_theme")) ? localStorage.getItem("ppt_theme") : "dynamic";
 let dynPreview = VALID_PHASES.includes(localStorage.getItem("ppt_dyn_preview")) ? localStorage.getItem("ppt_dyn_preview") : "";
-let lastAppliedPhase = "";
 
 const SKY_STOP_POS = { 0: 0, 1: 20, 2: 40, 3: 60, 4: 80, 5: 100 };
 const LEGACY_PHASE_POS = { night: 20, sunset: 40, day: 60, morning: 80, dawn: 88 };
@@ -83,12 +68,35 @@ function getAutoSkyPos(now) {
 }
 
 function lerp(a, b, t) { return a + (b - a) * t; }
-function lerpArr(a, b, t) { return a.map((v, i) => lerp(v, b[i], t)); }
+
+function parseColor(value) {
+  if (Array.isArray(value)) return value;
+  if (value[0] === "#") {
+    const hex = value.slice(1);
+    if (hex.length === 3) {
+      return [parseInt(hex[0], 16) * 17, parseInt(hex[1], 16) * 17, parseInt(hex[2], 16) * 17, 1];
+    }
+    const n = parseInt(hex, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255, 1];
+  }
+  const parts = value.match(/[\d.]+/g).map(Number);
+  return [parts[0], parts[1], parts[2], parts.length > 3 ? parts[3] : 1];
+}
+
+function mixValue(a, b, t) {
+  if (typeof a === "number" || typeof b === "number") return lerp(a, b, t);
+  const ca = parseColor(a);
+  const cb = parseColor(b);
+  return ca.map((v, i) => lerp(v, cb[i], t));
+}
+
 function rgbStr(c) { return `rgb(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])})`; }
-function rgbaStr(c) { return `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${c[3].toFixed(3)})`; }
+function rgbaStr(c) { return `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${(c[3] ?? 1).toFixed(3)})`; }
+function withAlpha(c, a) { return [c[0], c[1], c[2], a]; }
 function hexStr(c) {
   return "#" + [c[0], c[1], c[2]].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
 }
+
 function sampleKeyframes(frames, p) {
   if (p <= frames[0].p) return [frames[0], frames[0], 0];
   const last = frames[frames.length - 1];
@@ -102,138 +110,150 @@ function sampleKeyframes(frames, p) {
   }
   return [last, last, 0];
 }
+
 function interpFrame(frames, p) {
   const [a, b, t] = sampleKeyframes(frames, p);
   const out = {};
   for (const key of Object.keys(a)) {
-    if (key !== "p") out[key] = lerpArr(a[key], b[key], t);
+    if (key !== "p") out[key] = mixValue(a[key], b[key], t);
   }
   return out;
 }
 
+function setCssVars(el, vars) {
+  if (!el) return;
+  for (const [name, value] of Object.entries(vars)) el.style.setProperty(name, value);
+}
+
 const SKY_KEYFRAMES = [
-  { p: 0,   top: [13,28,32],    mid: [20,44,48],    bot: [30,58,62],    glow: [86,204,230,0.16],  cloud: [148,208,202,0.07], h1: [20,44,48],   h2: [12,28,32],   part: [168,240,228], sunC: [255,246,214], sunM: [255,206,138], sunE: [232,128,96],  stars: 0.42, aurora: 0.25, meteors: 0.0, sunOp: 0,    moonOp: 0.25, clouds: 0.34, hills: 0.48, parts: 0.38, pat: 0.16, celX: 22, celY: 22, sunSz: 72 },
-  { p: 20,  top: [8,20,26],     mid: [14,34,42],    bot: [22,48,54],    glow: [72,216,196,0.22],  cloud: [128,188,196,0.10], h1: [16,38,44],   h2: [10,24,28],   part: [144,232,255], sunC: [255,238,214], sunM: [255,180,118], sunE: [232,112,92],  stars: 1.0,  aurora: 1.0,  meteors: 1.0, sunOp: 0,    moonOp: 1.0,  clouds: 0.72, hills: 0.90, parts: 0.95, pat: 0.12, celX: 50, celY: 16, sunSz: 72 },
-  { p: 30,  top: [18,30,42],    mid: [40,46,62],    bot: [86,62,72],    glow: [204,132,114,0.34], cloud: [176,144,154,0.22], h1: [32,38,50],   h2: [18,22,32],   part: [255,220,164], sunC: [255,238,214], sunM: [255,180,118], sunE: [232,112,92],  stars: 0.70, aurora: 0.50, meteors: 0.22,sunOp: 0.45, moonOp: 0.32, clouds: 0.86, hills: 0.92, parts: 0.88, pat: 0.10, celX: 66, celY: 28, sunSz: 84 },
-  { p: 40,  top: [44,40,62],    mid: [98,66,78],    bot: [192,108,88],  glow: [242,148,96,0.48],  cloud: [232,158,144,0.38], h1: [58,44,60],   h2: [34,26,40],   part: [255,214,148], sunC: [255,240,218], sunM: [255,190,128], sunE: [232,116,92],  stars: 0.36, aurora: 0.16, meteors: 0.0, sunOp: 0.95, moonOp: 0.0,  clouds: 0.95, hills: 0.92, parts: 0.82, pat: 0.09, celX: 74, celY: 36, sunSz: 90 },
-  { p: 47,  top: [88,82,106],   mid: [152,118,128], bot: [228,162,134], glow: [255,194,148,0.52], cloud: [246,210,200,0.62], h1: [104,88,104], h2: [72,62,78],   part: [255,228,176], sunC: [255,246,226], sunM: [255,212,162], sunE: [240,148,116], stars: 0.14, aurora: 0.04, meteors: 0.0, sunOp: 1.0,  moonOp: 0.0,  clouds: 0.98, hills: 0.90, parts: 0.78, pat: 0.09, celX: 66, celY: 30, sunSz: 84 },
-  { p: 53,  top: [134,164,178], mid: [200,192,194], bot: [244,214,190], glow: [255,230,188,0.56], cloud: [255,244,236,0.80], h1: [148,166,162],h2: [118,136,134],part: [255,240,194], sunC: [255,252,242], sunM: [255,236,196], sunE: [244,194,152], stars: 0.03, aurora: 0.0,  meteors: 0.0, sunOp: 1.0,  moonOp: 0.0,  clouds: 1.0,  hills: 0.88, parts: 0.75, pat: 0.10, celX: 60, celY: 22, sunSz: 76 },
-  { p: 60,  top: [176,216,212], mid: [224,238,232], bot: [244,240,228], glow: [255,248,214,0.58], cloud: [255,255,252,0.88], h1: [168,208,186],h2: [138,182,160],part: [255,248,212], sunC: [255,255,255], sunM: [255,248,220], sunE: [252,226,158], stars: 0.0,  aurora: 0.0,  meteors: 0.0, sunOp: 1.0,  moonOp: 0.0,  clouds: 1.0,  hills: 0.88, parts: 0.72, pat: 0.11, celX: 52, celY: 16, sunSz: 70 },
-  { p: 80,  top: [196,228,220], mid: [232,242,234], bot: [244,239,226], glow: [255,244,202,0.55], cloud: [255,255,252,0.84], h1: [182,216,196],h2: [152,192,172],part: [252,238,184], sunC: [255,255,255], sunM: [255,244,206], sunE: [252,218,144], stars: 0.0,  aurora: 0.0,  meteors: 0.0, sunOp: 0.90, moonOp: 0.0,  clouds: 0.90, hills: 0.76, parts: 0.62, pat: 0.13, celX: 28, celY: 26, sunSz: 74 },
-  { p: 100, top: [243,239,230], mid: [241,236,226], bot: [236,230,218], glow: [255,244,218,0.30], cloud: [255,253,249,0.40], h1: [216,214,200],h2: [202,200,186],part: [232,218,176], sunC: [255,255,255], sunM: [255,246,216], sunE: [248,226,172], stars: 0.0,  aurora: 0.0,  meteors: 0.0, sunOp: 0.0,  moonOp: 0.0,  clouds: 0.22, hills: 0.25, parts: 0.20, pat: 0.18, celX: 50, celY: 16, sunSz: 68 }
+  { p: 0,   top: "#0d1c20",    mid: "#142c30",    bot: "#1e3a3e",    glow: "rgba(86,204,230,0.16)",  cloud: "rgba(148,208,202,0.07)", h1: "#142c30",   h2: "#0c1c20",   part: "#a8f0e4", sunC: "#fff6d6", sunM: "#ffce8a", sunE: "#e88060",  stars: 0.42, aurora: 0.25, meteors: 0.0, sunOp: 0,    moonOp: 0.25, clouds: 0.34, hills: 0.48, parts: 0.38, pat: 0.16, celX: 22, celY: 22, sunSz: 72 },
+  { p: 20,  top: "#08141a",     mid: "#0e222a",    bot: "#163036",    glow: "rgba(72,216,196,0.22)",  cloud: "rgba(128,188,196,0.10)", h1: "#10262c",   h2: "#0a181c",   part: "#90e8ff", sunC: "#ffeed6", sunM: "#ffb476", sunE: "#e8705c",  stars: 1.0,  aurora: 1.0,  meteors: 1.0, sunOp: 0,    moonOp: 1.0,  clouds: 0.72, hills: 0.90, parts: 0.95, pat: 0.12, celX: 50, celY: 16, sunSz: 72 },
+  { p: 30,  top: "#121e2a",    mid: "#282e3e",    bot: "#563e48",    glow: "rgba(204,132,114,0.34)", cloud: "rgba(176,144,154,0.22)", h1: "#202632",   h2: "#121620",   part: "#ffdca4", sunC: "#ffeed6", sunM: "#ffb476", sunE: "#e8705c",  stars: 0.70, aurora: 0.50, meteors: 0.22,sunOp: 0.45, moonOp: 0.32, clouds: 0.86, hills: 0.92, parts: 0.88, pat: 0.10, celX: 66, celY: 28, sunSz: 84 },
+  { p: 40,  top: "#2c283e",    mid: "#62424e",    bot: "#c06c58",  glow: "rgba(242,148,96,0.48)",  cloud: "rgba(232,158,144,0.38)", h1: "#3a2c3c",   h2: "#221a28",   part: "#ffd694", sunC: "#fff0da", sunM: "#ffbe80", sunE: "#e8745c",  stars: 0.36, aurora: 0.16, meteors: 0.0, sunOp: 0.95, moonOp: 0.0,  clouds: 0.95, hills: 0.92, parts: 0.82, pat: 0.09, celX: 74, celY: 36, sunSz: 90 },
+  { p: 47,  top: "#58526a",   mid: "#987680", bot: "#e4a286", glow: "rgba(255,194,148,0.52)", cloud: "rgba(246,210,200,0.62)", h1: "#685868", h2: "#483e4e",   part: "#ffe4b0", sunC: "#fff6e2", sunM: "#ffd4a2", sunE: "#f09474", stars: 0.14, aurora: 0.04, meteors: 0.0, sunOp: 1.0,  moonOp: 0.0,  clouds: 0.98, hills: 0.90, parts: 0.78, pat: 0.09, celX: 66, celY: 30, sunSz: 84 },
+  { p: 53,  top: "#86a4b2", mid: "#c8c0c2", bot: "#f4d6be", glow: "rgba(255,230,188,0.56)", cloud: "rgba(255,244,236,0.80)", h1: "#94a6a2",h2: "#768886",part: "#fff0c2", sunC: "#fffcf2", sunM: "#ffecc4", sunE: "#f4c298", stars: 0.03, aurora: 0.0,  meteors: 0.0, sunOp: 1.0,  moonOp: 0.0,  clouds: 1.0,  hills: 0.88, parts: 0.75, pat: 0.10, celX: 60, celY: 22, sunSz: 76 },
+  { p: 60,  top: "#b0d8d4", mid: "#e0eee8", bot: "#f4f0e4", glow: "rgba(255,248,214,0.58)", cloud: "rgba(255,255,252,0.88)", h1: "#a8d0ba",h2: "#8ab6a0",part: "#fff8d4", sunC: "#ffffff", sunM: "#fff8dc", sunE: "#fce29e", stars: 0.0,  aurora: 0.0,  meteors: 0.0, sunOp: 1.0,  moonOp: 0.0,  clouds: 1.0,  hills: 0.88, parts: 0.72, pat: 0.11, celX: 52, celY: 16, sunSz: 70 },
+  { p: 80,  top: "#c4e4dc", mid: "#e8f2ea", bot: "#f4efe2", glow: "rgba(255,244,202,0.55)", cloud: "rgba(255,255,252,0.84)", h1: "#b6d8c4",h2: "#98c0ac",part: "#fceeb8", sunC: "#ffffff", sunM: "#fff4ce", sunE: "#fcda90", stars: 0.0,  aurora: 0.0,  meteors: 0.0, sunOp: 0.90, moonOp: 0.0,  clouds: 0.90, hills: 0.76, parts: 0.62, pat: 0.13, celX: 28, celY: 26, sunSz: 74 },
+  { p: 100, top: "#f3efe6", mid: "#f1ece2", bot: "#ece6da", glow: "rgba(255,244,218,0.30)", cloud: "rgba(255,253,249,0.40)", h1: "#d8d6c8",h2: "#cac8ba",part: "#e8dab0", sunC: "#ffffff", sunM: "#fff6d8", sunE: "#f8e2ac", stars: 0.0,  aurora: 0.0,  meteors: 0.0, sunOp: 0.0,  moonOp: 0.0,  clouds: 0.22, hills: 0.25, parts: 0.20, pat: 0.18, celX: 50, celY: 16, sunSz: 68 }
 ];
 
 const UI_FRAMES = [
-  { p: 0,   bg: [15,31,34],    surf: [20,39,43,0.88],    raised: [28,53,58,0.92],    deep: [13,27,30,0.86],    top: [14,29,32,0.86],    acc: [82,214,164], bd: [176,226,210,0.14], bds: [176,226,210,0.26], trk: [176,226,210,0.12] },
-  { p: 20,  bg: [10,24,30],    surf: [14,32,38,0.84],    raised: [22,46,54,0.90],    deep: [8,20,25,0.84],     top: [10,25,31,0.84],    acc: [76,212,188], bd: [168,224,220,0.14], bds: [168,224,220,0.25], trk: [168,224,220,0.11] },
-  { p: 35,  bg: [26,30,42],    surf: [34,38,52,0.84],    raised: [46,50,66,0.90],    deep: [20,24,34,0.82],    top: [24,28,40,0.82],    acc: [236,150,104],bd: [242,224,218,0.13], bds: [242,224,218,0.24], trk: [242,224,218,0.12] },
-  { p: 44,  bg: [58,48,64],    surf: [66,54,72,0.85],    raised: [82,66,86,0.90],    deep: [48,38,54,0.82],    top: [58,48,64,0.82],    acc: [238,158,108],bd: [248,226,220,0.15], bds: [248,226,220,0.26], trk: [248,226,220,0.13] },
-  { p: 48,  bg: [100,86,102],  surf: [110,94,110,0.86],  raised: [126,108,124,0.90], deep: [86,72,88,0.82],    top: [100,86,102,0.84],  acc: [230,136,100],bd: [255,238,230,0.18], bds: [255,238,230,0.30], trk: [255,238,230,0.14] },
-  { p: 52,  bg: [184,174,174], surf: [194,184,182,0.88], raised: [206,196,192,0.92], deep: [170,160,160,0.80], top: [190,180,178,0.86], acc: [196,96,80],  bd: [66,54,50,0.14],    bds: [66,54,50,0.24],    trk: [66,54,50,0.12] },
-  { p: 56,  bg: [224,220,212], surf: [234,230,222,0.90], raised: [226,222,212,0.93], deep: [214,208,198,0.78], top: [236,232,224,0.86], acc: [24,102,76], bd: [46,68,58,0.12],    bds: [46,68,58,0.22],    trk: [46,68,58,0.10] },
-  { p: 62,  bg: [232,238,232], surf: [255,253,249,0.92], raised: [244,239,230,0.94], deep: [230,226,216,0.78], top: [252,249,243,0.88], acc: [36,139,99],  bd: [46,68,58,0.12],    bds: [46,68,58,0.22],    trk: [46,68,58,0.10] },
-  { p: 80,  bg: [236,240,232], surf: [255,253,249,0.93], raised: [244,240,230,0.95], deep: [232,226,214,0.79], top: [252,249,243,0.88], acc: [34,136,96],  bd: [46,68,58,0.12],    bds: [46,68,58,0.22],    trk: [46,68,58,0.10] },
-  { p: 100, bg: [243,239,230], surf: [255,253,249,0.95], raised: [244,239,230,0.96], deep: [232,226,214,0.82], top: [252,249,243,0.92], acc: [36,139,99],  bd: [46,68,58,0.12],    bds: [46,68,58,0.22],    trk: [46,68,58,0.10] }
+  { p: 0,   bg: "#0f1f22",    surf: "rgba(20,39,43,0.88)",    raised: "rgba(28,53,58,0.92)",    deep: "rgba(13,27,30,0.86)",    top: "rgba(14,29,32,0.86)",    acc: "#52d6a4", line: "#b0e2d2", lineA: [0.14,0.26,0.12] },
+  { p: 20,  bg: "#0a181e",    surf: "rgba(14,32,38,0.84)",    raised: "rgba(22,46,54,0.90)",    deep: "rgba(8,20,25,0.84)",     top: "rgba(10,25,31,0.84)",    acc: "#4cd4bc", line: "#a8e0dc", lineA: [0.14,0.25,0.11] },
+  { p: 35,  bg: "#1a1e2a",    surf: "rgba(34,38,52,0.84)",    raised: "rgba(46,50,66,0.90)",    deep: "rgba(20,24,34,0.82)",    top: "rgba(24,28,40,0.82)",    acc: "#ec9668",line: "#f2e0da", lineA: [0.13,0.24,0.12] },
+  { p: 44,  bg: "#3a3040",    surf: "rgba(66,54,72,0.85)",    raised: "rgba(82,66,86,0.90)",    deep: "rgba(48,38,54,0.82)",    top: "rgba(58,48,64,0.82)",    acc: "#ee9e6c",line: "#f8e2dc", lineA: [0.15,0.26,0.13] },
+  { p: 48,  bg: "#645666",  surf: "rgba(110,94,110,0.86)",  raised: "rgba(126,108,124,0.90)", deep: "rgba(86,72,88,0.82)",    top: "rgba(100,86,102,0.84)",  acc: "#e68864",line: "#ffeee6", lineA: [0.18,0.30,0.14] },
+  { p: 52,  bg: "#b8aeae", surf: "rgba(194,184,182,0.88)", raised: "rgba(206,196,192,0.92)", deep: "rgba(170,160,160,0.80)", top: "rgba(190,180,178,0.86)", acc: "#c46050",  line: "#423632", lineA: [0.14,0.24,0.12] },
+  { p: 56,  bg: "#e0dcd4", surf: "rgba(234,230,222,0.90)", raised: "rgba(226,222,212,0.93)", deep: "rgba(214,208,198,0.78)", top: "rgba(236,232,224,0.86)", acc: "#18664c", line: "#2e443a", lineA: [0.12,0.22,0.10] },
+  { p: 62,  bg: "#e8eee8", surf: "rgba(255,253,249,0.92)", raised: "rgba(244,239,230,0.94)", deep: "rgba(230,226,216,0.78)", top: "rgba(252,249,243,0.88)", acc: "#248b63",  line: "#2e443a", lineA: [0.12,0.22,0.10] },
+  { p: 80,  bg: "#ecf0e8", surf: "rgba(255,253,249,0.93)", raised: "rgba(244,240,230,0.95)", deep: "rgba(232,226,214,0.79)", top: "rgba(252,249,243,0.88)", acc: "#228860",  line: "#2e443a", lineA: [0.12,0.22,0.10] },
+  { p: 100, bg: "#f3efe6", surf: "rgba(255,253,249,0.95)", raised: "rgba(244,239,230,0.96)", deep: "rgba(232,226,214,0.82)", top: "rgba(252,249,243,0.92)", acc: "#248b63",  line: "#2e443a", lineA: [0.12,0.22,0.10] }
 ];
 
 // The surface palettes never blend across the 50% tone switch: crossfading them
 // through mid-gray made captions and accent labels unreadable around twilight.
 const TWILIGHT_DARK_FRAMES = [
-  { p: 35, surf: [34,38,52,0.84],   raised: [46,50,66,0.90],   deep: [20,24,34,0.82],   top: [24,28,40,0.82],   acc: [236,150,104], bd: [242,224,218,0.13], bds: [242,224,218,0.24], trk: [242,224,218,0.12], ink: [244,237,232], sec: [196,179,188], mut: [151,135,150], warn: [242,182,109], danger: [240,101,106], onAcc: [38,22,14] },
-  { p: 44, surf: [62,50,74,0.88],   raised: [78,62,90,0.92],   deep: [45,36,54,0.84],   top: [55,44,65,0.86],   acc: [255,194,140], bd: [255,236,240,0.18], bds: [255,236,240,0.30], trk: [255,236,240,0.15], ink: [247,241,238], sec: [232,218,227], mut: [217,202,214], warn: [255,217,163], danger: [255,179,182], onAcc: [38,22,14] },
-  { p: 45, surf: [66,53,78,0.88],   raised: [80,64,92,0.92],   deep: [47,37,56,0.85],   top: [57,45,67,0.86],   acc: [255,196,144], bd: [255,238,242,0.18], bds: [255,238,242,0.30], trk: [255,238,242,0.15], ink: [247,241,238], sec: [232,218,227], mut: [217,202,214], warn: [255,217,163], danger: [255,179,182], onAcc: [38,22,14] },
-  { p: 50, surf: [70,56,82,0.90],   raised: [84,68,96,0.93],   deep: [50,40,60,0.86],   top: [60,48,70,0.88],   acc: [255,202,152], bd: [255,238,242,0.20], bds: [255,238,242,0.34], trk: [255,238,242,0.16], ink: [247,241,238], sec: [232,218,227], mut: [217,202,214], warn: [255,217,163], danger: [255,179,182], onAcc: [38,22,14] }
+  { p: 35, surf: "rgba(34,38,52,0.84)",   raised: "rgba(46,50,66,0.90)",   deep: "rgba(20,24,34,0.82)",   top: "rgba(24,28,40,0.82)",   acc: "#ec9668", line: "#f2e0da", lineA: [0.13,0.24,0.12], ink: "#f4ede8", sec: "#c4b3bc", mut: "#978796", warn: "#f2b66d", danger: "#f0656a", onAcc: "#26160e" },
+  { p: 44, surf: "rgba(62,50,74,0.88)",   raised: "rgba(78,62,90,0.92)",   deep: "rgba(45,36,54,0.84)",   top: "rgba(55,44,65,0.86)",   acc: "#ffc28c", line: "#ffecf0", lineA: [0.18,0.30,0.15], ink: "#f7f1ee", sec: "#e8dae3", mut: "#d9cad6", warn: "#ffd9a3", danger: "#ffb3b6", onAcc: "#26160e" },
+  { p: 45, surf: "rgba(66,53,78,0.88)",   raised: "rgba(80,64,92,0.92)",   deep: "rgba(47,37,56,0.85)",   top: "rgba(57,45,67,0.86)",   acc: "#ffc490", line: "#ffeef2", lineA: [0.18,0.30,0.15], ink: "#f7f1ee", sec: "#e8dae3", mut: "#d9cad6", warn: "#ffd9a3", danger: "#ffb3b6", onAcc: "#26160e" },
+  { p: 50, surf: "rgba(70,56,82,0.90)",   raised: "rgba(84,68,96,0.93)",   deep: "rgba(50,40,60,0.86)",   top: "rgba(60,48,70,0.88)",   acc: "#ffca98", line: "#ffeef2", lineA: [0.20,0.34,0.16], ink: "#f7f1ee", sec: "#e8dae3", mut: "#d9cad6", warn: "#ffd9a3", danger: "#ffb3b6", onAcc: "#26160e" }
 ];
 const TWILIGHT_LIGHT_FRAMES = [
-  { p: 50, surf: [255,250,247,0.88], raised: [255,252,249,0.94], deep: [241,235,232,0.90], top: [252,247,244,0.90], acc: [143,56,36], bd: [46,35,40,0.16], bds: [46,35,40,0.28], trk: [46,35,40,0.12], ink: [22,27,32], sec: [48,59,66], mut: [63,74,81], warn: [117,64,0], danger: [159,28,34], onAcc: [255,250,247] },
-  { p: 52, surf: [255,251,247,0.88], raised: [252,245,238,0.94], deep: [241,233,225,0.90], top: [250,242,234,0.90], acc: [138,56,36], bd: [46,35,40,0.16], bds: [46,35,40,0.28], trk: [46,35,40,0.12], ink: [20,26,31], sec: [44,56,63], mut: [58,69,76], warn: [112,64,2], danger: [155,28,34], onAcc: [255,250,247] },
-  { p: 54, surf: [250,244,236,0.90], raised: [248,240,230,0.94], deep: [238,230,220,0.90], top: [246,238,229,0.90], acc: [24,102,76], bd: [50,42,34,0.16], bds: [50,42,34,0.28], trk: [50,42,34,0.12], ink: [20,26,31], sec: [44,56,63], mut: [58,69,76], warn: [112,64,2], danger: [155,28,34], onAcc: [255,250,247] },
-  { p: 56, surf: [234,230,222,0.90], raised: [226,222,212,0.93], deep: [214,208,198,0.78], top: [236,232,224,0.86], acc: [24,102,76], bd: [46,68,58,0.12], bds: [46,68,58,0.22], trk: [46,68,58,0.10], ink: [20,26,31], sec: [44,56,63], mut: [58,69,76], warn: [112,64,2], danger: [155,28,34], onAcc: [255,250,247] },
-  { p: 62, surf: [255,253,249,0.92], raised: [244,239,230,0.94], deep: [230,226,216,0.78], top: [252,249,243,0.88], acc: [36,139,99], bd: [46,68,58,0.12], bds: [46,68,58,0.22], trk: [46,68,58,0.10], ink: [23,28,34], sec: [75,85,98], mut: [108,118,132], warn: [161,98,7], danger: [220,38,38], onAcc: [255,250,247] }
+  { p: 50, surf: "rgba(255,250,247,0.88)", raised: "rgba(255,252,249,0.94)", deep: "rgba(241,235,232,0.90)", top: "rgba(252,247,244,0.90)", acc: "#8f3824", line: "#2e2328", lineA: [0.16,0.28,0.12], ink: "#161b20", sec: "#303b42", mut: "#3f4a51", warn: "#754000", danger: "#9f1c22", onAcc: "#fffaf7" },
+  { p: 52, surf: "rgba(255,251,247,0.88)", raised: "rgba(252,245,238,0.94)", deep: "rgba(241,233,225,0.90)", top: "rgba(250,242,234,0.90)", acc: "#8a3824", line: "#2e2328", lineA: [0.16,0.28,0.12], ink: "#141a1f", sec: "#2c383f", mut: "#3a454c", warn: "#704002", danger: "#9b1c22", onAcc: "#fffaf7" },
+  { p: 54, surf: "rgba(250,244,236,0.90)", raised: "rgba(248,240,230,0.94)", deep: "rgba(238,230,220,0.90)", top: "rgba(246,238,229,0.90)", acc: "#18664c", line: "#322a22", lineA: [0.16,0.28,0.12], ink: "#141a1f", sec: "#2c383f", mut: "#3a454c", warn: "#704002", danger: "#9b1c22", onAcc: "#fffaf7" },
+  { p: 56, surf: "rgba(234,230,222,0.90)", raised: "rgba(226,222,212,0.93)", deep: "rgba(214,208,198,0.78)", top: "rgba(236,232,224,0.86)", acc: "#18664c", line: "#2e443a", lineA: [0.12,0.22,0.10], ink: "#141a1f", sec: "#2c383f", mut: "#3a454c", warn: "#704002", danger: "#9b1c22", onAcc: "#fffaf7" },
+  { p: 62, surf: "rgba(255,253,249,0.92)", raised: "rgba(244,239,230,0.94)", deep: "rgba(230,226,216,0.78)", top: "rgba(252,249,243,0.88)", acc: "#248b63", line: "#2e443a", lineA: [0.12,0.22,0.10], ink: "#171c22", sec: "#4b5562", mut: "#6c7684", warn: "#a16207", danger: "#dc2626", onAcc: "#fffaf7" }
 ];
 const TWILIGHT_INK_PROPS = ["--ink", "--ink-secondary", "--ink-muted", "--warn-ink", "--danger", "--on-accent"];
 
+function getPhaseAtPos(p) {
+  if (p < 30) return "night";
+  if (p < 50) return "sunset";
+  if (p < 70) return "day";
+  if (p < 90) return "morning";
+  return "day";
+}
+
+function getTwilightPalette(p, tone) {
+  if (tone === "dark" && p >= 35) return interpFrame(TWILIGHT_DARK_FRAMES, p);
+  if (tone === "light" && p < 62) return interpFrame(TWILIGHT_LIGHT_FRAMES, p);
+  return null;
+}
+
 function applySkyAtPos(pos) {
   const p = Math.max(0, Math.min(100, Number(pos) || 0));
-  const [a, b, t] = sampleKeyframes(SKY_KEYFRAMES, p);
+  const sky = interpFrame(SKY_KEYFRAMES, p);
   const root = document.documentElement;
   const scene = document.getElementById("skyScene");
   const tone = p < 50 ? "dark" : "light";
-  const phase = p < 10 ? "night" : p < 30 ? "night" : p < 50 ? "sunset" : p < 70 ? "day" : p < 90 ? "morning" : "day";
+  const phase = getPhaseAtPos(p);
   root.dataset.theme = "dynamic";
   root.dataset.tone = tone;
   root.dataset.phase = phase;
-  lastAppliedPhase = phase;
 
-  const topC = lerpArr(a.top, b.top, t);
-  const midC = lerpArr(a.mid, b.mid, t);
-  const botC = lerpArr(a.bot, b.bot, t);
-  const glowC = lerpArr(a.glow, b.glow, t);
-  const cloudC = lerpArr(a.cloud, b.cloud, t);
-  const h1C = lerpArr(a.h1, b.h1, t);
-  const h2C = lerpArr(a.h2, b.h2, t);
-  const partC = lerpArr(a.part, b.part, t);
-  const sCore = lerpArr(a.sunC, b.sunC, t);
-  const sMid = lerpArr(a.sunM, b.sunM, t);
-  const sEdge = lerpArr(a.sunE, b.sunE, t);
+  setCssVars(root, {
+    "--sky-top": rgbStr(sky.top),
+    "--sky-mid": rgbStr(sky.mid),
+    "--sky-bot": rgbStr(sky.bot),
+    "--sky-glow": rgbaStr(sky.glow),
+    "--cloud-fill": rgbaStr(sky.cloud),
+    "--hill-1": rgbStr(sky.h1),
+    "--hill-2": rgbStr(sky.h2),
+    "--particle-color": rgbStr(sky.part)
+  });
 
-  const rs = root.style;
-  rs.setProperty("--sky-top", rgbStr(topC));
-  rs.setProperty("--sky-mid", rgbStr(midC));
-  rs.setProperty("--sky-bot", rgbStr(botC));
-  rs.setProperty("--sky-glow", rgbaStr(glowC));
-  rs.setProperty("--cloud-fill", rgbaStr(cloudC));
-  rs.setProperty("--hill-1", rgbStr(h1C));
-  rs.setProperty("--hill-2", rgbStr(h2C));
-  rs.setProperty("--particle-color", rgbStr(partC));
-
-  const fullUi = interpFrame(UI_FRAMES, p);
-  const twilightUi = p >= 35 && p < 50 ? interpFrame(TWILIGHT_DARK_FRAMES, p)
-    : p >= 50 && p < 62 ? interpFrame(TWILIGHT_LIGHT_FRAMES, p) : null;
-  const ui = twilightUi || fullUi;
-  const accC = ui.acc;
-  rs.setProperty("--bg", rgbStr(fullUi.bg));
-  rs.setProperty("--surface", rgbaStr(ui.surf));
-  rs.setProperty("--surface-raised", rgbaStr(ui.raised));
-  rs.setProperty("--surface-deep", rgbaStr(ui.deep));
-  rs.setProperty("--topbar-bg", rgbaStr(ui.top));
-  rs.setProperty("--border", rgbaStr(ui.bd));
-  rs.setProperty("--border-strong", rgbaStr(ui.bds));
-  rs.setProperty("--track", rgbaStr(ui.trk));
-  rs.setProperty("--accent", rgbStr(accC));
-  rs.setProperty("--accent-soft", rgbaStr([accC[0], accC[1], accC[2], tone === "dark" ? 0.14 : 0.11]));
-  rs.setProperty("--accent-border", rgbaStr([accC[0], accC[1], accC[2], tone === "dark" ? 0.34 : 0.28]));
+  const baseUi = interpFrame(UI_FRAMES, p);
+  const twilightUi = getTwilightPalette(p, tone);
+  const ui = twilightUi || baseUi;
+  const accent = ui.acc;
+  setCssVars(root, {
+    "--bg": rgbStr(baseUi.bg),
+    "--surface": rgbaStr(ui.surf),
+    "--surface-raised": rgbaStr(ui.raised),
+    "--surface-deep": rgbaStr(ui.deep),
+    "--topbar-bg": rgbaStr(ui.top),
+    "--border": rgbaStr(withAlpha(ui.line, ui.lineA[0])),
+    "--border-strong": rgbaStr(withAlpha(ui.line, ui.lineA[1])),
+    "--track": rgbaStr(withAlpha(ui.line, ui.lineA[2])),
+    "--accent": rgbStr(accent),
+    "--accent-soft": rgbaStr(withAlpha(accent, tone === "dark" ? 0.14 : 0.11)),
+    "--accent-border": rgbaStr(withAlpha(accent, tone === "dark" ? 0.34 : 0.28))
+  });
   if (twilightUi) {
-    rs.setProperty("--ink", rgbStr(ui.ink));
-    rs.setProperty("--ink-secondary", rgbStr(ui.sec));
-    rs.setProperty("--ink-muted", rgbStr(ui.mut));
-    rs.setProperty("--warn-ink", rgbStr(ui.warn));
-    rs.setProperty("--danger", rgbStr(ui.danger));
-    rs.setProperty("--on-accent", rgbStr(ui.onAcc));
+    setCssVars(root, {
+      "--ink": rgbStr(ui.ink),
+      "--ink-secondary": rgbStr(ui.sec),
+      "--ink-muted": rgbStr(ui.mut),
+      "--warn-ink": rgbStr(ui.warn),
+      "--danger": rgbStr(ui.danger),
+      "--on-accent": rgbStr(ui.onAcc)
+    });
   } else {
-    TWILIGHT_INK_PROPS.forEach(prop => rs.removeProperty(prop));
+    TWILIGHT_INK_PROPS.forEach(prop => root.style.removeProperty(prop));
   }
 
   if (scene) {
-    const ss = scene.style;
-    ss.setProperty("--cel-x", `${lerp(a.celX, b.celX, t).toFixed(2)}%`);
-    ss.setProperty("--cel-y", `${lerp(a.celY, b.celY, t).toFixed(2)}%`);
-    ss.setProperty("--stars-op", lerp(a.stars, b.stars, t).toFixed(3));
-    ss.setProperty("--aurora-op", lerp(a.aurora, b.aurora, t).toFixed(3));
-    ss.setProperty("--meteors-op", lerp(a.meteors, b.meteors, t).toFixed(3));
-    ss.setProperty("--sun-op", lerp(a.sunOp, b.sunOp, t).toFixed(3));
-    ss.setProperty("--moon-op", lerp(a.moonOp, b.moonOp, t).toFixed(3));
-    ss.setProperty("--clouds-op", lerp(a.clouds, b.clouds, t).toFixed(3));
-    ss.setProperty("--hills-op", lerp(a.hills, b.hills, t).toFixed(3));
-    ss.setProperty("--particles-op", lerp(a.parts, b.parts, t).toFixed(3));
-    ss.setProperty("--pattern-op", lerp(a.pat, b.pat, t).toFixed(3));
-    ss.setProperty("--sun-size", `${lerp(a.sunSz, b.sunSz, t).toFixed(1)}px`);
-    ss.setProperty("--sun-bg", `radial-gradient(circle,${rgbStr(sCore)} 0%,${rgbStr(sMid)} 50%,${rgbStr(sEdge)} 100%)`);
-    ss.setProperty("--sun-glow", rgbaStr([sEdge[0], sEdge[1], sEdge[2], 0.54]));
+    setCssVars(scene, {
+      "--cel-x": `${sky.celX.toFixed(2)}%`,
+      "--cel-y": `${sky.celY.toFixed(2)}%`,
+      "--stars-op": sky.stars.toFixed(3),
+      "--aurora-op": sky.aurora.toFixed(3),
+      "--meteors-op": sky.meteors.toFixed(3),
+      "--sun-op": sky.sunOp.toFixed(3),
+      "--moon-op": sky.moonOp.toFixed(3),
+      "--clouds-op": sky.clouds.toFixed(3),
+      "--hills-op": sky.hills.toFixed(3),
+      "--particles-op": sky.parts.toFixed(3),
+      "--pattern-op": sky.pat.toFixed(3),
+      "--sun-size": `${sky.sunSz.toFixed(1)}px`,
+      "--sun-bg": `radial-gradient(circle,${rgbStr(sky.sunC)} 0%,${rgbStr(sky.sunM)} 50%,${rgbStr(sky.sunE)} 100%)`,
+      "--sun-glow": rgbaStr(withAlpha(sky.sunE, 0.54))
+    });
   }
 
   const metaTc = document.getElementById("metaThemeColor");
-  if (metaTc) metaTc.content = hexStr(topC);
+  if (metaTc) metaTc.content = hexStr(sky.top);
 
   return { phase, tone, pos: p };
 }
@@ -306,38 +326,6 @@ function initSkyScene() {
     }
     partEl.appendChild(frag);
   }
-}
-
-function getDynamicSkyState() {
-  const isPreview = VALID_PHASES.includes(dynPreview);
-  let hour, minute, phase;
-  if (isPreview) {
-    phase = dynPreview;
-    [hour, minute] = PHASE_PREVIEW_TIMES[phase];
-  } else {
-    const now = new Date();
-    hour = now.getHours();
-    minute = now.getMinutes();
-    phase = (hour >= 5 && hour <= 7) ? "dawn"
-      : (hour >= 8 && hour <= 11) ? "morning"
-      : (hour >= 12 && hour <= 16) ? "day"
-      : (hour >= 17 && hour <= 20) ? "sunset"
-      : "night";
-  }
-  const tone = (phase === "dawn" || phase === "morning" || phase === "day") ? "light" : "dark";
-  const mins = hour * 60 + minute;
-  let arcPct, celX, celY;
-  if (mins >= 300 && mins < 1260) {
-    arcPct = (mins - 300) / (1260 - 300);
-    celX = 12 + arcPct * 76;
-    celY = 44 - Math.sin(arcPct * Math.PI) * 32;
-  } else {
-    const nMins = mins >= 1260 ? mins - 1260 : mins + 180;
-    arcPct = nMins / 480;
-    celX = 16 + arcPct * 68;
-    celY = 34 - Math.sin(arcPct * Math.PI) * 22;
-  }
-  return { phase, tone, hour, minute, celX, celY, arcPct, isPreview };
 }
 
 function applySliderStop(stopIdx) {
