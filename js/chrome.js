@@ -31,7 +31,7 @@ function applyChromeText() {
   document.getElementById("profileNickInput").placeholder = t("Your nickname");
   document.getElementById("profileStarInput").placeholder = t("Star Code (optional)");
   document.getElementById("openShareCardBtn").textContent = t("Player card");
-  document.getElementById("globalSearchInput").placeholder = t("Search…");
+  document.getElementById("globalSearchInput").placeholder = t("Search site");
   document.getElementById("resetLabel").textContent = t("Reset in");
   const sl = document.getElementById("serverLabel"); if (sl) sl.textContent = t("Server");
   const srvSel = document.getElementById("serverSelect");

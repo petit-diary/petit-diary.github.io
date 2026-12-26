@@ -556,7 +556,8 @@
   max-height:420px;
   overflow-y:auto;
   z-index:90;
-  background-color:var(--surface);
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--surface),var(--surface));
   border:1px solid var(--border-strong);
   border-radius:var(--radius-md);
   box-shadow:var(--shadow-float);
