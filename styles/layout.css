@@ -398,8 +398,13 @@
 .credit-chip.is-creator{
   align-self:flex-start;
   padding:3px 10px 3px 3px;
-  border-color:var(--accent-border);
-  background-color:var(--accent-soft);
+  border-color:rgba(245,158,66,0.72);
+  background-color:rgba(245,158,66,0.14);
+}
+:root[data-tone="light"] .credit-chip.is-creator,
+:root[data-theme="light"] .credit-chip.is-creator{
+  border-color:rgba(234,122,46,0.70);
+  background-color:rgba(234,122,46,0.12);
 }
 .credits-list .credit-chip{
   border-color:rgba(236,134,178,0.68);
@@ -445,11 +450,17 @@
 .credit-chip.is-creator .credit-ava{
   width:26px;
   height:26px;
-  border-color:var(--accent-border);
+  border-color:rgba(245,158,66,0.78);
+}
+:root[data-tone="light"] .credit-chip.is-creator .credit-ava,
+:root[data-theme="light"] .credit-chip.is-creator .credit-ava{
+  border-color:rgba(234,122,46,0.76);
 }
 .credit-name{
   font-size:12px;
   font-weight:500;
+  line-height:1;
+  padding-top:1px;
   color:var(--ink);
   white-space:nowrap;
   overflow:hidden;
