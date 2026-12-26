@@ -7711,15 +7711,24 @@ html[data-tone="light"] .garden-grid.tool-plant .garden-plot.is-empty,html[data-
   position:absolute;
   right:2px;
   bottom:2px;
-  width:16px;
-  height:16px;
-  border-radius:4px;
+  width:20px;
+  height:20px;
+  padding:2px;
+  border-radius:5px;
   display:grid;
   place-items:center;
-  background:rgba(7,13,29,0.82);
-  color:var(--pin-color,#93c5fd);
+  background:rgba(7,13,29,0.86);
 }
-.vy-row-type-dot svg{width:11px;height:11px;display:block}
+.vy-row-type-dot img{width:100%;height:100%;object-fit:contain;display:block}
+.vy-chip-pin{
+  width:16px;
+  height:16px;
+  object-fit:contain;
+  flex-shrink:0;
+  border-radius:3px;
+  background:rgba(7,13,29,0.75);
+  padding:1px;
+}
 .vy-ins-thumb{
   width:104px;
   height:66px;
@@ -8492,7 +8501,7 @@ const categories = [
 
 const sources = [
   ["Полная база PetitPlanet.ink","https://petitplanet.ink/database/","2 245 записей: рыбы, насекомые, растения, рецепты, мебель, одежда, материалы и достижения.","petitplanet.ink"],
-  ["Каталог Petit Catalog","https://petitcatalog.com/","Каталог предметов, мебели, комплектов и рецептов.","petitcatalog.com"],
+  ["Каталог Petit Catalog","https://petitcatalog.com/","Каталог предметов, мебели, комплектов, рецептов, официальных иконок, а также карты 36 островков Астровояжа и шансы появления существ.","petitcatalog.com"],
   ["Интерактивный гайд по цветам","https://petitplanet.guide/guides/flower-breeding","13 видов, 49 комбинаций; схема посадки и правила увядания.","petitplanet.guide"],
   ["Коллекции и награды","https://mumu-petitplanet.com/ru/tools/collections/","Наборы Универсопедии и награды за полные коллекции.","mumu-petitplanet.com"]
 ];
@@ -9490,7 +9499,7 @@ const TERMS_EN = {
   "Полная база PetitPlanet.ink":"PetitPlanet.ink Database",
   "2 245 записей: рыбы, насекомые, растения, рецепты, мебель, одежда, материалы и достижения.":"2,245 entries: fish, bugs, plants, recipes, furniture, clothing, materials and achievements.",
   "Каталог Petit Catalog":"Petit Catalog",
-  "Каталог предметов, мебели, комплектов и рецептов.":"Catalogue of items, furniture, outfits and recipes.",
+  "Каталог предметов, мебели, комплектов, рецептов, официальных иконок, а также карты 36 островков Астровояжа и шансы появления существ.":"Catalogue of items, furniture, outfits, recipes, official UI icons, plus interactive maps of all 36 Starsea islets and creature spawn odds.",
   "Интерактивный гайд по цветам":"Interactive Flower Guide",
   "13 видов, 49 комбинаций; схема посадки и правила увядания.":"13 species, 49 recipes; planting layout and wilting rules.",
   "Коллекции и награды":"Collections & Rewards",
@@ -9633,7 +9642,7 @@ function sanitizeProfile(raw) {
   return { nick, avatar, starCode, cardBg, favNeighbor, galaxy, planetName };
 }
 
-const DEFAULT_PHONE_ORDER = ["flowers", "creatures", "plants", "cooking", "furniture", "clothing", "neighbors", "other", "achievements", "sources", "voyage", "games"];
+const DEFAULT_PHONE_ORDER = ["flowers", "plants", "creatures", "neighbors", "achievements", "cooking", "voyage", "games", "clothing", "furniture", "other", "sources"];
 function normalizePhoneOrder(rawArr) {
   const valid = new Set(DEFAULT_PHONE_ORDER);
   const out = [];
@@ -10877,12 +10886,16 @@ const PHONE_ICONS = {
   share: "assets/phone/share.svg?v=3"
 };
 const GAME_ICONS = {
+  flowers: "assets/ui/flowers.png",
   creatures: "assets/ui/creatures.png",
   plants: "assets/ui/plants.png",
   cooking: "assets/ui/cooking.png",
   furniture: "assets/ui/furniture.png",
   clothing: "assets/ui/clothing.png",
-  other: "assets/ui/other.png"
+  neighbors: "assets/ui/neighbors.png",
+  other: "assets/ui/other.png",
+  voyage: "assets/ui/voyage.png",
+  sources: "assets/ui/sources.png"
 };
 const PHONE_APP_COLORS = {
   flowers: ["#b5a6d4", "#2d243c"],
@@ -15653,6 +15666,7 @@ function renderVoyageView() {
     getLang: () => language,
     esc,
     resolveImg,
+    renderCatIcon,
     openItemModal,
     getServerClock,
     flowerData,

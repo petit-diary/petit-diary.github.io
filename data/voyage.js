@@ -831,7 +831,7 @@
           <button type="button" class="vy-row${isSel ? " is-selected" : ""}${st.visited ? " is-visited" : ""}" data-vy-select="${esc(isl.id)}" data-vy-zone-of="${esc(isl.zone)}">
             <span class="vy-row-thumb-wrap">
               <img class="vy-row-thumb" src="assets/voyage/islet-${esc(isl.id)}.webp" alt="" loading="lazy" onerror="this.remove()">
-              <span class="vy-row-type-dot" style="--pin-color:${tp.color}" aria-hidden="true">${tp.svg}</span>
+              <span class="vy-row-type-dot" aria-hidden="true"><img src="assets/voyage/pin-${esc(isl.type)}.webp" alt="" loading="lazy"></span>
             </span>
             <span class="vy-row-body">
               <span class="vy-row-title">${esc(isEn ? isl.en : isl.ru)}</span>
@@ -880,7 +880,7 @@
         <div class="section-head">
           <div class="cat-header">
             <div class="cat-icon-box" style="--app-bg:#7c9cd8;--app-fg:#182746">
-              <svg viewBox="0 0 24 24" class="icon-chunky" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>
+              ${api.renderCatIcon ? api.renderCatIcon("voyage") : `<svg viewBox="0 0 24 24" class="icon-chunky" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>`}
             </div>
             <div>
               <h2>${tLocal(isEn, "Астровояж", "Starsea Voyage")}</h2>
@@ -937,7 +937,7 @@
           </div>
           <div class="vy-chip-row vy-type-chips">
             <button type="button" class="vy-chip${vyType === "" ? " active" : ""}" data-vy-type="">${tLocal(isEn, "Все типы", "All types")}</button>
-            ${Object.entries(TYPES).map(([tid, tp]) => `<button type="button" class="vy-chip${vyType === tid ? " active" : ""}" data-vy-type="${tid}" style="--pin-color:${tp.color}"><span class="vy-chip-dot"></span>${esc(isEn ? tp.en : tp.ru)}</button>`).join("")}
+            ${Object.entries(TYPES).map(([tid, tp]) => `<button type="button" class="vy-chip${vyType === tid ? " active" : ""}" data-vy-type="${tid}" style="--pin-color:${tp.color}"><img class="vy-chip-pin" src="assets/voyage/pin-${tid}.webp" alt="" loading="lazy">${esc(isEn ? tp.en : tp.ru)}</button>`).join("")}
           </div>
         </div>
       </div>
