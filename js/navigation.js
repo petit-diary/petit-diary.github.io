@@ -177,6 +177,8 @@ function goBackPhone() {
   if (active !== "home") switchActiveTab("home", true);
 }
 
+const tabSharedFilters = {};
+
 function switchActiveTab(tabId, skipHistory) {
   if (active === "games" && tabId !== "games" && window.PPT_GAMES) {
     window.PPT_GAMES.unmount();
@@ -186,25 +188,13 @@ function switchActiveTab(tabId, skipHistory) {
   const prevNb = activeNeighborId;
   active = tabId;
   state.tab = active;
-  itemQuery = "";
-  itemSub = "";
-  colStatus = "all";
-  cookTool = "";
-  cookLevel = "";
-  cookBuff = "";
-  clothGroup = "";
-  clothSlot = "";
-  clothStyle = "";
-  furnGroup = "";
-  furnType = "";
-  creaNow = false;
-  creaTime = "";
-  creaWeather = "";
-  creaSeason = "";
-  creaRegion = "";
-  creaHabitat = "";
-  plantKind = "";
-  achPath = "";
+  if (tabId !== prevTab) {
+    tabSharedFilters[prevTab] = { itemQuery, itemSub, colStatus };
+    const savedShared = tabSharedFilters[tabId];
+    itemQuery = savedShared ? savedShared.itemQuery : "";
+    itemSub = savedShared ? savedShared.itemSub : "";
+    colStatus = savedShared ? savedShared.colStatus : "all";
+  }
   if (tabId !== "neighbors") activeNeighborId = "";
   if (!skipHistory && (active !== prevTab || activeNeighborId !== prevNb)) {
     tabHistory.push({ tab: prevTab, neighborId: prevNb });
