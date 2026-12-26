@@ -422,7 +422,7 @@ const I18N_RU = {
   "m": "м",
   "< 1m": "< 1м",
   "Menu": "Меню",
-  "Search… (Ctrl+K)": "Поиск… (Ctrl+K)",
+  "Search…": "Поиск…",
   "Reset in": "До сброса",
   "Server": "Сервер",
   "Europe (UTC+1)": "Европа (UTC+1)",
