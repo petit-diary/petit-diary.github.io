@@ -1,6 +1,6 @@
 // Anonymous visit counter (Abacus). Counts one visit per browser tab session.
 const VISITS_API = "https://abacus.jasoncameron.dev";
-const VISITS_NAMESPACE = "truepickptpl.github.io";
+const VISITS_NAMESPACE = "petit-diary.github.io";
 const VISITS_KEY = "petit-diary";
 let visitCount = null;
 
