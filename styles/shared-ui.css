@@ -1,0 +1,170 @@
+/* Info Callout / Collapsible Rules */
+.rules{
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  background-color:var(--surface-deep);
+  padding:12px 16px;
+  font-size:13px;
+  color:var(--ink-secondary);
+}
+.rules summary{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  font-weight:500;
+  color:var(--ink);
+  list-style:none;
+}
+.rules summary::-webkit-details-marker{display:none}
+.rules summary .icon{color:var(--ink-muted)}
+.rules p{margin:8px 0 0;line-height:1.55;max-width:72ch}
+.info-line{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:12px 16px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  background-color:var(--surface-deep);
+  color:var(--ink-secondary);
+  font-size:13px;
+  margin-bottom:16px;
+}
+.info-line .icon{color:var(--ink-muted)}
+
+/* Tags */
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-size:12px;
+  font-weight:400;
+  line-height:1.33;
+  padding:2px 8px;
+  border-radius:var(--radius-xs);
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+  color:var(--ink-secondary);
+  white-space:nowrap;
+}
+.tag-accent{
+  background-color:var(--accent-soft);
+  border-color:var(--accent-border);
+  color:var(--accent);
+  font-weight:500;
+}
+.tag-rare{
+  background-color:var(--warn-soft);
+  border-color:transparent;
+  color:var(--warn-ink);
+  font-weight:500;
+}
+.tag-quiet{
+  font-size:12px;
+  font-weight:400;
+  color:var(--ink-muted);
+  white-space:nowrap;
+}
+
+/* Species Card */
+.species-card{
+  background-color:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:14px 16px;
+  margin-bottom:10px;
+  box-shadow:var(--shadow-sm);
+  content-visibility:auto;
+  contain-intrinsic-size:auto 220px;
+}
+.species-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:10px;
+}
+.species-id{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.flower-thumb{
+  position:relative;
+  width:60px;
+  height:60px;
+  border-radius:var(--radius-md);
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+  overflow:hidden;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+}
+.flower-thumb img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:4px;
+  display:block;
+  opacity:0;
+  transition:opacity 180ms var(--ease);
+}
+.flower-svg-fallback{
+  width:100%;
+  height:100%;
+  display:grid;
+  place-items:center;
+}
+.species-name{
+  font-size:16px;
+  font-weight:500;
+  color:var(--ink);
+  margin:0;
+  line-height:1.3;
+}
+.species-meta{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:4px;
+  font-size:12px;
+  color:var(--ink-muted);
+}
+.species-prog{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-shrink:0;
+}
+.species-count{
+  font-size:12px;
+  color:var(--ink-secondary);
+  min-width:36px;
+  text-align:right;
+}
+.species-count.complete{color:var(--accent);font-weight:500}
+.mini-bar{
+  width:64px;
+  height:2px;
+  background-color:var(--track);
+  border-radius:2px;
+  overflow:hidden;
+}
+.mini-bar i{
+  display:block;
+  height:100%;
+  width:100%;
+  background-color:var(--accent);
+  transform-origin:left center;
+  transform:scaleX(0);
+  transition:transform 240ms var(--ease);
+}

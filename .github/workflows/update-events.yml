@@ -1,0 +1,40 @@
+name: Refresh events data
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-events
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Refresh data from official sources
+        run: node scripts/update-events.mjs
+
+      - name: Commit updated data
+        run: |
+          if git diff --quiet -- data/events.js; then
+            echo "Events data is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/events.js
+          git commit -m "chore: refresh events from official sources"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

@@ -1,0 +1,582 @@
+function hasActiveCatFilters(catId) {
+  if (itemQuery.trim() || colStatus !== "all" || getColSort(catId) !== "default") return true;
+  if (catId === "clothing") return !!(clothGroup || clothSlot || clothStyle);
+  if (catId === "furniture") return !!(furnGroup || furnType);
+  if (catId === "cooking") return !!(cookTool || cookLevel || cookBuff);
+  if (catId === "creatures") return !!(creaNow || creaTime || creaWeather || creaSeason || creaRegion || creaHabitat);
+  if (catId === "plants") return !!plantKind;
+  if (catId === "achievements") return !!achPath;
+  return false;
+}
+
+function renderOmnidexCategoryView(c, sets) {
+  const st = getOmnidexCatStats(sets);
+  const isEn = language === "en";
+  const loc = isEn ? "en" : "ru";
+  const isCooking = c.id === "cooking" && !!window.COOKING_RECIPES;
+  const isClothing = c.id === "clothing";
+  const isFurniture = c.id === "furniture";
+  const isCreatures = c.id === "creatures" && !!window.ITEM_DETAILS;
+  const isPlants = c.id === "plants";
+  const isAch = c.id === "achievements";
+  const achStats = isAch ? getAchCatStats(sets) : null;
+  const metaMap = window.ITEM_META || {};
+  const colSort = getColSort(c.id);
+  const sortOpts = getSortOptionsForCat(c.id);
+  const allItems = getAllUniqueItems(sets);
+  const origGrpMap = (isClothing || isFurniture) ? getItemOrigGrpMap(sets) : null;
+  const legacyList = state.custom[c.id] || [];
+  const legacyHtml = legacyList.length ? `
+    <details class="rules" style="margin-top:16px">
+      <summary>${ICONS.info}<span>${esc(t("customSavedTitle"))} (${legacyList.length})</span></summary>
+      <div id="items" class="item-grid" style="margin-top:12px">${renderItemGridHtml(c.id)}</div>
+    </details>
+  ` : "";
+
+  let subBarHtml = "";
+  if (isCooking) {
+    const toolMap = new Map();
+    const buffMap = new Map();
+    const lvCounts = new Map(COOK_LEVELS.map(lv => [lv.ru, 0]));
+    for (const r of Object.values(window.COOKING_RECIPES)) {
+      if (r.toolRu) {
+        if (!toolMap.has(r.toolRu)) toolMap.set(r.toolRu, { en: r.toolEn || r.toolRu, count: 0 });
+        toolMap.get(r.toolRu).count++;
+      }
+      if (r.buffRu) {
+        if (!buffMap.has(r.buffRu)) buffMap.set(r.buffRu, { en: r.buffEn || r.buffRu, count: 0 });
+        buffMap.get(r.buffRu).count++;
+      }
+      if (r.lvRu && lvCounts.has(r.lvRu)) lvCounts.set(r.lvRu, lvCounts.get(r.lvRu) + 1);
+    }
+    const tools = [...toolMap.entries()].sort((a, b) => (isEn ? a[1].en : a[0]).localeCompare(isEn ? b[1].en : b[0], loc));
+    const buffs = [...buffMap.entries()].sort((a, b) => (isEn ? a[1].en : a[0]).localeCompare(isEn ? b[1].en : b[0], loc));
+    subBarHtml = `
+      <div class="toolbar toolbar-sub">
+        <select id="cookToolSelect" class="select" aria-label="Tool">
+          <option value="" ${cookTool === "" ? "selected" : ""}>${esc(t("allTools"))} (${st.totalItems})</option>
+          ${tools.map(([ruT, info]) => `<option value="${esc(ruT)}" ${cookTool === ruT ? "selected" : ""}>${esc(isEn ? info.en : ruT)} (${info.count})</option>`).join("")}
+        </select>
+        <select id="cookLevelSelect" class="select" aria-label="Level">
+          <option value="" ${cookLevel === "" ? "selected" : ""}>${esc(t("allLevels"))} (${st.totalItems})</option>
+          ${COOK_LEVELS.map(lv => `<option value="${esc(lv.ru)}" ${cookLevel === lv.ru ? "selected" : ""}>${esc(isEn ? lv.en : lv.ru)} (${lvCounts.get(lv.ru) || 0})</option>`).join("")}
+        </select>
+        ${buffs.length ? `<select id="cookBuffSelect" class="select" aria-label="Buff">
+          <option value="" ${cookBuff === "" ? "selected" : ""}>${esc(t("allBuffs"))}</option>
+          ${buffs.map(([ruB, info]) => `<option value="${esc(ruB)}" ${cookBuff === ruB ? "selected" : ""}>${esc(isEn ? info.en : ruB)} (${info.count})</option>`).join("")}
+        </select>` : ""}
+      </div>
+    `;
+  } else if (isCreatures) {
+    const clk = getServerClock();
+    const curS = clk.season === "winter" ? t("seasonWinter") : (clk.season === "summer" ? t("seasonSummer") : t("seasonSpring"));
+    const curP = clk.isDay ? t("phaseDay") : t("phaseNight");
+    const regMap = new Map();
+    const habMap = new Map();
+    for (const it of allItems) {
+      const det = window.ITEM_DETAILS[it[0]];
+      if (!det || det.t !== "c") continue;
+      if (det.ru[0]) {
+        if (!regMap.has(det.ru[0])) regMap.set(det.ru[0], { en: det.en[0] || det.ru[0], count: 0 });
+        regMap.get(det.ru[0]).count++;
+      }
+      if (det.ru[1]) {
+        if (!habMap.has(det.ru[1])) habMap.set(det.ru[1], { en: det.en[1] || det.ru[1], count: 0 });
+        habMap.get(det.ru[1]).count++;
+      }
+    }
+    const regs = [...regMap.entries()].sort((a, b) => (isEn ? a[1].en : a[0]).localeCompare(isEn ? b[1].en : b[0], loc));
+    const habs = [...habMap.entries()].sort((a, b) => (isEn ? a[1].en : a[0]).localeCompare(isEn ? b[1].en : b[0], loc));
+    subBarHtml = `
+      <div class="toolbar toolbar-sub">
+        <button type="button" class="btn catch-now-btn${creaNow ? " active" : ""}" id="catchNowBtn">
+          <span>${esc(t("catchNowBtn"))}</span>
+          <span class="tab-count" style="opacity:0.8">· ${esc(curP)}, ${esc(curS)}</span>
+        </button>
+        <select id="creaTimeSelect" class="select" aria-label="Time" ${creaNow ? "disabled" : ""}>
+          <option value="" ${creaTime === "" ? "selected" : ""}>${esc(t("allTimes"))}</option>
+          <option value="day" ${creaTime === "day" ? "selected" : ""}>${esc(t("timeDay"))}</option>
+          <option value="night" ${creaTime === "night" ? "selected" : ""}>${esc(t("timeNight"))}</option>
+          <option value="24h" ${creaTime === "24h" ? "selected" : ""}>${esc(t("timeAllDay"))}</option>
+        </select>
+        <select id="creaWeatherSelect" class="select" aria-label="Weather">
+          <option value="" ${creaWeather === "" ? "selected" : ""}>${esc(t("allWeathers"))}</option>
+          <option value="clear" ${creaWeather === "clear" ? "selected" : ""}>${esc(t("weatherClear"))}</option>
+          <option value="rain" ${creaWeather === "rain" ? "selected" : ""}>${esc(t("weatherRain"))}</option>
+          <option value="snow" ${creaWeather === "snow" ? "selected" : ""}>${esc(t("weatherSnow"))}</option>
+        </select>
+        <select id="creaSeasonSelect" class="select" aria-label="Season" ${creaNow ? "disabled" : ""}>
+          <option value="" ${creaSeason === "" ? "selected" : ""}>${esc(t("allSeasons"))}</option>
+          <option value="spring" ${creaSeason === "spring" ? "selected" : ""}>${esc(t("seasonSpring"))}</option>
+          <option value="summer" ${creaSeason === "summer" ? "selected" : ""}>${esc(t("seasonSummer"))}</option>
+          <option value="winter" ${creaSeason === "winter" ? "selected" : ""}>${esc(t("seasonWinter"))}</option>
+        </select>
+        <select id="creaRegionSelect" class="select" aria-label="Region">
+          <option value="" ${creaRegion === "" ? "selected" : ""}>${esc(t("allRegions"))}</option>
+          ${regs.map(([ruR, info]) => `<option value="${esc(ruR)}" ${creaRegion === ruR ? "selected" : ""}>${esc(isEn ? info.en : ruR)} (${info.count})</option>`).join("")}
+        </select>
+        <select id="creaHabitatSelect" class="select" aria-label="Habitat">
+          <option value="" ${creaHabitat === "" ? "selected" : ""}>${esc(t("allHabitats"))}</option>
+          ${habs.map(([ruH, info]) => `<option value="${esc(ruH)}" ${creaHabitat === ruH ? "selected" : ""}>${esc(isEn ? info.en : ruH)} (${info.count})</option>`).join("")}
+        </select>
+      </div>
+    `;
+  } else if (isClothing) {
+    const grpCounts = { sets: 0, event: 0, gacha: 0, glenn: 0, dorjelang: 0, other: 0 };
+    const slotCounts = new Map();
+    const styleMap = new Map();
+    for (const it of allItems) {
+      const k = it[0];
+      const g = origGrpMap.get(k) || "sets";
+      if (g === "sets" || g === "glenn" || g === "dorjelang" || g === "other") grpCounts[g]++;
+      const m = metaMap[k];
+      if (!m) continue;
+      if (m.cx === "event") grpCounts.event++;
+      if (m.bn || m.cx === "gacha") grpCounts.gacha++;
+      if (m.sl) slotCounts.set(m.sl, (slotCounts.get(m.sl) || 0) + 1);
+      if (m.stRu) {
+        if (!styleMap.has(m.stRu)) styleMap.set(m.stRu, { en: m.stEn || m.stRu, count: 0 });
+        styleMap.get(m.stRu).count++;
+      }
+    }
+    const grpOpts = [
+      ["", t("clothAll"), allItems.length],
+      ["sets", t("clothSets"), grpCounts.sets],
+      ["event", t("clothEvent"), grpCounts.event],
+      ["gacha", t("clothGacha"), grpCounts.gacha],
+      ["glenn", t("clothGlenn"), grpCounts.glenn],
+      ["dorjelang", t("clothDorjelang"), grpCounts.dorjelang],
+      ["other", t("clothOther"), grpCounts.other]
+    ].filter(([k, , cnt]) => k === "" || cnt > 0);
+    const styles = [...styleMap.entries()].sort((a, b) => (isEn ? a[1].en : a[0]).localeCompare(isEn ? b[1].en : b[0], loc));
+    subBarHtml = `
+      <div class="toolbar toolbar-sub">
+        <select id="clothGrpSelect" class="select" aria-label="Clothing section">
+          ${grpOpts.map(([k, label, cnt]) => `<option value="${esc(k)}" ${clothGroup === k ? "selected" : ""}>${esc(label)} (${cnt})</option>`).join("")}
+        </select>
+        <select id="clothSlotSelect" class="select" aria-label="Clothing type">
+          <option value="" ${clothSlot === "" ? "selected" : ""}>${esc(t("allClothSlots"))} (${allItems.length})</option>
+          ${CLOTH_SLOTS.filter(sl => slotCounts.get(sl.id) > 0).map(sl => `<option value="${esc(sl.id)}" ${clothSlot === sl.id ? "selected" : ""}>${esc(isEn ? sl.en : sl.ru)} (${slotCounts.get(sl.id)})</option>`).join("")}
+        </select>
+        <select id="clothStyleSelect" class="select" aria-label="Clothing style">
+          <option value="" ${clothStyle === "" ? "selected" : ""}>${esc(t("allClothStyles"))}</option>
+          ${styles.map(([ruS, info]) => `<option value="${esc(ruS)}" ${clothStyle === ruS ? "selected" : ""}>${esc(isEn ? info.en : ruS)} (${info.count})</option>`).join("")}
+        </select>
+      </div>
+    `;
+  } else if (isFurniture) {
+    const grpCounts = { sets: 0, event: 0, gacha: 0, glenn: 0, diy: 0, neighbors: 0, other: 0 };
+    const typeCounts = new Map();
+    for (const it of allItems) {
+      const k = it[0];
+      const g = origGrpMap.get(k) || "sets";
+      if (g === "sets" || g === "glenn" || g === "neighbors" || g === "other") grpCounts[g]++;
+      const m = metaMap[k];
+      if (!m) continue;
+      if (m.cx === "event") grpCounts.event++;
+      if (m.bn || m.cx === "gacha") grpCounts.gacha++;
+      if (m.diy) grpCounts.diy++;
+      if (m.fg) typeCounts.set(m.fg, (typeCounts.get(m.fg) || 0) + 1);
+    }
+    const grpOpts = [
+      ["", t("furnAll"), allItems.length],
+      ["sets", t("furnSets"), grpCounts.sets],
+      ["event", t("furnEvent"), grpCounts.event],
+      ["gacha", t("furnGacha"), grpCounts.gacha],
+      ["glenn", t("furnGlenn"), grpCounts.glenn],
+      ["diy", t("furnDiy"), grpCounts.diy],
+      ["neighbors", t("furnNeighbors"), grpCounts.neighbors],
+      ["other", t("furnOther"), grpCounts.other]
+    ].filter(([k, , cnt]) => k === "" || cnt > 0);
+    subBarHtml = `
+      <div class="toolbar toolbar-sub">
+        <select id="furnGrpSelect" class="select" aria-label="Furniture section">
+          ${grpOpts.map(([k, label, cnt]) => `<option value="${esc(k)}" ${furnGroup === k ? "selected" : ""}>${esc(label)} (${cnt})</option>`).join("")}
+        </select>
+        <select id="furnTypeSelect" class="select" aria-label="Furniture type">
+          <option value="" ${furnType === "" ? "selected" : ""}>${esc(t("allFurnTypes"))} (${allItems.length})</option>
+          ${FURN_GROUPS.filter(fg => typeCounts.get(fg.id) > 0).map(fg => `<option value="${esc(fg.id)}" ${furnType === fg.id ? "selected" : ""}>${esc(isEn ? fg.en : fg.ru)} (${typeCounts.get(fg.id)})</option>`).join("")}
+        </select>
+      </div>
+    `;
+  } else if (isPlants) {
+    let cropCnt = 0;
+    let flCnt = 0;
+    for (const it of allItems) {
+      const det = window.ITEM_DETAILS && window.ITEM_DETAILS[it[0]];
+      if (det && det.t === "fl") flCnt++;
+      else cropCnt++;
+    }
+    subBarHtml = `
+      <div class="toolbar toolbar-sub">
+        <select id="plantKindSelect" class="select" aria-label="Plant kind">
+          <option value="" ${plantKind === "" ? "selected" : ""}>${esc(t("plantAll"))} (${allItems.length})</option>
+          <option value="crop" ${plantKind === "crop" ? "selected" : ""}>${esc(t("plantCrops"))} (${cropCnt})</option>
+          <option value="flower" ${plantKind === "flower" ? "selected" : ""}>${esc(t("plantFlowers"))} (${flCnt})</option>
+        </select>
+      </div>
+    `;
+  } else if (isAch) {
+    const pathMap = new Map();
+    for (const s of sets) {
+      if (s.pathRu && !pathMap.has(s.pathRu)) pathMap.set(s.pathRu, s.pathEn || s.pathRu);
+    }
+    subBarHtml = `
+      <div class="toolbar toolbar-sub">
+        <select id="achPathSelect" class="select" aria-label="Path">
+          <option value="" ${achPath === "" ? "selected" : ""}>${esc(t("achAllPaths"))} (${sets.length})</option>
+          ${[...pathMap.entries()].map(([pRu, pEn]) => `<option value="${esc(pRu)}" ${achPath === pRu ? "selected" : ""}>${esc(isEn ? pEn : pRu)}</option>`).join("")}
+        </select>
+      </div>
+    `;
+  }
+
+  const statsHtml = isAch
+    ? `<div class="cat-view-prog-row">
+        <b class="num" id="colAchStagesKpi">${achStats.doneStages} / ${achStats.totalStages}</b>
+        <span class="prog-meta num" id="colAchLucaKpi" title="${esc(t("achLucaLabel"))}">${LUCA_BOTTLE_SVG}<span>${achStats.doneLuca} / ${achStats.totalLuca}</span></span>
+        <div class="cat-view-progress" aria-hidden="true"><i id="colProgBar" style="transform:scaleX(${achStats.totalStages ? achStats.doneStages / achStats.totalStages : 0})"></i></div>
+        <span class="num" id="colPctKpi">${achStats.pct}%</span>
+      </div>`
+    : `<div class="cat-view-prog-row">
+        <b class="num" id="colItemsKpi">${st.doneItems} / ${st.totalItems}</b>
+        <span class="prog-meta num" id="colSetsKpi">${st.doneSets} / ${st.totalSets} ${esc(t("setsShort"))}</span>
+        <div class="cat-view-progress" aria-hidden="true"><i id="colProgBar" style="transform:scaleX(${st.totalItems ? st.doneItems / st.totalItems : 0})"></i></div>
+        <span class="num" id="colPctKpi">${st.pct}%</span>
+      </div>`;
+
+  const statusOptionsHtml = isAch
+    ? `<option value="all" ${colStatus === "all" ? "selected" : ""}>${esc(t("filterAll"))}</option>
+       <option value="todo" ${colStatus === "todo" ? "selected" : ""}>${esc(t("filterTodo"))}</option>
+       <option value="partial" ${colStatus === "partial" ? "selected" : ""}>${esc(t("achInProgress"))}</option>
+       <option value="done" ${colStatus === "done" ? "selected" : ""}>${esc(t("filterDone"))}</option>
+       <option value="hidden" ${colStatus === "hidden" ? "selected" : ""}>${esc(t("achHiddenOnly"))}</option>`
+    : `<option value="all" ${colStatus === "all" ? "selected" : ""}>${esc(t("filterAll"))}</option>
+       <option value="todo" ${colStatus === "todo" ? "selected" : ""}>${esc(t("filterTodo"))}</option>
+       <option value="done" ${colStatus === "done" ? "selected" : ""}>${esc(t("filterDone"))}</option>
+       <option value="wish" ${colStatus === "wish" ? "selected" : ""}>${esc(t("filterWish"))}</option>
+       ${isCreatures ? `<option value="notDonated" ${colStatus === "notDonated" ? "selected" : ""}>${esc(t("filterNotDonated"))}</option>` : ""}
+       ${isFurniture ? `<option value="noDiy" ${colStatus === "noDiy" ? "selected" : ""}>${esc(t("filterNoDiy"))}</option>` : ""}`;
+
+  const showReset = hasActiveCatFilters(c.id);
+
+  document.getElementById("content").innerHTML = `
+    <div class="card">
+      <div class="section-head">
+        <div class="cat-header">
+          <div class="cat-icon-box">${renderCatIcon(c.id)}</div>
+          <div>
+            <h2>${esc(tr(c.name))}</h2>
+            <p>${esc(tr(c.desc))}</p>
+          </div>
+        </div>
+      </div>
+
+      ${statsHtml}
+
+      <div class="toolbar">
+        <div class="search-box">
+          ${ICONS.search}
+          <input id="colSearch" class="input" type="search" value="${esc(itemQuery)}" placeholder="${esc(isCooking ? t("searchCooking") : t("searchCollections"))}">
+        </div>
+        <button type="button" class="btn filter-toggle-btn${colFiltersOpen ? " active" : ""}" id="colFiltersToggle" aria-expanded="${colFiltersOpen ? "true" : "false"}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          <span>${esc(colFiltersOpen ? t("filtersHide") : t("filtersBtn"))}</span>
+          <span class="filter-active-dot${showReset ? "" : " hidden"}" id="colFiltersDot"></span>
+        </button>
+        ${!isAch ? `
+          <div class="view-toggle" role="group" aria-label="View mode">
+            <button type="button" class="view-btn${colViewMode === "cards" ? " active" : ""}" id="viewCardsBtn" title="${esc(t("viewCardsTitle"))}" aria-label="${esc(t("viewCardsTitle"))}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </button>
+            <button type="button" class="view-btn${colViewMode === "rows" ? " active" : ""}" id="viewRowsBtn" title="${esc(t("viewRowsTitle"))}" aria-label="${esc(t("viewRowsTitle"))}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+          </div>
+        ` : ""}
+      </div>
+      <div class="filters-drawer${colFiltersOpen ? "" : " hidden"}" id="colFiltersDrawer">
+        <div class="toolbar toolbar-sub">
+          <select id="colSortSelect" class="select" aria-label="Sort">
+            ${sortOpts.map(([v, label]) => `<option value="${esc(v)}" ${colSort === v ? "selected" : ""}>${esc(label)}</option>`).join("")}
+          </select>
+          <select id="colStatusFilter" class="select" aria-label="Status">
+            ${statusOptionsHtml}
+          </select>
+          <button type="button" class="btn${showReset ? "" : " hidden"}" id="colResetFilters">${esc(t("resetFilters"))}</button>
+        </div>
+        ${subBarHtml}
+      </div>
+    </div>
+
+    <div id="colList"></div>
+    ${legacyHtml}
+  `;
+
+  const refreshList = () => {
+    renderOmnidexList(c.id, sets);
+    const hasAct = hasActiveCatFilters(c.id);
+    const rb = document.getElementById("colResetFilters");
+    if (rb) rb.classList.toggle("hidden", !hasAct);
+    const dot = document.getElementById("colFiltersDot");
+    if (dot) dot.classList.toggle("hidden", !hasAct);
+  };
+  document.getElementById("colFiltersToggle").onclick = () => {
+    colFiltersOpen = !colFiltersOpen;
+    const btn = document.getElementById("colFiltersToggle");
+    const drawer = document.getElementById("colFiltersDrawer");
+    if (drawer) drawer.classList.toggle("hidden", !colFiltersOpen);
+    if (btn) {
+      btn.classList.toggle("active", colFiltersOpen);
+      btn.setAttribute("aria-expanded", colFiltersOpen ? "true" : "false");
+      const lbl = btn.querySelector("span");
+      if (lbl) lbl.textContent = colFiltersOpen ? t("filtersHide") : t("filtersBtn");
+    }
+  };
+  const debouncedColRefresh = debounce(refreshList, 130);
+
+  document.getElementById("colSearch").oninput = e => {
+    itemQuery = e.target.value;
+    if (!itemQuery) refreshList();
+    else debouncedColRefresh();
+  };
+  document.getElementById("colSortSelect").onchange = e => {
+    setColSort(c.id, e.target.value);
+    refreshList();
+  };
+  document.getElementById("colStatusFilter").onchange = e => {
+    colStatus = e.target.value;
+    refreshList();
+  };
+  const vcBtn = document.getElementById("viewCardsBtn");
+  const vrBtn = document.getElementById("viewRowsBtn");
+  if (vcBtn && vrBtn) {
+    const setMode = (m) => {
+      if (colViewMode === m) return;
+      colViewMode = m;
+      localStorage.setItem("ppt_view_mode", m);
+      vcBtn.classList.toggle("active", m === "cards");
+      vrBtn.classList.toggle("active", m === "rows");
+      refreshList();
+    };
+    vcBtn.onclick = () => setMode("cards");
+    vrBtn.onclick = () => setMode("rows");
+  }
+  document.getElementById("colResetFilters").onclick = () => {
+    itemQuery = "";
+    colStatus = "all";
+    setColSort(c.id, "default");
+    if (isCooking) { cookTool = ""; cookLevel = ""; cookBuff = ""; }
+    if (isClothing) { clothGroup = ""; clothSlot = ""; clothStyle = ""; }
+    if (isFurniture) { furnGroup = ""; furnType = ""; }
+    if (isCreatures) { creaNow = false; creaTime = ""; creaWeather = ""; creaSeason = ""; creaRegion = ""; creaHabitat = ""; }
+    if (isPlants) { plantKind = ""; }
+    if (isAch) { achPath = ""; }
+    renderOmnidexCategoryView(c, sets);
+  };
+
+  if (isCooking) {
+    const toolSel = document.getElementById("cookToolSelect");
+    const lvSel = document.getElementById("cookLevelSelect");
+    const buffSel = document.getElementById("cookBuffSelect");
+    if (toolSel) toolSel.onchange = e => { cookTool = e.target.value; refreshList(); };
+    if (lvSel) lvSel.onchange = e => { cookLevel = e.target.value; refreshList(); };
+    if (buffSel) buffSel.onchange = e => { cookBuff = e.target.value; refreshList(); };
+  }
+  if (isCreatures) {
+    document.getElementById("catchNowBtn").onclick = () => {
+      creaNow = !creaNow;
+      renderOmnidexCategoryView(c, sets);
+    };
+    document.getElementById("creaTimeSelect").onchange = e => { creaTime = e.target.value; refreshList(); };
+    document.getElementById("creaWeatherSelect").onchange = e => { creaWeather = e.target.value; refreshList(); };
+    document.getElementById("creaSeasonSelect").onchange = e => { creaSeason = e.target.value; refreshList(); };
+    document.getElementById("creaRegionSelect").onchange = e => { creaRegion = e.target.value; refreshList(); };
+    document.getElementById("creaHabitatSelect").onchange = e => { creaHabitat = e.target.value; refreshList(); };
+  }
+  if (isClothing) {
+    document.getElementById("clothGrpSelect").onchange = e => { clothGroup = e.target.value; refreshList(); };
+    document.getElementById("clothSlotSelect").onchange = e => { clothSlot = e.target.value; refreshList(); };
+    document.getElementById("clothStyleSelect").onchange = e => { clothStyle = e.target.value; refreshList(); };
+  }
+  if (isFurniture) {
+    document.getElementById("furnGrpSelect").onchange = e => { furnGroup = e.target.value; refreshList(); };
+    document.getElementById("furnTypeSelect").onchange = e => { furnType = e.target.value; refreshList(); };
+  }
+  if (isPlants) {
+    document.getElementById("plantKindSelect").onchange = e => { plantKind = e.target.value; refreshList(); };
+  }
+  if (isAch) {
+    const pSel = document.getElementById("achPathSelect");
+    if (pSel) pSel.onchange = e => { achPath = e.target.value; refreshList(); };
+  }
+
+  bindOmnidexDelegation();
+  renderOmnidexList(c.id, sets);
+  if (legacyList.length) bindCategoryItems(c.id);
+}
+
+function renderCategoryView(c) {
+  const sets = getOmnidexSets(c.id);
+  if (sets) return renderOmnidexCategoryView(c, sets);
+  const list = state.custom[c.id] || [];
+  const doneCnt = list.filter(x => x.done).length;
+  const ratio = list.length ? doneCnt / list.length : 0;
+  const pct = Math.round(ratio * 100);
+  document.getElementById("content").innerHTML = `
+    <div class="card">
+      <div class="section-head">
+        <div class="cat-header">
+          <div class="cat-icon-box">${renderCatIcon(c.id)}</div>
+          <div>
+            <h2>${esc(tr(c.name))}</h2>
+            <p>${esc(tr(c.desc))}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-view-prog-row">
+        <b class="num"><span id="catDoneCount">${doneCnt}</span> / <span id="catAddedCount">${list.length}</span></b>
+        <div class="cat-view-progress" aria-hidden="true"><i id="catProgBar" style="transform:scaleX(${ratio})"></i></div>
+        <span class="num" id="catProgPct">${pct}%</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          ${ICONS.search}
+          <input id="itemSearch" class="input" type="search" value="${esc(itemQuery)}" placeholder="${esc(t("searchItems"))}">
+        </div>
+        <select id="subFilter" class="select">
+          <option value="">${esc(t("allSub"))}</option>
+          ${c.sub.map(s => `<option value="${esc(s)}" ${itemSub === s ? "selected" : ""}>${esc(tr(s))}</option>`).join("")}
+        </select>
+      </div>
+
+      <form class="add-form" id="addItemForm">
+        <input id="newItem" class="input" type="text" placeholder="${esc(t("itemPlaceholder"))}">
+        <select id="newSub" class="select">
+          <option value="">${esc(t("subPlaceholder"))}</option>
+          ${c.sub.map(s => `<option value="${esc(s)}">${esc(tr(s))}</option>`).join("")}
+        </select>
+        <button type="submit" class="btn btn-primary">${ICONS.plus}<span>${esc(t("addBtn"))}</span></button>
+      </form>
+
+      <div id="items" class="item-grid" style="margin-top:16px">${renderItemGridHtml(c.id)}</div>
+    </div>
+  `;
+
+  document.getElementById("addItemForm").onsubmit = e => {
+    e.preventDefault();
+    const input = document.getElementById("newItem");
+    const name = input.value.trim();
+    const sub = document.getElementById("newSub").value;
+    if (!name) return;
+    if (!Array.isArray(state.custom[c.id])) state.custom[c.id] = [];
+    state.custom[c.id].push({ name, sub, done: false });
+    save();
+    input.value = "";
+    updateCustomCatProg(c.id);
+    document.getElementById("items").innerHTML = renderItemGridHtml(c.id);
+    bindCategoryItems(c.id);
+  };
+  const updateCatItems = () => {
+    const itemsEl = document.getElementById("items");
+    if (!itemsEl) return;
+    itemsEl.innerHTML = renderItemGridHtml(c.id);
+    bindCategoryItems(c.id);
+  };
+  const debouncedCatSearch = debounce(updateCatItems, 100);
+  document.getElementById("itemSearch").oninput = e => {
+    itemQuery = e.target.value;
+    if (!itemQuery) updateCatItems();
+    else debouncedCatSearch();
+  };
+  document.getElementById("subFilter").onchange = e => {
+    itemSub = e.target.value;
+    document.getElementById("items").innerHTML = renderItemGridHtml(c.id);
+    bindCategoryItems(c.id);
+  };
+
+  bindCategoryItems(c.id);
+}
+
+function renderSourcesView() {
+  document.getElementById("content").innerHTML = `
+    <div class="card">
+      <div class="section-head">
+        <div class="cat-header">
+          <div class="cat-icon-box">${renderCatIcon("sources")}</div>
+          <div>
+            <h2>${esc(t("sourcesTitle"))}</h2>
+            <p>${esc(t("sourcesSub"))}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="source-grid">
+        ${sources.map(([title, url, desc, domain]) => {
+          const href = (language === "en" && domain === "mumu-petitplanet.com") ? url.replace("/ru/", "/en/") : url;
+          return `
+          <a class="source-card" href="${href}" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="source-title">
+                <span>${esc(tr(title))}</span>
+                ${ICONS.external}
+              </div>
+              <div class="source-desc">${esc(tr(desc))}</div>
+            </div>
+            <div class="source-domain">${esc(domain)}</div>
+          </a>
+        `;
+        }).join("")}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <h2>${esc(t("backupTitle"))}</h2>
+          <p>${esc(t("backupSub"))}</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="export">${ICONS.download}<span>${esc(t("exportBtn"))}</span></button>
+        <button type="button" class="btn" id="import">${ICONS.upload}<span>${esc(t("importBtn"))}</span></button>
+        <input type="file" id="importFile" accept="application/json" class="hidden">
+        <button type="button" class="btn btn-danger" id="reset">${ICONS.trash}<span>${esc(t("resetBtn"))}</span></button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("export").onclick = () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "petit-diary-backup.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+  document.getElementById("import").onclick = () => document.getElementById("importFile").click();
+  document.getElementById("importFile").onchange = async e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      if (!parsed || typeof parsed !== "object" || !parsed.owned || !parsed.custom) throw new Error("bad");
+      state = normalizeState(parsed);
+      save();
+      render();
+      alert(t("backupLoaded"));
+    } catch {
+      alert(t("backupErr"));
+    }
+  };
+  document.getElementById("reset").onclick = () => {
+    if (confirm(t("resetConfirm"))) {
+      state = normalizeState({ profile: state.profile });
+      active = "flowers";
+      save();
+      render();
+    }
+  };
+}

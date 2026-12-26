@@ -1,0 +1,184 @@
+/* Streamlined Account Modal */
+.avatar-toggle-link{
+  border:0;
+  background:transparent;
+  color:var(--accent);
+  font:inherit;
+  font-size:12px;
+  font-weight:500;
+  padding:2px 0;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.avatar-toggle-link:hover{text-decoration:underline}
+.avatar-picker-drawer{
+  margin-top:8px;
+  padding:10px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+}
+.avatar-picker-drawer .profile-sub{margin-top:8px}
+.acc-srv-card{
+  margin-top:12px;
+  padding:11px 12px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+}
+.acc-srv-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.acc-srv-lbl{
+  font-size:12px;
+  font-weight:500;
+  color:var(--ink-secondary);
+}
+.acc-srv-clock{
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--accent);
+  white-space:nowrap;
+}
+.acc-srv-tabs{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:5px;
+}
+.acc-srv-btn{
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--ink-secondary);
+  font:inherit;
+  font-size:12px;
+  font-weight:500;
+  padding:7px 8px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:border-color 140ms var(--ease),color 140ms var(--ease),background-color 140ms var(--ease);
+}
+.acc-srv-btn:hover{color:var(--ink);border-color:var(--border-strong)}
+.acc-srv-btn.active{
+  border-color:var(--accent-border);
+  background:var(--accent-soft);
+  color:var(--accent);
+}
+.acc-signed-out-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:8px;
+  padding:10px 12px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+}
+.acc-signed-out-bar span{
+  font-size:12px;
+  line-height:1.35;
+  color:var(--ink-secondary);
+}
+.acc-back-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  border:0;
+  background:transparent;
+  color:var(--accent);
+  font:inherit;
+  font-size:12.5px;
+  font-weight:500;
+  padding:0 0 8px;
+  cursor:pointer;
+}
+.acc-back-btn:hover{text-decoration:underline}
+
+/* Neighbor Gift Match Chips */
+.rel-group-lbl{
+  font-size:10.5px;
+  font-weight:600;
+  color:var(--ink-muted);
+  margin:6px 0 4px;
+}
+.rel-group-lbl:first-child{margin-top:0}
+.rel-chip.loved{border-color:rgba(244,63,94,.38);background:rgba(244,63,94,.08)}
+.rel-chip.liked{border-color:var(--accent-border);background:var(--accent-soft)}
+.rel-chip.disliked{border-color:var(--danger-border);background:var(--danger-soft);opacity:.88}
+.rel-chip .rel-reason{
+  font-size:10px;
+  color:var(--ink-muted);
+  margin-left:1px;
+}
+.rel-chip .lv-bad{color:var(--danger)}
+.rel-chip .lv-ok{color:var(--accent)}
+.cat-view-progress{
+  height:4px;
+  width:100%;
+  background-color:var(--track);
+  border-radius:999px;
+  overflow:hidden;
+  margin:10px 0 14px;
+}
+.cat-view-progress i{
+  display:block;
+  height:100%;
+  width:100%;
+  background-color:var(--accent);
+  transform-origin:left center;
+  transform:scaleX(0);
+  transition:transform 240ms var(--ease);
+}
+.cat-view-prog-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:12.5px;
+  line-height:1.2;
+  color:var(--ink-muted);
+  margin:0 0 14px;
+}
+.cat-view-prog-row b{
+  color:var(--ink);
+  font-weight:600;
+  white-space:nowrap;
+}
+.cat-view-prog-row .prog-meta{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:12px;
+  line-height:1;
+  color:var(--ink-secondary);
+  white-space:nowrap;
+  padding:3px 8px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+}
+.cat-view-prog-row .prog-meta svg{
+  width:14px;
+  height:14px;
+  flex-shrink:0;
+  display:block;
+}
+.cat-view-prog-row .cat-view-progress{
+  margin:0;
+  flex:1;
+  height:6px;
+  min-width:64px;
+}
+.cat-view-prog-row > span.num:last-child{
+  min-width:34px;
+  text-align:right;
+  font-weight:500;
+  color:var(--ink-secondary);
+  white-space:nowrap;
+}
