@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://truepickptpl.github.io/petit-planet-tracker/sitemap.xml
+Sitemap: https://truepickptpl.github.io/petit-diary/sitemap.xml

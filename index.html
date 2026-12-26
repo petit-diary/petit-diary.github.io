@@ -4,109 +4,112 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){var d=document.documentElement,m=localStorage.getItem("ppt_sky_mode"),p=parseFloat(localStorage.getItem("ppt_sky_pos")),t=localStorage.getItem("ppt_theme")||"dynamic",pr=localStorage.getItem("ppt_dyn_preview")||"";if(m==="manual"&&isFinite(p)){d.dataset.theme="dynamic";d.dataset.tone=p<50?"dark":"light";d.dataset.phase=p<10?"night":p<30?"night":p<50?"sunset":p<70?"day":p<90?"morning":"day";}else if(t==="light"&&!m){d.dataset.theme="dynamic";d.dataset.tone="light";d.dataset.phase="day";}else if(t==="dark"&&!m){d.dataset.theme="dynamic";d.dataset.tone="dark";d.dataset.phase="night";}else{var ph=["dawn","morning","day","sunset","night"].indexOf(pr)>=0?pr:(function(h){return h>=5&&h<=7?"dawn":h>=8&&h<=11?"morning":h>=12&&h<=16?"day":h>=17&&h<=20?"sunset":"night";})(new Date().getHours());d.dataset.theme="dynamic";d.dataset.phase=ph;d.dataset.tone=(ph==="dawn"||ph==="morning"||ph==="day")?"light":"dark";}})();</script>
-<title>Petit Planet — Коллекция и трекер</title>
+<title>Petit Diary</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
-<meta name="description" content="Справочник гибридов цветов и предметов Petit Planet">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=2">
+<meta name="description" content="Petit Diary — личный дневник коллекций, скрещивания цветов, карты Астровояжа и соседей Petit Planet">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Petit Planet">
-<meta property="og:title" content="Petit Planet — Коллекция и трекер">
-<meta property="og:description" content="Справочник гибридов цветов и предметов Petit Planet">
-<meta property="og:url" content="https://truepickptpl.github.io/petit-planet-tracker/">
-<meta property="og:image" content="https://truepickptpl.github.io/petit-planet-tracker/assets/icons/og-flower.png">
+<meta property="og:site_name" content="Petit Diary">
+<meta property="og:title" content="Petit Diary — Дневник Petit Planet">
+<meta property="og:description" content="Petit Diary — личный дневник коллекций, скрещивания цветов, карты Астровояжа и соседей Petit Planet">
+<meta property="og:url" content="https://truepickptpl.github.io/petit-diary/">
+<meta property="og:image" content="https://truepickptpl.github.io/petit-diary/assets/icons/og-flower.png?v=2">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Petit Planet — Коллекция и трекер">
-<meta name="twitter:description" content="Справочник гибридов цветов и предметов Petit Planet">
-<meta name="twitter:image" content="https://truepickptpl.github.io/petit-planet-tracker/assets/icons/og-flower.png">
+<meta name="twitter:title" content="Petit Diary — Дневник Petit Planet">
+<meta name="twitter:description" content="Petit Diary — личный дневник коллекций, скрещивания цветов, карты Астровояжа и соседей Petit Planet">
+<meta name="twitter:image" content="https://truepickptpl.github.io/petit-diary/assets/icons/og-flower.png?v=2">
 <meta name="theme-color" content="#141415" id="metaThemeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Petit Planet">
+<meta name="apple-mobile-web-app-title" content="Petit Diary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://mumu-petitplanet.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
-  --bg:#131b3a;
-  --surface:rgba(24,34,74,0.88);
-  --surface-raised:rgba(34,47,96,0.92);
-  --surface-deep:rgba(14,21,49,0.86);
-  --topbar-bg:rgba(16,23,52,0.84);
-  --border:rgba(196,214,255,0.14);
-  --border-strong:rgba(196,214,255,0.26);
-  --highlight:inset 0 1px 0 rgba(255,255,255,0.10);
-  --track:rgba(196,214,255,0.12);
-  --ink:#f6f3ea;
-  --ink-secondary:#bcc8e4;
-  --ink-muted:#8f9ec2;
-  --accent:#58dfb4;
-  --accent-soft:rgba(88,223,180,0.14);
-  --accent-border:rgba(88,223,180,0.34);
-  --btn-primary-bg:#f6c74e;
-  --btn-primary-hover:#ffd66b;
-  --btn-primary-ink:#1e1828;
-  --warn-ink:#f5c56b;
-  --warn-soft:rgba(245,197,107,0.14);
+  --bg:#0f1f22;
+  --surface:rgba(20,39,43,0.88);
+  --surface-raised:rgba(28,53,58,0.92);
+  --surface-deep:rgba(13,27,30,0.86);
+  --topbar-bg:rgba(14,29,32,0.86);
+  --border:rgba(176,226,210,0.14);
+  --border-strong:rgba(176,226,210,0.26);
+  --highlight:inset 0 1px 0 rgba(230,255,244,0.09);
+  --track:rgba(176,226,210,0.12);
+  --card-lip:rgba(7,16,18,0.48);
+  --ink:#f4f7f2;
+  --ink-secondary:#b6cec7;
+  --ink-muted:#85a59c;
+  --accent:#52d6a4;
+  --accent-soft:rgba(82,214,164,0.14);
+  --accent-border:rgba(82,214,164,0.34);
+  --btn-primary-bg:#e8705c;
+  --btn-primary-hover:#f2826f;
+  --btn-primary-ink:#fffaf7;
+  --warn-ink:#f2be6b;
+  --warn-soft:rgba(242,190,107,0.14);
   --danger:#ff6b72;
   --danger-soft:rgba(255,107,114,0.14);
   --danger-border:rgba(255,107,114,0.32);
-  --backdrop:rgba(8,12,28,0.64);
-  --shadow-sm:0 2px 8px rgba(6,10,28,0.24);
-  --shadow-float:0 16px 44px rgba(6,10,28,0.48);
+  --backdrop:rgba(6,16,18,0.66);
+  --shadow-sm:0 2px 8px rgba(4,12,14,0.26);
+  --shadow-float:0 16px 44px rgba(4,12,14,0.50);
   --swatch-border:rgba(255,255,255,0.20);
   --radius-xs:8px;
-  --radius-sm:12px;
-  --radius-md:18px;
-  --radius-lg:24px;
+  --radius-sm:10px;
+  --radius-md:14px;
+  --radius-lg:20px;
   --max-w:1360px;
   --ease:cubic-bezier(0.22,1,0.36,1);
+  --font-display:'Comfortaa','Nunito',system-ui,sans-serif;
   --font-sans:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
   --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-  --sky-top:#111938;
-  --sky-mid:#182450;
-  --sky-bot:#223062;
-  --sky-glow:rgba(130,170,255,0.16);
-  --cloud-fill:rgba(155,180,235,0.10);
-  --hill-1:#141e42;
-  --hill-2:#0d1430;
-  --particle-color:#ffe8a3;
+  --sky-top:#0d1c20;
+  --sky-mid:#152c31;
+  --sky-bot:#1e3a3e;
+  --sky-glow:rgba(86,204,230,0.18);
+  --cloud-fill:rgba(155,210,206,0.10);
+  --hill-1:#142c30;
+  --hill-2:#0c1c20;
+  --particle-color:#a8f0e4;
 }
 :root[data-theme="light"],
 :root[data-tone="light"]{
   color-scheme:light;
-  --bg:#f4ecd8;
-  --surface:rgba(255,253,245,0.92);
-  --surface-raised:rgba(247,240,221,0.94);
-  --surface-deep:rgba(236,226,202,0.78);
-  --topbar-bg:rgba(253,248,236,0.86);
-  --border:rgba(66,48,26,0.12);
-  --border-strong:rgba(66,48,26,0.22);
+  --bg:#f3efe6;
+  --surface:rgba(255,253,249,0.93);
+  --surface-raised:rgba(244,239,230,0.95);
+  --surface-deep:rgba(232,226,214,0.80);
+  --topbar-bg:rgba(252,249,243,0.88);
+  --border:rgba(46,68,58,0.12);
+  --border-strong:rgba(46,68,58,0.22);
   --highlight:inset 0 1px 0 rgba(255,255,255,0.92);
-  --track:rgba(66,48,26,0.10);
-  --ink:#241e18;
-  --ink-secondary:#5a4e42;
-  --ink-muted:#7d6f60;
-  --accent:#1c8a52;
-  --accent-soft:rgba(28,138,82,0.11);
-  --accent-border:rgba(28,138,82,0.28);
-  --btn-primary-bg:#f6c74e;
-  --btn-primary-hover:#ffd466;
-  --btn-primary-ink:#241c10;
-  --warn-ink:#a16207;
-  --warn-soft:rgba(161,98,7,0.11);
+  --track:rgba(46,68,58,0.10);
+  --card-lip:rgba(46,68,58,0.12);
+  --ink:#1f2a26;
+  --ink-secondary:#4b5e56;
+  --ink-muted:#6f837a;
+  --accent:#248b63;
+  --accent-soft:rgba(36,139,99,0.11);
+  --accent-border:rgba(36,139,99,0.28);
+  --btn-primary-bg:#e56a56;
+  --btn-primary-hover:#ef7b68;
+  --btn-primary-ink:#fffdf9;
+  --warn-ink:#9d5d0f;
+  --warn-soft:rgba(157,93,15,0.11);
   --danger:#cf3438;
   --danger-soft:rgba(207,52,56,0.10);
   --danger-border:rgba(207,52,56,0.26);
-  --backdrop:rgba(46,34,18,0.34);
-  --shadow-sm:0 2px 6px rgba(66,48,26,0.08);
-  --shadow-float:0 12px 32px rgba(66,48,26,0.14);
-  --swatch-border:rgba(36,30,24,0.16);
+  --backdrop:rgba(24,38,32,0.34);
+  --shadow-sm:0 2px 6px rgba(34,52,44,0.08);
+  --shadow-float:0 12px 32px rgba(34,52,44,0.14);
+  --swatch-border:rgba(31,42,38,0.16);
 }
 
 /* Dynamic Theme — 5 Time-of-Day Atmospheric Palettes */
@@ -360,16 +363,23 @@ a:hover{text-decoration:underline}
   color:#c084fc;
 }
 .brand-mark{
-  width:32px;
-  height:32px;
-  border-radius:var(--radius-sm);
+  width:34px;
+  height:34px;
+  border-radius:11px;
   background-color:var(--surface-raised);
-  border:1px solid var(--border);
-  box-shadow:var(--highlight);
-  color:var(--ink);
+  border:1.5px solid var(--border-strong);
+  box-shadow:0 2px 8px rgba(0,0,0,0.24);
+  overflow:hidden;
+  padding:0;
   display:grid;
   place-items:center;
   flex-shrink:0;
+}
+.brand-icon-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
 }
 .brand-text{
   display:flex;
@@ -378,8 +388,9 @@ a:hover{text-decoration:underline}
   min-width:0;
 }
 .brand-title{
-  font-size:19px;
-  font-weight:800;
+  font-family:var(--font-display);
+  font-size:18px;
+  font-weight:700;
   letter-spacing:-0.015em;
   line-height:1;
   color:var(--ink);
@@ -474,12 +485,12 @@ html.is-dragging-sky .topbar{
   position:absolute;
   inset:0;
   pointer-events:none;
-  opacity:var(--pattern-op,0.08);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%23ffffff' fill-opacity='0.9'%3E%3Cpath transform='translate(22 22) rotate(-14)' d='M0-11 L3-3.5 L11-3 L4.8 2 L6.8 10 L0 5.5 L-6.8 10 L-4.8 2 L-11-3 L-3-3.5Z'/%3E%3Cpath transform='translate(72 64) rotate(18) scale(0.82)' d='M0-11 L3-3.5 L11-3 L4.8 2 L6.8 10 L0 5.5 L-6.8 10 L-4.8 2 L-11-3 L-3-3.5Z'/%3E%3Ccircle cx='72' cy='22' r='2.4'/%3E%3Ccircle cx='24' cy='72' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
-  background-size:96px 96px;
+  opacity:var(--pattern-op,0.14);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%23b8ead9'%3E%3Ccircle cx='16' cy='16' r='1.35'/%3E%3Ccircle cx='48' cy='16' r='1.1' opacity='0.65'/%3E%3Ccircle cx='16' cy='48' r='1.1' opacity='0.65'/%3E%3Ccircle cx='48' cy='48' r='1.35'/%3E%3Cpath d='M32 25c1.2 4.2 2.8 5.8 7 7-4.2 1.2-5.8 2.8-7 7-1.2-4.2-2.8-5.8-7-7 4.2-1.2 5.8-2.8 7-7Z' opacity='0.48'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:64px 64px;
 }
 :root[data-tone="light"] .sky-pattern{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%238c6d3f' fill-opacity='0.85'%3E%3Cpath transform='translate(22 22) rotate(-14)' d='M0-11 L3-3.5 L11-3 L4.8 2 L6.8 10 L0 5.5 L-6.8 10 L-4.8 2 L-11-3 L-3-3.5Z'/%3E%3Cpath transform='translate(72 64) rotate(18) scale(0.82)' d='M0-11 L3-3.5 L11-3 L4.8 2 L6.8 10 L0 5.5 L-6.8 10 L-4.8 2 L-11-3 L-3-3.5Z'/%3E%3Ccircle cx='72' cy='22' r='2.4'/%3E%3Ccircle cx='24' cy='72' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%23567567'%3E%3Ccircle cx='16' cy='16' r='1.35'/%3E%3Ccircle cx='48' cy='16' r='1.05' opacity='0.6'/%3E%3Ccircle cx='16' cy='48' r='1.05' opacity='0.6'/%3E%3Ccircle cx='48' cy='48' r='1.35'/%3E%3Cpath d='M32 26c1.1 3.6 2.4 4.9 6 6-3.6 1.1-4.9 2.4-6 6-1.1-3.6-2.4-4.9-6-6 3.6-1.1 4.9-2.4 6-6Z' opacity='0.34'/%3E%3C/g%3E%3C/svg%3E");
 }
 .main-col{position:relative;z-index:2}
 :root[data-theme="dynamic"] .card,
@@ -785,7 +796,7 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   height:10px;
   border-radius:99px;
   border:1px solid var(--border-strong);
-  background:linear-gradient(90deg,#131b3a 0%,#0f1a38 18%,#3a264d 32%,#b56262 42%,#c98ea6 49%,#e8b6a2 55%,#9cd0f8 64%,#bfe6fb 80%,#f5eddb 100%);
+  background:linear-gradient(90deg,#0f1f22 0%,#122d36 18%,#313244 32%,#c06e5c 42%,#c98e96 49%,#e5bfa8 55%,#a8d4ce 64%,#c5e6dc 80%,#f3efe6 100%);
   outline:none;
   cursor:pointer;
   margin:0;
@@ -1636,8 +1647,9 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   margin-bottom:20px;
 }
 .overview h1{
+  font-family:var(--font-display);
   font-size:28px;
-  font-weight:500;
+  font-weight:700;
   letter-spacing:-0.02em;
   line-height:1.15;
   margin:0 0 8px;
@@ -3468,7 +3480,7 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   border-radius:var(--radius-lg);
   padding:20px;
   margin-bottom:16px;
-  box-shadow:var(--highlight),var(--shadow-sm);
+  box-shadow:0 3px 0 var(--card-lip),var(--highlight),var(--shadow-sm);
 }
 .section-head{
   display:flex;
@@ -3479,8 +3491,9 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   margin-bottom:12px;
 }
 .section-head h2{
-  font-size:19px;
-  font-weight:800;
+  font-family:var(--font-display);
+  font-size:18.5px;
+  font-weight:700;
   letter-spacing:-0.015em;
   line-height:1.3;
   margin:0 0 4px;
@@ -3499,7 +3512,7 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   height:36px;
   padding:0 16px;
   border:1.5px solid var(--border-strong);
-  border-radius:999px;
+  border-radius:12px;
   background-color:var(--surface-raised);
   color:var(--ink);
   font-size:13px;
@@ -3513,7 +3526,7 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   background-color:var(--btn-primary-bg);
   border-color:rgba(0,0,0,0.12);
   color:var(--btn-primary-ink);
-  box-shadow:0 3px 0 rgba(0,0,0,0.22);
+  box-shadow:0 3px 0 rgba(154,52,38,0.46);
 }
 .btn-primary:hover{
   background-color:var(--btn-primary-hover);
@@ -3521,7 +3534,7 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
 }
 .btn-primary:active{
   transform:translateY(2px);
-  box-shadow:0 1px 0 rgba(0,0,0,0.22);
+  box-shadow:0 1px 0 rgba(154,52,38,0.46);
 }
 .btn-danger{
   color:var(--danger);
@@ -3551,11 +3564,11 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
 /* Omnidex Collection Sets */
 .set-card{
   background-color:var(--surface);
-  border:1px solid var(--border);
+  border:1.5px solid var(--border);
   border-radius:var(--radius-lg);
   padding:20px;
   margin-bottom:16px;
-  box-shadow:var(--shadow-sm);
+  box-shadow:0 3px 0 var(--card-lip),var(--highlight),var(--shadow-sm);
   content-visibility:auto;
   contain-intrinsic-size:auto 320px;
 }
@@ -4552,7 +4565,7 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   flex-wrap:wrap;
   margin-bottom:12px;
 }
-.planner-head h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-0.01em;color:var(--ink)}
+.planner-head h3{font-family:var(--font-display);margin:0;font-size:15.5px;font-weight:700;letter-spacing:-0.01em;color:var(--ink)}
 .planner-head p{margin:4px 0 0;font-size:12.5px;color:var(--ink-muted)}
 .planner-controls{
   display:flex;
@@ -8143,15 +8156,10 @@ html[data-tone="light"] .garden-grid.tool-plant .garden-plot.is-empty,html[data-
   <div class="topbar-inner">
     <div class="brand" role="button" tabindex="0">
       <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="8.5"></circle>
-          <path d="M12 16.5V9.5"></path>
-          <path d="M12 11.5C9.4 11.5 8 9.9 8 8C9.9 8 11.5 9.1 12 11.5Z"></path>
-          <path d="M12 10.5C14.6 10.5 16 8.9 16 7C14.1 7 12.5 8.1 12 10.5Z"></path>
-        </svg>
+        <img src="assets/icons/icon-192.png?v=2" alt="" class="brand-icon-img" width="34" height="34">
       </div>
       <div class="brand-text">
-        <span class="brand-title">Petit Planet Tracker</span>
+        <span class="brand-title">Petit Diary</span>
       </div>
     </div>
 
@@ -8758,8 +8766,8 @@ const sources = [
 const I18N = {
   ru: {
     brandSub:"Энциклопедия и трекер",
-    pageTitle:"Коллекция Petit Planet",
-    pageSub:"Справочник гибридов цветов и предметов",
+    pageTitle:"Petit Diary",
+    pageSub:"Личный дневник коллекций, цветов, соседей и Астровояжа Petit Planet",
     account:"Аккаунт",
     connected:"В сети",
     kpiCollected:"Собрано",
@@ -9241,8 +9249,8 @@ filtersHide:"Скрыть фильтры",
   },
   en: {
     brandSub:"Encyclopedia & tracker",
-    pageTitle:"Petit Planet Collection",
-    pageSub:"Flower breeding guide and item tracker",
+    pageTitle:"Petit Diary",
+    pageSub:"Personal journal for Petit Planet collections, flowers, neighbors & Starsea",
     account:"Account",
     connected:"Synced",
     kpiCollected:"Collected",
@@ -10635,28 +10643,28 @@ function sampleKeyframes(frames, p) {
 }
 
 const SKY_KEYFRAMES = [
-  { p: 0,   top: [19,27,58],    mid: [24,36,80],    bot: [34,48,98],    glow: [110,150,245,0.14], cloud: [155,180,235,0.06], h1: [20,30,66],   h2: [13,20,48],   part: [255,232,163], sunC: [255,244,210], sunM: [255,204,132], sunE: [232,130,96],  stars: 0.45, aurora: 0.20, meteors: 0.0, sunOp: 0,    moonOp: 0.25, clouds: 0.32, hills: 0.45, parts: 0.35, pat: 0.09, celX: 22, celY: 22, sunSz: 72 },
-  { p: 20,  top: [9,13,29],     mid: [16,23,48],    bot: [23,36,68],    glow: [88,223,180,0.20],  cloud: [130,158,214,0.09], h1: [16,25,48],   h2: [10,16,32],   part: [255,232,163], sunC: [255,235,210], sunM: [255,176,110], sunE: [230,105,87],  stars: 1.0,  aurora: 1.0,  meteors: 1.0, sunOp: 0,    moonOp: 1.0,  clouds: 0.72, hills: 0.90, parts: 0.95, pat: 0.06, celX: 50, celY: 16, sunSz: 72 },
-  { p: 30,  top: [20,18,42],    mid: [42,28,58],    bot: [84,48,66],    glow: [196,120,120,0.34], cloud: [168,120,148,0.20], h1: [28,22,46],   h2: [16,12,30],   part: [255,214,150], sunC: [255,235,210], sunM: [255,176,110], sunE: [230,105,87],  stars: 0.72, aurora: 0.52, meteors: 0.25,sunOp: 0.45, moonOp: 0.35, clouds: 0.85, hills: 0.92, parts: 0.90, pat: 0.05, celX: 66, celY: 28, sunSz: 84 },
-  { p: 40,  top: [38,28,58],    mid: [86,52,78],    bot: [176,94,84],   glow: [244,146,92,0.48],  cloud: [224,144,140,0.38], h1: [54,34,62],   h2: [32,20,42],   part: [255,208,136], sunC: [255,238,214], sunM: [255,186,122], sunE: [234,116,92],  stars: 0.38, aurora: 0.18, meteors: 0.0, sunOp: 0.95, moonOp: 0.0,  clouds: 0.96, hills: 0.92, parts: 0.82, pat: 0.04, celX: 74, celY: 36, sunSz: 90 },
-  { p: 47,  top: [78,66,104],   mid: [142,102,126], bot: [224,148,124], glow: [255,186,138,0.52], cloud: [244,200,192,0.60], h1: [96,76,104],  h2: [68,52,78],   part: [255,222,164], sunC: [255,244,224], sunM: [255,208,154], sunE: [240,144,112], stars: 0.16, aurora: 0.04, meteors: 0.0, sunOp: 1.0,  moonOp: 0.0,  clouds: 0.98, hills: 0.90, parts: 0.78, pat: 0.04, celX: 66, celY: 30, sunSz: 84 },
-  { p: 53,  top: [122,140,186], mid: [194,174,196], bot: [248,202,174], glow: [255,222,174,0.56], cloud: [255,238,232,0.78], h1: [142,146,162],h2: [112,120,136],part: [255,236,184], sunC: [255,252,240], sunM: [255,232,188], sunE: [248,186,142], stars: 0.04, aurora: 0.0,  meteors: 0.0, sunOp: 1.0,  moonOp: 0.0,  clouds: 1.0,  hills: 0.88, parts: 0.75, pat: 0.04, celX: 60, celY: 22, sunSz: 76 },
-  { p: 60,  top: [166,214,250], mid: [222,238,252], bot: [248,243,226], glow: [255,248,206,0.58], cloud: [255,255,255,0.88], h1: [170,210,182],h2: [140,186,158],part: [255,246,204], sunC: [255,255,255], sunM: [255,247,214], sunE: [255,228,150], stars: 0.0,  aurora: 0.0,  meteors: 0.0, sunOp: 1.0,  moonOp: 0.0,  clouds: 1.0,  hills: 0.88, parts: 0.72, pat: 0.04, celX: 52, celY: 16, sunSz: 70 },
-  { p: 80,  top: [190,224,250], mid: [234,244,250], bot: [248,242,226], glow: [255,240,192,0.56], cloud: [255,255,255,0.84], h1: [182,216,196],h2: [152,194,174],part: [255,238,176], sunC: [255,255,255], sunM: [255,242,196], sunE: [255,214,132], stars: 0.0,  aurora: 0.0,  meteors: 0.0, sunOp: 0.92, moonOp: 0.0,  clouds: 0.92, hills: 0.78, parts: 0.65, pat: 0.05, celX: 28, celY: 26, sunSz: 74 },
-  { p: 100, top: [246,238,218], mid: [244,235,214], bot: [240,229,204], glow: [255,242,210,0.34], cloud: [255,252,244,0.45], h1: [224,212,188],h2: [212,198,172],part: [246,220,156], sunC: [255,255,255], sunM: [255,244,208], sunE: [250,224,158], stars: 0.0,  aurora: 0.0,  meteors: 0.0, sunOp: 0.0,  moonOp: 0.0,  clouds: 0.25, hills: 0.28, parts: 0.22, pat: 0.09, celX: 50, celY: 16, sunSz: 68 }
+  { p: 0,   top: [13,28,32],    mid: [20,44,48],    bot: [30,58,62],    glow: [86,204,230,0.16],  cloud: [148,208,202,0.07], h1: [20,44,48],   h2: [12,28,32],   part: [168,240,228], sunC: [255,246,214], sunM: [255,206,138], sunE: [232,128,96],  stars: 0.42, aurora: 0.25, meteors: 0.0, sunOp: 0,    moonOp: 0.25, clouds: 0.34, hills: 0.48, parts: 0.38, pat: 0.16, celX: 22, celY: 22, sunSz: 72 },
+  { p: 20,  top: [8,20,26],     mid: [14,34,42],    bot: [22,48,54],    glow: [72,216,196,0.22],  cloud: [128,188,196,0.10], h1: [16,38,44],   h2: [10,24,28],   part: [144,232,255], sunC: [255,238,214], sunM: [255,180,118], sunE: [232,112,92],  stars: 1.0,  aurora: 1.0,  meteors: 1.0, sunOp: 0,    moonOp: 1.0,  clouds: 0.72, hills: 0.90, parts: 0.95, pat: 0.12, celX: 50, celY: 16, sunSz: 72 },
+  { p: 30,  top: [18,30,42],    mid: [40,46,62],    bot: [86,62,72],    glow: [204,132,114,0.34], cloud: [176,144,154,0.22], h1: [32,38,50],   h2: [18,22,32],   part: [255,220,164], sunC: [255,238,214], sunM: [255,180,118], sunE: [232,112,92],  stars: 0.70, aurora: 0.50, meteors: 0.22,sunOp: 0.45, moonOp: 0.32, clouds: 0.86, hills: 0.92, parts: 0.88, pat: 0.10, celX: 66, celY: 28, sunSz: 84 },
+  { p: 40,  top: [44,40,62],    mid: [98,66,78],    bot: [192,108,88],  glow: [242,148,96,0.48],  cloud: [232,158,144,0.38], h1: [58,44,60],   h2: [34,26,40],   part: [255,214,148], sunC: [255,240,218], sunM: [255,190,128], sunE: [232,116,92],  stars: 0.36, aurora: 0.16, meteors: 0.0, sunOp: 0.95, moonOp: 0.0,  clouds: 0.95, hills: 0.92, parts: 0.82, pat: 0.09, celX: 74, celY: 36, sunSz: 90 },
+  { p: 47,  top: [88,82,106],   mid: [152,118,128], bot: [228,162,134], glow: [255,194,148,0.52], cloud: [246,210,200,0.62], h1: [104,88,104], h2: [72,62,78],   part: [255,228,176], sunC: [255,246,226], sunM: [255,212,162], sunE: [240,148,116], stars: 0.14, aurora: 0.04, meteors: 0.0, sunOp: 1.0,  moonOp: 0.0,  clouds: 0.98, hills: 0.90, parts: 0.78, pat: 0.09, celX: 66, celY: 30, sunSz: 84 },
+  { p: 53,  top: [134,164,178], mid: [200,192,194], bot: [244,214,190], glow: [255,230,188,0.56], cloud: [255,244,236,0.80], h1: [148,166,162],h2: [118,136,134],part: [255,240,194], sunC: [255,252,242], sunM: [255,236,196], sunE: [244,194,152], stars: 0.03, aurora: 0.0,  meteors: 0.0, sunOp: 1.0,  moonOp: 0.0,  clouds: 1.0,  hills: 0.88, parts: 0.75, pat: 0.10, celX: 60, celY: 22, sunSz: 76 },
+  { p: 60,  top: [176,216,212], mid: [224,238,232], bot: [244,240,228], glow: [255,248,214,0.58], cloud: [255,255,252,0.88], h1: [168,208,186],h2: [138,182,160],part: [255,248,212], sunC: [255,255,255], sunM: [255,248,220], sunE: [252,226,158], stars: 0.0,  aurora: 0.0,  meteors: 0.0, sunOp: 1.0,  moonOp: 0.0,  clouds: 1.0,  hills: 0.88, parts: 0.72, pat: 0.11, celX: 52, celY: 16, sunSz: 70 },
+  { p: 80,  top: [196,228,220], mid: [232,242,234], bot: [244,239,226], glow: [255,244,202,0.55], cloud: [255,255,252,0.84], h1: [182,216,196],h2: [152,192,172],part: [252,238,184], sunC: [255,255,255], sunM: [255,244,206], sunE: [252,218,144], stars: 0.0,  aurora: 0.0,  meteors: 0.0, sunOp: 0.90, moonOp: 0.0,  clouds: 0.90, hills: 0.76, parts: 0.62, pat: 0.13, celX: 28, celY: 26, sunSz: 74 },
+  { p: 100, top: [243,239,230], mid: [241,236,226], bot: [236,230,218], glow: [255,244,218,0.30], cloud: [255,253,249,0.40], h1: [216,214,200],h2: [202,200,186],part: [232,218,176], sunC: [255,255,255], sunM: [255,246,216], sunE: [248,226,172], stars: 0.0,  aurora: 0.0,  meteors: 0.0, sunOp: 0.0,  moonOp: 0.0,  clouds: 0.22, hills: 0.25, parts: 0.20, pat: 0.18, celX: 50, celY: 16, sunSz: 68 }
 ];
 
 const UI_FRAMES = [
-  { p: 0,   bg: [19,27,58],    surf: [24,34,74,0.88],    raised: [34,47,96,0.92],    deep: [14,21,49,0.86],    top: [16,23,52,0.84],    acc: [88,223,180], bd: [196,214,255,0.14], bds: [196,214,255,0.26], trk: [196,214,255,0.12] },
-  { p: 20,  bg: [11,16,32],    surf: [16,23,44,0.82],    raised: [26,35,62,0.88],    deep: [10,14,28,0.84],    top: [12,17,34,0.82],    acc: [88,223,180], bd: [196,214,255,0.13], bds: [196,214,255,0.24], trk: [196,214,255,0.11] },
-  { p: 35,  bg: [28,22,42],    surf: [34,26,50,0.82],    raised: [48,36,68,0.88],    deep: [22,16,34,0.82],    top: [26,20,40,0.80],    acc: [244,158,96], bd: [248,220,214,0.13], bds: [248,220,214,0.24], trk: [248,220,214,0.12] },
-  { p: 44,  bg: [58,44,70],    surf: [66,50,78,0.84],    raised: [82,62,94,0.88],    deep: [48,36,60,0.82],    top: [58,44,70,0.82],    acc: [244,166,102],bd: [248,224,218,0.15], bds: [248,224,218,0.27], trk: [248,224,218,0.13] },
-  { p: 48,  bg: [98,80,108],   surf: [106,86,114,0.85],  raised: [124,102,130,0.89], deep: [82,66,92,0.82],    top: [98,80,108,0.82],   acc: [236,146,96], bd: [255,236,228,0.18], bds: [255,236,228,0.30], trk: [255,236,228,0.14] },
-  { p: 52,  bg: [184,164,172], surf: [192,174,178,0.86], raised: [204,186,188,0.90], deep: [168,148,158,0.80], top: [190,170,176,0.84], acc: [198,94,76],  bd: [72,48,46,0.14],    bds: [72,48,46,0.24],    trk: [72,48,46,0.12] },
-  { p: 56,  bg: [224,212,208], surf: [234,222,214,0.89], raised: [226,214,204,0.92], deep: [212,200,192,0.78], top: [234,224,216,0.85], acc: [142,114,76], bd: [66,48,34,0.12],    bds: [66,48,34,0.22],    trk: [66,48,34,0.10] },
-  { p: 62,  bg: [228,239,246], surf: [255,252,244,0.90], raised: [244,239,224,0.93], deep: [229,226,214,0.76], top: [250,248,240,0.84], acc: [28,138,82],  bd: [66,48,26,0.12],    bds: [66,48,26,0.22],    trk: [66,48,26,0.10] },
-  { p: 80,  bg: [235,244,248], surf: [255,253,246,0.91], raised: [246,241,226,0.94], deep: [233,228,212,0.76], top: [251,248,240,0.86], acc: [25,134,86],  bd: [66,48,26,0.12],    bds: [66,48,26,0.22],    trk: [66,48,26,0.10] },
-  { p: 100, bg: [244,236,216], surf: [255,253,245,0.94], raised: [247,240,221,0.96], deep: [236,226,202,0.80], top: [253,248,236,0.90], acc: [28,138,82],  bd: [66,48,26,0.12],    bds: [66,48,26,0.22],    trk: [66,48,26,0.10] }
+  { p: 0,   bg: [15,31,34],    surf: [20,39,43,0.88],    raised: [28,53,58,0.92],    deep: [13,27,30,0.86],    top: [14,29,32,0.86],    acc: [82,214,164], bd: [176,226,210,0.14], bds: [176,226,210,0.26], trk: [176,226,210,0.12] },
+  { p: 20,  bg: [10,24,30],    surf: [14,32,38,0.84],    raised: [22,46,54,0.90],    deep: [8,20,25,0.84],     top: [10,25,31,0.84],    acc: [76,212,188], bd: [168,224,220,0.14], bds: [168,224,220,0.25], trk: [168,224,220,0.11] },
+  { p: 35,  bg: [26,30,42],    surf: [34,38,52,0.84],    raised: [46,50,66,0.90],    deep: [20,24,34,0.82],    top: [24,28,40,0.82],    acc: [236,150,104],bd: [242,224,218,0.13], bds: [242,224,218,0.24], trk: [242,224,218,0.12] },
+  { p: 44,  bg: [58,48,64],    surf: [66,54,72,0.85],    raised: [82,66,86,0.90],    deep: [48,38,54,0.82],    top: [58,48,64,0.82],    acc: [238,158,108],bd: [248,226,220,0.15], bds: [248,226,220,0.26], trk: [248,226,220,0.13] },
+  { p: 48,  bg: [100,86,102],  surf: [110,94,110,0.86],  raised: [126,108,124,0.90], deep: [86,72,88,0.82],    top: [100,86,102,0.84],  acc: [230,136,100],bd: [255,238,230,0.18], bds: [255,238,230,0.30], trk: [255,238,230,0.14] },
+  { p: 52,  bg: [184,174,174], surf: [194,184,182,0.88], raised: [206,196,192,0.92], deep: [170,160,160,0.80], top: [190,180,178,0.86], acc: [196,96,80],  bd: [66,54,50,0.14],    bds: [66,54,50,0.24],    trk: [66,54,50,0.12] },
+  { p: 56,  bg: [224,220,212], surf: [234,230,222,0.90], raised: [226,222,212,0.93], deep: [214,208,198,0.78], top: [236,232,224,0.86], acc: [82,134,104], bd: [46,68,58,0.12],    bds: [46,68,58,0.22],    trk: [46,68,58,0.10] },
+  { p: 62,  bg: [232,238,232], surf: [255,253,249,0.92], raised: [244,239,230,0.94], deep: [230,226,216,0.78], top: [252,249,243,0.88], acc: [36,139,99],  bd: [46,68,58,0.12],    bds: [46,68,58,0.22],    trk: [46,68,58,0.10] },
+  { p: 80,  bg: [236,240,232], surf: [255,253,249,0.93], raised: [244,240,230,0.95], deep: [232,226,214,0.79], top: [252,249,243,0.88], acc: [34,136,96],  bd: [46,68,58,0.12],    bds: [46,68,58,0.22],    trk: [46,68,58,0.10] },
+  { p: 100, bg: [243,239,230], surf: [255,253,249,0.95], raised: [244,239,230,0.96], deep: [232,226,214,0.82], top: [252,249,243,0.92], acc: [36,139,99],  bd: [46,68,58,0.12],    bds: [46,68,58,0.22],    trk: [46,68,58,0.10] }
 ];
 
 function applySkyAtPos(pos) {
@@ -15661,7 +15669,7 @@ function renderSourcesView() {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "petit-planet-tracker-backup.json";
+    a.download = "petit-diary-backup.json";
     a.click();
     URL.revokeObjectURL(a.href);
   };
@@ -17097,12 +17105,12 @@ async function drawShareCardCanvas() {
   ctx.textBaseline = "middle";
   ctx.fillStyle = "#fffaf0";
   ctx.font = `700 22px ${fontMain}`;
-  ctx.fillText("PETIT PLANET", W / 2, 27);
+  ctx.fillText("PETIT DIARY", W / 2, 27);
 
   ctx.textAlign = "right";
   ctx.fillStyle = "rgba(244, 237, 217, 0.78)";
   ctx.font = `500 13px ${fontMono}`;
-  ctx.fillText("truepickptpl.github.io/petit-planet-tracker", W - 28, 27);
+  ctx.fillText("truepickptpl.github.io/petit-diary", W - 28, 27);
 
   // 3. Top HoYoLAB Golden Passport Banner
   const pX = 34, pY = 70, pW = 1012, pH = 146;
@@ -17156,7 +17164,7 @@ async function drawShareCardCanvas() {
   ctx.fillText(nick, avX + avS + 22, pY + 28, 330);
 
   // Star Code / UID pill
-  const uidTxt = starCode ? `Star Code: ${starCode}` : "Petit Planet Tracker";
+  const uidTxt = starCode ? `Star Code: ${starCode}` : "Petit Diary";
   ctx.font = `500 13.5px ${fontMono}`;
   const uidW = Math.min(310, ctx.measureText(uidTxt).width + 20);
   roundRect(avX + avS + 22, pY + 69, uidW, 24, 12);
@@ -17490,10 +17498,10 @@ document.getElementById("copyCardTextBtn").onclick = async () => {
   const totalAll = list.reduce((n, x) => n + x.total, 0);
   const pct = totalAll ? Math.round((totalDone / totalAll) * 100) : 0;
   const lines = [
-    `Petit Planet — ${prof.nick || "Player"}${prof.starCode ? ` (${prof.starCode})` : ""}`,
+    `Petit Diary — ${prof.nick || "Player"}${prof.starCode ? ` (${prof.starCode})` : ""}`,
     `Total: ${totalDone} / ${totalAll} (${pct}%)`,
     ...list.map(x => `• ${x.label}: ${x.done}/${x.total}`),
-    "https://truepickptpl.github.io/petit-planet-tracker/"
+    "https://truepickptpl.github.io/petit-diary/"
   ];
   try {
     await navigator.clipboard.writeText(lines.join("\n"));
