@@ -1677,7 +1677,8 @@
         const key = btn.dataset.vyFlKey;
         const st = api.getState();
         const next = !st.owned[key];
-        st.owned[key] = next;
+        if (api.setFlowerOwnedKey) api.setFlowerOwnedKey(key, next);
+        else st.owned[key] = next;
         api.save();
         api.refreshStats();
         btn.setAttribute("aria-pressed", next ? "true" : "false");

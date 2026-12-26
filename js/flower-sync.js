@@ -107,10 +107,10 @@ function setFlowerOwnedKey(key, owned) {
     if (!plantId) return;
 
     if (next) {
-      state.owned[plantId] = true;
+      state.owned[`col-${plantId}`] = true;
     } else {
       const anyOtherOwned = recipes.some((r, rj) => rj !== j && r[2] === resultColor && !!state.owned[`fl-${si}-${rj}`]);
-      if (!anyOtherOwned) state.owned[plantId] = false;
+      if (!anyOtherOwned) state.owned[`col-${plantId}`] = false;
     }
     return;
   }
@@ -120,6 +120,6 @@ function setFlowerOwnedKey(key, owned) {
     const si = Number(baseMatch[1]);
     const cSlug = baseMatch[2];
     const plantId = getPlantIdForFlowerColor(si, cSlug);
-    if (plantId) state.owned[plantId] = next;
+    if (plantId) state.owned[`col-${plantId}`] = next;
   }
 }

@@ -701,29 +701,37 @@ function getPlannerSpeciesKeys(si) {
 
 function getBtreeAncestorKeys(si, startNodeId) {
   const tree = BREED_TREES[si];
+  const f = flowerData[si];
   const [slug] = FLOWER_META[si] || [""];
-  if (!tree || !startNodeId) return { recipeKeys: [], baseKeys: [] };
+  if (!tree || !startNodeId) return { sameColorRecipeKeys: [], recipeKeys: [], baseKeys: [] };
   const node = tree.nodes.find(n => n[0] === startNodeId);
   const targetColor = node?.[1];
-  if (!targetColor) return { recipeKeys: [], baseKeys: [] };
+  if (!targetColor) return { sameColorRecipeKeys: [], recipeKeys: [], baseKeys: [] };
+
+  const sameColorSet = new Set();
+  if (f && Array.isArray(f[3])) {
+    f[3].forEach((r, j) => {
+      if (r[2] === targetColor) sameColorSet.add(`fl-${si}-${j}`);
+    });
+  }
 
   const { paths } = solveAllBreedingPaths(si, targetColor);
-  if (!paths.length) return { recipeKeys: [], baseKeys: [] };
-
-  let commonRecipes = null;
-  let commonBases = null;
+  const unionRecipes = new Set();
+  const unionBases = new Set();
   paths.forEach(p => {
-    const pRecipes = new Set(p.steps.filter(s => s.res !== targetColor).map(s => `fl-${si}-${s.j}`));
-    const pBases = new Set([...p.baseSeeds].map(c => `flb-${si}-${COLOR_SLUG[`${slug}:${c}`] || COLOR_SLUG[c] || c}`));
-    if (commonRecipes === null) {
-      commonRecipes = pRecipes;
-      commonBases = pBases;
-    } else {
-      commonRecipes = new Set([...commonRecipes].filter(k => pRecipes.has(k)));
-      commonBases = new Set([...commonBases].filter(k => pBases.has(k)));
-    }
+    p.steps.forEach(s => {
+      if (s.res !== targetColor) unionRecipes.add(`fl-${si}-${s.j}`);
+    });
+    p.baseSeeds.forEach(c => {
+      unionBases.add(`flb-${si}-${COLOR_SLUG[`${slug}:${c}`] || COLOR_SLUG[c] || c}`);
+    });
   });
-  return { recipeKeys: [...(commonRecipes || [])], baseKeys: [...(commonBases || [])] };
+
+  return {
+    sameColorRecipeKeys: [...sameColorSet],
+    recipeKeys: [...unionRecipes],
+    baseKeys: [...unionBases]
+  };
 }
 
 function renderBreedPlannerBody() {
@@ -1038,9 +1046,14 @@ function bindPlannerChecks() {
         return;
       }
       const si = Number(btn.dataset.sp);
-      const syncRecipeIds = [id];
+      const { sameColorRecipeKeys, recipeKeys, baseKeys } = getBtreeAncestorKeys(si, btn.dataset.btreeNode);
+      const targetKeys = sameColorRecipeKeys.length ? sameColorRecipeKeys : [id];
+      const syncRecipeIds = [];
+      targetKeys.forEach(k => {
+        setFlowerOwnedKey(k, next);
+        if (!syncRecipeIds.includes(k)) syncRecipeIds.push(k);
+      });
       if (next) {
-        const { recipeKeys, baseKeys } = getBtreeAncestorKeys(si, btn.dataset.btreeNode);
         baseKeys.forEach(k => { setFlowerOwnedKey(k, true); });
         recipeKeys.forEach(k => {
           setFlowerOwnedKey(k, true);

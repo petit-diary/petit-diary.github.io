@@ -318,6 +318,16 @@ function openItemModal(catId, setId, key) {
     updateOmnidexKpis(sets);
     if (active === "home") {
       updateHomeBannerOwnedUi(key, next);
+    } else if (active === "voyage") {
+      document.querySelectorAll(`[data-vy-cre="${key}"]`).forEach(el => {
+        el.classList.toggle("done", next);
+        const inp = el.querySelector(`input[data-vy-col-key="${key}"]`);
+        if (inp) inp.checked = next;
+      });
+      document.querySelectorAll(`[data-vy-spec-key="${key}"]`).forEach(b => {
+        b.setAttribute("aria-pressed", next ? "true" : "false");
+        b.closest(".vy-spec-chip")?.classList.toggle("is-done", next);
+      });
     } else if (colStatus !== "all") {
       renderOmnidexList(catId, sets);
     }
@@ -341,6 +351,9 @@ function openItemModal(catId, setId, key) {
     const wb = document.getElementById("itemModalWish");
     if (wb) { wb.textContent = next ? "♥" : "♡"; wb.classList.toggle("btn-primary", next); }
     document.querySelectorAll(`[data-wish-key="${key}"]`).forEach(b => b.classList.toggle("active", next));
+    if (active === "voyage") {
+      document.querySelectorAll(`[data-vy-wish="${key}"]`).forEach(b => b.classList.toggle("active", next));
+    }
     if (active === catId && colStatus === "wish") renderOmnidexList(catId, sets);
   };
   const donBtn = document.getElementById("itemModalDonated");

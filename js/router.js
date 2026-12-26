@@ -31,6 +31,7 @@ function renderVoyageView() {
       const cs = COLOR_SLUG[`${slug}:${colRu}`] || COLOR_SLUG[colRu] || colRu;
       return `flb-${si}-${cs}`;
     },
+    setFlowerOwnedKey,
     getOmnidex: () => window.OMNIDEX_DATA,
     getNeighbors: () => window.NEIGHBORS_DATA,
     refreshStats: () => { renderStats(); renderTabs(); },
