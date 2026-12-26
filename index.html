@@ -4574,16 +4574,39 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   background:var(--border);
   margin:14px 0;
 }
-@media (max-width:520px){
-  .btree-nav-btn{width:32px;height:32px}
+.btree-mob-nav{
+  display:none;
+}
+.btree-mob-title{
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--ink);
+  text-align:center;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.btree-mob-title b{
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  font-weight:500;
+  color:var(--ink-muted);
+  margin-left:6px;
 }
 .btree-scroll{
   overflow-x:auto;
   padding:6px 2px 10px;
 }
-.btree-stage{
+.btree-scale-wrap{
   position:relative;
   margin:0 auto;
+  overflow:visible;
+}
+.btree-stage{
+  position:relative;
+  margin:0;
+  transform-origin:top left;
 }
 .btree-svg{
   position:absolute;
@@ -4615,7 +4638,7 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
 .btree-node{
   position:absolute;
   z-index:1;
-  width:108px;
+  width:104px;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -4694,7 +4717,7 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
 .btree-lbl{
   margin-top:4px;
   min-height:27px;
-  max-width:108px;
+  max-width:104px;
   font-size:11px;
   font-weight:500;
   line-height:1.18;
@@ -4702,6 +4725,23 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   overflow-wrap:break-word;
 }
 .btree-node.is-done .btree-lbl{color:var(--accent);font-weight:600}
+@media (max-width:640px){
+  .btree-mob-nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:8px;
+  }
+  .btree-mob-nav .btree-nav-btn{width:34px;height:34px}
+  .btree-carousel{min-height:0;gap:0}
+  .btree-carousel > .btree-nav-btn{display:none}
+  .btree-scroll{padding:4px 0 8px;-webkit-overflow-scrolling:touch}
+  .btree-lbl{font-size:11.5px;font-weight:600}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .btree-carousel{min-height:0}
+}
 .recipe-check{
   display:flex;
   align-items:center;
@@ -5775,6 +5815,8 @@ footer{
   display:flex;
   flex-direction:column;
   gap:12px;
+  content-visibility:auto;
+  contain-intrinsic-size:auto 220px;
 }
 .neighbor-head{
   display:flex;
@@ -8296,7 +8338,6 @@ html[data-tone="light"] .garden-grid.tool-plant .garden-plot.is-empty,html[data-
 <script src="data/details.js"></script>
 <script src="data/neighbors.js"></script>
 <script src="data/events.js"></script>
-<script src="data/games.js"></script>
 <script src="data/voyage.js"></script>
 <script>
 const SUPABASE_URL = "https://rcryjeoxfbxkltwglzyq.supabase.co";
@@ -9665,6 +9706,31 @@ function loadStoredPhoneOrder() {
   return [...DEFAULT_PHONE_ORDER];
 }
 
+function pruneBoolMap(obj) {
+  const out = {};
+  if (obj && typeof obj === "object") {
+    for (const [k, v] of Object.entries(obj)) {
+      if (v) out[k] = true;
+    }
+  }
+  return out;
+}
+
+function pruneBoolMapInPlace(obj) {
+  if (!obj || typeof obj !== "object") return;
+  for (const k of Object.keys(obj)) {
+    if (!obj[k]) delete obj[k];
+  }
+}
+
+function loadStoredState() {
+  try {
+    return JSON.parse(localStorage.getItem("ppt_state") || "{}");
+  } catch {
+    return {};
+  }
+}
+
 function normalizeState(raw) {
   const s = (raw && typeof raw === "object") ? raw : {};
   const nb = {};
@@ -9690,12 +9756,8 @@ function normalizeState(raw) {
   }
   const phoneOrder = Array.isArray(s.phoneOrder) ? normalizePhoneOrder(s.phoneOrder) : loadStoredPhoneOrder();
   const profile = sanitizeProfile(s.profile);
-  const residents = {};
-  if (s.residents && typeof s.residents === "object") {
-    for (const [k, v] of Object.entries(s.residents)) {
-      if (v) residents[k] = true;
-    }
-  } else {
+  const residents = (s.residents && typeof s.residents === "object") ? pruneBoolMap(s.residents) : {};
+  if (!(s.residents && typeof s.residents === "object")) {
     for (const [k, v] of Object.entries(nb)) {
       if (v > 0) residents[k] = true;
     }
@@ -9710,12 +9772,12 @@ function normalizeState(raw) {
     }
   }
   return {
-    owned: (s.owned && typeof s.owned === "object") ? s.owned : {},
-    wish: (s.wish && typeof s.wish === "object") ? s.wish : {},
-    donated: (s.donated && typeof s.donated === "object") ? s.donated : {},
+    owned: pruneBoolMap(s.owned),
+    wish: pruneBoolMap(s.wish),
+    donated: pruneBoolMap(s.donated),
     stars,
-    diyLearned: (s.diyLearned && typeof s.diyLearned === "object") ? s.diyLearned : {},
-    usedCodes: (s.usedCodes && typeof s.usedCodes === "object") ? s.usedCodes : {},
+    diyLearned: pruneBoolMap(s.diyLearned),
+    usedCodes: pruneBoolMap(s.usedCodes),
     custom: (s.custom && typeof s.custom === "object") ? s.custom : {},
     tab: typeof s.tab === "string" ? s.tab : "home",
     harvests: (s.harvests && typeof s.harvests === "object") ? s.harvests : {},
@@ -9740,7 +9802,7 @@ function resolveAvatarSrc(av) {
   return "";
 }
 
-let state = normalizeState(JSON.parse(localStorage.getItem("ppt_state") || "{}"));
+let state = normalizeState(loadStoredState());
 let active = "home";
 let flowerQuery = "";
 let flowerRegion = "";
@@ -9823,10 +9885,25 @@ let currentUser = null;
 let saveTimer = null;
 let applyingRemote = false;
 
+let _uiSyncRaf = 0;
+function scheduleUiSync() {
+  if (_uiSyncRaf) return;
+  _uiSyncRaf = requestAnimationFrame(() => {
+    _uiSyncRaf = 0;
+    renderStats();
+    renderTabs();
+  });
+}
+
 function save() {
-  localStorage.setItem("ppt_state", JSON.stringify(state));
-  renderStats();
-  renderTabs();
+  pruneBoolMapInPlace(state.owned);
+  pruneBoolMapInPlace(state.wish);
+  pruneBoolMapInPlace(state.donated);
+  pruneBoolMapInPlace(state.diyLearned);
+  pruneBoolMapInPlace(state.usedCodes);
+  pruneBoolMapInPlace(state.residents);
+  try { localStorage.setItem("ppt_state", JSON.stringify(state)); } catch {}
+  scheduleUiSync();
   queueCloudSave();
 }
 
@@ -10552,6 +10629,14 @@ function getOmnidexSets(catId) {
 }
 
 let _allOmnidexKeysCache = null;
+let _nonAchOmnidexKeysCache = null;
+let _flowerTotalCache = null;
+function getFlowerTotalCount() {
+  if (_flowerTotalCache === null) {
+    _flowerTotalCache = flowerData.reduce((n, f) => n + f[3].length, 0);
+  }
+  return _flowerTotalCache;
+}
 function getAllOmnidexItemKeys() {
   if (_allOmnidexKeysCache) return _allOmnidexKeysCache;
   const keys = new Set();
@@ -10565,6 +10650,22 @@ function getAllOmnidexItemKeys() {
     _allOmnidexKeysCache = keys;
   }
   return keys;
+}
+function getNonAchOmnidexKeys() {
+  if (_nonAchOmnidexKeysCache) return _nonAchOmnidexKeysCache;
+  if (!window.OMNIDEX_DATA) return [];
+  const omniKeys = getAllOmnidexItemKeys();
+  const achSets = getOmnidexSets("achievements");
+  const achKeys = new Set();
+  if (achSets) {
+    for (const s of achSets) for (const it of s.items) achKeys.add(it[0]);
+  }
+  const out = [];
+  for (const k of omniKeys) {
+    if (!achKeys.has(k)) out.push(k);
+  }
+  _nonAchOmnidexKeysCache = out;
+  return out;
 }
 
 function getCategoryProgressList() {
@@ -10602,26 +10703,19 @@ function getHomeCategoryCards() {
 }
 
 function getOverallStats() {
-  const flowerTotal = flowerData.reduce((n, f) => n + f[3].length, 0);
+  const flowerTotal = getFlowerTotalCount();
   const flowerDone = flowerData.reduce((n, f, i) => n + f[3].filter((_, j) => !!state.owned[`fl-${i}-${j}`]).length, 0);
-  const omniKeys = getAllOmnidexItemKeys();
+  const nonAchKeys = getNonAchOmnidexKeys();
   const achSets = getOmnidexSets("achievements");
   let omniDone = 0;
-  let omniTotal = omniKeys.size;
+  for (let i = 0; i < nonAchKeys.length; i++) {
+    if (state.owned[`col-${nonAchKeys[i]}`]) omniDone++;
+  }
+  let omniTotal = nonAchKeys.length;
   if (achSets) {
-    const achKeys = new Set();
-    for (const s of achSets) for (const it of s.items) achKeys.add(it[0]);
-    for (const k of omniKeys) {
-      if (achKeys.has(k)) continue;
-      if (state.owned[`col-${k}`]) omniDone++;
-    }
     const ast = getAchCatStats(achSets);
-    omniTotal = (omniKeys.size - achKeys.size) + ast.totalStages;
+    omniTotal += ast.totalStages;
     omniDone += ast.doneStages;
-  } else {
-    for (const k of omniKeys) {
-      if (state.owned[`col-${k}`]) omniDone++;
-    }
   }
   const customArr = Object.values(state.custom).flat();
   const customDone = customArr.filter(x => x && x.done).length;
@@ -12713,9 +12807,9 @@ function renderBreedPlannerBody() {
   const [slug] = FLOWER_META[plannerSpeciesIdx];
   const hi = getTargetHighlight(plannerSpeciesIdx, plannerTargetColor);
 
-  const DX = 114;
+  const DX = 108;
   const DY = 148;
-  const PAD_X = 64;
+  const PAD_X = 56;
   const PAD_TOP = 10;
   const CIRCLE = 64;
   const ANCHOR_Y_OFF = 99;
@@ -12814,8 +12908,8 @@ function renderBreedPlannerBody() {
     const url = flowerIconUrl(slug, color);
     const alreadyLoaded = !!(url && loadedFlowerIcons.has(url));
     const iconHtml = alreadyLoaded
-      ? `<img src="${url}" alt="" style="opacity:1" onerror="this.remove()">`
-      : `${swatchHtml(color, true, slug)}${url ? `<img src="${url}" alt="" loading="lazy" onload="loadedFlowerIcons.add(this.getAttribute('src'));this.style.opacity='1';if(this.previousElementSibling)this.previousElementSibling.remove()" onerror="this.remove()">` : ""}`;
+      ? `<img src="${url}" alt="" decoding="async" style="opacity:1" onerror="this.remove()">`
+      : `${swatchHtml(color, true, slug)}${url ? `<img src="${url}" alt="" loading="lazy" decoding="async" onload="loadedFlowerIcons.add(this.getAttribute('src'));this.style.opacity='1';if(this.previousElementSibling)this.previousElementSibling.remove()" onerror="this.remove()">` : ""}`;
     const cls = `btree-node is-click${done ? " is-done" : ""}${isTarget ? " is-target" : ""}${isDim ? " is-dim" : ""}`;
     const style = `left:${nd.px.toFixed(1)}px;top:${nd.py.toFixed(1)}px`;
     const inner = `
@@ -12843,17 +12937,29 @@ function renderBreedPlannerBody() {
        </div>`
     : "";
 
+  const curName = language === "en" ? f[1] : f[0];
   return `
+    <div class="btree-mob-nav">
+      <button type="button" class="btree-nav-btn" data-btree-step="-1" aria-label="${esc(prevName)}" title="${esc(prevName)}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <span class="btree-mob-title">${esc(curName)}<b>${plannerSpeciesIdx + 1}/${flowerData.length}</b></span>
+      <button type="button" class="btree-nav-btn" data-btree-step="1" aria-label="${esc(nextName)}" title="${esc(nextName)}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
     <div class="btree-carousel">
       <button type="button" class="btree-nav-btn" data-btree-step="-1" aria-label="${esc(prevName)}" title="${esc(prevName)}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
-      <div class="btree-scroll">
-        <div class="btree-stage" style="width:${stageW}px;height:${stageH}px">
-          <svg class="btree-svg" width="${stageW}" height="${stageH}" viewBox="0 0 ${stageW} ${stageH}" aria-hidden="true">
-            ${svgParts.join("")}
-          </svg>
-          ${nodesHtml}
+      <div class="btree-scroll" id="btreeScroll">
+        <div class="btree-scale-wrap" id="btreeScaleWrap" data-stage-w="${stageW}" data-stage-h="${stageH}" style="width:${stageW}px;height:${stageH}px">
+          <div class="btree-stage" id="btreeStage" style="width:${stageW}px;height:${stageH}px">
+            <svg class="btree-svg" width="${stageW}" height="${stageH}" viewBox="0 0 ${stageW} ${stageH}" aria-hidden="true">
+              ${svgParts.join("")}
+            </svg>
+            ${nodesHtml}
+          </div>
         </div>
       </div>
       <button type="button" class="btree-nav-btn" data-btree-step="1" aria-label="${esc(nextName)}" title="${esc(nextName)}">
@@ -12862,6 +12968,27 @@ function renderBreedPlannerBody() {
     </div>
     ${plannerIsletsHtml}
   `;
+}
+
+let _btreeRO = null;
+let _btreeResizeBound = false;
+function fitBreedTree() {
+  const scroll = document.getElementById("btreeScroll");
+  const wrap = document.getElementById("btreeScaleWrap");
+  const stage = document.getElementById("btreeStage");
+  if (!scroll || !wrap || !stage) return;
+  const stageW = Number(wrap.dataset.stageW) || 0;
+  const stageH = Number(wrap.dataset.stageH) || 0;
+  if (!stageW || !stageH) return;
+  const cs = getComputedStyle(scroll);
+  const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+  const availW = Math.max(0, scroll.clientWidth - padX);
+  if (!availW) return;
+  const rawScale = availW / stageW;
+  const scale = rawScale >= 1 ? 1 : Math.max(0.62, Math.floor(rawScale * 1000) / 1000);
+  wrap.style.width = `${Math.ceil(stageW * scale)}px`;
+  wrap.style.height = `${Math.ceil(stageH * scale)}px`;
+  stage.style.transform = scale < 1 ? `scale(${scale})` : "";
 }
 
 function updatePlannerTargetOptions() {
@@ -12931,6 +13058,19 @@ function syncBreedPlannerDoneState() {
 }
 
 function bindPlannerChecks() {
+  fitBreedTree();
+  requestAnimationFrame(fitBreedTree);
+  if (_btreeRO) { _btreeRO.disconnect(); _btreeRO = null; }
+  const btreeScroll = document.getElementById("btreeScroll");
+  if (btreeScroll && typeof ResizeObserver === "function") {
+    _btreeRO = new ResizeObserver(fitBreedTree);
+    _btreeRO.observe(btreeScroll);
+  }
+  if (!_btreeResizeBound) {
+    _btreeResizeBound = true;
+    window.addEventListener("resize", fitBreedTree);
+    window.addEventListener("orientationchange", () => setTimeout(fitBreedTree, 80));
+  }
   document.querySelectorAll("[data-open-voyage-islet]").forEach(btn => {
     btn.onclick = () => openVoyageIslet(btn.dataset.openVoyageIslet);
   });
@@ -13163,7 +13303,7 @@ function renderFlowerView() {
         </select>
         <select id="plannerTargetSel" class="select" aria-label="${esc(t("plannerTarget"))}"></select>
       </div>
-      <div id="breedPlannerBody">${renderBreedPlannerBody()}</div>
+      <div id="breedPlannerBody"></div>
 
       <div class="breed-legend" aria-label="Color legend" style="margin-top:8px">
         <span class="breed-legend-item"><span class="breed-legend-dot gen-0" aria-hidden="true"></span>${esc(t("legendBase"))}</span>
@@ -15611,8 +15751,26 @@ function renderNeighborsView() {
   bindNeighborEvents();
 }
 
-function renderGamesView() {
-  const host = document.getElementById("content");
+let _gamesLoadPromise = null;
+function loadGamesScript() {
+  if (window.PPT_GAMES) return Promise.resolve(window.PPT_GAMES);
+  if (_gamesLoadPromise) return _gamesLoadPromise;
+  _gamesLoadPromise = new Promise(resolve => {
+    const s = document.createElement("script");
+    s.src = "data/games.js";
+    s.async = true;
+    s.onload = () => resolve(window.PPT_GAMES || null);
+    s.onerror = () => {
+      _gamesLoadPromise = null;
+      s.remove();
+      resolve(null);
+    };
+    document.head.appendChild(s);
+  });
+  return _gamesLoadPromise;
+}
+
+function mountGames(host) {
   if (!host || !window.PPT_GAMES) return;
   window.PPT_GAMES.mount(host, {
     getLang: () => language,
@@ -15642,6 +15800,29 @@ function renderGamesView() {
         return `assets/neighbors/${fav.trim()}.webp`;
       }
       return "";
+    }
+  });
+}
+
+function renderGamesView() {
+  const host = document.getElementById("content");
+  if (!host) return;
+  if (window.PPT_GAMES) {
+    mountGames(host);
+    return;
+  }
+  const loadingText = language === "en" ? "Loading mini-games…" : "Загрузка мини-игр…";
+  host.innerHTML = `<section class="card" style="padding:36px 20px;text-align:center;color:var(--ink-muted)">${esc(loadingText)}</section>`;
+  loadGamesScript().then(mod => {
+    if (active !== "games") return;
+    if (mod) {
+      mountGames(host);
+    } else {
+      const errText = language === "en" ? "Failed to load mini-games." : "Не удалось загрузить мини-игры.";
+      const retryText = language === "en" ? "Retry" : "Повторить";
+      host.innerHTML = `<section class="card" style="padding:32px 20px;text-align:center;color:var(--ink-muted)"><p style="margin:0 0 12px">${esc(errText)}</p><button type="button" class="btn btn-primary" id="retryGamesLoadBtn">${esc(retryText)}</button></section>`;
+      const rb = document.getElementById("retryGamesLoadBtn");
+      if (rb) rb.onclick = () => renderGamesView();
     }
   });
 }
