@@ -26,11 +26,16 @@ html.is-dragging-sky .topbar{
   inset:0;
   pointer-events:none;
   opacity:var(--pattern-op,0.14);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%23b8ead9'%3E%3Ccircle cx='16' cy='16' r='1.35'/%3E%3Ccircle cx='48' cy='16' r='1.1' opacity='0.65'/%3E%3Ccircle cx='16' cy='48' r='1.1' opacity='0.65'/%3E%3Ccircle cx='48' cy='48' r='1.35'/%3E%3Cpath d='M32 25c1.2 4.2 2.8 5.8 7 7-4.2 1.2-5.8 2.8-7 7-1.2-4.2-2.8-5.8-7-7 4.2-1.2 5.8-2.8 7-7Z' opacity='0.48'/%3E%3C/g%3E%3C/svg%3E");
-  background-size:64px 64px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='271' height='271' viewBox='0 0 271 271'%3E%3Cg fill='%23b8ead9'%3E%3Ccircle cx='23' cy='41' r='1.1' opacity='0.7'/%3E%3Ccircle cx='97' cy='19' r='0.8' opacity='0.45'/%3E%3Ccircle cx='184' cy='58' r='1.35' opacity='0.8'/%3E%3Ccircle cx='248' cy='27' r='0.9' opacity='0.5'/%3E%3Ccircle cx='54' cy='112' r='1.4' opacity='0.6'/%3E%3Ccircle cx='141' cy='93' r='0.75' opacity='0.4'/%3E%3Ccircle cx='216' cy='137' r='1.15' opacity='0.75'/%3E%3Ccircle cx='14' cy='186' r='0.9' opacity='0.5'/%3E%3Ccircle cx='88' cy='209' r='1.25' opacity='0.7'/%3E%3Ccircle cx='163' cy='174' r='0.85' opacity='0.45'/%3E%3Ccircle cx='252' cy='218' r='1.05' opacity='0.65'/%3E%3Ccircle cx='43' cy='254' r='0.8' opacity='0.4'/%3E%3Ccircle cx='197' cy='246' r='1.3' opacity='0.55'/%3E%3Cpath d='M126 146c0.8 2.8 1.9 3.9 4.7 4.7-2.8 0.8-3.9 1.9-4.7 4.7-0.8-2.8-1.9-3.9-4.7-4.7 2.8-0.8 3.9-1.9 4.7-4.7Z' opacity='0.46'/%3E%3Cpath d='M232 82c0.6 2.1 1.4 2.9 3.5 3.5-2.1 0.6-2.9 1.4-3.5 3.5-0.6-2.1-1.4-2.9-3.5-3.5 2.1-0.6 2.9-1.4 3.5-3.5Z' opacity='0.38'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='419' height='419' viewBox='0 0 419 419'%3E%3Cg fill='%23d4eef8'%3E%3Ccircle cx='39' cy='73' r='1.3' opacity='0.6'/%3E%3Ccircle cx='158' cy='34' r='0.9' opacity='0.45'/%3E%3Ccircle cx='294' cy='89' r='1.5' opacity='0.7'/%3E%3Ccircle cx='382' cy='46' r='0.85' opacity='0.4'/%3E%3Ccircle cx='112' cy='168' r='1.0' opacity='0.5'/%3E%3Ccircle cx='243' cy='196' r='1.4' opacity='0.65'/%3E%3Ccircle cx='357' cy='164' r='0.95' opacity='0.5'/%3E%3Ccircle cx='68' cy='274' r='1.2' opacity='0.55'/%3E%3Ccircle cx='193' cy='312' r='0.8' opacity='0.4'/%3E%3Ccircle cx='318' cy='283' r='1.35' opacity='0.7'/%3E%3Ccircle cx='401' cy='338' r='1.0' opacity='0.45'/%3E%3Ccircle cx='127' cy='386' r='1.45' opacity='0.6'/%3E%3Ccircle cx='271' cy='394' r='0.9' opacity='0.42'/%3E%3Cpath d='M341 217c0.9 3.1 2.1 4.3 5.2 5.2-3.1 0.9-4.3 2.1-5.2 5.2-0.9-3.1-2.1-4.3-5.2-5.2 3.1-0.9 4.3-2.1 5.2-5.2Z' opacity='0.42'/%3E%3Cpath d='M78 142c0.7 2.4 1.6 3.3 4.0 4.0-2.4 0.7-3.3 1.6-4.0 4.0-0.7-2.4-1.6-3.3-4.0-4.0 2.4-0.7 3.3-1.6 4.0-4.0Z' opacity='0.34'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:271px 271px,419px 419px;
+  background-position:0 0,127px 83px;
 }
 :root[data-tone="light"] .sky-pattern{
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%23567567'%3E%3Ccircle cx='16' cy='16' r='1.35'/%3E%3Ccircle cx='48' cy='16' r='1.05' opacity='0.6'/%3E%3Ccircle cx='16' cy='48' r='1.05' opacity='0.6'/%3E%3Ccircle cx='48' cy='48' r='1.35'/%3E%3Cpath d='M32 26c1.1 3.6 2.4 4.9 6 6-3.6 1.1-4.9 2.4-6 6-1.1-3.6-2.4-4.9-6-6 3.6-1.1 4.9-2.4 6-6Z' opacity='0.34'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:64px 64px;
+  background-position:0 0;
 }
 .main-col{position:relative;z-index:2}
 :root[data-theme="dynamic"] .card,
@@ -89,15 +94,17 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
 /* Twinkling Starfield */
 .sky-stars{
   position:absolute;
-  inset:0 0 28% 0;
+  inset:0 0 14% 0;
   opacity:var(--stars-op,0);
   transition:opacity 360ms var(--ease);
+  mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 100%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 100%);
 }
 .sky-star{
   position:absolute;
   border-radius:50%;
-  background-color:#fff8e7;
-  box-shadow:0 0 6px rgba(255,248,231,0.55);
+  background-color:var(--col,#fff8e7);
+  box-shadow:0 0 6px var(--glow,rgba(255,248,231,0.5));
   animation:starTwinkle var(--dur,4s) ease-in-out var(--del,0s) infinite;
 }
 @keyframes starTwinkle{
@@ -124,11 +131,15 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
 }
 .sky-meteor:nth-child(1){
   top:14%;left:18%;
-  animation:meteorShoot 14s ease-out 2s infinite;
+  animation:meteorShoot 17s ease-out 3s infinite;
 }
 .sky-meteor:nth-child(2){
   top:24%;left:62%;
-  animation:meteorShoot 19s ease-out 9s infinite;
+  animation:meteorShoot 29s ease-out 11s infinite;
+}
+.sky-meteor:nth-child(3){
+  top:9%;left:44%;
+  animation:meteorShoot 23s ease-out 17s infinite;
 }
 @keyframes meteorShoot{
   0%,88%{opacity:0;transform:translate3d(-60px,-30px,0) rotate(28deg)}
@@ -144,6 +155,10 @@ html.page-hidden #skyScene *{animation-play-state:paused!important}
   top:var(--cel-y);
   transform:translate(-50%,-50%);
   transition:left 420ms var(--ease),top 420ms var(--ease);
+}
+.sky-celestial--moon{
+  left:var(--moon-x,var(--cel-x));
+  top:var(--moon-y,var(--cel-y));
 }
 .sky-sun{
   width:var(--sun-size,74px);

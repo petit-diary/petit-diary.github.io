@@ -1031,7 +1031,7 @@ function bindPlannerChecks() {
     btn.onclick = () => {
       const id = btn.dataset.btreeFl;
       const next = !state.owned[id];
-      state.owned[id] = next;
+      setFlowerOwnedKey(id, next);
       if (btn.dataset.btreeBase === "1") {
         save();
         syncBreedPlannerDoneState();
@@ -1041,9 +1041,9 @@ function bindPlannerChecks() {
       const syncRecipeIds = [id];
       if (next) {
         const { recipeKeys, baseKeys } = getBtreeAncestorKeys(si, btn.dataset.btreeNode);
-        baseKeys.forEach(k => { state.owned[k] = true; });
+        baseKeys.forEach(k => { setFlowerOwnedKey(k, true); });
         recipeKeys.forEach(k => {
-          state.owned[k] = true;
+          setFlowerOwnedKey(k, true);
           if (!syncRecipeIds.includes(k)) syncRecipeIds.push(k);
         });
       }
@@ -1094,7 +1094,7 @@ function bindFlowerCards() {
       const recipes = flowerData[si]?.[3] || [];
       const allDone = recipes.length > 0 && recipes.every((_, j) => !!state.owned[`fl-${si}-${j}`]);
       const next = !allDone;
-      recipes.forEach((_, j) => { state.owned[`fl-${si}-${j}`] = next; });
+      recipes.forEach((_, j) => { setFlowerOwnedKey(`fl-${si}-${j}`, next); });
       save();
       refreshFlowerTopProg();
       const spCard = document.querySelector(`[data-species="${si}"]`);
@@ -1135,7 +1135,7 @@ function bindFlowerCards() {
         });
       });
       const allDone = keys.length > 0 && keys.every(k => !!state.owned[k]);
-      keys.forEach(k => { state.owned[k] = !allDone; });
+      keys.forEach(k => { setFlowerOwnedKey(k, !allDone); });
       save();
       refreshFlowerTopProg();
       const listEl = document.getElementById("flowerList");
@@ -1149,7 +1149,7 @@ function bindFlowerCards() {
       const id = el.dataset.flId;
       const si = Number(el.dataset.speciesIdx);
       const ti = Number(el.dataset.tierIdx);
-      state.owned[id] = el.checked;
+      setFlowerOwnedKey(id, el.checked);
       save();
       refreshFlowerTopProg();
       syncBreedPlannerDoneState();
@@ -1363,7 +1363,7 @@ function renderFlowerView() {
     const { allKeys, recipeKeys } = getPlannerSpeciesKeys(plannerSpeciesIdx);
     const allDone = allKeys.length > 0 && allKeys.every(k => !!state.owned[k]);
     const next = !allDone;
-    allKeys.forEach(k => { state.owned[k] = next; });
+    allKeys.forEach(k => { setFlowerOwnedKey(k, next); });
     save();
     refreshFlowerTopProg();
     const spCard = document.querySelector(`[data-species="${plannerSpeciesIdx}"]`);

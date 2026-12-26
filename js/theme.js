@@ -126,15 +126,15 @@ function setCssVars(el, vars) {
 }
 
 const SKY_KEYFRAMES = [
-  { p: 0,   top: "#0d1c20",    mid: "#142c30",    bot: "#1e3a3e",    glow: "rgba(86,204,230,0.16)",  cloud: "rgba(148,208,202,0.07)", h1: "#142c30",   h2: "#0c1c20",   part: "#a8f0e4", sunC: "#fff6d6", sunM: "#ffce8a", sunE: "#e88060",  stars: 0.42, aurora: 0.25, meteors: 0.0, sunOp: 0,    moonOp: 0.25, clouds: 0.34, hills: 0.48, parts: 0.38, pat: 0.16, celX: 22, celY: 22, sunSz: 72 },
-  { p: 20,  top: "#08141a",     mid: "#0e222a",    bot: "#163036",    glow: "rgba(72,216,196,0.22)",  cloud: "rgba(128,188,196,0.10)", h1: "#10262c",   h2: "#0a181c",   part: "#90e8ff", sunC: "#ffeed6", sunM: "#ffb476", sunE: "#e8705c",  stars: 1.0,  aurora: 1.0,  meteors: 1.0, sunOp: 0,    moonOp: 1.0,  clouds: 0.72, hills: 0.90, parts: 0.95, pat: 0.12, celX: 50, celY: 16, sunSz: 72 },
-  { p: 30,  top: "#121e2a",    mid: "#282e3e",    bot: "#563e48",    glow: "rgba(204,132,114,0.34)", cloud: "rgba(176,144,154,0.22)", h1: "#202632",   h2: "#121620",   part: "#ffdca4", sunC: "#ffeed6", sunM: "#ffb476", sunE: "#e8705c",  stars: 0.70, aurora: 0.50, meteors: 0.22,sunOp: 0.45, moonOp: 0.32, clouds: 0.86, hills: 0.92, parts: 0.88, pat: 0.10, celX: 66, celY: 28, sunSz: 84 },
-  { p: 40,  top: "#2c283e",    mid: "#62424e",    bot: "#c06c58",  glow: "rgba(242,148,96,0.48)",  cloud: "rgba(232,158,144,0.38)", h1: "#3a2c3c",   h2: "#221a28",   part: "#ffd694", sunC: "#fff0da", sunM: "#ffbe80", sunE: "#e8745c",  stars: 0.36, aurora: 0.16, meteors: 0.0, sunOp: 0.95, moonOp: 0.0,  clouds: 0.95, hills: 0.92, parts: 0.82, pat: 0.09, celX: 74, celY: 36, sunSz: 90 },
-  { p: 47,  top: "#58526a",   mid: "#987680", bot: "#e4a286", glow: "rgba(255,194,148,0.52)", cloud: "rgba(246,210,200,0.62)", h1: "#685868", h2: "#483e4e",   part: "#ffe4b0", sunC: "#fff6e2", sunM: "#ffd4a2", sunE: "#f09474", stars: 0.14, aurora: 0.04, meteors: 0.0, sunOp: 1.0,  moonOp: 0.0,  clouds: 0.98, hills: 0.90, parts: 0.78, pat: 0.09, celX: 66, celY: 30, sunSz: 84 },
-  { p: 53,  top: "#86a4b2", mid: "#c8c0c2", bot: "#f4d6be", glow: "rgba(255,230,188,0.56)", cloud: "rgba(255,244,236,0.80)", h1: "#94a6a2",h2: "#768886",part: "#fff0c2", sunC: "#fffcf2", sunM: "#ffecc4", sunE: "#f4c298", stars: 0.03, aurora: 0.0,  meteors: 0.0, sunOp: 1.0,  moonOp: 0.0,  clouds: 1.0,  hills: 0.88, parts: 0.75, pat: 0.10, celX: 60, celY: 22, sunSz: 76 },
-  { p: 60,  top: "#b0d8d4", mid: "#e0eee8", bot: "#f4f0e4", glow: "rgba(255,248,214,0.58)", cloud: "rgba(255,255,252,0.88)", h1: "#a8d0ba",h2: "#8ab6a0",part: "#fff8d4", sunC: "#ffffff", sunM: "#fff8dc", sunE: "#fce29e", stars: 0.0,  aurora: 0.0,  meteors: 0.0, sunOp: 1.0,  moonOp: 0.0,  clouds: 1.0,  hills: 0.88, parts: 0.72, pat: 0.11, celX: 52, celY: 16, sunSz: 70 },
-  { p: 80,  top: "#c4e4dc", mid: "#e8f2ea", bot: "#f4efe2", glow: "rgba(255,244,202,0.55)", cloud: "rgba(255,255,252,0.84)", h1: "#b6d8c4",h2: "#98c0ac",part: "#fceeb8", sunC: "#ffffff", sunM: "#fff4ce", sunE: "#fcda90", stars: 0.0,  aurora: 0.0,  meteors: 0.0, sunOp: 0.90, moonOp: 0.0,  clouds: 0.90, hills: 0.76, parts: 0.62, pat: 0.13, celX: 28, celY: 26, sunSz: 74 },
-  { p: 100, top: "#f3efe6", mid: "#f1ece2", bot: "#ece6da", glow: "rgba(255,244,218,0.30)", cloud: "rgba(255,253,249,0.40)", h1: "#d8d6c8",h2: "#cac8ba",part: "#e8dab0", sunC: "#ffffff", sunM: "#fff6d8", sunE: "#f8e2ac", stars: 0.0,  aurora: 0.0,  meteors: 0.0, sunOp: 0.0,  moonOp: 0.0,  clouds: 0.22, hills: 0.25, parts: 0.20, pat: 0.18, celX: 50, celY: 16, sunSz: 68 }
+  { p: 0,   top: "#0d1c20",    mid: "#142c30",    bot: "#1e3a3e",    glow: "rgba(86,204,230,0.16)",  cloud: "rgba(148,208,202,0.07)", h1: "#142c30",   h2: "#0c1c20",   part: "#a8f0e4", sunC: "#fff6d6", sunM: "#ffce8a", sunE: "#e88060",  stars: 0.42, aurora: 0.25, meteors: 0.0, sunOp: 0,    moonOp: 0.25, clouds: 0.34, hills: 0.48, parts: 0.38, pat: 0.10, celX: 78, celY: 24, moonX: 78, moonY: 24, sunSz: 72 },
+  { p: 20,  top: "#08141a",     mid: "#0e222a",    bot: "#163036",    glow: "rgba(72,216,196,0.22)",  cloud: "rgba(128,188,196,0.10)", h1: "#10262c",   h2: "#0a181c",   part: "#90e8ff", sunC: "#ffeed6", sunM: "#ffb476", sunE: "#e8705c",  stars: 1.0,  aurora: 1.0,  meteors: 1.0, sunOp: 0,    moonOp: 1.0,  clouds: 0.72, hills: 0.90, parts: 0.95, pat: 0.07, celX: 50, celY: 16, moonX: 50, moonY: 16, sunSz: 72 },
+  { p: 30,  top: "#121e2a",    mid: "#282e3e",    bot: "#563e48",    glow: "rgba(204,132,114,0.34)", cloud: "rgba(176,144,154,0.22)", h1: "#202632",   h2: "#121620",   part: "#ffdca4", sunC: "#ffeed6", sunM: "#ffb476", sunE: "#e8705c",  stars: 0.70, aurora: 0.50, meteors: 0.22,sunOp: 0.45, moonOp: 0.32, clouds: 0.86, hills: 0.92, parts: 0.88, pat: 0.07, celX: 82, celY: 44, moonX: 24, moonY: 32, sunSz: 84 },
+  { p: 40,  top: "#2c283e",    mid: "#62424e",    bot: "#c06c58",  glow: "rgba(242,148,96,0.48)",  cloud: "rgba(232,158,144,0.38)", h1: "#3a2c3c",   h2: "#221a28",   part: "#ffd694", sunC: "#fff0da", sunM: "#ffbe80", sunE: "#e8745c",  stars: 0.36, aurora: 0.16, meteors: 0.0, sunOp: 0.95, moonOp: 0.0,  clouds: 0.95, hills: 0.92, parts: 0.82, pat: 0.09, celX: 74, celY: 36, moonX: 16, moonY: 40, sunSz: 90 },
+  { p: 47,  top: "#58526a",   mid: "#987680", bot: "#e4a286", glow: "rgba(255,194,148,0.52)", cloud: "rgba(246,210,200,0.62)", h1: "#685868", h2: "#483e4e",   part: "#ffe4b0", sunC: "#fff6e2", sunM: "#ffd4a2", sunE: "#f09474", stars: 0.14, aurora: 0.04, meteors: 0.0, sunOp: 1.0,  moonOp: 0.0,  clouds: 0.98, hills: 0.90, parts: 0.78, pat: 0.09, celX: 66, celY: 30, moonX: 16, moonY: 40, sunSz: 84 },
+  { p: 53,  top: "#86a4b2", mid: "#c8c0c2", bot: "#f4d6be", glow: "rgba(255,230,188,0.56)", cloud: "rgba(255,244,236,0.80)", h1: "#94a6a2",h2: "#768886",part: "#fff0c2", sunC: "#fffcf2", sunM: "#ffecc4", sunE: "#f4c298", stars: 0.03, aurora: 0.0,  meteors: 0.0, sunOp: 1.0,  moonOp: 0.0,  clouds: 1.0,  hills: 0.88, parts: 0.75, pat: 0.10, celX: 60, celY: 22, moonX: 16, moonY: 40, sunSz: 76 },
+  { p: 60,  top: "#b0d8d4", mid: "#e0eee8", bot: "#f4f0e4", glow: "rgba(255,248,214,0.58)", cloud: "rgba(255,255,252,0.88)", h1: "#a8d0ba",h2: "#8ab6a0",part: "#fff8d4", sunC: "#ffffff", sunM: "#fff8dc", sunE: "#fce29e", stars: 0.0,  aurora: 0.0,  meteors: 0.0, sunOp: 1.0,  moonOp: 0.0,  clouds: 1.0,  hills: 0.88, parts: 0.72, pat: 0.11, celX: 52, celY: 16, moonX: 16, moonY: 40, sunSz: 70 },
+  { p: 80,  top: "#c4e4dc", mid: "#e8f2ea", bot: "#f4efe2", glow: "rgba(255,244,202,0.55)", cloud: "rgba(255,255,252,0.84)", h1: "#b6d8c4",h2: "#98c0ac",part: "#fceeb8", sunC: "#ffffff", sunM: "#fff4ce", sunE: "#fcda90", stars: 0.0,  aurora: 0.0,  meteors: 0.0, sunOp: 0.90, moonOp: 0.0,  clouds: 0.90, hills: 0.76, parts: 0.62, pat: 0.13, celX: 28, celY: 26, moonX: 16, moonY: 40, sunSz: 74 },
+  { p: 100, top: "#f3efe6", mid: "#f1ece2", bot: "#ece6da", glow: "rgba(255,244,218,0.30)", cloud: "rgba(255,253,249,0.40)", h1: "#d8d6c8",h2: "#cac8ba",part: "#e8dab0", sunC: "#ffffff", sunM: "#fff6d8", sunE: "#f8e2ac", stars: 0.0,  aurora: 0.0,  meteors: 0.0, sunOp: 0.0,  moonOp: 0.0,  clouds: 0.22, hills: 0.25, parts: 0.20, pat: 0.18, celX: 50, celY: 16, moonX: 16, moonY: 40, sunSz: 68 }
 ];
 
 const UI_FRAMES = [
@@ -237,6 +237,8 @@ function applySkyAtPos(pos) {
     setCssVars(scene, {
       "--cel-x": `${sky.celX.toFixed(2)}%`,
       "--cel-y": `${sky.celY.toFixed(2)}%`,
+      "--moon-x": `${sky.moonX.toFixed(2)}%`,
+      "--moon-y": `${sky.moonY.toFixed(2)}%`,
       "--stars-op": sky.stars.toFixed(3),
       "--aurora-op": sky.aurora.toFixed(3),
       "--meteors-op": sky.meteors.toFixed(3),
@@ -304,12 +306,19 @@ function initSkyScene() {
     return seed / 4294967296;
   };
   if (starsEl && !starsEl.childElementCount) {
+    const tints = [
+      ["#fff8e7", "rgba(255,248,231,0.5)"],
+      ["#dceeff", "rgba(220,238,255,0.5)"],
+      ["#dffaf2", "rgba(223,250,242,0.48)"],
+      ["#ffe8cc", "rgba(255,232,204,0.48)"]
+    ];
     const frag = document.createDocumentFragment();
-    for (let i = 0; i < 54; i++) {
+    for (let i = 0; i < 76; i++) {
       const s = document.createElement("span");
       s.className = "sky-star";
-      const size = (1 + rand() * 2.2).toFixed(1);
-      s.style.cssText = `left:${(rand() * 100).toFixed(2)}%;top:${(rand() * 94).toFixed(2)}%;width:${size}px;height:${size}px;--op:${(0.45 + rand() * 0.5).toFixed(2)};--dur:${(2.6 + rand() * 4.4).toFixed(1)}s;--del:${(-rand() * 6).toFixed(1)}s`;
+      const size = (0.9 + rand() * 1.6).toFixed(1);
+      const [col, glow] = tints[Math.floor(rand() * tints.length)];
+      s.style.cssText = `left:${(rand() * 100).toFixed(2)}%;top:${(rand() * 94).toFixed(2)}%;width:${size}px;height:${size}px;--col:${col};--glow:${glow};--op:${(0.38 + rand() * 0.57).toFixed(2)};--dur:${(2.8 + rand() * 5.4).toFixed(1)}s;--del:${(-rand() * 8).toFixed(1)}s`;
       frag.appendChild(s);
     }
     starsEl.appendChild(frag);
