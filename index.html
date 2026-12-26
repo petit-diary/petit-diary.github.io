@@ -7118,6 +7118,714 @@ html[data-tone="light"] .garden-grid.tool-plant .garden-plot.is-empty,html[data-
   .garden-plot-state{font-size:8px}
 }
 
+/* === Starsea Voyage (Астровояж) === */
+.vy-head-card .cat-icon-box{background:var(--app-bg,#7c9cd8);color:var(--app-fg,#182746)}
+.vy-kpis{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-top:14px;
+}
+.vy-kpi{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  background:var(--surface-deep);
+}
+.vy-kpi-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:12px;
+  color:var(--ink-secondary);
+}
+.vy-kpi-top b{color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap}
+.vy-prep-strip{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid var(--border);
+}
+.vy-prep-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 10px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+  font-size:12px;
+  color:var(--ink-secondary);
+  white-space:nowrap;
+}
+.vy-prep-chip b{color:var(--ink);font-weight:600}
+.vy-prep-nbs{flex-wrap:wrap;white-space:normal}
+.vy-mini-nb{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:2px 8px 2px 3px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:11.5px;
+  font-weight:500;
+  cursor:pointer;
+  transition:border-color 140ms var(--ease),background-color 140ms var(--ease);
+}
+.vy-mini-nb:hover{border-color:var(--accent-border);background:var(--accent-soft)}
+.vy-mini-nb img{width:20px;height:20px;border-radius:50%;object-fit:cover;display:block}
+.vy-chip-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.vy-chip-row + .vy-chip-row{margin-top:8px}
+.vy-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:32px;
+  padding:0 11px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+  color:var(--ink-secondary);
+  font-size:12px;
+  font-weight:500;
+  cursor:pointer;
+  transition:border-color 140ms var(--ease),background-color 140ms var(--ease),color 140ms var(--ease);
+}
+.vy-chip:hover{border-color:var(--border-strong);color:var(--ink)}
+.vy-chip.active{
+  border-color:var(--accent-border);
+  background:var(--accent-soft);
+  color:var(--accent);
+}
+.vy-chip-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--pin-color,var(--accent));
+  flex-shrink:0;
+}
+.vy-zone-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:14px;
+}
+.vy-zone-tab{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  height:38px;
+  padding:0 14px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+  color:var(--ink-secondary);
+  font-size:13px;
+  font-weight:500;
+  cursor:pointer;
+  transition:border-color 140ms var(--ease),background-color 140ms var(--ease),color 140ms var(--ease);
+}
+.vy-zone-tab:hover{border-color:var(--border-strong);color:var(--ink)}
+.vy-zone-tab.active{
+  border-color:var(--accent-border);
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+}
+.vy-zone-cnt{
+  font-size:11.5px;
+  padding:2px 6px;
+  border-radius:999px;
+  background:var(--surface-deep);
+  color:var(--ink-muted);
+}
+.vy-zone-tab.active .vy-zone-cnt{background:var(--surface);color:var(--accent)}
+.vy-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.18fr) minmax(290px,0.82fr);
+  gap:16px;
+  align-items:stretch;
+}
+.vy-map-wrap{display:flex;flex-direction:column;gap:8px;min-width:0}
+.vy-map-box{
+  position:relative;
+  width:100%;
+  min-height:360px;
+  padding:14px 10px 30px;
+  border-radius:var(--radius-md);
+  border:1px solid rgba(148,163,184,0.28);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:
+    radial-gradient(1.5px 1.5px at 14% 18%, rgba(255,255,255,0.85), transparent),
+    radial-gradient(1px 1px at 26% 12%, rgba(191,219,254,0.75), transparent),
+    radial-gradient(2px 2px at 84% 16%, rgba(254,240,138,0.9), transparent),
+    radial-gradient(1.2px 1.2px at 78% 82%, rgba(255,255,255,0.75), transparent),
+    radial-gradient(1px 1px at 12% 76%, rgba(191,219,254,0.65), transparent),
+    radial-gradient(1.5px 1.5px at 90% 42%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 36% 88%, rgba(254,240,138,0.65), transparent),
+    radial-gradient(1px 1px at 62% 10%, rgba(255,255,255,0.65), transparent),
+    radial-gradient(circle at 50% 50%, #1a2d54 0%, #0e1933 56%, #070d1d 100%);
+  box-shadow:inset 0 0 42px rgba(96,165,250,0.14);
+}
+.vy-map-stage{
+  position:relative;
+  width:100%;
+  max-width:520px;
+}
+.vy-map-art{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  pointer-events:none;
+  user-select:none;
+  filter:drop-shadow(0 6px 20px rgba(3,7,18,0.5));
+}
+.vy-map-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+.vy-route-line{
+  stroke:rgba(253,224,71,0.82);
+  stroke-width:0.7;
+  stroke-dasharray:1.8 1.4;
+}
+.vy-station{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  z-index:2;
+  pointer-events:none;
+}
+.vy-station-img{
+  width:46px;
+  height:46px;
+  object-fit:contain;
+  display:block;
+  filter:drop-shadow(0 0 12px rgba(254,240,138,0.55));
+}
+.vy-station-lbl{
+  margin-top:-2px;
+  padding:1px 6px;
+  border-radius:999px;
+  background:rgba(7,13,29,0.84);
+  color:#fef08a;
+  font-size:9px;
+  font-weight:600;
+  white-space:nowrap;
+  border:1px solid rgba(254,240,138,0.3);
+}
+.vy-pin{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:1.5px solid transparent;
+  background:rgba(7,13,29,0.42);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:3px;
+  cursor:pointer;
+  z-index:3;
+  transition:transform 140ms var(--ease),box-shadow 140ms var(--ease),opacity 140ms var(--ease),background-color 140ms var(--ease),border-color 140ms var(--ease);
+}
+.vy-pin-img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  pointer-events:none;
+  filter:drop-shadow(0 1px 4px rgba(0,0,0,0.65));
+}
+.vy-pin:hover{
+  transform:translate(-50%,-50%) scale(1.16);
+  background:rgba(15,23,42,0.88);
+  border-color:var(--pin-color,#fde047);
+  z-index:6;
+  box-shadow:0 0 16px color-mix(in srgb,var(--pin-color,#fde047) 55%,transparent);
+}
+.vy-pin.is-selected{
+  transform:translate(-50%,-50%) scale(1.2);
+  background:rgba(15,23,42,0.92);
+  border-color:#fef08a;
+  z-index:7;
+  box-shadow:0 0 0 2.5px rgba(254,240,138,0.9),0 0 20px var(--pin-color,#93c5fd);
+}
+.vy-pin.is-visited{
+  background:rgba(16,48,38,0.68);
+  border-color:rgba(34,197,94,0.65);
+}
+.vy-pin.is-dim{opacity:0.2}
+.vy-pin.is-locked:not(.is-visited){border-color:rgba(203,213,225,0.45);border-style:dashed}
+.vy-pin-done,.vy-pin-star,.vy-pin-wish,.vy-pin-miss,.vy-pin-lock{
+  position:absolute;
+  font-size:9px;
+  font-weight:700;
+  line-height:1;
+  border-radius:999px;
+  pointer-events:none;
+}
+.vy-pin-done{
+  top:-4px;right:-4px;width:15px;height:15px;display:grid;place-items:center;
+  background:#22c55e;color:#052e16;box-shadow:0 0 0 1.5px #070d1d;
+}
+.vy-pin-star{
+  top:-5px;right:-5px;width:16px;height:16px;display:grid;place-items:center;
+  background:#facc15;color:#422006;box-shadow:0 0 0 1.5px #070d1d;
+}
+.vy-pin-wish{
+  top:-4px;left:-4px;width:14px;height:14px;display:grid;place-items:center;
+  background:#f43f5e;color:#fff;font-size:8px;box-shadow:0 0 0 1.5px #070d1d;
+}
+.vy-pin-miss{
+  bottom:-6px;right:-6px;min-width:16px;height:15px;padding:0 4px;display:grid;place-items:center;
+  background:#0284c7;color:#f0f9ff;box-shadow:0 0 0 1.5px #070d1d;
+}
+.vy-pin-lock{
+  bottom:-6px;left:-5px;padding:2px 3px;
+  background:#475569;color:#e2e8f0;font-size:8px;box-shadow:0 0 0 1.5px #070d1d;
+}
+.vy-map-legend{
+  position:absolute;
+  left:10px;
+  right:10px;
+  bottom:8px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  font-size:10.5px;
+  color:rgba(226,232,240,0.85);
+  pointer-events:none;
+}
+.vy-map-legend span{display:inline-flex;align-items:center;gap:4px}
+.vy-map-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.vy-map-legend .lg-done{background:#22c55e}
+.vy-map-legend .lg-star{background:#facc15}
+.vy-map-legend .lg-miss{background:#0284c7}
+.vy-map-legend .lg-lock{border:1.5px dashed #cbd5e1;background:transparent}
+.vy-unlock-bar{
+  font-size:12px;
+  color:var(--ink-muted);
+  padding:2px 4px;
+}
+.vy-unlock-ok{color:#16a34a;font-weight:500}
+:root[data-tone="dark"] .vy-unlock-ok,:root[data-theme="dark"] .vy-unlock-ok{color:#4ade80}
+.vy-list-col{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  background:var(--surface-deep);
+  overflow:hidden;
+}
+.vy-list-head{
+  padding:10px 12px;
+  font-size:12.5px;
+  color:var(--ink-secondary);
+  border-bottom:1px solid var(--border);
+  background:var(--surface-raised);
+}
+.vy-list-head b{color:var(--ink);font-weight:600}
+.vy-list{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding:8px;
+  max-height:460px;
+  overflow-y:auto;
+}
+.vy-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  padding:8px 10px;
+  border-radius:var(--radius-sm);
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--ink);
+  text-align:left;
+  cursor:pointer;
+  transition:background-color 120ms var(--ease),border-color 120ms var(--ease);
+}
+.vy-row:hover{background:var(--surface-raised);border-color:var(--border)}
+.vy-row.is-selected{background:var(--accent-soft);border-color:var(--accent-border)}
+.vy-row-ico{
+  width:32px;
+  height:32px;
+  border-radius:var(--radius-sm);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  color:var(--pin-color,var(--accent));
+  background:color-mix(in srgb,var(--pin-color,var(--accent)) 14%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--pin-color,var(--accent)) 32%,transparent);
+}
+.vy-row-ico svg{width:18px;height:18px;display:block}
+.vy-row-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.vy-row-title{
+  font-size:13px;
+  font-weight:500;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.vy-row-sub{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-wrap:wrap;
+  font-size:11px;
+  color:var(--ink-muted);
+}
+.vy-tag-zone,.vy-tag-lock,.vy-tag-start{
+  padding:1px 6px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:600;
+}
+.vy-tag-zone{background:var(--surface-raised);border:1px solid var(--border);color:var(--ink-secondary)}
+.vy-tag-lock{background:rgba(245,158,11,0.14);color:#b45309;border:1px solid rgba(245,158,11,0.3)}
+:root[data-tone="dark"] .vy-tag-lock,:root[data-theme="dark"] .vy-tag-lock{color:#fbbf24}
+.vy-tag-start{background:rgba(34,197,94,0.12);color:#15803d;border:1px solid rgba(34,197,94,0.28)}
+:root[data-tone="dark"] .vy-tag-start,:root[data-theme="dark"] .vy-tag-start{color:#4ade80}
+.vy-row-badges{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.vy-pill-miss,.vy-pill-all,.vy-pill-wish,.vy-pill-star{
+  font-size:11px;
+  font-weight:600;
+  padding:2px 6px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.vy-pill-miss{background:rgba(2,132,199,0.14);color:#0369a1}
+:root[data-tone="dark"] .vy-pill-miss,:root[data-theme="dark"] .vy-pill-miss{color:#7dd3fc}
+.vy-pill-all{background:rgba(34,197,94,0.14);color:#15803d}
+:root[data-tone="dark"] .vy-pill-all,:root[data-theme="dark"] .vy-pill-all{color:#4ade80}
+.vy-pill-wish{background:rgba(244,63,94,0.14);color:#e11d48}
+.vy-pill-star{background:var(--surface-raised);color:var(--ink-muted);border:1px solid var(--border)}
+.vy-pill-star.is-on{background:rgba(250,204,21,0.2);color:#a16207;border-color:rgba(250,204,21,0.45)}
+:root[data-tone="dark"] .vy-pill-star.is-on,:root[data-theme="dark"] .vy-pill-star.is-on{color:#fde047}
+.vy-empty{padding:24px 12px;text-align:center;color:var(--ink-muted);font-size:13px}
+
+/* Inspector */
+.vy-ins-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+}
+.vy-ins-title-row{display:flex;align-items:center;gap:12px;min-width:0}
+.vy-ins-ico{
+  width:46px;
+  height:46px;
+  border-radius:var(--radius-md);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  color:var(--pin-color,var(--accent));
+  background:color-mix(in srgb,var(--pin-color,var(--accent)) 14%,var(--surface-raised));
+  border:1.5px solid color-mix(in srgb,var(--pin-color,var(--accent)) 38%,transparent);
+}
+.vy-ins-ico svg{width:24px;height:24px;display:block}
+.vy-ins-title-row h3{margin:0;font-size:18px;font-weight:600;color:var(--ink)}
+.vy-ins-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  margin-top:4px;
+  font-size:12.5px;
+  color:var(--ink-muted);
+}
+.vy-ins-checks{display:flex;flex-wrap:wrap;gap:8px}
+.vy-toggle-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:38px;
+  padding:0 14px;
+  font-size:13px;
+  font-weight:500;
+}
+.vy-toggle-btn.is-on{
+  border-color:#22c55e;
+  background:rgba(34,197,94,0.14);
+  color:#15803d;
+}
+:root[data-tone="dark"] .vy-toggle-btn.is-on,:root[data-theme="dark"] .vy-toggle-btn.is-on{color:#4ade80}
+.vy-toggle-btn.is-star.is-on{
+  border-color:#eab308;
+  background:rgba(250,204,21,0.18);
+  color:#a16207;
+}
+:root[data-tone="dark"] .vy-toggle-btn.is-star.is-on,:root[data-theme="dark"] .vy-toggle-btn.is-star.is-on{color:#fde047}
+.vy-odds-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:12px;
+}
+.vy-odds-group,.vy-switch-group{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.vy-odds-pill,.vy-odds-fixed{
+  font-size:12px;
+  padding:4px 10px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--surface-deep);
+  color:var(--ink-secondary);
+}
+.vy-odds-pill b{color:var(--ink)}
+.vy-odds-pill.is-rare{border-color:rgba(168,85,247,0.35);background:rgba(168,85,247,0.1);color:#7e22ce}
+:root[data-tone="dark"] .vy-odds-pill.is-rare,:root[data-theme="dark"] .vy-odds-pill.is-rare{color:#d8b4fe}
+.vy-seg{
+  display:inline-flex;
+  padding:2px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background:var(--surface-deep);
+  gap:2px;
+}
+.vy-seg-btn{
+  border:0;
+  background:transparent;
+  color:var(--ink-secondary);
+  font-size:12px;
+  font-weight:500;
+  padding:5px 10px;
+  border-radius:6px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background-color 120ms var(--ease),color 120ms var(--ease);
+}
+.vy-seg-btn.active{background:var(--surface-raised);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,0.08)}
+.vy-seg-btn small{font-size:10px;color:var(--accent);font-weight:600;margin-left:2px}
+.vy-sec{margin-top:16px}
+.vy-sec h4{margin:0 0 10px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.vy-comp-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(205px,1fr));
+  gap:8px;
+}
+.vy-comp-card{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 10px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background:var(--surface-deep);
+  color:var(--ink);
+  text-align:left;
+  cursor:pointer;
+  transition:border-color 140ms var(--ease),background-color 140ms var(--ease);
+}
+.vy-comp-card:hover{border-color:var(--accent-border);background:var(--surface-raised)}
+.vy-comp-card img{width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;background:var(--surface)}
+.vy-comp-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.vy-comp-name{font-size:13px;font-weight:600;color:var(--ink)}
+.vy-res-dot{color:#22c55e;font-size:9px;vertical-align:middle}
+.vy-comp-skill{font-size:11.5px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vy-comp-skill.is-pro{color:var(--accent);font-weight:500}
+.vy-spec-row{display:flex;flex-wrap:wrap;gap:8px}
+.vy-spec-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 10px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background:var(--surface-deep);
+  color:var(--ink);
+  font-size:12.5px;
+  font-weight:500;
+}
+.vy-spec-chip img{width:24px;height:24px;object-fit:contain;flex-shrink:0}
+.vy-spec-chip.is-link{cursor:pointer;transition:border-color 140ms var(--ease),background-color 140ms var(--ease)}
+.vy-spec-chip.is-link:hover{border-color:var(--accent-border);background:var(--accent-soft)}
+.vy-cre-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:10px;
+}
+.vy-cre-head h4{margin:0}
+.vy-cre-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.vy-offtime{opacity:0.55}
+@media (max-width:980px){
+  .vy-grid{grid-template-columns:1fr}
+  .vy-list{max-height:320px}
+}
+.vy-row-thumb-wrap{
+  position:relative;
+  width:56px;
+  height:36px;
+  border-radius:var(--radius-sm);
+  overflow:hidden;
+  flex-shrink:0;
+  background:var(--surface-raised);
+  border:1px solid var(--border);
+}
+.vy-row-thumb{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.vy-row-type-dot{
+  position:absolute;
+  right:2px;
+  bottom:2px;
+  width:16px;
+  height:16px;
+  border-radius:4px;
+  display:grid;
+  place-items:center;
+  background:rgba(7,13,29,0.82);
+  color:var(--pin-color,#93c5fd);
+}
+.vy-row-type-dot svg{width:11px;height:11px;display:block}
+.vy-ins-thumb{
+  width:104px;
+  height:66px;
+  object-fit:cover;
+  border-radius:var(--radius-md);
+  border:1px solid var(--border-strong);
+  flex-shrink:0;
+  display:block;
+  background:var(--surface-raised);
+}
+.vy-enc-sec{
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid var(--border);
+}
+.vy-enc-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:6px 12px;
+  margin-bottom:10px;
+}
+.vy-enc-head b{font-size:13.5px;font-weight:600;color:var(--ink)}
+.vy-enc-head span{font-size:12px;color:var(--ink-muted)}
+.vy-enc-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:8px;
+}
+.vy-enc-card{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 10px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background:var(--surface-deep);
+  color:var(--ink);
+  text-align:left;
+  cursor:pointer;
+  transition:border-color 140ms var(--ease),background-color 140ms var(--ease);
+}
+.vy-enc-card:hover{border-color:var(--accent-border);background:var(--surface-raised)}
+.vy-enc-card.is-res{border-color:rgba(34,197,94,0.35)}
+.vy-enc-card img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;background:var(--surface)}
+.vy-enc-info{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.vy-enc-name{font-size:13px;font-weight:600;color:var(--ink)}
+.vy-enc-sub{font-size:11.5px;color:var(--ink-muted);line-height:1.25}
+.vy-enc-state{
+  font-size:10.5px;
+  font-weight:600;
+  padding:2px 7px;
+  border-radius:999px;
+  white-space:nowrap;
+  background:var(--surface-raised);
+  color:var(--ink-muted);
+  border:1px solid var(--border);
+  flex-shrink:0;
+}
+.vy-enc-state.is-res{
+  background:rgba(34,197,94,0.14);
+  border-color:rgba(34,197,94,0.32);
+  color:#15803d;
+}
+:root[data-tone="dark"] .vy-enc-state.is-res,:root[data-theme="dark"] .vy-enc-state.is-res{color:#4ade80}
+.rel-chip.voyage{
+  background:rgba(96,165,250,0.12);
+  border-color:rgba(96,165,250,0.32);
+}
+.rel-chip.voyage:hover{border-color:rgba(96,165,250,0.65);background:rgba(96,165,250,0.2)}
+.rel-chip.voyage img{width:18px;height:18px;object-fit:contain;border-radius:3px}
+.rel-chip.voyage .vy-rc-zone{
+  font-size:10px;
+  font-weight:700;
+  padding:1px 5px;
+  border-radius:999px;
+  background:rgba(7,13,29,0.7);
+  color:#bfdbfe;
+}
+.rel-chip.voyage .vy-rc-time{font-size:10.5px;color:var(--ink-muted)}
+.vy-planner-links{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid var(--border);
+  font-size:12px;
+  color:var(--ink-muted);
+}
+@media (max-width:720px){
+  .vy-kpis{grid-template-columns:1fr}
+  .vy-map-box{min-height:280px;padding:10px 6px 28px}
+  .vy-pin{width:30px;height:30px;padding:2px}
+  .vy-pin.is-selected{transform:translate(-50%,-50%) scale(1.12)}
+  .vy-station-img{width:34px;height:34px}
+  .vy-station-lbl{font-size:8px;padding:0 4px}
+  .vy-pin-miss{min-width:13px;height:13px;font-size:8px;bottom:-4px;right:-4px;padding:0 3px}
+  .vy-pin-lock{font-size:7px;bottom:-4px;left:-4px;padding:1px 2px}
+  .vy-ins-thumb{width:76px;height:48px}
+  .vy-enc-grid{grid-template-columns:1fr}
+  .vy-cre-grid{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -7580,6 +8288,7 @@ html[data-tone="light"] .garden-grid.tool-plant .garden-plot.is-empty,html[data-
 <script src="data/neighbors.js"></script>
 <script src="data/events.js"></script>
 <script src="data/games.js"></script>
+<script src="data/voyage.js"></script>
 <script>
 const SUPABASE_URL = "https://rcryjeoxfbxkltwglzyq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_d3oEXZo2OyTSxrhsubwZIA_q6am6aX2";
@@ -7621,6 +8330,7 @@ const ICONS = {
   other: '<svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg>',
   achievements: '<svg viewBox="0 0 24 24" class="icon-chunky" fill="currentColor" aria-hidden="true"><ellipse cx="5.2" cy="10.4" rx="2.15" ry="2.7" transform="rotate(-24 5.2 10.4)"/><ellipse cx="9.45" cy="6.4" rx="2.3" ry="2.85" transform="rotate(-10 9.45 6.4)"/><ellipse cx="14.55" cy="6.4" rx="2.3" ry="2.85" transform="rotate(10 14.55 6.4)"/><ellipse cx="18.8" cy="10.4" rx="2.15" ry="2.7" transform="rotate(24 18.8 10.4)"/><path d="M12 10.9c2.5 0 4.2 1.8 5.1 3.7.7 1.5 1.1 3.4-.3 4.5-1.1.9-2.5.4-3.7.1a4 4 0 0 0-2.2 0c-1.2.3-2.6.8-3.7-.1-1.4-1.1-1-3-.3-4.5.9-1.9 2.6-3.7 5.1-3.7Z"/></svg>',
   sources: '<svg viewBox="0 0 24 24" class="icon-chunky" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M6.6 3.5h10.8a2.8 2.8 0 0 1 2.8 2.8v11.4a2.8 2.8 0 0 1-2.8 2.8H6.8A3 3 0 0 1 3.8 17.5V6.3a2.8 2.8 0 0 1 2.8-2.8Zm.4 2.7a.8.8 0 0 1 1.6 0v7.6a.8.8 0 0 1-1.6 0V6.2Zm6.2-.5h3.2v5.4l-1.6-1.3-1.6 1.3V5.7Zm-6 10.1h10.3a1 1 0 1 1 0 2H7.2a1 1 0 0 1 0-2Z"/></svg>',
+  voyage: '<svg viewBox="0 0 24 24" class="icon-chunky" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8" fill="currentColor" stroke="none"/></svg>',
   share: '<svg viewBox="0 0 24 24" class="icon-chunky" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.6 5.2h12.8a3.2 3.2 0 0 1 3.2 3.2v7.2a3.2 3.2 0 0 1-3.2 3.2H5.6a3.2 3.2 0 0 1-3.2-3.2V8.4a3.2 3.2 0 0 1 3.2-3.2Zm2.5 4.3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 1 0 0-5Zm4.8 0h5.2a.85.85 0 1 1 0 1.7h-5.2a.85.85 0 1 1 0-1.7Zm0 3.3h3.7a.85.85 0 1 1 0 1.7h-3.7a.85.85 0 1 1 0-1.7Z"/></svg>',
   games: '<svg viewBox="0 0 24 24" class="icon-chunky" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.2 6.8h9.6c2.6 0 4.6 2 4.9 4.6l.5 4.2c.2 1.8-1 3.2-2.7 3.2-1 0-1.9-.5-2.5-1.3l-1.1-1.5H8.1l-1.1 1.5c-.6.8-1.5 1.3-2.5 1.3-1.7 0-2.9-1.4-2.7-3.2l.5-4.2C2.6 8.8 4.6 6.8 7.2 6.8Zm.4 3.2a.9.9 0 0 0-.9.9v.9h-.9a.9.9 0 1 0 0 1.8h.9v.9a.9.9 0 1 0 1.8 0v-.9h.9a.9.9 0 1 0 0-1.8h-.9v-.9a.9.9 0 0 0-.9-.9Zm9.3.1a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 1 0 0-2.3Zm-2.1 2.2a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 1 0 0-2.3Z"/></svg>',
   search: '<svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
@@ -7802,6 +8512,7 @@ const I18N = {
     kpiHybrids:"Гибриды",
     tabFlowers:"Цветы",
     tabSources:"Источники",
+    tabVoyage:"Астровояж",
     tabGames:"Игры",
     modalTitle:"Облачная синхронизация",
     notSignedIn:"Не выполнен вход",
@@ -8284,6 +8995,7 @@ filtersHide:"Скрыть фильтры",
     kpiHybrids:"Hybrids",
     tabFlowers:"Flowers",
     tabSources:"Sources",
+    tabVoyage:"Starsea",
     tabGames:"Games",
     modalTitle:"Cloud sync",
     notSignedIn:"Not signed in",
@@ -8921,12 +9633,13 @@ function sanitizeProfile(raw) {
   return { nick, avatar, starCode, cardBg, favNeighbor, galaxy, planetName };
 }
 
-const DEFAULT_PHONE_ORDER = ["flowers", "creatures", "plants", "cooking", "furniture", "clothing", "neighbors", "other", "achievements", "sources", "share", "games"];
+const DEFAULT_PHONE_ORDER = ["flowers", "creatures", "plants", "cooking", "furniture", "clothing", "neighbors", "other", "achievements", "sources", "voyage", "games"];
 function normalizePhoneOrder(rawArr) {
   const valid = new Set(DEFAULT_PHONE_ORDER);
   const out = [];
   if (Array.isArray(rawArr)) {
-    for (const id of rawArr) {
+    for (const rawId of rawArr) {
+      const id = rawId === "share" ? "voyage" : rawId;
       if (typeof id === "string" && valid.has(id) && !out.includes(id)) out.push(id);
     }
   }
@@ -10182,7 +10895,7 @@ const PHONE_APP_COLORS = {
   other: ["#9eb9cd", "#1c2d3a"],
   achievements: ["#d7bd68", "#3a2f12"],
   sources: ["#99a7d6", "#1f2642"],
-  share: ["#c9a8d4", "#33213d"],
+  voyage: ["#7c9cd8", "#182746"],
   games: ["#8ec5b0", "#17332a"]
 };
 function renderCatIcon(id) {
@@ -10199,9 +10912,10 @@ function renderTabs() {
   const order = getPhoneOrder();
   const orderKey = order.join(",");
 
+  const voyageVisited = window.PPT_VOYAGE ? window.PPT_VOYAGE.ISLETS.filter(x => !!state.owned[`vy-visit-${x.id}`]).length : 0;
   const appById = {
     sources: { id: "sources", label: t("tabSources"), showBadge: false },
-    share: { id: "share", label: t("shareCardBtn"), showBadge: false, isAction: true },
+    voyage: { id: "voyage", label: t("tabVoyage"), done: voyageVisited, total: 36, pct: Math.round((voyageVisited / 36) * 100), showBadge: true },
     games: { id: "games", label: t("tabGames"), showBadge: false }
   };
   for (const id of ["flowers", "creatures", "plants", "cooking", "furniture", "clothing", "neighbors", "other", "achievements"]) {
@@ -10277,12 +10991,6 @@ function renderTabs() {
           swapPhoneIcons(from, id);
         }
         renderTabs();
-        return;
-      }
-      if (id === "share") {
-        closeMobileSidebar();
-        const shareBtn = document.getElementById("openShareCardBtn");
-        if (shareBtn) shareBtn.click();
         return;
       }
       activeNeighborId = "";
@@ -12112,6 +12820,16 @@ function renderBreedPlannerBody() {
   const prevName = language === "en" ? flowerData[prevIdx][1] : flowerData[prevIdx][0];
   const nextName = language === "en" ? flowerData[nextIdx][1] : flowerData[nextIdx][0];
 
+  const plannerIslets = window.PPT_VOYAGE?.findIsletsForFlowerSpecies
+    ? window.PPT_VOYAGE.findIsletsForFlowerSpecies(plannerSpeciesIdx)
+    : [];
+  const plannerIsletsHtml = plannerIslets.length
+    ? `<div class="vy-planner-links">
+         <span>${esc(language === "en" ? "Wild base seeds in Starsea:" : "Базовые семена в Астровояже:")}</span>
+         ${plannerIslets.map(m => `<button type="button" class="rel-chip voyage" data-open-voyage-islet="${esc(m.islet.id)}"><img src="assets/voyage/pin-${esc(m.islet.type)}.webp" alt="" onerror="this.remove()"><span class="vy-rc-zone">${esc(m.zone ? m.zone.code : m.islet.zone)}</span><span>${esc(language === "en" ? m.islet.en : m.islet.ru)}</span></button>`).join("")}
+       </div>`
+    : "";
+
   return `
     <div class="btree-carousel">
       <button type="button" class="btree-nav-btn" data-btree-step="-1" aria-label="${esc(prevName)}" title="${esc(prevName)}">
@@ -12129,6 +12847,7 @@ function renderBreedPlannerBody() {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
     </div>
+    ${plannerIsletsHtml}
   `;
 }
 
@@ -12199,6 +12918,9 @@ function syncBreedPlannerDoneState() {
 }
 
 function bindPlannerChecks() {
+  document.querySelectorAll("[data-open-voyage-islet]").forEach(btn => {
+    btn.onclick = () => openVoyageIslet(btn.dataset.openVoyageIslet);
+  });
   document.querySelectorAll("[data-btree-step]").forEach(btn => {
     btn.onclick = () => {
       const delta = Number(btn.dataset.btreeStep) || 0;
@@ -14911,12 +15633,54 @@ function renderGamesView() {
   });
 }
 
+function openVoyageIslet(isletId) {
+  if (!isletId || !window.PPT_VOYAGE) return;
+  const m = document.getElementById("itemModal");
+  if (m) m.classList.add("hidden");
+  window.PPT_VOYAGE.selectIslet(isletId);
+  switchActiveTab("voyage");
+  requestAnimationFrame(() => {
+    document.getElementById("vyInspector")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
+function renderVoyageView() {
+  const host = document.getElementById("content");
+  if (!host || !window.PPT_VOYAGE) return;
+  window.PPT_VOYAGE.mount(host, {
+    getState: () => state,
+    save,
+    getLang: () => language,
+    esc,
+    resolveImg,
+    openItemModal,
+    getServerClock,
+    flowerData,
+    FLOWER_META,
+    flowerIconUrl,
+    trColor,
+    getOmnidex: () => window.OMNIDEX_DATA,
+    getNeighbors: () => window.NEIGHBORS_DATA,
+    refreshStats: () => { renderStats(); renderTabs(); },
+    openFlowerSpecies: si => {
+      plannerSpeciesIdx = si;
+      plannerTargetColor = "__all__";
+      switchActiveTab("flowers");
+    },
+    openNeighbor: nbId => {
+      activeNeighborId = nbId;
+      switchActiveTab("neighbors");
+    }
+  });
+}
+
 function renderContent() {
   if (active !== "games" && window.PPT_GAMES) window.PPT_GAMES.unmount();
   const cat = categories.find(c => c.id === active);
   if (active === "home") renderHomeView();
   else if (active === "flowers") renderFlowerView();
   else if (active === "neighbors") renderNeighborsView();
+  else if (active === "voyage") renderVoyageView();
   else if (active === "games") renderGamesView();
   else if (cat) renderCategoryView(cat);
   else if (active === "sources") renderSourcesView();
@@ -15200,6 +15964,21 @@ function openItemModal(catId, setId, key) {
       </div>`
     : "";
 
+  const relIslets = (window.PPT_VOYAGE && (catId === "creatures" || catId === "plants" || catId === "other" || catId === "flowers"))
+    ? window.PPT_VOYAGE.findIsletsForItem(enName, catId)
+    : [];
+  const relIsletHtml = relIslets.length
+    ? `<div class="modal-rel-sec">
+        <div class="modal-rel-title">${esc(isEn ? "Starsea Voyage islets" : "Островки Астровояжа")} (${relIslets.length})</div>
+        <div class="modal-rel-chips">
+          ${relIslets.map(m => {
+            const tm = m.timeFlag === "day" ? (isEn ? "Day" : "День") : (m.timeFlag === "night" ? (isEn ? "Night" : "Ночь") : "");
+            return `<button type="button" class="rel-chip voyage" data-rel-islet="${esc(m.islet.id)}"><img src="assets/voyage/pin-${esc(m.islet.type)}.webp" alt="" onerror="this.remove()"><span class="vy-rc-zone">${esc(m.zone ? m.zone.code : m.islet.zone)}</span><span>${esc(isEn ? m.islet.en : m.islet.ru)}</span>${tm ? `<span class="vy-rc-time">· ${tm}</span>` : ""}</button>`;
+          }).join("")}
+        </div>
+      </div>`
+    : "";
+
   const itemBn = (catId === "furniture" || catId === "clothing") ? (window.ITEM_META?.[key]?.bn || "") : "";
   const bnObj = itemBn && window.GACHA_BANNERS?.[itemBn] ? window.GACHA_BANNERS[itemBn] : null;
   const relItems = bnObj ? getBannerItems(itemBn, catId) : ((catId === "furniture" || catId === "clothing") ? setObj.items : []);
@@ -15238,6 +16017,7 @@ function openItemModal(catId, setId, key) {
         ${wished ? "♥" : "♡"}
       </button>
     </div>
+    ${relIsletHtml}
     ${relNbHtml}
     ${relDishHtml}
     ${relSetHtml}
@@ -15319,6 +16099,9 @@ function openItemModal(catId, setId, key) {
       if (active === catId) renderOmnidexList(catId, sets);
     };
   }
+  document.querySelectorAll("[data-rel-islet]").forEach(b => {
+    b.onclick = () => openVoyageIslet(b.dataset.relIslet);
+  });
   document.querySelectorAll("[data-rel-nb]").forEach(b => {
     b.onclick = () => {
       itemModal.classList.add("hidden");
