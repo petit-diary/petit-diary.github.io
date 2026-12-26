@@ -14,11 +14,34 @@ const BANNER_FULL_COST = {
   p300003: 592
 };
 
+// Exact exchange prices per item (Curio Cloth / Yarn) from petitplanetdex.com
+const BANNER_ITEM_COST = {
+  // p300001 - Galactic Dreamseeker (sum: 1420)
+  o3841: 220, o3847: 60, o3850: 170, o3853: 60, o3855: 150,
+  o3857: 60, o3861: 220, o3862: 60, o3864: 150, o3881: 170,
+  o4042: 20, o4045: 20, o4047: 20, o4049: 5, o4075: 20,
+  o4092: 5, o4207: 5, o4209: 5,
+  // p300002 - Astral Dreamseeker (sum: 1420)
+  o3837: 150, o3843: 220, o3866: 220, o3869: 60, o3870: 60,
+  o3873: 170, o3875: 60, o3877: 150, o3879: 60, o3882: 170,
+  o4044: 20, o4051: 5, o4053: 20, o4102: 20, o4104: 20,
+  o4105: 5, o5055: 5, o5057: 5,
+  // p300004 - Cloud Waltz (sum: 745)
+  o3412: 70, o3417: 200, o3422: 45, o3427: 70,
+  o3433: 70, o3437: 45, o3445: 200, o3450: 45,
+  // p300006 - Unfallen Rain (sum: 745)
+  o3272: 200, o3277: 45, o3282: 70, o3285: 45,
+  o3287: 70, o3293: 200, o3298: 45, o3303: 70
+};
+
 function getBannerCalcMetrics(b) {
-  const { total, done } = getBannerProgress(b.id, b.kind);
+  const { items, total, done } = getBannerProgress(b.id, b.kind);
   const remRatio = total ? Math.max(0, (total - done) / total) : 0;
-  const cap = Number(b.fullCost) || BANNER_FULL_COST[b.id] || 0;
-  const estNeedTotal = Math.round(cap * remRatio);
+  const hasExactPrices = total > 0 && items.every(it => BANNER_ITEM_COST[it[0]] !== undefined);
+  const cap = Number(b.fullCost) || BANNER_FULL_COST[b.id] || (hasExactPrices ? items.reduce((s, it) => s + BANNER_ITEM_COST[it[0]], 0) : 0);
+  const estNeedTotal = hasExactPrices
+    ? items.reduce((s, it) => s + (state.owned[`col-${it[0]}`] ? 0 : BANNER_ITEM_COST[it[0]]), 0)
+    : Math.round(cap * remRatio);
   const needAfterTokens = Math.max(0, estNeedTotal - homeCalcTokens);
   const perPull = b.mode === "produce" ? 3.5 : 10;
   const estPullsRaw = done >= total ? 0 : (b.mode === "produce" ? Math.ceil(needAfterTokens / perPull) : Math.ceil(Math.max(0, (total - done)) * 4));
