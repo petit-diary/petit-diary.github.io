@@ -10,6 +10,15 @@ export const HUB_LINKS = {
 
 export const CODES = [
   {
+    "code": "9ANAGW395R5Z",
+    "rwRu": "Росток Луки ×60",
+    "rwEn": "Lucasprout ×60",
+    "tagRu": "Оф.",
+    "tagEn": "Official",
+    "end": null,
+    "added": "2026-12-26"
+  },
+  {
     "code": "QB6TGE3Q4R4V",
     "rwRu": "Росток Луки ×40",
     "rwEn": "Lucasprout ×40",

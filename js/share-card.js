@@ -194,7 +194,7 @@ async function drawShareCardCanvas() {
   ctx.textAlign = "right";
   ctx.fillStyle = "rgba(244, 237, 217, 0.78)";
   ctx.font = `500 13px ${fontMono}`;
-  ctx.fillText("truepickptpl.github.io/petit-diary", W - 28, 27);
+  ctx.fillText("petit-diary.github.io", W - 28, 27);
 
   // 3. Top HoYoLAB Golden Passport Banner
   const pX = 34, pY = 70, pW = 1012, pH = 146;
@@ -585,7 +585,7 @@ document.getElementById("copyCardTextBtn").onclick = async () => {
     `Petit Diary — ${prof.nick || "Player"}${prof.starCode ? ` (${prof.starCode})` : ""}`,
     `Total: ${totalDone} / ${totalAll} (${pct}%)`,
     ...list.map(x => `• ${x.label}: ${x.done}/${x.total}`),
-    "https://truepickptpl.github.io/petit-diary/"
+    "https://petit-diary.github.io/"
   ];
   try {
     await navigator.clipboard.writeText(lines.join("\n"));
