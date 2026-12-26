@@ -77,9 +77,9 @@ function bindHomeHubEvents() {
       const code = btn.dataset.copyCode;
       navigator.clipboard?.writeText(code).catch(() => {});
       btn.classList.add("copied");
-      btn.textContent = t("codeCopied");
+      btn.textContent = t("Copied ✓");
       setTimeout(() => {
-        if (btn.isConnected) { btn.classList.remove("copied"); btn.textContent = t("codeCopy"); }
+        if (btn.isConnected) { btn.classList.remove("copied"); btn.textContent = t("Copy"); }
       }, 1500);
     };
   });

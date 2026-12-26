@@ -50,7 +50,7 @@ function renderHomeCalcAreaHtml() {
   const toggleHtml = `
     <button type="button" class="quick-strip-btn home-calc-toggle${homeCalcOpen ? " open" : ""}" id="homeCalcToggle" aria-expanded="${homeCalcOpen}">
       <span class="quick-strip-left">
-        <span class="quick-strip-title">${esc(t("toolCalcTab"))}</span>
+        <span class="quick-strip-title">${esc(t("Banner calculator"))}</span>
         <span class="quick-strip-badge">${esc(bName)}</span>
       </span>
       <span class="quick-strip-chev" aria-hidden="true">▾</span>
@@ -63,7 +63,7 @@ function renderHomeCalcAreaHtml() {
   const tokName = pickText(b.tokRu || "Жетоны", b.tokEn || "Tokens");
   const currName = pickText(b.currRu || "Рожки", b.currEn || "Whistles");
   const calcNote = m.done >= m.total
-    ? t("calcDone")
+    ? t("You already own every item in this banner!")
     : (b.mode === "produce"
       ? (isEn
         ? `Produce spends "${currName}" and yields "${tokName}" (full set: ${fmtSp(m.cap)}). Every 10 pulls guarantee at least one drop of 20+ (avg ~35 per 10).`
@@ -90,7 +90,7 @@ function renderHomeCalcAreaHtml() {
             </label>
           </div>
           <div class="calc-summary">
-            <div class="calc-stat"><span>${esc(t("calcOwned"))}</span><b>${m.done} / ${m.total}</b></div>
+            <div class="calc-stat"><span>${esc(t("Owned from banner"))}</span><b>${m.done} / ${m.total}</b></div>
             <div class="calc-stat"><span>${isEn ? "Needed" : "Осталось"} (${esc(tokName)})</span><b id="calcNeedVal">${fmtSp(m.needAfterTokens)}</b><small>${isEn ? "Full set" : "Полный комплект"}: ${fmtSp(m.cap)}</small></div>
             <div class="calc-stat"><span>${isEn ? "Est. needed" : "Ещё нужно"} (${esc(currName)})</span><b id="calcPullsVal">${m.done >= m.total ? "0 ✓" : `~${m.pullsAfterWhistles}`}</b></div>
           </div>

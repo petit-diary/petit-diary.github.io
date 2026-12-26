@@ -196,7 +196,7 @@ function runGlobalSearch(qRaw) {
           type: "flower",
           filterKey: "flowers",
           name: isEn ? `${resEn} ${spEn}` : `${resRu} · ${spRu}`,
-          sub: t("tabFlowers"),
+          sub: t("Flowers"),
           img: flowerIconUrl(slug, resRu),
           done: !!state.owned[`fl-${i}-${j}`],
           query: isEn ? spEn : spRu
@@ -216,7 +216,7 @@ function runGlobalSearch(qRaw) {
           id: n.id,
           isNpc: !n.bond,
           name: isEn ? n.en : n.ru,
-          sub: t("tabNeighbors"),
+          sub: t("Neighbors"),
           img: n.img,
           round: true,
           done: false,
@@ -260,12 +260,12 @@ function runGlobalSearch(qRaw) {
   const hits = (gsCatFilter === "all" ? allHits : allHits.filter(h => h.filterKey === gsCatFilter)).slice(0, 18);
 
   if (!allHits.length) {
-    drop.innerHTML = `<div class="gs-empty">${esc(t("noGlobalResults"))}</div>`;
+    drop.innerHTML = `<div class="gs-empty">${esc(t("No matches found"))}</div>`;
   } else {
     const tabLbl = (k) => {
-      if (k === "all") return t("gsAll");
-      if (k === "flowers") return t("tabFlowers");
-      if (k === "neighbors") return t("tabNeighbors");
+      if (k === "all") return t("All@@gsAll");
+      if (k === "flowers") return t("Flowers");
+      if (k === "neighbors") return t("Neighbors");
       const c = categories.find(x => x.id === k);
       return c ? tr(c.name) : k;
     };

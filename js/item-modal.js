@@ -53,27 +53,27 @@ function openItemModal(catId, setId, key) {
   };
   const addBannerMetaRows = () => {
     const meta = window.ITEM_META && window.ITEM_META[key];
-    if (meta && meta.cx === "event") addRow(t("eventStatusLabel"), t("eventOnlyLabel"));
+    if (meta && meta.cx === "event") addRow(t("Status"), t("Event only"));
     if (meta && meta.bn && window.GACHA_BANNERS && window.GACHA_BANNERS[meta.bn]) {
       const b = window.GACHA_BANNERS[meta.bn];
       const modeTxt = pickText(b.modeRu, b.modeEn);
       const bTxt = pickText(b.ru, b.en) + (modeTxt ? ` (${modeTxt})` : "");
-      addRow(t("bannerLabel"), bTxt);
+      addRow(t("Banner"), bTxt);
     }
   };
 
   if (catId === "cooking" && window.COOKING_RECIPES && window.COOKING_RECIPES[key]) {
     const rec = window.COOKING_RECIPES[key];
-    addRow(t("utensil"), isEn ? rec.toolEn : rec.toolRu);
-    addRow(t("quality"), isEn ? rec.lvEn : rec.lvRu);
+    addRow(t("Utensil"), isEn ? rec.toolEn : rec.toolRu);
+    addRow(t("Quality"), isEn ? rec.lvEn : rec.lvRu);
     if (rec.ings && rec.ings.length) {
       const chips = rec.ings.map(ig => renderIngChip(ig, isEn)).join("");
-      addRow(t("ingredients"), `<div class="detail-ings">${chips}</div>`, true);
+      addRow(t("Ingredients"), `<div class="detail-ings">${chips}</div>`, true);
     } else if (rec.noteRu || rec.noteEn) {
-      addRow(t("whereToFind"), isEn ? rec.noteEn : rec.noteRu);
+      addRow(t("Where to find"), isEn ? rec.noteEn : rec.noteRu);
     }
-    if (rec.pwr) addRow(t("staminaShort"), String(rec.pwr));
-    if (rec.cl) addRow(t("levelShort"), String(rec.cl));
+    if (rec.pwr) addRow(t("Stamina"), String(rec.pwr));
+    if (rec.cl) addRow(t("Lv."), String(rec.cl));
     if (rec.buffRu || rec.buffEn) addRow(isEn ? "Buff" : "Бафф", isEn ? rec.buffEn : rec.buffRu);
   } else {
     const det = window.ITEM_DETAILS ? window.ITEM_DETAILS[key] : null;
@@ -82,64 +82,64 @@ function openItemModal(catId, setId, key) {
     if (catId === "plants" && prefix.startsWith("p") && window.CROP_DETAILS && window.CROP_DETAILS[prefix]) {
       const cd = window.CROP_DETAILS[prefix];
       const arr = isEn ? cd.en : cd.ru;
-      addRow(t("seeds"), arr[0]);
-      addRow(t("seedPrice"), arr[1]);
-      addRow(t("farmLevel"), arr[2]);
-      addRow(t("growth"), arr[3]);
-      if (key.includes(":瘦小")) addRow(t("formLabel"), t("formStunted"));
-      else if (key.includes(":奇异")) addRow(t("formLabel"), t("formStrange"));
-      else if (key.includes(":丰硕")) addRow(t("formLabel"), t("formPlump"));
-      else if (key.includes(":梦幻果王")) addRow(t("formLabel"), t("formDream"));
-      else if (key.includes(":")) addRow(t("formLabel"), t("formNormal"));
+      addRow(t("Seeds"), arr[0]);
+      addRow(t("Seed price"), arr[1]);
+      addRow(t("Farming level"), arr[2]);
+      addRow(t("Growth"), arr[3]);
+      if (key.includes(":瘦小")) addRow(t("Form"), t("Often grows without watering or due to pests"));
+      else if (key.includes(":奇异")) addRow(t("Form"), t("Special form from attentive care"));
+      else if (key.includes(":丰硕")) addRow(t("Form"), t("Plump form from regular watering and care"));
+      else if (key.includes(":梦幻果王")) addRow(t("Form"), t("Rarest Dreamcrown form"));
+      else if (key.includes(":")) addRow(t("Form"), t("Grows with regular watering"));
     } else if (det && det.t === "c") {
       const arr = isEn ? det.en : det.ru;
-      addRow(t("region"), arr[0]);
-      addRow(t("habitat"), arr[1]);
-      addRow(t("season"), arr[2]);
-      addRow(t("time"), arr[3]);
-      addRow(t("weather"), arr[4]);
-      if (det.pr) addRow(t("sellPrice"), `${det.pr} ${t("doughUnit")}`);
+      addRow(t("Region"), arr[0]);
+      addRow(t("Habitat"), arr[1]);
+      addRow(t("Season"), arr[2]);
+      addRow(t("Time"), arr[3]);
+      addRow(t("Weather"), arr[4]);
+      if (det.pr) addRow(t("Sell price"), `${det.pr} ${t("Dough")}`);
     } else if (det && det.t === "f") {
       const arr = isEn ? det.en : det.ru;
       addBannerMetaRows();
-      addRow(t("whereToFind"), arr[0]);
-      addRow(t("itemType"), arr[1]);
-      if (det.diy) addRow(t("craftable"), t("yes"));
-      addRow(t("buyPrice"), arr[2]);
-      addRow(t("sellPrice"), arr[3]);
+      addRow(t("Where to find"), arr[0]);
+      addRow(t("Type"), arr[1]);
+      if (det.diy) addRow(t("Craftable (DIY)@@craftable"), t("Yes"));
+      addRow(t("Buy price"), arr[2]);
+      addRow(t("Sell price"), arr[3]);
     } else if (det && det.t === "o") {
       const arr = isEn ? det.en : det.ru;
       addBannerMetaRows();
-      addRow(t("whereToFind"), arr[0]);
-      addRow(t("itemType"), arr[1]);
-      addRow(t("buyPrice"), arr[2]);
-      addRow(t("itemStyle"), arr[3]);
+      addRow(t("Where to find"), arr[0]);
+      addRow(t("Type"), arr[1]);
+      addRow(t("Buy price"), arr[2]);
+      addRow(t("Style"), arr[3]);
     } else if (det && det.t === "fl") {
       const arr = isEn ? det.en : det.ru;
       const fd = window.FLOWER_PLANT_DETAILS ? window.FLOWER_PLANT_DETAILS[det.fid] : null;
       if (fd) {
         const hints = isEn ? fd.en : fd.ru;
-        if (hints && hints.length) addRow(t("whereToFind"), hints.join(" "));
+        if (hints && hints.length) addRow(t("Where to find"), hints.join(" "));
       }
       const recipe = findFlowerRecipeByEn(enName);
-      if (recipe) addRow(t("breeding"), recipe);
-      addRow(t("quality"), arr[0]);
-      addRow(t("sellPrice"), arr[1]);
+      if (recipe) addRow(t("Breeding"), recipe);
+      addRow(t("Quality"), arr[0]);
+      addRow(t("Sell price"), arr[1]);
     } else if (det && det.t === "m") {
       const kvs = isEn ? det.en : det.ru;
       if (Array.isArray(kvs)) {
         for (const pair of kvs) addRow(pair[0], pair[1]);
       }
       const desc = isEn ? det.descEn : det.descRu;
-      if (desc) addRow(t("descLabel"), desc);
+      if (desc) addRow(t("Description"), desc);
     } else if (det && det.t === "a") {
       const arr = isEn ? det.en : det.ru;
-      addRow(t("taskLabel"), arr[0]);
-      if (det.hid) addRow(isEn ? "Type" : "Тип", t("achHiddenTag"));
+      addRow(t("Task"), arr[0]);
+      if (det.hid) addRow(isEn ? "Type" : "Тип", t("Hidden"));
     }
   }
 
-  addRow(t("inSet"), setTitle);
+  addRow(t("Group"), setTitle);
 
   if (catId === "achievements") {
     const stArr = getAchStagesArr(key);
@@ -152,7 +152,7 @@ function openItemModal(catId, setId, key) {
         const goal = isEn ? s[4] : s[3];
         return `<button type="button" class="ach-stage-row${on ? " on" : ""}" data-modal-ach-lv="${lv}">
           <span class="ach-st-paw">${PAW_SVG}</span>
-          <span class="ach-st-lv">${esc(t("achStageN", { n: lv }))}</span>
+          <span class="ach-st-lv">${esc(t("Lv. {n}", { n: lv }))}</span>
           <span class="ach-st-goal">${esc(goal)}</span>
           <span class="ach-st-rew"><span>+${fmtSp(s[1])}</span><span class="lc">${LUCA_BOTTLE_SVG}+${s[2]}</span></span>
         </button>`;
@@ -161,13 +161,13 @@ function openItemModal(catId, setId, key) {
         ${renderItemHeroHtml(imgPath, altTitle, title, `${setTitle} · ${tot.lv}/${tot.max}`)}
         <div class="detail-list">
           ${rows.join("")}
-          <span class="detail-k">${esc(t("achLucaLabel"))}</span><span class="detail-v"><span class="ach-luca-pill">${LUCA_BOTTLE_SVG}<span>${tot.doneLuca} / ${tot.maxLuca}</span></span></span>
-          <span class="detail-k">${esc(t("achFpLabel"))}</span><span class="detail-v num">${fmtSp(tot.doneFp)} / ${fmtSp(tot.maxFp)}</span>
+          <span class="detail-k">${esc(t("Luca bottles@@achLucaLabel"))}</span><span class="detail-v"><span class="ach-luca-pill">${LUCA_BOTTLE_SVG}<span>${tot.doneLuca} / ${tot.maxLuca}</span></span></span>
+          <span class="detail-k">${esc(t("Footprints"))}</span><span class="detail-v num">${fmtSp(tot.doneFp)} / ${fmtSp(tot.maxFp)}</span>
         </div>
         <div class="ach-stage-table">${stageRows}</div>
         <div class="actions">
           <button type="button" class="btn ${isMax ? "" : "btn-primary"}" style="flex:1" id="itemModalToggle">
-            ${esc(isMax ? t("achResetStage") : t("achMaxStage"))}
+            ${esc(isMax ? t("Reset stages") : t("Complete all stages"))}
           </button>
         </div>
       `;
@@ -210,14 +210,14 @@ function openItemModal(catId, setId, key) {
 
   const extBarHtml = isCreature
     ? `<div class="modal-ext-bar">
-        <button type="button" class="btn btn-sm${donated ? " btn-primary" : ""}" id="itemModalDonated">${donated ? "✓ " : ""}${esc(t("donatedLabel"))}</button>
-        <div class="star-picker" role="group" aria-label="${esc(t("bestStarLabel"))}">
+        <button type="button" class="btn btn-sm${donated ? " btn-primary" : ""}" id="itemModalDonated">${donated ? "✓ " : ""}${esc(t("Donated to Ecohouse"))}</button>
+        <div class="star-picker" role="group" aria-label="${esc(t("Best star"))}">
           ${[0, 1, 2, 3].map(sv => `<button type="button" class="star-btn${starVal === sv ? " active" : ""}" data-modal-star="${sv}">${sv === 0 ? "—" : "★".repeat(sv)}</button>`).join("")}
         </div>
       </div>`
     : (isDiyFurn
       ? `<div class="modal-ext-bar">
-          <button type="button" class="btn btn-sm${diyDone ? " btn-primary" : ""}" id="itemModalDiy">${diyDone ? "✓ " : ""}${esc(t("diyLearnedLabel"))}</button>
+          <button type="button" class="btn btn-sm${diyDone ? " btn-primary" : ""}" id="itemModalDiy">${diyDone ? "✓ " : ""}${esc(t("Inspo Card learned"))}</button>
         </div>`
       : "");
 
@@ -233,17 +233,17 @@ function openItemModal(catId, setId, key) {
   };
   const relNbHtml = relNb.length
     ? `<div class="modal-rel-sec">
-        <div class="modal-rel-title">${esc(t("relNeighbors"))}</div>
-        ${relLoved.length ? `<div class="rel-group-lbl">${esc(t("relLovedTitle"))}</div><div class="modal-rel-chips">${relLoved.map(renderRelChip).join("")}</div>` : ""}
-        ${relLiked.length ? `<div class="rel-group-lbl">${esc(t("relLikedTitle"))}</div><div class="modal-rel-chips">${relLiked.map(renderRelChip).join("")}</div>` : ""}
-        ${relBad.length ? `<div class="rel-group-lbl">${esc(t("relDislikedTitle"))}</div><div class="modal-rel-chips">${relBad.map(renderRelChip).join("")}</div>` : ""}
+        <div class="modal-rel-title">${esc(t("Neighbor gifts"))}</div>
+        ${relLoved.length ? `<div class="rel-group-lbl">${esc(t("Loved by"))}</div><div class="modal-rel-chips">${relLoved.map(renderRelChip).join("")}</div>` : ""}
+        ${relLiked.length ? `<div class="rel-group-lbl">${esc(t("Liked by"))}</div><div class="modal-rel-chips">${relLiked.map(renderRelChip).join("")}</div>` : ""}
+        ${relBad.length ? `<div class="rel-group-lbl">${esc(t("Disliked by"))}</div><div class="modal-rel-chips">${relBad.map(renderRelChip).join("")}</div>` : ""}
       </div>`
     : "";
 
   const relDishes = (catId === "creatures" || catId === "plants" || catId === "other") ? getRecipeMatches(ruName, enName) : [];
   const relDishHtml = relDishes.length
     ? `<div class="modal-rel-sec">
-        <div class="modal-rel-title">${esc(t("relRecipes"))} (${relDishes.length})</div>
+        <div class="modal-rel-title">${esc(t("Used in recipes"))} (${relDishes.length})</div>
         <div class="modal-rel-chips">
           ${relDishes.slice(0, 10).map(d => `<button type="button" class="rel-chip dish" data-rel-dish="${esc(d.key)}"><img src="${esc(resolveImg(d.img))}" alt="" onerror="this.remove()"><span>${esc(isEn ? d.en : d.ru)}</span></button>`).join("")}
           ${relDishes.length > 10 ? `<span class="rel-chip" style="cursor:default;opacity:.7">+${relDishes.length - 10}</span>` : ""}
@@ -269,7 +269,7 @@ function openItemModal(catId, setId, key) {
   const itemBn = (catId === "furniture" || catId === "clothing") ? (window.ITEM_META?.[key]?.bn || "") : "";
   const bnObj = itemBn && window.GACHA_BANNERS?.[itemBn] ? window.GACHA_BANNERS[itemBn] : null;
   const relItems = bnObj ? getBannerItems(itemBn, catId) : ((catId === "furniture" || catId === "clothing") ? setObj.items : []);
-  const relTitleBase = bnObj ? `${t("bannerLabel")}: ${isEn ? bnObj.en : bnObj.ru}` : t("relSetItems");
+  const relTitleBase = bnObj ? `${t("Banner")}: ${isEn ? bnObj.en : bnObj.ru}` : t("In this set");
   const relSetHtml = (relItems.length > 1 && relItems.length <= 32)
     ? `<div class="modal-rel-sec">
         <div class="modal-rel-title" id="modalRelSetTitle">${esc(relTitleBase)} (${relItems.filter(it => !!state.owned[`col-${it[0]}`]).length} / ${relItems.length})</div>
@@ -290,9 +290,9 @@ function openItemModal(catId, setId, key) {
     ${extBarHtml}
     <div class="actions">
       <button type="button" class="btn ${done ? "" : "btn-primary"}" style="flex:1" id="itemModalToggle">
-        ${esc(done ? t("unmarkCollected") : t("markCollected"))}
+        ${esc(done ? t("Remove from collected") : t("Mark as collected"))}
       </button>
-      <button type="button" class="btn${wished ? " btn-primary" : ""}" id="itemModalWish" title="${esc(wished ? t("wishRemove") : t("wishAdd"))}">
+      <button type="button" class="btn${wished ? " btn-primary" : ""}" id="itemModalWish" title="${esc(wished ? t("Wishlisted") : t("Wishlist"))}">
         ${wished ? "♥" : "♡"}
       </button>
     </div>
@@ -323,7 +323,7 @@ function openItemModal(catId, setId, key) {
     }
     const btn = document.getElementById("itemModalToggle");
     if (btn) {
-      btn.textContent = next ? t("unmarkCollected") : t("markCollected");
+      btn.textContent = next ? t("Remove from collected") : t("Mark as collected");
       btn.classList.toggle("btn-primary", !next);
     }
     const sibTile = document.querySelector(`[data-rel-sibling="${key}"]`);
@@ -350,7 +350,7 @@ function openItemModal(catId, setId, key) {
       const next = !state.donated[`col-${key}`];
       state.donated[`col-${key}`] = next;
       save();
-      donBtn.textContent = (next ? "✓ " : "") + t("donatedLabel");
+      donBtn.textContent = (next ? "✓ " : "") + t("Donated to Ecohouse");
       donBtn.classList.toggle("btn-primary", next);
       if (active === catId) renderOmnidexList(catId, sets);
     };
@@ -373,7 +373,7 @@ function openItemModal(catId, setId, key) {
       const next = !state.diyLearned[`col-${key}`];
       state.diyLearned[`col-${key}`] = next;
       save();
-      diyBtn.textContent = (next ? "✓ " : "") + t("diyLearnedLabel");
+      diyBtn.textContent = (next ? "✓ " : "") + t("Inspo Card learned");
       diyBtn.classList.toggle("btn-primary", next);
       if (active === catId) renderOmnidexList(catId, sets);
     };

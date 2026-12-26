@@ -103,8 +103,8 @@ function renderNeighborsGiftResultsHtml() {
   if (!q && selNb) {
     const idxMap = getItemCatIndex();
     const tagStripHtml = `<div class="gf-tag-strip" style="margin-top:10px">
-      ${((isEn ? selNb.likedEn : selNb.likedRu) || []).length ? `<span class="gf-tag-lbl">${esc(t("gfLikesTags"))}</span>${((isEn ? selNb.likedEn : selNb.likedRu) || []).map(tg => `<span class="gf-tag-pill">${esc(tg)}</span>`).join("")}` : ""}
-      ${((isEn ? selNb.disTagsEn : selNb.disTagsRu) || []).length ? `<span class="gf-tag-lbl" style="margin-left:6px">${esc(t("gfDislikesTags"))}</span>${((isEn ? selNb.disTagsEn : selNb.disTagsRu) || []).map(tg => `<span class="gf-tag-pill bad">${esc(tg)}</span>`).join("")}` : ""}
+      ${((isEn ? selNb.likedEn : selNb.likedRu) || []).length ? `<span class="gf-tag-lbl">${esc(t("Likes:"))}</span>${((isEn ? selNb.likedEn : selNb.likedRu) || []).map(tg => `<span class="gf-tag-pill">${esc(tg)}</span>`).join("")}` : ""}
+      ${((isEn ? selNb.disTagsEn : selNb.disTagsRu) || []).length ? `<span class="gf-tag-lbl" style="margin-left:6px">${esc(t("Dislikes:"))}</span>${((isEn ? selNb.disTagsEn : selNb.disTagsRu) || []).map(tg => `<span class="gf-tag-pill bad">${esc(tg)}</span>`).join("")}` : ""}
     </div>`;
     const rows = [];
     for (const lv of ["loved", "liked"]) {
@@ -122,12 +122,12 @@ function renderNeighborsGiftResultsHtml() {
             <div class="gf-body">
               <div class="gf-name">${esc(gName)}${owned ? " ✓" : ""}</div>
               <div class="gf-sub">
-                <span class="${r.lv === "loved" ? "gf-heart" : ""}">${esc(r.lv === "loved" ? "♥ " + t("gfLoved") : "★ " + t("gfLiked"))}</span>
+                <span class="${r.lv === "loved" ? "gf-heart" : ""}">${esc(r.lv === "loved" ? "♥ " + t("Loves") : "★ " + t("Likes"))}</span>
               </div>
             </div>
           </button>`;
         }).join("")}</div>`
-      : `<p class="nb-gf-hint">${esc(t("gfEmpty"))}</p>`;
+      : `<p class="nb-gf-hint">${esc(t("No matching gifts found"))}</p>`;
     return tagStripHtml + cardsHtml;
   }
 
@@ -179,10 +179,10 @@ function renderNeighborsGiftResultsHtml() {
           </div>
         </button>
         <div class="gf-item-reacts">
-          ${loved.length ? `<div class="gf-react-row"><span class="gf-react-lbl is-love">♥ ${esc(t("relLovedTitle"))}:</span>${loved.map(renderNbChip).join("")}</div>` : ""}
-          ${liked.length ? `<div class="gf-react-row"><span class="gf-react-lbl is-like">★ ${esc(t("relLikedTitle"))}:</span>${liked.map(renderNbChip).join("")}</div>` : ""}
+          ${loved.length ? `<div class="gf-react-row"><span class="gf-react-lbl is-love">♥ ${esc(t("Loved by"))}:</span>${loved.map(renderNbChip).join("")}</div>` : ""}
+          ${liked.length ? `<div class="gf-react-row"><span class="gf-react-lbl is-like">★ ${esc(t("Liked by"))}:</span>${liked.map(renderNbChip).join("")}</div>` : ""}
           ${!hasPositive ? `<span class="gf-nobody-pill">${esc(nobodyTxt)}</span>` : ""}
-          ${bad.length ? `<div class="gf-react-row"><span class="gf-react-lbl is-bad">✕ ${esc(t("relDislikedTitle"))}:</span>${bad.map(renderNbChip).join("")}</div>` : ""}
+          ${bad.length ? `<div class="gf-react-row"><span class="gf-react-lbl is-bad">✕ ${esc(t("Disliked by"))}:</span>${bad.map(renderNbChip).join("")}</div>` : ""}
         </div>
       </div>
     `;
@@ -202,7 +202,7 @@ function renderNeighborsGiftFinderHtml() {
         <input id="nbGfQueryInp" class="input" type="search" value="${esc(homeGfQuery)}" placeholder="${esc(isEn ? "Search any item (dish, furniture, clothing, fish…)" : "Поиск любого предмета (блюдо, мебель, одежда, рыба…)")}">
       </div>
       <select id="nbGfNeighborSel" class="select" aria-label="Neighbor">
-        <option value="">${esc(t("gfAllNeighbors"))}</option>
+        <option value="">${esc(t("All neighbors"))}</option>
         ${nbs.map(n => `<option value="${esc(n.id)}"${homeGfNeighbor === n.id ? " selected" : ""}>${esc(isEn ? n.en : n.ru)}</option>`).join("")}
       </select>
     </div>

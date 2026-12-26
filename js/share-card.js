@@ -36,10 +36,10 @@ function syncShareCardControls() {
   const favId = getDefaultFavNeighborId();
 
   const lbls = {
-    cardBgSnowfall: "cardBgSnowfall",
-    cardBgHoyolab: "cardBgHoyolab",
-    cardOptHexia: "cardGalaxyHexia",
-    cardOptTaffeh: "cardGalaxyTaffeh"
+    cardBgSnowfall: "Snowfall",
+    cardBgHoyolab: "HoYoLAB",
+    cardOptHexia: "Hexia Galaxy",
+    cardOptTaffeh: "Taffeh Galaxy"
   };
   for (const [id, k] of Object.entries(lbls)) {
     const el = document.getElementById(id);
@@ -55,7 +55,7 @@ function syncShareCardControls() {
   if (galSel) galSel.value = prof.galaxy === "taffeh" ? "taffeh" : "hexia";
   const plInp = document.getElementById("sharePlanetInput");
   if (plInp) {
-    plInp.placeholder = t("cardPlanetPlaceholder");
+    plInp.placeholder = t("Planet name");
     if (document.activeElement !== plInp) plInp.value = prof.planetName || "";
   }
 }
@@ -259,7 +259,7 @@ async function drawShareCardCanvas() {
   ctx.fillText(uidTxt, avX + avS + 32, pY + 81, uidW - 18);
 
   // Galaxy + Planet Name pill
-  const galLbl = prof.galaxy === "taffeh" ? t("cardGalaxyTaffeh") : t("cardGalaxyHexia");
+  const galLbl = prof.galaxy === "taffeh" ? t("Taffeh Galaxy") : t("Hexia Galaxy");
   const plTxt = prof.planetName ? `${galLbl} · ${prof.planetName}` : galLbl;
   ctx.font = `600 13.5px ${fontMain}`;
   const plW = Math.min(350, ctx.measureText(plTxt).width + 24);
@@ -272,9 +272,9 @@ async function drawShareCardCanvas() {
   // Right 3 KPI stat boxes inside passport (exact HoYoLAB style)
   const kpiBoxX = pX + 520, kpiW = 150, kpiH = 92, kpiY = pY + 27, kpiGap = 12;
   const passportKpis = [
-    { lbl: t("cardCollectedLabel"), val: `${overall.collected}`, sub: `/ ${overall.tracked}` },
-    { lbl: t("cardFlowersLabel"), val: `${overall.flowerDone}`, sub: `/ ${overall.flowerTotal}` },
-    { lbl: t("cardLucaLabel"), val: `${achSt.doneLuca}`, sub: `/ ${achSt.totalLuca}` }
+    { lbl: t("Collected"), val: `${overall.collected}`, sub: `/ ${overall.tracked}` },
+    { lbl: t("Flowers"), val: `${overall.flowerDone}`, sub: `/ ${overall.flowerTotal}` },
+    { lbl: t("Luca bottles"), val: `${achSt.doneLuca}`, sub: `/ ${achSt.totalLuca}` }
   ];
   passportKpis.forEach((kp, idx) => {
     const bx = kpiBoxX + idx * (kpiW + kpiGap);
@@ -331,7 +331,7 @@ async function drawShareCardCanvas() {
   ctx.textBaseline = "middle";
   ctx.fillStyle = "#be123c";
   ctx.font = `600 12.5px ${fontMain}`;
-  ctx.fillText(`♥ ${t("cardFavBadge")}`, lX + 30, lY + 32, 148);
+  ctx.fillText(`♥ ${t("Favorite neighbor")}`, lX + 30, lY + 32, 148);
 
   // Huge full-body neighbor render
   if (favImg) {
@@ -404,7 +404,7 @@ async function drawShareCardCanvas() {
   ctx.fillText(`${overall.pct}%`, dCx, dCy - 8);
   ctx.fillStyle = "#7a6c58";
   ctx.font = `500 11px ${fontMain}`;
-  ctx.fillText(t("cardDonutSub"), dCx, dCy + 18, 92);
+  ctx.fillText(t("Collected@@cardDonutSub"), dCx, dCy + 18, 92);
 
   // Right stats inside top card + neighbor avatars
   const infoX = rX + 190, infoW = rW - 216;
@@ -415,7 +415,7 @@ async function drawShareCardCanvas() {
   ctx.textBaseline = "middle";
   ctx.fillStyle = "#5c4f41";
   ctx.font = `600 13.5px ${fontMain}`;
-  ctx.fillText(t("cardCollectedLabel"), infoX + 14, rY + 37);
+  ctx.fillText(t("Collected"), infoX + 14, rY + 37);
   ctx.textAlign = "right";
   ctx.fillStyle = "#b5851f";
   ctx.font = `700 15px ${fontMono}`;
@@ -427,7 +427,7 @@ async function drawShareCardCanvas() {
   ctx.textAlign = "left";
   ctx.fillStyle = "#5c4f41";
   ctx.font = `600 13.5px ${fontMain}`;
-  ctx.fillText(t("cardLoomixLabel"), infoX + 14, rY + 79);
+  ctx.fillText(t("Loomix"), infoX + 14, rY + 79);
   ctx.textAlign = "right";
   ctx.fillStyle = "#3f362d";
   ctx.font = `700 15px ${fontMono}`;
@@ -437,7 +437,7 @@ async function drawShareCardCanvas() {
   ctx.textAlign = "left";
   ctx.fillStyle = "#7a6c58";
   ctx.font = `600 11px ${fontMain}`;
-  ctx.fillText(t("cardFavNeighborsLabel"), infoX + 4, rY + 114);
+  ctx.fillText(t("Favorite neighbors"), infoX + 4, rY + 114);
   const starSetCard = new Set(state.favNeighbors || []);
   topNbs.forEach((n, idx) => {
     const nx = infoX + idx * 56;
@@ -572,7 +572,7 @@ document.getElementById("downloadCardBtn").onclick = () => {
     a.download = "petit-planet-card.png";
     a.click();
   } catch {
-    document.getElementById("shareCardMsg").textContent = t("cardDownloadErr");
+    document.getElementById("shareCardMsg").textContent = t("Could not export PNG");
   }
 };
 document.getElementById("copyCardTextBtn").onclick = async () => {
@@ -589,7 +589,7 @@ document.getElementById("copyCardTextBtn").onclick = async () => {
   ];
   try {
     await navigator.clipboard.writeText(lines.join("\n"));
-    document.getElementById("shareCardMsg").textContent = t("copiedOk");
+    document.getElementById("shareCardMsg").textContent = t("Copied!");
     setTimeout(() => { document.getElementById("shareCardMsg").textContent = ""; }, 2000);
   } catch {}
 };

@@ -25,13 +25,13 @@ function renderHomeIntroAndPromoHtml(nowMs) {
   const allCollected = totalActive > 0 && unredeemedCount === 0;
   const miniPillHtml = allCollected
     ? `<button type="button" class="promo-mini-pill${homeCodesOpen ? " open" : ""}" id="homePromoMiniBtn" aria-expanded="${homeCodesOpen}">
-         <span>${esc(t("codesTitle"))} · ${totalActive}/${totalActive} ✓</span>
+         <span>${esc(t("Redemption codes"))} · ${totalActive}/${totalActive} ✓</span>
          <span class="quick-strip-chev" aria-hidden="true">▾</span>
        </button>`
     : "";
   return `
     <div class="card home-intro-card">
-      <p id="pageSub" class="home-lead">${esc(t("pageSub"))}</p>
+      <p id="pageSub" class="home-lead">${esc(t("Personal journal for Petit Planet collections, flowers, neighbors & Starsea"))}</p>
       ${miniPillHtml}
     </div>
     ${allCollected && homeCodesOpen ? `<div id="homeQuickPanel">${renderHomeCodesHtml(nowMs)}</div>` : ""}
@@ -44,8 +44,8 @@ function renderHomePromoBannerHtml(nowMs) {
   return `
     <button type="button" class="quick-strip-btn promo-banner-btn${homeCodesOpen ? " open" : ""}" id="quickCodesToggle" aria-expanded="${homeCodesOpen}">
       <span class="quick-strip-left">
-        <span class="quick-strip-title">${esc(t("codesTitle"))}</span>
-        <span class="quick-strip-badge">${esc(t("codesActiveCount").replace("{n}", String(unredeemedCount)))}</span>
+        <span class="quick-strip-title">${esc(t("Redemption codes"))}</span>
+        <span class="quick-strip-badge">${esc(t("{n} active").replace("{n}", String(unredeemedCount)))}</span>
       </span>
       <span class="quick-strip-chev" aria-hidden="true">▾</span>
     </button>
@@ -72,14 +72,14 @@ function renderHomeCodesHtml(nowMs) {
 
   return `
     <section class="card home-hub-sec" id="homeCodesSec">
-      ${renderHomeSectionHead(t("codesTitle"), t("codesActiveCount").replace("{n}", String(unredeemedCount)), `
+      ${renderHomeSectionHead(t("Redemption codes"), t("{n} active").replace("{n}", String(unredeemedCount)), `
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button type="button" class="btn btn-sm" id="codesToggleAllBtn">
-            ${esc(unredeemedCount > 0 ? t("markSet") : t("unmarkSet"))}
+            ${esc(unredeemedCount > 0 ? t("Mark all") : t("Clear"))}
           </button>
           ${sorted.length > 4 ? `
             <button type="button" class="btn btn-sm" id="codesExpandBtn">
-              ${esc(homeCodesExpanded ? t("codesCollapse") : t("codesShowAll").replace("{n}", String(sorted.length)))}
+              ${esc(homeCodesExpanded ? t("Collapse") : t("Show all ({n})").replace("{n}", String(sorted.length)))}
             </button>
           ` : ""}
         </div>
@@ -88,7 +88,7 @@ function renderHomeCodesHtml(nowMs) {
         ${shown.map(c => {
           const isUsed = !!used[c.code];
           const expSoon = c.end && (Date.parse(c.end) - nowMs < 7 * 86400000);
-          const expTxt = c.end ? t("codeUntil").replace("{d}", fmtShortDate(c.end)) : t("codeNoExp");
+          const expTxt = c.end ? t("Until {d}").replace("{d}", fmtShortDate(c.end)) : t("No expiry");
           return `
             <div class="code-card${isUsed ? " used" : ""}">
               <div class="code-top">
@@ -97,9 +97,9 @@ function renderHomeCodesHtml(nowMs) {
               </div>
               <div class="code-rw">${esc(pickText(c.rwRu, c.rwEn))}</div>
               <div class="code-actions">
-                <button type="button" class="code-copy-btn" data-copy-code="${esc(c.code)}">${esc(t("codeCopy"))}</button>
-                <button type="button" class="code-used-btn${isUsed ? " active" : ""}" data-used-code="${esc(c.code)}">${isUsed ? "✓ " : ""}${esc(t("codeUsed"))}</button>
-                <a class="code-redeem-link" href="https://planet.hoyoverse.com/${langSlug}/redeem?code=${encodeURIComponent(c.code)}" target="_blank" rel="noopener noreferrer">${esc(t("codeRedeem"))}</a>
+                <button type="button" class="code-copy-btn" data-copy-code="${esc(c.code)}">${esc(t("Copy"))}</button>
+                <button type="button" class="code-used-btn${isUsed ? " active" : ""}" data-used-code="${esc(c.code)}">${isUsed ? "✓ " : ""}${esc(t("Used"))}</button>
+                <a class="code-redeem-link" href="https://planet.hoyoverse.com/${langSlug}/redeem?code=${encodeURIComponent(c.code)}" target="_blank" rel="noopener noreferrer">${esc(t("Redeem ↗"))}</a>
               </div>
             </div>
           `;

@@ -83,14 +83,14 @@ function isMobileDevice() {
 }
 function getInstallHintText() {
   const ua = navigator.userAgent || "";
-  if (/iphone|ipad|ipod/i.test(ua)) return t("installHintIos");
+  if (/iphone|ipad|ipod/i.test(ua)) return t("In Safari tap Share (□↑) → \"Add to Home Screen\"");
   if (isMobileDevice()) {
-    if (/firefox|fxios/i.test(ua)) return t("installHintFirefoxMob");
-    return t("installHintOther");
+    if (/firefox|fxios/i.test(ua)) return t("In Firefox tap the menu (⋮) → \"Install\" or \"Add to Home screen\"");
+    return t("Open browser menu (⋮) → \"Install app\" or \"Add to Home screen\"");
   }
-  if (/firefox/i.test(ua)) return t("installHintFirefoxDesk");
-  if (/safari/i.test(ua) && !/chrome|chromium|edg|opr/i.test(ua)) return t("installHintSafariDesk");
-  return t("installHintDesktop");
+  if (/firefox/i.test(ua)) return t("In Firefox drag the padlock from the address bar to your desktop — or download a shortcut:");
+  if (/safari/i.test(ua) && !/chrome|chromium|edg|opr/i.test(ua)) return t("In Safari open File → \"Add to Dock\"");
+  return t("Click the install icon in the address bar or browser menu (⋮) → \"Install app\"");
 }
 function renderInstallHint() {
   const instHint = document.getElementById("installHint");
@@ -103,8 +103,8 @@ function updateInstallCardText() {
   const instSub = document.getElementById("installSub");
   const instHint = document.getElementById("installHint");
   if (instWrap) instWrap.classList.toggle("hidden", !isMobileDevice() || isStandaloneApp());
-  if (instTitle) instTitle.textContent = t("installTitle");
-  if (instSub) instSub.textContent = t("installSub");
+  if (instTitle) instTitle.textContent = t("Add to Home Screen");
+  if (instSub) instSub.textContent = t("Install as app");
   if (instHint && !instHint.classList.contains("hidden")) {
     renderInstallHint();
   }
@@ -119,11 +119,11 @@ function updatePhoneNavButtons() {
   const crLbl = document.getElementById("creditsCreatorLbl");
   const thLbl = document.getElementById("creditsThanksLbl");
   const crBox = document.getElementById("sidebarCredits");
-  if (backLbl) backLbl.textContent = t("phoneBack");
-  if (homeLbl) homeLbl.textContent = t("phoneHomeMenu");
+  if (backLbl) backLbl.textContent = t("Back");
+  if (homeLbl) homeLbl.textContent = t("Home");
   updateInstallCardText();
   if (editBtn) {
-    const lbl = phoneEditMode ? t("phoneEditDone") : t("phoneEditIcons");
+    const lbl = phoneEditMode ? t("Done") : t("Rearrange icons");
     editBtn.classList.toggle("active", phoneEditMode);
     editBtn.setAttribute("aria-pressed", phoneEditMode ? "true" : "false");
     editBtn.title = lbl;
@@ -134,22 +134,22 @@ function updatePhoneNavButtons() {
       editBtn.dataset.icoMode = phoneEditMode ? "done" : "edit";
     }
   }
-  if (crLbl) crLbl.textContent = t("creditsCreator");
-  if (thLbl) thLbl.textContent = t("creditsThanks");
+  if (crLbl) crLbl.textContent = t("Creator");
+  if (thLbl) thLbl.textContent = t("Special thanks to");
   if (crBox) {
-    crBox.setAttribute("aria-label", t("creditsAria"));
+    crBox.setAttribute("aria-label", t("Credits"));
     crBox.querySelectorAll("[data-alt-ru]").forEach(el => {
       el.alt = language === "en" ? el.dataset.altEn : el.dataset.altRu;
     });
   }
   if (backBtn) {
-    backBtn.title = t("phoneBack");
-    backBtn.setAttribute("aria-label", t("phoneBack"));
+    backBtn.title = t("Back");
+    backBtn.setAttribute("aria-label", t("Back"));
     backBtn.disabled = tabHistory.length === 0 && active === "home" && !activeNeighborId;
   }
   if (homeBtn) {
-    homeBtn.title = t("phoneHomeTitle");
-    homeBtn.setAttribute("aria-label", t("phoneHomeTitle"));
+    homeBtn.title = t("Main menu");
+    homeBtn.setAttribute("aria-label", t("Main menu"));
     homeBtn.classList.toggle("is-active", active === "home");
   }
 }
@@ -320,9 +320,9 @@ function renderTabs() {
 
   const voyageVisited = window.PPT_VOYAGE ? window.PPT_VOYAGE.ISLETS.filter(x => !!state.owned[`vy-visit-${x.id}`]).length : 0;
   const appById = {
-    sources: { id: "sources", label: t("tabSources"), showBadge: false },
-    voyage: { id: "voyage", label: t("tabVoyage"), done: voyageVisited, total: 36, pct: Math.round((voyageVisited / 36) * 100), showBadge: true },
-    games: { id: "games", label: t("tabGames"), showBadge: false }
+    sources: { id: "sources", label: t("Sources"), showBadge: false },
+    voyage: { id: "voyage", label: t("Starsea"), done: voyageVisited, total: 36, pct: Math.round((voyageVisited / 36) * 100), showBadge: true },
+    games: { id: "games", label: t("Games"), showBadge: false }
   };
   for (const id of ["flowers", "creatures", "plants", "cooking", "furniture", "clothing", "neighbors", "other", "achievements"]) {
     const it = byId.get(id);
@@ -353,8 +353,8 @@ function renderTabs() {
 
   const editBarHtml = phoneEditMode
     ? `<div class="phone-edit-bar">
-         <span id="phoneEditHintText">${esc(phonePickedId ? t("phoneEditPicked") : t("phoneEditHint"))}</span>
-         <button type="button" class="phone-edit-reset" id="phoneResetOrderBtn">${esc(t("phoneEditReset"))}</button>
+         <span id="phoneEditHintText">${esc(phonePickedId ? t("Now tap a second icon") : t("Drag or tap 2 icons"))}</span>
+         <button type="button" class="phone-edit-reset" id="phoneResetOrderBtn">${esc(t("Reset@@phoneEditReset"))}</button>
        </div>`
     : "";
 

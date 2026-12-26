@@ -42,7 +42,7 @@ function renderOmnidexCategoryView(c, sets) {
   const legacyList = state.custom[c.id] || [];
   const legacyHtml = legacyList.length ? `
     <details class="rules" style="margin-top:16px">
-      <summary>${ICONS.info}<span>${esc(t("customSavedTitle"))} (${legacyList.length})</span></summary>
+      <summary>${ICONS.info}<span>${esc(t("Your custom entries"))} (${legacyList.length})</span></summary>
       <div id="items" class="item-grid" style="margin-top:12px">${renderItemGridHtml(c.id)}</div>
     </details>
   ` : "";
@@ -68,23 +68,23 @@ function renderOmnidexCategoryView(c, sets) {
     subBarHtml = `
       <div class="toolbar toolbar-sub">
         <select id="cookToolSelect" class="select" aria-label="Tool">
-          <option value="" ${cookTool === "" ? "selected" : ""}>${esc(t("allTools"))} (${st.totalItems})</option>
+          <option value="" ${cookTool === "" ? "selected" : ""}>${esc(t("All utensils"))} (${st.totalItems})</option>
           ${tools.map(([ruT, info]) => `<option value="${esc(ruT)}" ${cookTool === ruT ? "selected" : ""}>${esc(isEn ? info.en : ruT)} (${info.count})</option>`).join("")}
         </select>
         <select id="cookLevelSelect" class="select" aria-label="Level">
-          <option value="" ${cookLevel === "" ? "selected" : ""}>${esc(t("allLevels"))} (${st.totalItems})</option>
+          <option value="" ${cookLevel === "" ? "selected" : ""}>${esc(t("All levels"))} (${st.totalItems})</option>
           ${COOK_LEVELS.map(lv => `<option value="${esc(lv.ru)}" ${cookLevel === lv.ru ? "selected" : ""}>${esc(isEn ? lv.en : lv.ru)} (${lvCounts.get(lv.ru) || 0})</option>`).join("")}
         </select>
         ${buffs.length ? `<select id="cookBuffSelect" class="select" aria-label="Buff">
-          <option value="" ${cookBuff === "" ? "selected" : ""}>${esc(t("allBuffs"))}</option>
+          <option value="" ${cookBuff === "" ? "selected" : ""}>${esc(t("All buffs"))}</option>
           ${buffs.map(([ruB, info]) => `<option value="${esc(ruB)}" ${cookBuff === ruB ? "selected" : ""}>${esc(isEn ? info.en : ruB)} (${info.count})</option>`).join("")}
         </select>` : ""}
       </div>
     `;
   } else if (isCreatures) {
     const clk = getServerClock();
-    const curS = clk.season === "winter" ? t("seasonWinter") : (clk.season === "summer" ? t("seasonSummer") : t("seasonSpring"));
-    const curP = clk.isDay ? t("phaseDay") : t("phaseNight");
+    const curS = clk.season === "winter" ? t("Winter") : (clk.season === "summer" ? t("Summer") : t("Spring"));
+    const curP = clk.isDay ? t("Day") : t("Night");
     const regMap = new Map();
     const habMap = new Map();
     for (const it of allItems) {
@@ -104,33 +104,33 @@ function renderOmnidexCategoryView(c, sets) {
     subBarHtml = `
       <div class="toolbar toolbar-sub">
         <button type="button" class="btn catch-now-btn${creaNow ? " active" : ""}" id="catchNowBtn">
-          <span>${esc(t("catchNowBtn"))}</span>
+          <span>${esc(t("Catch now"))}</span>
           <span class="tab-count" style="opacity:0.8">· ${esc(curP)}, ${esc(curS)}</span>
         </button>
         <select id="creaTimeSelect" class="select" aria-label="Time" ${creaNow ? "disabled" : ""}>
-          <option value="" ${creaTime === "" ? "selected" : ""}>${esc(t("allTimes"))}</option>
-          <option value="day" ${creaTime === "day" ? "selected" : ""}>${esc(t("timeDay"))}</option>
-          <option value="night" ${creaTime === "night" ? "selected" : ""}>${esc(t("timeNight"))}</option>
-          <option value="24h" ${creaTime === "24h" ? "selected" : ""}>${esc(t("timeAllDay"))}</option>
+          <option value="" ${creaTime === "" ? "selected" : ""}>${esc(t("Any time"))}</option>
+          <option value="day" ${creaTime === "day" ? "selected" : ""}>${esc(t("Day"))}</option>
+          <option value="night" ${creaTime === "night" ? "selected" : ""}>${esc(t("Night"))}</option>
+          <option value="24h" ${creaTime === "24h" ? "selected" : ""}>${esc(t("All Day"))}</option>
         </select>
         <select id="creaWeatherSelect" class="select" aria-label="Weather">
-          <option value="" ${creaWeather === "" ? "selected" : ""}>${esc(t("allWeathers"))}</option>
-          <option value="clear" ${creaWeather === "clear" ? "selected" : ""}>${esc(t("weatherClear"))}</option>
-          <option value="rain" ${creaWeather === "rain" ? "selected" : ""}>${esc(t("weatherRain"))}</option>
-          <option value="snow" ${creaWeather === "snow" ? "selected" : ""}>${esc(t("weatherSnow"))}</option>
+          <option value="" ${creaWeather === "" ? "selected" : ""}>${esc(t("Any weather"))}</option>
+          <option value="clear" ${creaWeather === "clear" ? "selected" : ""}>${esc(t("Clear / any"))}</option>
+          <option value="rain" ${creaWeather === "rain" ? "selected" : ""}>${esc(t("Rain"))}</option>
+          <option value="snow" ${creaWeather === "snow" ? "selected" : ""}>${esc(t("Snow"))}</option>
         </select>
         <select id="creaSeasonSelect" class="select" aria-label="Season" ${creaNow ? "disabled" : ""}>
-          <option value="" ${creaSeason === "" ? "selected" : ""}>${esc(t("allSeasons"))}</option>
-          <option value="spring" ${creaSeason === "spring" ? "selected" : ""}>${esc(t("seasonSpring"))}</option>
-          <option value="summer" ${creaSeason === "summer" ? "selected" : ""}>${esc(t("seasonSummer"))}</option>
-          <option value="winter" ${creaSeason === "winter" ? "selected" : ""}>${esc(t("seasonWinter"))}</option>
+          <option value="" ${creaSeason === "" ? "selected" : ""}>${esc(t("All seasons"))}</option>
+          <option value="spring" ${creaSeason === "spring" ? "selected" : ""}>${esc(t("Spring"))}</option>
+          <option value="summer" ${creaSeason === "summer" ? "selected" : ""}>${esc(t("Summer"))}</option>
+          <option value="winter" ${creaSeason === "winter" ? "selected" : ""}>${esc(t("Winter"))}</option>
         </select>
         <select id="creaRegionSelect" class="select" aria-label="Region">
-          <option value="" ${creaRegion === "" ? "selected" : ""}>${esc(t("allRegions"))}</option>
+          <option value="" ${creaRegion === "" ? "selected" : ""}>${esc(t("All regions"))}</option>
           ${regs.map(([ruR, info]) => `<option value="${esc(ruR)}" ${creaRegion === ruR ? "selected" : ""}>${esc(isEn ? info.en : ruR)} (${info.count})</option>`).join("")}
         </select>
         <select id="creaHabitatSelect" class="select" aria-label="Habitat">
-          <option value="" ${creaHabitat === "" ? "selected" : ""}>${esc(t("allHabitats"))}</option>
+          <option value="" ${creaHabitat === "" ? "selected" : ""}>${esc(t("All habitats"))}</option>
           ${habs.map(([ruH, info]) => `<option value="${esc(ruH)}" ${creaHabitat === ruH ? "selected" : ""}>${esc(isEn ? info.en : ruH)} (${info.count})</option>`).join("")}
         </select>
       </div>
@@ -154,13 +154,13 @@ function renderOmnidexCategoryView(c, sets) {
       }
     }
     const grpOpts = [
-      ["", t("clothAll"), allItems.length],
-      ["sets", t("clothSets"), grpCounts.sets],
-      ["event", t("clothEvent"), grpCounts.event],
-      ["gacha", t("clothGacha"), grpCounts.gacha],
-      ["glenn", t("clothGlenn"), grpCounts.glenn],
-      ["dorjelang", t("clothDorjelang"), grpCounts.dorjelang],
-      ["other", t("clothOther"), grpCounts.other]
+      ["", t("All clothing"), allItems.length],
+      ["sets", t("Sets"), grpCounts.sets],
+      ["event", t("Event"), grpCounts.event],
+      ["gacha", t("Banners (Gacha)"), grpCounts.gacha],
+      ["glenn", t("Glenn's Goods"), grpCounts.glenn],
+      ["dorjelang", t("Dorjelang's Hats"), grpCounts.dorjelang],
+      ["other", t("Other"), grpCounts.other]
     ].filter(([k, , cnt]) => k === "" || cnt > 0);
     const styles = [...styleMap.entries()].sort((a, b) => (isEn ? a[1].en : a[0]).localeCompare(isEn ? b[1].en : b[0], loc));
     subBarHtml = `
@@ -169,11 +169,11 @@ function renderOmnidexCategoryView(c, sets) {
           ${grpOpts.map(([k, label, cnt]) => `<option value="${esc(k)}" ${clothGroup === k ? "selected" : ""}>${esc(label)} (${cnt})</option>`).join("")}
         </select>
         <select id="clothSlotSelect" class="select" aria-label="Clothing type">
-          <option value="" ${clothSlot === "" ? "selected" : ""}>${esc(t("allClothSlots"))} (${allItems.length})</option>
+          <option value="" ${clothSlot === "" ? "selected" : ""}>${esc(t("All types"))} (${allItems.length})</option>
           ${CLOTH_SLOTS.filter(sl => slotCounts.get(sl.id) > 0).map(sl => `<option value="${esc(sl.id)}" ${clothSlot === sl.id ? "selected" : ""}>${esc(isEn ? sl.en : sl.ru)} (${slotCounts.get(sl.id)})</option>`).join("")}
         </select>
         <select id="clothStyleSelect" class="select" aria-label="Clothing style">
-          <option value="" ${clothStyle === "" ? "selected" : ""}>${esc(t("allClothStyles"))}</option>
+          <option value="" ${clothStyle === "" ? "selected" : ""}>${esc(t("All styles"))}</option>
           ${styles.map(([ruS, info]) => `<option value="${esc(ruS)}" ${clothStyle === ruS ? "selected" : ""}>${esc(isEn ? info.en : ruS)} (${info.count})</option>`).join("")}
         </select>
       </div>
@@ -193,14 +193,14 @@ function renderOmnidexCategoryView(c, sets) {
       if (m.fg) typeCounts.set(m.fg, (typeCounts.get(m.fg) || 0) + 1);
     }
     const grpOpts = [
-      ["", t("furnAll"), allItems.length],
-      ["sets", t("furnSets"), grpCounts.sets],
-      ["event", t("furnEvent"), grpCounts.event],
-      ["gacha", t("furnGacha"), grpCounts.gacha],
-      ["glenn", t("furnGlenn"), grpCounts.glenn],
-      ["diy", t("furnDiy"), grpCounts.diy],
-      ["neighbors", t("furnNeighbors"), grpCounts.neighbors],
-      ["other", t("furnOther"), grpCounts.other]
+      ["", t("All furniture"), allItems.length],
+      ["sets", t("Sets"), grpCounts.sets],
+      ["event", t("Event furniture"), grpCounts.event],
+      ["gacha", t("Banners (Gacha)"), grpCounts.gacha],
+      ["glenn", t("Glenn's Goods"), grpCounts.glenn],
+      ["diy", t("Craftable (DIY)"), grpCounts.diy],
+      ["neighbors", t("Neighbors"), grpCounts.neighbors],
+      ["other", t("Lumix-Store & other"), grpCounts.other]
     ].filter(([k, , cnt]) => k === "" || cnt > 0);
     subBarHtml = `
       <div class="toolbar toolbar-sub">
@@ -208,7 +208,7 @@ function renderOmnidexCategoryView(c, sets) {
           ${grpOpts.map(([k, label, cnt]) => `<option value="${esc(k)}" ${furnGroup === k ? "selected" : ""}>${esc(label)} (${cnt})</option>`).join("")}
         </select>
         <select id="furnTypeSelect" class="select" aria-label="Furniture type">
-          <option value="" ${furnType === "" ? "selected" : ""}>${esc(t("allFurnTypes"))} (${allItems.length})</option>
+          <option value="" ${furnType === "" ? "selected" : ""}>${esc(t("All furniture types"))} (${allItems.length})</option>
           ${FURN_GROUPS.filter(fg => typeCounts.get(fg.id) > 0).map(fg => `<option value="${esc(fg.id)}" ${furnType === fg.id ? "selected" : ""}>${esc(isEn ? fg.en : fg.ru)} (${typeCounts.get(fg.id)})</option>`).join("")}
         </select>
       </div>
@@ -224,9 +224,9 @@ function renderOmnidexCategoryView(c, sets) {
     subBarHtml = `
       <div class="toolbar toolbar-sub">
         <select id="plantKindSelect" class="select" aria-label="Plant kind">
-          <option value="" ${plantKind === "" ? "selected" : ""}>${esc(t("plantAll"))} (${allItems.length})</option>
-          <option value="crop" ${plantKind === "crop" ? "selected" : ""}>${esc(t("plantCrops"))} (${cropCnt})</option>
-          <option value="flower" ${plantKind === "flower" ? "selected" : ""}>${esc(t("plantFlowers"))} (${flCnt})</option>
+          <option value="" ${plantKind === "" ? "selected" : ""}>${esc(t("All plants"))} (${allItems.length})</option>
+          <option value="crop" ${plantKind === "crop" ? "selected" : ""}>${esc(t("Crops"))} (${cropCnt})</option>
+          <option value="flower" ${plantKind === "flower" ? "selected" : ""}>${esc(t("Flowers"))} (${flCnt})</option>
         </select>
       </div>
     `;
@@ -238,7 +238,7 @@ function renderOmnidexCategoryView(c, sets) {
     subBarHtml = `
       <div class="toolbar toolbar-sub">
         <select id="achPathSelect" class="select" aria-label="Path">
-          <option value="" ${achPath === "" ? "selected" : ""}>${esc(t("achAllPaths"))} (${sets.length})</option>
+          <option value="" ${achPath === "" ? "selected" : ""}>${esc(t("All paths"))} (${sets.length})</option>
           ${[...pathMap.entries()].map(([pRu, pEn]) => `<option value="${esc(pRu)}" ${achPath === pRu ? "selected" : ""}>${esc(isEn ? pEn : pRu)}</option>`).join("")}
         </select>
       </div>
@@ -248,29 +248,29 @@ function renderOmnidexCategoryView(c, sets) {
   const statsHtml = isAch
     ? `<div class="cat-view-prog-row">
         <b class="num" id="colAchStagesKpi">${achStats.doneStages} / ${achStats.totalStages}</b>
-        <span class="prog-meta num" id="colAchLucaKpi" title="${esc(t("achLucaLabel"))}">${LUCA_BOTTLE_SVG}<span>${achStats.doneLuca} / ${achStats.totalLuca}</span></span>
+        <span class="prog-meta num" id="colAchLucaKpi" title="${esc(t("Luca bottles@@achLucaLabel"))}">${LUCA_BOTTLE_SVG}<span>${achStats.doneLuca} / ${achStats.totalLuca}</span></span>
         <div class="cat-view-progress" aria-hidden="true"><i id="colProgBar" style="transform:scaleX(${achStats.totalStages ? achStats.doneStages / achStats.totalStages : 0})"></i></div>
         <span class="num" id="colPctKpi">${achStats.pct}%</span>
       </div>`
     : `<div class="cat-view-prog-row">
         <b class="num" id="colItemsKpi">${st.doneItems} / ${st.totalItems}</b>
-        <span class="prog-meta num" id="colSetsKpi">${st.doneSets} / ${st.totalSets} ${esc(t("setsShort"))}</span>
+        <span class="prog-meta num" id="colSetsKpi">${st.doneSets} / ${st.totalSets} ${esc(t("sets"))}</span>
         <div class="cat-view-progress" aria-hidden="true"><i id="colProgBar" style="transform:scaleX(${st.totalItems ? st.doneItems / st.totalItems : 0})"></i></div>
         <span class="num" id="colPctKpi">${st.pct}%</span>
       </div>`;
 
   const statusOptionsHtml = isAch
-    ? `<option value="all" ${colStatus === "all" ? "selected" : ""}>${esc(t("filterAll"))}</option>
-       <option value="todo" ${colStatus === "todo" ? "selected" : ""}>${esc(t("filterTodo"))}</option>
-       <option value="partial" ${colStatus === "partial" ? "selected" : ""}>${esc(t("achInProgress"))}</option>
-       <option value="done" ${colStatus === "done" ? "selected" : ""}>${esc(t("filterDone"))}</option>
-       <option value="hidden" ${colStatus === "hidden" ? "selected" : ""}>${esc(t("achHiddenOnly"))}</option>`
-    : `<option value="all" ${colStatus === "all" ? "selected" : ""}>${esc(t("filterAll"))}</option>
-       <option value="todo" ${colStatus === "todo" ? "selected" : ""}>${esc(t("filterTodo"))}</option>
-       <option value="done" ${colStatus === "done" ? "selected" : ""}>${esc(t("filterDone"))}</option>
-       <option value="wish" ${colStatus === "wish" ? "selected" : ""}>${esc(t("filterWish"))}</option>
-       ${isCreatures ? `<option value="notDonated" ${colStatus === "notDonated" ? "selected" : ""}>${esc(t("filterNotDonated"))}</option>` : ""}
-       ${isFurniture ? `<option value="noDiy" ${colStatus === "noDiy" ? "selected" : ""}>${esc(t("filterNoDiy"))}</option>` : ""}`;
+    ? `<option value="all" ${colStatus === "all" ? "selected" : ""}>${esc(t("All"))}</option>
+       <option value="todo" ${colStatus === "todo" ? "selected" : ""}>${esc(t("Missing"))}</option>
+       <option value="partial" ${colStatus === "partial" ? "selected" : ""}>${esc(t("In progress"))}</option>
+       <option value="done" ${colStatus === "done" ? "selected" : ""}>${esc(t("Collected"))}</option>
+       <option value="hidden" ${colStatus === "hidden" ? "selected" : ""}>${esc(t("Hidden@@achHiddenOnly"))}</option>`
+    : `<option value="all" ${colStatus === "all" ? "selected" : ""}>${esc(t("All"))}</option>
+       <option value="todo" ${colStatus === "todo" ? "selected" : ""}>${esc(t("Missing"))}</option>
+       <option value="done" ${colStatus === "done" ? "selected" : ""}>${esc(t("Collected"))}</option>
+       <option value="wish" ${colStatus === "wish" ? "selected" : ""}>${esc(t("Wishlist ♥"))}</option>
+       ${isCreatures ? `<option value="notDonated" ${colStatus === "notDonated" ? "selected" : ""}>${esc(t("Not donated"))}</option>` : ""}
+       ${isFurniture ? `<option value="noDiy" ${colStatus === "noDiy" ? "selected" : ""}>${esc(t("Recipe not learned"))}</option>` : ""}`;
 
   const showReset = hasActiveCatFilters(c.id);
 
@@ -283,19 +283,19 @@ function renderOmnidexCategoryView(c, sets) {
       <div class="toolbar">
         <div class="search-box">
           ${ICONS.search}
-          <input id="colSearch" class="input" type="search" value="${esc(itemQuery)}" placeholder="${esc(isCooking ? t("searchCooking") : t("searchCollections"))}">
+          <input id="colSearch" class="input" type="search" value="${esc(itemQuery)}" placeholder="${esc(isCooking ? t("Search dish, ingredient, or utensil") : t("Search set or item"))}">
         </div>
         <button type="button" class="btn filter-toggle-btn${colFiltersOpen ? " active" : ""}" id="colFiltersToggle" aria-expanded="${colFiltersOpen ? "true" : "false"}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-          <span>${esc(colFiltersOpen ? t("filtersHide") : t("filtersBtn"))}</span>
+          <span>${esc(colFiltersOpen ? t("Hide filters") : t("Filters"))}</span>
           <span class="filter-active-dot${showReset ? "" : " hidden"}" id="colFiltersDot"></span>
         </button>
         ${!isAch ? `
           <div class="view-toggle" role="group" aria-label="View mode">
-            <button type="button" class="view-btn${colViewMode === "cards" ? " active" : ""}" id="viewCardsBtn" title="${esc(t("viewCardsTitle"))}" aria-label="${esc(t("viewCardsTitle"))}">
+            <button type="button" class="view-btn${colViewMode === "cards" ? " active" : ""}" id="viewCardsBtn" title="${esc(t("Cards"))}" aria-label="${esc(t("Cards"))}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
             </button>
-            <button type="button" class="view-btn${colViewMode === "rows" ? " active" : ""}" id="viewRowsBtn" title="${esc(t("viewRowsTitle"))}" aria-label="${esc(t("viewRowsTitle"))}">
+            <button type="button" class="view-btn${colViewMode === "rows" ? " active" : ""}" id="viewRowsBtn" title="${esc(t("Rows"))}" aria-label="${esc(t("Rows"))}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
           </div>
@@ -309,7 +309,7 @@ function renderOmnidexCategoryView(c, sets) {
           <select id="colStatusFilter" class="select" aria-label="Status">
             ${statusOptionsHtml}
           </select>
-          <button type="button" class="btn${showReset ? "" : " hidden"}" id="colResetFilters">${esc(t("resetFilters"))}</button>
+          <button type="button" class="btn${showReset ? "" : " hidden"}" id="colResetFilters">${esc(t("Reset"))}</button>
         </div>
         ${subBarHtml}
       </div>
@@ -336,7 +336,7 @@ function renderOmnidexCategoryView(c, sets) {
       btn.classList.toggle("active", colFiltersOpen);
       btn.setAttribute("aria-expanded", colFiltersOpen ? "true" : "false");
       const lbl = btn.querySelector("span");
-      if (lbl) lbl.textContent = colFiltersOpen ? t("filtersHide") : t("filtersBtn");
+      if (lbl) lbl.textContent = colFiltersOpen ? t("Hide filters") : t("Filters");
     }
   };
   const debouncedColRefresh = debounce(refreshList, 130);
@@ -442,21 +442,21 @@ function renderCategoryView(c) {
       <div class="toolbar">
         <div class="search-box">
           ${ICONS.search}
-          <input id="itemSearch" class="input" type="search" value="${esc(itemQuery)}" placeholder="${esc(t("searchItems"))}">
+          <input id="itemSearch" class="input" type="search" value="${esc(itemQuery)}" placeholder="${esc(t("Search"))}">
         </div>
         <select id="subFilter" class="select">
-          <option value="">${esc(t("allSub"))}</option>
+          <option value="">${esc(t("All subcategories"))}</option>
           ${c.sub.map(s => `<option value="${esc(s)}" ${itemSub === s ? "selected" : ""}>${esc(tr(s))}</option>`).join("")}
         </select>
       </div>
 
       <form class="add-form" id="addItemForm">
-        <input id="newItem" class="input" type="text" placeholder="${esc(t("itemPlaceholder"))}">
+        <input id="newItem" class="input" type="text" placeholder="${esc(t("Item name"))}">
         <select id="newSub" class="select">
-          <option value="">${esc(t("subPlaceholder"))}</option>
+          <option value="">${esc(t("Subcategory"))}</option>
           ${c.sub.map(s => `<option value="${esc(s)}">${esc(tr(s))}</option>`).join("")}
         </select>
-        <button type="submit" class="btn btn-primary">${ICONS.plus}<span>${esc(t("addBtn"))}</span></button>
+        <button type="submit" class="btn btn-primary">${ICONS.plus}<span>${esc(t("Add"))}</span></button>
       </form>
 
       <div id="items" class="item-grid" style="margin-top:16px">${renderItemGridHtml(c.id)}</div>
@@ -501,7 +501,7 @@ function renderCategoryView(c) {
 function renderSourcesView() {
   document.getElementById("content").innerHTML = `
     <div class="card">
-      ${renderCategoryHeader("sources", t("sourcesTitle"), t("sourcesSub"))}
+      ${renderCategoryHeader("sources", t("External sources"), t("Community databases for verifying your collection"))}
 
       <div class="source-grid">
         ${sources.map(([title, url, desc, domain]) => {
@@ -525,15 +525,15 @@ function renderSourcesView() {
     <div class="card">
       <div class="section-head">
         <div>
-          <h2>${esc(t("backupTitle"))}</h2>
-          <p>${esc(t("backupSub"))}</p>
+          <h2>${esc(t("Backup & reset"))}</h2>
+          <p>${esc(t("Autosave is active. Export JSON for manual transfer"))}</p>
         </div>
       </div>
       <div class="actions">
-        <button type="button" class="btn" id="export">${ICONS.download}<span>${esc(t("exportBtn"))}</span></button>
-        <button type="button" class="btn" id="import">${ICONS.upload}<span>${esc(t("importBtn"))}</span></button>
+        <button type="button" class="btn" id="export">${ICONS.download}<span>${esc(t("Export JSON"))}</span></button>
+        <button type="button" class="btn" id="import">${ICONS.upload}<span>${esc(t("Import JSON"))}</span></button>
         <input type="file" id="importFile" accept="application/json" class="hidden">
-        <button type="button" class="btn btn-danger" id="reset">${ICONS.trash}<span>${esc(t("resetBtn"))}</span></button>
+        <button type="button" class="btn btn-danger" id="reset">${ICONS.trash}<span>${esc(t("Reset progress"))}</span></button>
       </div>
     </div>
   `;
@@ -556,13 +556,13 @@ function renderSourcesView() {
       state = normalizeState(parsed);
       save();
       render();
-      alert(t("backupLoaded"));
+      alert(t("Backup restored"));
     } catch {
-      alert(t("backupErr"));
+      alert(t("Could not read the backup file"));
     }
   };
   document.getElementById("reset").onclick = () => {
-    if (confirm(t("resetConfirm"))) {
+    if (confirm(t("Delete all saved progress on this device?"))) {
       state = normalizeState({ profile: state.profile });
       active = "flowers";
       save();

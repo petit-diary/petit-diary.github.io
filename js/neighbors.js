@@ -27,7 +27,7 @@ function renderBirthdayBanner(attrs) {
   return `
     <div class="bday-banner"${attrs ? ` ${attrs}` : ""}>
       <img src="${esc(nearest.person.img)}" alt="">
-      <span>${esc(nearest.days === 0 ? t("todayBirthday") : t("nextBirthday"))}: <b>${esc(pickText(nearest.person.ru, nearest.person.en))}</b></span>
+      <span>${esc(nearest.days === 0 ? t("Birthday today!") : t("Next birthday"))}: <b>${esc(pickText(nearest.person.ru, nearest.person.en))}</b></span>
       <small>${isEn ? `${nearest.m}/${nearest.d}` : `${nearest.d}.${nearest.m}`}${nearest.days > 0 ? ` · ${nearest.days}d` : ""}</small>
     </div>
   `;
@@ -79,7 +79,7 @@ function renderNeighborsQuickPickerHtml() {
   return `
     <div class="nb-quick-picker" id="nbQuickPicker">
       <div class="nb-qp-head">
-        <span>${esc(t("nbQuickPickTitle"))}</span>
+        <span>${esc(t("Neighbors on your planet"))}</span>
         <b>${resCnt} / ${data.neighbors.length}</b>
       </div>
       <div class="nb-qp-row">
@@ -97,7 +97,7 @@ function renderNeighborsQuickPickerHtml() {
 
 function renderNeighborsListHtml() {
   const data = window.NEIGHBORS_DATA;
-  if (!data) return `<div class="card"><div class="empty">${esc(t("nothingFound"))}</div></div>`;
+  if (!data) return `<div class="card"><div class="empty">${esc(t("No matching entries"))}</div></div>`;
   const isEn = language === "en";
   const q = neighborQuery.trim().toLowerCase();
   const res = state.residents || {};
@@ -115,7 +115,7 @@ function renderNeighborsListHtml() {
     return false;
   });
 
-  if (!filtered.length) return `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("nothingFound"))}</div></div>`;
+  if (!filtered.length) return `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("No matching entries"))}</div></div>`;
 
   filtered.sort((a, b) => {
     if (a.id === lovedId && b.id !== lovedId) return -1;
@@ -140,7 +140,7 @@ function renderNeighborsListHtml() {
     const lv = state.neighbors?.[n.id] || 0;
     const specialHelps = (n.helps || []).filter(h => h.own && h.lv > 0 && h.titleRu);
     const specialHtml = specialHelps.length
-      ? `<div class="nb-special-pills">${specialHelps.map(h => `<span class="tag${lv >= h.lv ? " tag-accent" : " tag-rare"}">${esc(t("levelShort"))} ${h.lv} · ${esc(isEn ? h.titleEn : h.titleRu)}</span>`).join("")}</div>`
+      ? `<div class="nb-special-pills">${specialHelps.map(h => `<span class="tag${lv >= h.lv ? " tag-accent" : " tag-rare"}">${esc(t("Lv."))} ${h.lv} · ${esc(isEn ? h.titleEn : h.titleRu)}</span>`).join("")}</div>`
       : "";
     const lovedThumbs = n.loved.map(g => {
       const gName = isEn ? g.en : g.ru;
@@ -155,10 +155,10 @@ function renderNeighborsListHtml() {
             <h3 class="neighbor-name">${esc(name)}</h3>
             <div class="neighbor-meta">${esc(altName)}${bdayFmt ? ` · ${isEn ? "Birthday" : "ДР"}: ${bdayFmt}` : ""}</div>
           </div>
-          <button type="button" class="nb-res-btn${isRes ? " active" : ""}" data-res-nb="${esc(n.id)}" onclick="event.stopPropagation()" title="${esc(t("nbToggleRes"))}" aria-label="${esc(t("nbToggleRes"))}" aria-pressed="${isRes}">${NB_HOME_SVG}</button>
-          <button type="button" class="nb-star-btn${isStar ? " active" : ""}" data-star-nb="${esc(n.id)}" onclick="event.stopPropagation()" title="${esc(t("nbToggleFav"))}" aria-label="${esc(t("nbToggleFav"))}" aria-pressed="${isStar}">★</button>
-          <button type="button" class="nb-fav-btn${isLoved ? " active" : ""}" data-loved-nb="${esc(n.id)}" onclick="event.stopPropagation()" title="${esc(t("nbToggleLoved"))}" aria-label="${esc(t("nbToggleLoved"))}" aria-pressed="${isLoved}">♥</button>
-          <div class="trust-ctrl" onclick="event.stopPropagation()" aria-label="${esc(t("trustLevel"))}">
+          <button type="button" class="nb-res-btn${isRes ? " active" : ""}" data-res-nb="${esc(n.id)}" onclick="event.stopPropagation()" title="${esc(t("On my planet"))}" aria-label="${esc(t("On my planet"))}" aria-pressed="${isRes}">${NB_HOME_SVG}</button>
+          <button type="button" class="nb-star-btn${isStar ? " active" : ""}" data-star-nb="${esc(n.id)}" onclick="event.stopPropagation()" title="${esc(t("Star ★"))}" aria-label="${esc(t("Star ★"))}" aria-pressed="${isStar}">★</button>
+          <button type="button" class="nb-fav-btn${isLoved ? " active" : ""}" data-loved-nb="${esc(n.id)}" onclick="event.stopPropagation()" title="${esc(t("Favorite neighbor ♥"))}" aria-label="${esc(t("Favorite neighbor ♥"))}" aria-pressed="${isLoved}">♥</button>
+          <div class="trust-ctrl" onclick="event.stopPropagation()" aria-label="${esc(t("Trust"))}">
             <button type="button" class="trust-btn" data-trust-id="${esc(n.id)}" data-trust-delta="-1" aria-label="-">−</button>
             <span class="trust-val${lv >= 8 ? " max" : ""}" data-trust-val="${esc(n.id)}">${lv}/8</span>
             <button type="button" class="trust-btn" data-trust-id="${esc(n.id)}" data-trust-delta="1" aria-label="+">+</button>
@@ -168,7 +168,7 @@ function renderNeighborsListHtml() {
         <div class="nb-loved-thumbs">${lovedThumbs}</div>
         <div class="nb-card-foot">
           <span>${esc(isEn ? (n.jobEn || n.galaxyEn || "") : (n.jobRu || n.galaxyRu || ""))}</span>
-          <span>${esc(t("nbOpenProfile"))}</span>
+          <span>${esc(t("Details →"))}</span>
         </div>
       </article>
     `;
@@ -222,7 +222,7 @@ function renderNeighborDetailView(nbId) {
     const unlocked = lv >= b.lv;
     const rws = b.rewards.map(r => `
       <div class="nb-rw-item">
-        ${r.own ? `<span class="tag tag-rare" style="margin-right:6px">${esc(t("nbSpecial"))}</span>` : ""}
+        ${r.own ? `<span class="tag tag-rare" style="margin-right:6px">${esc(t("Special"))}</span>` : ""}
         <b>${esc(isEn ? r.titleEn : r.titleRu)}</b>${(isEn ? r.descEn : r.descRu) ? ` — ${esc(isEn ? r.descEn : r.descRu)}` : ""}
       </div>
     `).join("");
@@ -230,12 +230,12 @@ function renderNeighborDetailView(nbId) {
     return `
       <div class="nb-lv-card${unlocked ? " unlocked" : ""}${hasOwn ? " special" : ""}" data-nb-lv-row="${b.lv}">
         <div>
-          <div class="nb-lv-num">${esc(t("levelShort"))} ${b.lv}</div>
+          <div class="nb-lv-num">${esc(t("Lv."))} ${b.lv}</div>
           <div class="nb-lv-rank">${esc(isEn ? b.rankEn : b.rankRu)}</div>
         </div>
         <div class="nb-lv-rewards">
           ${rws}
-          ${quest ? `<div class="nb-rw-quest">${esc(t("nbBeforeLv", { n: b.lv + 1 }))}: ${esc(quest)}</div>` : ""}
+          ${quest ? `<div class="nb-rw-quest">${esc(t("Before Lv. {n}", { n: b.lv + 1 }))}: ${esc(quest)}</div>` : ""}
         </div>
       </div>
     `;
@@ -249,14 +249,14 @@ function renderNeighborDetailView(nbId) {
   const cleanHelps = (n.helps || []).filter(h => h.lv > 0 && (h.titleRu || h.titleEn));
   const helpsHtml = cleanHelps.map(h => `
     <div class="nb-help-row${lv >= h.lv ? " unlocked" : ""}" data-nb-help-lv="${h.lv}">
-      <span class="tag${lv >= h.lv ? " tag-accent" : ""}" style="flex-shrink:0">${esc(t("levelShort"))} ${h.lv}</span>
-      <span><b>${esc(isEn ? h.titleEn : h.titleRu)}</b>${!h.own ? ` <small class="tag">${esc(t("nbUniversal"))}</small>` : ""} — ${esc(isEn ? h.descEn : h.descRu)}</span>
+      <span class="tag${lv >= h.lv ? " tag-accent" : ""}" style="flex-shrink:0">${esc(t("Lv."))} ${h.lv}</span>
+      <span><b>${esc(isEn ? h.titleEn : h.titleRu)}</b>${!h.own ? ` <small class="tag">${esc(t("All neighbors@@nbUniversal"))}</small>` : ""} — ${esc(isEn ? h.descEn : h.descRu)}</span>
     </div>
   `).join("");
 
   document.getElementById("content").innerHTML = `
     <div class="nb-detail-nav">
-      <button type="button" class="btn" id="nbBackBtn">${esc(t("nbBack"))}</button>
+      <button type="button" class="btn" id="nbBackBtn">${esc(t("← All neighbors"))}</button>
       <div class="actions">
         <button type="button" class="btn btn-sm" id="nbPrevBtn">← ${esc(isEn ? prevNb.en : prevNb.ru)}</button>
         <button type="button" class="btn btn-sm" id="nbNextBtn">${esc(isEn ? nextNb.en : nextNb.ru)} →</button>
@@ -270,15 +270,15 @@ function renderNeighborDetailView(nbId) {
           <h2>${esc(name)}</h2>
           <div class="nb-hero-sub">${esc(altName)}</div>
           <div class="nb-facts-row">
-            ${bdayFmt ? `<span class="nb-fact-pill"><small>${esc(t("nbBday"))}:</small> <b>${bdayFmt}</b></span>` : ""}
-            ${galaxy ? `<span class="nb-fact-pill"><small>${esc(t("nbGalaxy"))}:</small> <b>${esc(galaxy)}</b></span>` : ""}
-            ${job ? `<span class="nb-fact-pill"><small>${esc(t("nbJob"))}:</small> <b>${esc(job)}</b></span>` : ""}
+            ${bdayFmt ? `<span class="nb-fact-pill"><small>${esc(t("Birthday"))}:</small> <b>${bdayFmt}</b></span>` : ""}
+            ${galaxy ? `<span class="nb-fact-pill"><small>${esc(t("Galaxy"))}:</small> <b>${esc(galaxy)}</b></span>` : ""}
+            ${job ? `<span class="nb-fact-pill"><small>${esc(t("Role"))}:</small> <b>${esc(job)}</b></span>` : ""}
           </div>
         </div>
-        <button type="button" class="nb-res-btn${state.residents?.[n.id] ? " active" : ""}" data-res-nb="${esc(n.id)}" title="${esc(t("nbToggleRes"))}" aria-label="${esc(t("nbToggleRes"))}" aria-pressed="${!!state.residents?.[n.id]}">${NB_HOME_SVG}</button>
-        <button type="button" class="nb-star-btn${(state.favNeighbors || []).includes(n.id) ? " active" : ""}" data-star-nb="${esc(n.id)}" title="${esc(t("nbToggleFav"))}" aria-label="${esc(t("nbToggleFav"))}" aria-pressed="${(state.favNeighbors || []).includes(n.id)}">★</button>
-        <button type="button" class="nb-fav-btn${getDefaultFavNeighborId() === n.id ? " active" : ""}" data-loved-nb="${esc(n.id)}" title="${esc(t("nbToggleLoved"))}" aria-label="${esc(t("nbToggleLoved"))}" aria-pressed="${getDefaultFavNeighborId() === n.id}">♥</button>
-        <div class="trust-ctrl" aria-label="${esc(t("trustLevel"))}">
+        <button type="button" class="nb-res-btn${state.residents?.[n.id] ? " active" : ""}" data-res-nb="${esc(n.id)}" title="${esc(t("On my planet"))}" aria-label="${esc(t("On my planet"))}" aria-pressed="${!!state.residents?.[n.id]}">${NB_HOME_SVG}</button>
+        <button type="button" class="nb-star-btn${(state.favNeighbors || []).includes(n.id) ? " active" : ""}" data-star-nb="${esc(n.id)}" title="${esc(t("Star ★"))}" aria-label="${esc(t("Star ★"))}" aria-pressed="${(state.favNeighbors || []).includes(n.id)}">★</button>
+        <button type="button" class="nb-fav-btn${getDefaultFavNeighborId() === n.id ? " active" : ""}" data-loved-nb="${esc(n.id)}" title="${esc(t("Favorite neighbor ♥"))}" aria-label="${esc(t("Favorite neighbor ♥"))}" aria-pressed="${getDefaultFavNeighborId() === n.id}">♥</button>
+        <div class="trust-ctrl" aria-label="${esc(t("Trust"))}">
           <button type="button" class="trust-btn" data-trust-id="${esc(n.id)}" data-trust-delta="-1" aria-label="-">−</button>
           <span class="trust-val${lv >= 8 ? " max" : ""}" data-trust-val="${esc(n.id)}">${lv}/8</span>
           <button type="button" class="trust-btn" data-trust-id="${esc(n.id)}" data-trust-delta="1" aria-label="+">+</button>
@@ -289,26 +289,26 @@ function renderNeighborDetailView(nbId) {
     </div>
 
     <div class="card" style="margin-top:14px">
-      <h3 style="margin:0 0 12px;font-size:15px;font-weight:500">${esc(t("lovedLabel"))} &amp; ${esc(t("likedLabel"))}</h3>
-      <div style="margin-bottom:12px"><div class="nb-sec-lbl">${esc(t("lovedLabel"))}</div><div class="nb-gifts">${lovedHtml}</div></div>
-      ${likedHtml ? `<div style="margin-bottom:12px"><div class="nb-sec-lbl">${esc(t("likedLabel"))}</div><div class="nb-gifts">${likedHtml}</div></div>` : ""}
-      ${(disItemsHtml || disTagsHtml) ? `<div><div class="nb-sec-lbl">${esc(t("dislikedLabel"))}</div><div class="nb-gifts">${disItemsHtml}${disTagsHtml}</div></div>` : ""}
+      <h3 style="margin:0 0 12px;font-size:15px;font-weight:500">${esc(t("Loves"))} &amp; ${esc(t("Likes (tags)"))}</h3>
+      <div style="margin-bottom:12px"><div class="nb-sec-lbl">${esc(t("Loves"))}</div><div class="nb-gifts">${lovedHtml}</div></div>
+      ${likedHtml ? `<div style="margin-bottom:12px"><div class="nb-sec-lbl">${esc(t("Likes (tags)"))}</div><div class="nb-gifts">${likedHtml}</div></div>` : ""}
+      ${(disItemsHtml || disTagsHtml) ? `<div><div class="nb-sec-lbl">${esc(t("Dislikes"))}</div><div class="nb-gifts">${disItemsHtml}${disTagsHtml}</div></div>` : ""}
     </div>
 
     ${(helpsHtml || skillsHtml || weakHtml || meetTxt) ? `
     <div class="card" style="margin-top:14px">
-      ${helpsHtml ? `<h3 style="margin:0 0 10px;font-size:15px;font-weight:500">${esc(t("helpsLabel"))}</h3><div class="nb-helps" style="border-top:0;padding-top:0;margin-bottom:14px">${helpsHtml}</div>` : ""}
+      ${helpsHtml ? `<h3 style="margin:0 0 10px;font-size:15px;font-weight:500">${esc(t("Planet help"))}</h3><div class="nb-helps" style="border-top:0;padding-top:0;margin-bottom:14px">${helpsHtml}</div>` : ""}
       ${(skillsHtml || weakHtml || meetTxt) ? `
-        <h3 style="margin:0 0 10px;font-size:15px;font-weight:500">${esc(t("nbTravelTitle"))}</h3>
-        ${skillsHtml ? `<div style="margin-bottom:8px"><div class="nb-sec-lbl">${esc(t("nbStrongAt"))}</div><div class="nb-gifts">${skillsHtml}</div></div>` : ""}
-        ${weakHtml ? `<div style="margin-bottom:8px"><div class="nb-sec-lbl">${esc(t("nbWeakAt"))}</div><div class="nb-gifts">${weakHtml}</div></div>` : ""}
+        <h3 style="margin:0 0 10px;font-size:15px;font-weight:500">${esc(t("Starsea companion skills"))}</h3>
+        ${skillsHtml ? `<div style="margin-bottom:8px"><div class="nb-sec-lbl">${esc(t("Good at"))}</div><div class="nb-gifts">${skillsHtml}</div></div>` : ""}
+        ${weakHtml ? `<div style="margin-bottom:8px"><div class="nb-sec-lbl">${esc(t("Cannot do"))}</div><div class="nb-gifts">${weakHtml}</div></div>` : ""}
         ${meetTxt ? `<div class="nb-facts-row" style="margin-top:6px"><span class="nb-fact-pill">${esc(meetTxt)}</span></div>` : ""}
       ` : ""}
     </div>` : ""}
 
     ${bondHtml ? `
     <div class="card" style="margin-top:14px">
-      <h3 style="margin:0 0 12px;font-size:15px;font-weight:500">${esc(t("nbBondTitle"))}</h3>
+      <h3 style="margin:0 0 12px;font-size:15px;font-weight:500">${esc(t("Trust level rewards & buffs"))}</h3>
       <div class="nb-ladder-list">${bondHtml}</div>
     </div>` : ""}
   `;
@@ -438,7 +438,7 @@ function updateNeighborStats() {
 function renderNeighborsView() {
   const data = window.NEIGHBORS_DATA;
   if (!data) {
-    document.getElementById("content").innerHTML = `<div class="card"><div class="empty">${esc(t("nothingFound"))}</div></div>`;
+    document.getElementById("content").innerHTML = `<div class="card"><div class="empty">${esc(t("No matching entries"))}</div></div>`;
     return;
   }
   if (activeNeighborId && data.neighbors.some(x => x.id === activeNeighborId)) {
@@ -468,8 +468,8 @@ function renderNeighborsView() {
         <div class="cat-header">
           <div class="cat-icon-box">${renderCatIcon("neighbors")}</div>
           <div>
-            <h2>${esc(t("neighborsTitle"))}</h2>
-            <p>${esc(t("neighborsSub"))}</p>
+            <h2>${esc(t("Neighbors & gifts"))}</h2>
+            <p>${esc(t("Loved & disliked gifts, birthdays, help perks, and trust tracker"))}</p>
           </div>
         </div>
       </div>
@@ -481,12 +481,12 @@ function renderNeighborsView() {
       <div class="toolbar">
         <div class="search-box">
           ${ICONS.search}
-          <input id="neighborSearch" class="input" type="search" value="${esc(neighborQuery)}" placeholder="${esc(t("neighborsSearch"))}">
+          <input id="neighborSearch" class="input" type="search" value="${esc(neighborQuery)}" placeholder="${esc(t("Search neighbor or gift"))}">
         </div>
         <div class="home-pills" role="tablist" aria-label="Neighbor filter">
-          <button type="button" class="home-pill${neighborFilter === "all" ? " active" : ""}" data-nb-filter="all">${esc(t("nbFilterAll"))}<span class="cnt">${data.neighbors.length}</span></button>
-          <button type="button" class="home-pill${neighborFilter === "residents" ? " active" : ""}" data-nb-filter="residents">${esc(t("nbFilterRes"))}<span class="cnt" id="nbCntRes">${data.neighbors.filter(n => !!state.residents?.[n.id]).length}</span></button>
-          <button type="button" class="home-pill${neighborFilter === "favorites" ? " active" : ""}" data-nb-filter="favorites">${esc(t("nbFilterFav"))}<span class="cnt" id="nbCntFav">${(state.favNeighbors || []).length}</span></button>
+          <button type="button" class="home-pill${neighborFilter === "all" ? " active" : ""}" data-nb-filter="all">${esc(t("All"))}<span class="cnt">${data.neighbors.length}</span></button>
+          <button type="button" class="home-pill${neighborFilter === "residents" ? " active" : ""}" data-nb-filter="residents">${esc(t("On planet"))}<span class="cnt" id="nbCntRes">${data.neighbors.filter(n => !!state.residents?.[n.id]).length}</span></button>
+          <button type="button" class="home-pill${neighborFilter === "favorites" ? " active" : ""}" data-nb-filter="favorites">${esc(t("Starred ★"))}<span class="cnt" id="nbCntFav">${(state.favNeighbors || []).length}</span></button>
         </div>
       </div>
       ${bdayBanner}
@@ -498,7 +498,7 @@ function renderNeighborsView() {
     <div id="neighborsList">${renderNeighborsListHtml()}</div>
 
     <div class="card" style="margin-top:16px">
-      <h3 style="margin:0 0 12px;font-size:15px;font-weight:500">${esc(t("npcsTitle"))}</h3>
+      <h3 style="margin:0 0 12px;font-size:15px;font-weight:500">${esc(t("Town NPCs (no gifts)"))}</h3>
       <div class="npc-grid">${npcsHtml}</div>
     </div>
   `;

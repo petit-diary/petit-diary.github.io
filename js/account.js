@@ -7,7 +7,7 @@ document.getElementById("openAccountBtn").onclick = () => {
   if (mv) mv.classList.remove("hidden");
   if (lv) lv.classList.add("hidden");
   if (dr) dr.classList.add("hidden");
-  if (at) at.textContent = t("changeAvatarBtn");
+  if (at) at.textContent = t("Change avatar ▾");
   syncServerPickButtons();
   tickServerTimer();
   updateProfileUI();
@@ -21,7 +21,7 @@ const toggleAvatarDrawer = () => {
   const at = document.getElementById("toggleAvatarPickerBtn");
   if (!dr) return;
   const hiddenNow = dr.classList.toggle("hidden");
-  if (at) at.textContent = hiddenNow ? t("changeAvatarBtn") : t("changeAvatarClose");
+  if (at) at.textContent = hiddenNow ? t("Change avatar ▾") : t("Hide avatars ▴");
 };
 const avToggleBtn = document.getElementById("toggleAvatarPickerBtn");
 if (avToggleBtn) avToggleBtn.onclick = toggleAvatarDrawer;

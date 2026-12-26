@@ -9,20 +9,20 @@ function renderPuzzlesStars() {
   });
   const msgEl = document.getElementById("puzzlesRateMsg");
   if (msgEl) {
-    if (puzzlesStarRating === 5) msgEl.textContent = t("puzzlesFiveStar");
-    else if (puzzlesStarRating > 0) msgEl.textContent = `${puzzlesStarRating}/5 · ${t("puzzlesRateHint")}`;
-    else msgEl.textContent = t("puzzlesRateHint");
+    if (puzzlesStarRating === 5) msgEl.textContent = t("FIVE STARS! Ratings are off the charts!");
+    else if (puzzlesStarRating > 0) msgEl.textContent = `${puzzlesStarRating}/5 · ${t("Rate the broadcast (go on, all 5!)")}`;
+    else msgEl.textContent = t("Rate the broadcast (go on, all 5!)");
   }
 }
 
 function renderPuzzlesModal() {
   const quotes = PUZZLES_QUOTES[language === "en" ? "en" : "ru"];
-  document.getElementById("puzzlesBadge").textContent = t("puzzlesBadge");
-  document.getElementById("puzzlesTitle").textContent = t("puzzlesTitle");
+  document.getElementById("puzzlesBadge").textContent = t("SIGNAL HIJACKED · CALLING ALL VILLAINS");
+  document.getElementById("puzzlesTitle").textContent = t("Mr. Puzzles");
   document.getElementById("puzzlesQuote").textContent = quotes[puzzlesQuoteIdx % quotes.length];
-  document.getElementById("puzzlesEquipBtn").textContent = (state.profile?.avatar === "preset:puzzles") ? t("puzzlesEquipped") : t("puzzlesEquip");
-  document.getElementById("puzzlesNextQuoteBtn").textContent = t("puzzlesNext");
-  document.getElementById("puzzlesCloseFooterBtn").textContent = t("puzzlesClose");
+  document.getElementById("puzzlesEquipBtn").textContent = (state.profile?.avatar === "preset:puzzles") ? t("Equipped ★") : t("Set as avatar");
+  document.getElementById("puzzlesNextQuoteBtn").textContent = t("Next line");
+  document.getElementById("puzzlesCloseFooterBtn").textContent = t("Turn off TV");
   renderPuzzlesStars();
 }
 

@@ -46,7 +46,7 @@ function getCategoryProgressList() {
   const flowerTotal = flowerData.reduce((n, f) => n + f[3].length, 0);
   const flowerDone = flowerData.reduce((n, f, i) => n + f[3].filter((_, j) => !!state.owned[`fl-${i}-${j}`]).length, 0);
   const list = [
-    { id: "flowers", label: t("tabFlowers"), icon: ICONS.flowers, done: flowerDone, total: flowerTotal }
+    { id: "flowers", label: t("Flowers"), icon: ICONS.flowers, done: flowerDone, total: flowerTotal }
   ];
   for (const c of categories) {
     const sets = getOmnidexSets(c.id);
@@ -72,7 +72,7 @@ function getHomeCategoryCards() {
   const nbData = window.NEIGHBORS_DATA;
   const nbTotal = nbData ? nbData.neighbors.length * 8 : 96;
   const nbDone = nbData ? nbData.neighbors.reduce((s, n) => s + (state.neighbors?.[n.id] || 0), 0) : 0;
-  list.push({ id: "neighbors", label: t("tabNeighbors"), icon: ICONS.neighbors, done: nbDone, total: nbTotal });
+  list.push({ id: "neighbors", label: t("Neighbors"), icon: ICONS.neighbors, done: nbDone, total: nbTotal });
   return list;
 }
 

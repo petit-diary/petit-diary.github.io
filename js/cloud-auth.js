@@ -25,7 +25,7 @@ function setProfileMessage(msg) {
 }
 
 function flashProfileSaved() {
-  setProfileMessage(t("profileSaved"));
+  setProfileMessage(t("Saved"));
   setTimeout(() => setProfileMessage(""), 1800);
 }
 
@@ -49,7 +49,7 @@ function updateProfileUI() {
 
   const headerText = document.getElementById("headerAccountText");
   if (headerText) {
-    headerText.textContent = prof.nick ? prof.nick : (currentUser ? t("connected") : t("account"));
+    headerText.textContent = prof.nick ? prof.nick : (currentUser ? t("Synced") : t("Account"));
   }
 
   const preview = document.getElementById("profilePreview");
@@ -72,12 +72,12 @@ function updateProfileUI() {
   const pGal = document.getElementById("profileGalaxySelect");
   if (pGal) {
     pGal.value = prof.galaxy === "taffeh" ? "taffeh" : "hexia";
-    const oh = document.getElementById("profOptHexia"); if (oh) oh.textContent = t("cardGalaxyHexia");
-    const ot = document.getElementById("profOptTaffeh"); if (ot) ot.textContent = t("cardGalaxyTaffeh");
+    const oh = document.getElementById("profOptHexia"); if (oh) oh.textContent = t("Hexia Galaxy");
+    const ot = document.getElementById("profOptTaffeh"); if (ot) ot.textContent = t("Taffeh Galaxy");
   }
   const pPlan = document.getElementById("profilePlanetInput");
   if (pPlan) {
-    pPlan.placeholder = t("cardPlanetPlaceholder");
+    pPlan.placeholder = t("Planet name");
     if (document.activeElement !== pPlan) pPlan.value = prof.planetName || "";
   }
 
@@ -122,18 +122,18 @@ function handleAvatarFile(file) {
           dataUrl = canvas.toDataURL("image/jpeg", 0.65);
         }
         if (dataUrl.length > 50000) {
-          setProfileMessage(t("avatarTooLarge"));
+          setProfileMessage(t("Image is too large"));
           return;
         }
         applyProfileAvatar(dataUrl);
       } catch {
-        setProfileMessage(t("avatarErr"));
+        setProfileMessage(t("Could not load the image"));
       }
     };
-    img.onerror = () => setProfileMessage(t("avatarErr"));
+    img.onerror = () => setProfileMessage(t("Could not load the image"));
     img.src = reader.result;
   };
-  reader.onerror = () => setProfileMessage(t("avatarErr"));
+  reader.onerror = () => setProfileMessage(t("Could not load the image"));
   reader.readAsDataURL(file);
 }
 
@@ -149,13 +149,13 @@ function updateAccountUI() {
     if (loginView) loginView.classList.add("hidden");
     if (outBar) outBar.classList.add("hidden");
     if (signed) signed.classList.remove("hidden");
-    badge.textContent = t("signedInBadge");
+    badge.textContent = t("Connected");
     badge.classList.add("tag-accent");
-    document.getElementById("signedEmail").textContent = t("signedInAs", { email: currentUser.email });
+    document.getElementById("signedEmail").textContent = t("Signed in as {email}", { email: currentUser.email });
   } else {
     if (outBar) outBar.classList.remove("hidden");
     if (signed) signed.classList.add("hidden");
-    badge.textContent = t("notSignedIn");
+    badge.textContent = t("Not signed in");
     badge.classList.remove("tag-accent");
   }
   updateProfileUI();
@@ -163,9 +163,9 @@ function updateAccountUI() {
 
 async function syncFromCloud() {
   if (!cloud || !currentUser) return;
-  setCloudStatus(t("cloudLoading"), "syncing");
+  setCloudStatus(t("Loading collection"), "syncing");
   const { data, error } = await cloud.from("tracker_data").select("data").eq("user_id", currentUser.id).maybeSingle();
-  if (error) { setCloudStatus(t("cloudErrLoad") + error.message, ""); return; }
+  if (error) { setCloudStatus(t("Load error: ") + error.message, ""); return; }
   if (data?.data) {
     applyingRemote = true;
     state = normalizeState(data.data);
@@ -173,7 +173,7 @@ async function syncFromCloud() {
     localStorage.setItem("ppt_state", JSON.stringify(state));
     render();
     applyingRemote = false;
-    setCloudStatus(t("cloudSynced") + " · " + new Date().toLocaleTimeString(), "online");
+    setCloudStatus(t("Synced@@cloudSynced") + " · " + new Date().toLocaleTimeString(), "online");
   } else {
     await syncToCloud();
   }
@@ -181,24 +181,24 @@ async function syncFromCloud() {
 
 async function syncToCloud() {
   if (!cloud || !currentUser) return;
-  setCloudStatus(t("cloudPending"), "syncing");
+  setCloudStatus(t("Pending sync"), "syncing");
   const payload = { user_id: currentUser.id, data: state, updated_at: new Date().toISOString() };
   const { error } = await cloud.from("tracker_data").upsert(payload, { onConflict: "user_id" });
-  if (error) setCloudStatus(t("cloudErrSave") + error.message, "");
-  else setCloudStatus(t("cloudSaved") + " · " + new Date().toLocaleTimeString(), "online");
+  if (error) setCloudStatus(t("Save error: ") + error.message, "");
+  else setCloudStatus(t("Saved") + " · " + new Date().toLocaleTimeString(), "online");
 }
 
 function queueCloudSave() {
   if (!currentUser || applyingRemote) return;
   clearTimeout(saveTimer);
-  setCloudStatus(t("cloudPending"), "syncing");
+  setCloudStatus(t("Pending sync"), "syncing");
   saveTimer = setTimeout(syncToCloud, 700);
 }
 
 async function initCloud() {
   await loadSupabaseSdk();
-  if (!cloud) { setCloudStatus(t("cloudNoSdk"), ""); return; }
-  setCloudStatus(t("cloudReady"), "");
+  if (!cloud) { setCloudStatus(t("Supabase SDK unavailable, local save active"), ""); return; }
+  setCloudStatus(t("Ready to sign in"), "");
   const { data: { session } } = await cloud.auth.getSession();
   currentUser = session?.user || null;
   updateAccountUI();
@@ -208,44 +208,44 @@ async function initCloud() {
     currentUser = session?.user || null;
     updateAccountUI();
     if (currentUser) await syncFromCloud();
-    else setCloudStatus(t("cloudSignedOut"), "");
+    else setCloudStatus(t("Signed out, local copy remains in this browser"), "");
   });
 
   document.getElementById("signIn").onclick = async () => {
     const email = document.getElementById("authEmail").value.trim();
     const pwEl = document.getElementById("authPassword");
     const password = pwEl.value;
-    if (!email || !password) return setAuthMessage(t("enterCreds"));
-    setAuthMessage(t("signingIn"));
+    if (!email || !password) return setAuthMessage(t("Enter your email and password"));
+    setAuthMessage(t("Signing in"));
     const { error } = await cloud.auth.signInWithPassword({ email, password });
     if (!error) {
       pwEl.value = "";
       pwEl.type = "password";
     }
-    setAuthMessage(error ? error.message : t("signedInOk"));
+    setAuthMessage(error ? error.message : t("Signed in"));
   };
   document.getElementById("signUp").onclick = async () => {
     const email = document.getElementById("authEmail").value.trim();
     const pwEl = document.getElementById("authPassword");
     const password = pwEl.value;
-    if (!email || password.length < 6) return setAuthMessage(t("shortPass"));
-    setAuthMessage(t("creatingAcc"));
+    if (!email || password.length < 6) return setAuthMessage(t("Password must be at least 6 characters"));
+    setAuthMessage(t("Creating account"));
     const { data, error } = await cloud.auth.signUp({ email, password });
     if (!error) {
       pwEl.value = "";
       pwEl.type = "password";
     }
-    setAuthMessage(error ? error.message : (data.session ? t("accCreated") : t("accConfirm")));
+    setAuthMessage(error ? error.message : (data.session ? t("Account created") : t("Account created. Confirm your email, then sign in")));
   };
   document.getElementById("signInMagic").onclick = async () => {
     const email = document.getElementById("authEmail").value.trim();
-    if (!email) return setAuthMessage(t("authMagicEnterEmail"));
-    setAuthMessage(t("authMagicSending"));
+    if (!email) return setAuthMessage(t("Enter your email address"));
+    setAuthMessage(t("Sending sign-in link…"));
     const opts = location.protocol.startsWith("http")
       ? { emailRedirectTo: location.origin + location.pathname }
       : undefined;
     const { error } = await cloud.auth.signInWithOtp({ email, options: opts });
-    setAuthMessage(error ? error.message : t("authMagicSent"));
+    setAuthMessage(error ? error.message : t("Sign-in link sent to your email"));
   };
   const chgForm = document.getElementById("changePassBox");
   const chgMsg = document.getElementById("changePassMsg");
@@ -263,21 +263,21 @@ async function initCloud() {
     const npEl = document.getElementById("newPassword");
     const newPassword = npEl.value;
     if (newPassword.length < 6) {
-      if (chgMsg) chgMsg.textContent = t("shortPass");
+      if (chgMsg) chgMsg.textContent = t("Password must be at least 6 characters");
       return;
     }
-    if (chgMsg) chgMsg.textContent = t("updatingPass");
+    if (chgMsg) chgMsg.textContent = t("Updating password…");
     const { error } = await cloud.auth.updateUser({ password: newPassword });
     if (!error) {
       npEl.value = "";
       npEl.type = "password";
       refreshPassMeter("newPassword", "newPassStrengthFill", "newPassStrengthText", "newPassStrengthTop");
     }
-    if (chgMsg) chgMsg.textContent = error ? error.message : t("passUpdatedOk");
+    if (chgMsg) chgMsg.textContent = error ? error.message : t("Password updated");
   };
   const signInWithProvider = async (provider) => {
-    if (!location.protocol.startsWith("http")) return setAuthMessage(t("oauthNeedHttp"));
-    setAuthMessage(t("signingIn"));
+    if (!location.protocol.startsWith("http")) return setAuthMessage(t("Google sign-in works on the live https:// site"));
+    setAuthMessage(t("Signing in"));
     const { error } = await cloud.auth.signInWithOAuth({
       provider,
       options: { redirectTo: location.origin + location.pathname }
@@ -325,15 +325,15 @@ function evalPasswordStrength(pw) {
   if (/\d/.test(pw)) score++;
   if (/[^a-zA-Z0-9]/.test(pw)) score++;
   if (commonWeak || pw.length < 7) {
-    return { score: 1, pct: 33, cls: "weak", label: t("passWeak") };
+    return { score: 1, pct: 33, cls: "weak", label: t("Weak — browser may warn") };
   }
   if (score >= 4 && pw.length >= 10) {
-    return { score: 3, pct: 100, cls: "strong", label: t("passStrong") };
+    return { score: 3, pct: 100, cls: "strong", label: t("Strong") };
   }
   if (score >= 2) {
-    return { score: 2, pct: 66, cls: "medium", label: t("passMed") };
+    return { score: 2, pct: 66, cls: "medium", label: t("Medium") };
   }
-  return { score: 1, pct: 33, cls: "weak", label: t("passWeak") };
+  return { score: 1, pct: 33, cls: "weak", label: t("Weak — browser may warn") };
 }
 
 function refreshPassMeter(inputId, fillId, textId, topId) {
@@ -400,7 +400,7 @@ function bindAuthUiHelpers() {
       refreshPassMeter(inpId, fillId, textId, topId);
       navigator.clipboard?.writeText(pw).catch(() => {});
       const m = msgId ? document.getElementById(msgId) : null;
-      if (m) m.textContent = t("passCopied");
+      if (m) m.textContent = t("Strong password filled & copied");
     };
   };
   bindGen("genAuthPass", "authPassword", "passStrengthFill", "passStrengthText", "passStrengthTop", "authMessage");

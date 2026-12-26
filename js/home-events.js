@@ -10,8 +10,8 @@ function renderHomeTimelineHtml(nowMs) {
   if (!all.length) {
     return `
       <div class="card home-hub-sec" id="homeTimelineCard">
-        ${renderHomeSectionHead(t("homeTlTitle"))}
-        <p style="margin:0;font-size:13px;color:var(--ink-muted)">${esc(t("homeTlEmpty"))}</p>
+        ${renderHomeSectionHead(t("Events & Banners Timeline"))}
+        <p style="margin:0;font-size:13px;color:var(--ink-muted)">${esc(t("No active timed events right now"))}</p>
       </div>
     `;
   }
@@ -78,15 +78,15 @@ function renderHomeTimelineHtml(nowMs) {
 
   return `
     <div class="card home-hub-sec" id="homeTimelineCard">
-      ${renderHomeSectionHead(t("homeTlTitle"), t("homeTlUpdated").replace("{d}", data.updatedAt), `
+      ${renderHomeSectionHead(t("Events & Banners Timeline"), t("Updated {d}").replace("{d}", data.updatedAt), `
         <div class="tl-legend-items" style="font-size:11.5px;color:var(--ink-muted)">
-          <span class="tl-legend-dot"><i style="background:#a78bfa"></i>${esc(t("homeTlBanners"))} (${bSorted.length})</span>
-          <span class="tl-legend-dot"><i style="background:#f59e0b"></i>${esc(t("homeTlEvents"))} (${eSorted.length})</span>
+          <span class="tl-legend-dot"><i style="background:#a78bfa"></i>${esc(t("Banners"))} (${bSorted.length})</span>
+          <span class="tl-legend-dot"><i style="background:#f59e0b"></i>${esc(t("Events"))} (${eSorted.length})</span>
         </div>
       `)}
       <div class="tl-scroll">
         <div class="tl-canvas">
-          <div class="tl-now-pill" style="left:${nowPct.toFixed(2)}%">${esc(t("homeTlToday"))}</div>
+          <div class="tl-now-pill" style="left:${nowPct.toFixed(2)}%">${esc(t("Today"))}</div>
           <div class="tl-now-line" style="left:${nowPct.toFixed(2)}%"></div>
           <div class="tl-axis">
             ${ticks.map((tk, i) => `
@@ -96,8 +96,8 @@ function renderHomeTimelineHtml(nowMs) {
           <div class="tl-gridlines">
             ${ticks.map(tk => `<span class="tl-gridline" style="left:${tk.p.toFixed(2)}%"></span>`).join("")}
           </div>
-          ${bSorted.length ? `<div class="tl-group-lbl">${esc(t("homeTlBanners"))}</div>${bSorted.map(b => renderRow(b, "banner")).join("")}` : ""}
-          ${eSorted.length ? `<div class="tl-group-lbl">${esc(t("homeTlEvents"))}</div>${eSorted.map(e => renderRow(e, "event")).join("")}` : ""}
+          ${bSorted.length ? `<div class="tl-group-lbl">${esc(t("Banners"))}</div>${bSorted.map(b => renderRow(b, "banner")).join("")}` : ""}
+          ${eSorted.length ? `<div class="tl-group-lbl">${esc(t("Events"))}</div>${eSorted.map(e => renderRow(e, "event")).join("")}` : ""}
         </div>
       </div>
     </div>
@@ -116,7 +116,7 @@ function renderHomeBannersHtml(nowMs) {
   const cards = filtered.map(b => {
     const title = pickText(b.ru, b.en);
     const modeLbl = pickText(b.modeRu, b.modeEn);
-    const kindLbl = b.kind === "clothing" ? t("homeFilterClothing") : t("homeFilterFurniture");
+    const kindLbl = b.kind === "clothing" ? t("Clothing") : t("Furniture");
     const currLbl = pickText(b.currRu, b.currEn);
     const fullLbl = pickText(b.fullRu, b.fullEn);
     const imgPath = pickText(b.imgRu, b.imgEn);
@@ -144,13 +144,13 @@ function renderHomeBannersHtml(nowMs) {
         <div class="banner-body">
           <div class="banner-meta">
             <span>${esc(currLbl)}</span>
-            <span>${esc(t("homeBannerFull"))}: <b>${esc(fullLbl)}</b></span>
-            <span>${esc(t("homeEventUntil").replace("{d}", fmtShortDate(b.end)))}</span>
+            <span>${esc(t("Full set"))}: <b>${esc(fullLbl)}</b></span>
+            <span>${esc(t("Until {d}").replace("{d}", fmtShortDate(b.end)))}</span>
           </div>
           ${total ? `
             <div class="banner-prog-wrap">
               <div class="banner-prog-top">
-                <span>${esc(t("homeBannerOwned"))}</span>
+                <span>${esc(t("Collected"))}</span>
                 <b data-banner-cnt>${done} / ${total}</b>
               </div>
               <div class="banner-prog-bar"><i style="transform:scaleX(${ratio})"></i></div>
@@ -169,13 +169,13 @@ function renderHomeBannersHtml(nowMs) {
             </div>
             ${hiddenCnt > 0 ? `
               <button type="button" class="banner-expand-btn" data-banner-expand="${esc(b.id)}">
-                ${esc(isExpanded ? t("homeBannerCollapse") : t("homeBannerShowAll").replace("{n}", String(hiddenCnt)))}
+                ${esc(isExpanded ? t("Collapse") : t("+{n} more").replace("{n}", String(hiddenCnt)))}
               </button>
             ` : ""}
           ` : ""}
           <div class="banner-foot">
-            <button type="button" class="banner-foot-btn" data-open-gacha="${esc(b.kind)}">${esc(t("homeOpenCatalog"))}</button>
-            <a class="banner-foot-link" href="${esc(postUrl)}" target="_blank" rel="noopener noreferrer">${esc(t("homeOfficialLink"))}</a>
+            <button type="button" class="banner-foot-btn" data-open-gacha="${esc(b.kind)}">${esc(t("Open catalog →"))}</button>
+            <a class="banner-foot-link" href="${esc(postUrl)}" target="_blank" rel="noopener noreferrer">${esc(t("Official post ↗"))}</a>
           </div>
         </div>
       </article>
@@ -184,11 +184,11 @@ function renderHomeBannersHtml(nowMs) {
 
   return `
     <section class="card home-hub-sec" id="homeBannersSec">
-      ${renderHomeSectionHead(t("homeBannersTitle"), t("homeBannersSub"), `
+      ${renderHomeSectionHead(t("Active Banners"), t("Click any item to view details and mark it collected"), `
         <div class="home-pills" role="tablist" aria-label="Banner filter">
-          ${renderHomePill("data-bn-filter", "all", t("homeFilterAll"), allB.length, homeBannerFilter === "all")}
-          ${renderHomePill("data-bn-filter", "clothing", t("homeFilterClothing"), clothCnt, homeBannerFilter === "clothing")}
-          ${renderHomePill("data-bn-filter", "furniture", t("homeFilterFurniture"), furnCnt, homeBannerFilter === "furniture")}
+          ${renderHomePill("data-bn-filter", "all", t("All"), allB.length, homeBannerFilter === "all")}
+          ${renderHomePill("data-bn-filter", "clothing", t("Clothing"), clothCnt, homeBannerFilter === "clothing")}
+          ${renderHomePill("data-bn-filter", "furniture", t("Furniture"), furnCnt, homeBannerFilter === "furniture")}
         </div>
       `)}
       <div class="banner-grid">${cards}</div>
@@ -242,8 +242,8 @@ function renderHomeEventsHtml(nowMs) {
                 <h3 class="ev-title">${esc(title)}</h3>
                 <p class="ev-desc">${esc(desc)}</p>
                 <div class="ev-foot">
-                  <span>${esc(ev.end ? t("homeEventUntil").replace("{d}", fmtShortDate(ev.end)) : t("homeStatusPermanent"))}</span>
-                  <a class="ev-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(t("homeOfficialLink"))}</a>
+                  <span>${esc(ev.end ? t("Until {d}").replace("{d}", fmtShortDate(ev.end)) : t("Ongoing"))}</span>
+                  <a class="ev-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(t("Official post ↗"))}</a>
                 </div>
               </div>
             </article>
@@ -256,17 +256,17 @@ function renderHomeEventsHtml(nowMs) {
   const hub = data.hubLinks || {};
   return `
     <section class="card home-hub-sec" id="homeEventsSec">
-      ${renderHomeSectionHead(t("homeEventsTitle"), "", `
+      ${renderHomeSectionHead(t("Events & Official News"), "", `
         <div class="home-pills" role="tablist" aria-label="Events tabs">
-          ${renderHomePill("data-ev-tab", "limited", t("homeTabLimited"), lim.length, homeEventsTab === "limited")}
-          ${renderHomePill("data-ev-tab", "permanent", t("homeTabPermanent"), perm.length, homeEventsTab === "permanent")}
-          ${renderHomePill("data-ev-tab", "news", t("homeTabNews"), news.length, homeEventsTab === "news")}
+          ${renderHomePill("data-ev-tab", "limited", t("Limited"), lim.length, homeEventsTab === "limited")}
+          ${renderHomePill("data-ev-tab", "permanent", t("Permanent"), perm.length, homeEventsTab === "permanent")}
+          ${renderHomePill("data-ev-tab", "news", t("News"), news.length, homeEventsTab === "news")}
         </div>
       `)}
       ${bodyHtml}
       <div class="home-ext-links">
-        ${hub.hoyolab ? `<a class="home-ext-btn" href="${esc(hub.hoyolab)}" target="_blank" rel="noopener noreferrer">${esc(t("homeOpenHoyolab"))}</a>` : ""}
-        <a class="home-ext-btn" href="${esc(pickText(hub.siteRu, hub.siteEn))}" target="_blank" rel="noopener noreferrer">${esc(t("homeOpenSite"))}</a>
+        ${hub.hoyolab ? `<a class="home-ext-btn" href="${esc(hub.hoyolab)}" target="_blank" rel="noopener noreferrer">${esc(t("HoYoLAB Petit Planet ↗"))}</a>` : ""}
+        <a class="home-ext-btn" href="${esc(pickText(hub.siteRu, hub.siteEn))}" target="_blank" rel="noopener noreferrer">${esc(t("Official news ↗"))}</a>
       </div>
     </section>
   `;

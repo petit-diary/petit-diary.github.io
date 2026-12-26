@@ -259,12 +259,12 @@ function applySkyAtPos(pos) {
 }
 
 function getSkyLabelAtPos(pos) {
-  if (pos <= 8) return t("themeDark");
-  if (pos < 30) return t("phaseNightSky");
-  if (pos < 50) return t("phaseEvening");
-  if (pos < 70) return t("phaseDaySky");
-  if (pos < 92) return t("phaseMorning");
-  return t("themeLight");
+  if (pos <= 8) return t("Dark theme");
+  if (pos < 30) return t("Night");
+  if (pos < 50) return t("Evening");
+  if (pos < 70) return t("Day");
+  if (pos < 92) return t("Morning");
+  return t("Light theme");
 }
 
 function getSkySimulatedTime(pos) {
@@ -369,23 +369,23 @@ function renderSkyWidget() {
   }
   el.dataset.builtLang = language;
   const ticks = [
-    [0, t("tickDark"), t("themeDark")],
-    [1, t("tickNight"), t("phaseNightSky")],
-    [2, t("tickEvening"), t("phaseEvening")],
-    [3, t("tickDay"), t("phaseDaySky")],
-    [4, t("tickMorning"), t("phaseMorning")],
-    [5, t("tickLight"), t("themeLight")]
+    [0, t("Dark"), t("Dark theme")],
+    [1, t("Night"), t("Night")],
+    [2, t("Eve"), t("Evening")],
+    [3, t("Day"), t("Day")],
+    [4, t("Morn"), t("Morning")],
+    [5, t("Light"), t("Light theme")]
   ];
   el.innerHTML = `
     <div class="bright-card is-dynamic">
       <div class="bright-head">
         <span class="bright-label"></span>
-        <button type="button" class="bright-auto-btn" id="themeAutoBtn">${esc(t("skyAuto"))}</button>
+        <button type="button" class="bright-auto-btn" id="themeAutoBtn">${esc(t("Auto"))}</button>
       </div>
       <div class="bright-slider-row">
-        <button type="button" class="bright-icon-btn" id="themeMinBtn" title="${esc(t("themeDark"))}" aria-label="${esc(t("themeDark"))}">${ICONS.moon}</button>
-        <input type="range" id="themeBrightness" class="bright-range" min="0" max="100" step="0.2" value="${skyPos}" aria-label="${esc(t("themeDynamic"))}">
-        <button type="button" class="bright-icon-btn" id="themeMaxBtn" title="${esc(t("themeLight"))}" aria-label="${esc(t("themeLight"))}">${ICONS.sun}</button>
+        <button type="button" class="bright-icon-btn" id="themeMinBtn" title="${esc(t("Dark theme"))}" aria-label="${esc(t("Dark theme"))}">${ICONS.moon}</button>
+        <input type="range" id="themeBrightness" class="bright-range" min="0" max="100" step="0.2" value="${skyPos}" aria-label="${esc(t("Dynamic theme"))}">
+        <button type="button" class="bright-icon-btn" id="themeMaxBtn" title="${esc(t("Light theme"))}" aria-label="${esc(t("Light theme"))}">${ICONS.sun}</button>
       </div>
       <div class="bright-ticks">
         ${ticks.map(([v, lbl, full]) => `<button type="button" class="bright-tick" data-theme-stop="${v}" title="${esc(full)}">${esc(lbl)}</button>`).join("")}

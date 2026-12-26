@@ -9,21 +9,21 @@ function renderItemGridHtml(catId) {
     return true;
   });
 
-  if (!list.length) return `<div class="empty">${esc(t("emptyCat"))}</div>`;
-  if (!filtered.length) return `<div class="empty">${esc(t("nothingFound"))}</div>`;
+  if (!list.length) return `<div class="empty">${esc(t("No entries yet — add your first item above"))}</div>`;
+  if (!filtered.length) return `<div class="empty">${esc(t("No matching entries"))}</div>`;
 
   return filtered.map(({ x, idx }) => `
     <div class="item-row ${x.done ? "done" : ""}" data-item-row="${idx}">
       <label class="item-main" for="custom-chk-${esc(catId)}-${idx}">
         <div>
           <div class="item-title">${esc(x.name)}</div>
-          <div class="item-sub"><span class="tag">${esc(x.sub ? tr(x.sub) : t("uncat"))}</span></div>
+          <div class="item-sub"><span class="tag">${esc(x.sub ? tr(x.sub) : t("Uncategorized"))}</span></div>
         </div>
       </label>
       <label class="check-hit">
         <input id="custom-chk-${esc(catId)}-${idx}" type="checkbox" data-custom-cat="${catId}" data-custom-idx="${idx}" ${x.done ? "checked" : ""}>
       </label>
-      <button type="button" class="btn btn-icon" data-del-cat="${catId}" data-del-idx="${idx}" title="${esc(t("del"))}" aria-label="${esc(t("del"))}">
+      <button type="button" class="btn btn-icon" data-del-cat="${catId}" data-del-idx="${idx}" title="${esc(t("Delete"))}" aria-label="${esc(t("Delete"))}">
         ${ICONS.trash}
       </button>
     </div>
@@ -180,7 +180,7 @@ function updateOmnidexKpis(sets) {
   const iEl = document.getElementById("colItemsKpi");
   const pEl = document.getElementById("colPctKpi");
   const barEl = document.getElementById("colProgBar");
-  if (sEl) sEl.textContent = `${st.doneSets} / ${st.totalSets} ${t("setsShort")}`;
+  if (sEl) sEl.textContent = `${st.doneSets} / ${st.totalSets} ${t("sets")}`;
   if (iEl) iEl.textContent = `${st.doneItems} / ${st.totalItems}`;
   if (pEl) pEl.textContent = `${st.pct}%`;
   if (barEl) barEl.style.transform = `scaleX(${st.totalItems ? st.doneItems / st.totalItems : 0})`;
@@ -305,14 +305,16 @@ function getEffectiveSets(catId, sets) {
 
   // Flat sorted single group
   if (sort === "az" || sort === "za" || sort === "priceDesc" || sort === "priceAsc" || sort === "pwrDesc" || sort === "clAsc" || sort === "lucaDesc") {
-    const titleKey = sort === "az" ? "sortAZ"
-      : sort === "za" ? "sortZA"
-      : sort === "priceDesc" ? "sortPriceDesc"
-      : sort === "priceAsc" ? "sortPriceAsc"
-      : sort === "pwrDesc" ? "sortCookPwrDesc"
-      : sort === "lucaDesc" ? "sortLucaDesc"
-      : "sortCookClAsc";
-    const title = t(titleKey);
+    const sortTitles = {
+      az: "Alphabetical A→Z",
+      za: "Alphabetical Z→A",
+      priceDesc: "Price: high → low",
+      priceAsc: "Price: low → high",
+      pwrDesc: "Stamina ↓",
+      lucaDesc: "Most Luca bottles",
+      clAsc: "Cooking lv. ↑"
+    };
+    const title = t(sortTitles[sort] || sortTitles.clAsc);
     return [makeGroup(`flat-${catId}-${sort}`, title, title, sortItemsArray([...allItems], sort, catId))];
   }
 
@@ -338,7 +340,7 @@ function getEffectiveSets(catId, sets) {
       ));
     }
     if (other.length) {
-      out.push(makeGroup(`banner-${catId}-other`, t("bannerGroupOther"), t("bannerGroupOther"), sortItemsArray(other, "az", catId)));
+      out.push(makeGroup(`banner-${catId}-other`, t("Non-banner items"), t("Non-banner items"), sortItemsArray(other, "az", catId)));
     }
     return out;
   }
@@ -359,7 +361,7 @@ function getEffectiveSets(catId, sets) {
       out.push(makeGroup(`cloth-slot-${sl.id}`, sl.ru, sl.en, sortItemsArray(arr, "az", catId)));
     }
     if (other.length) {
-      out.push(makeGroup("cloth-slot-other", t("slotOther"), t("slotOther"), sortItemsArray(other, "az", catId)));
+      out.push(makeGroup("cloth-slot-other", t("Other"), t("Other"), sortItemsArray(other, "az", catId)));
     }
     return out;
   }
@@ -384,7 +386,7 @@ function getEffectiveSets(catId, sets) {
         b.ru, b.en, sortItemsArray(b.items, "az", catId)
       ));
     if (noStyle.length) {
-      out.push(makeGroup("cloth-style-none", t("noStyle"), t("noStyle"), sortItemsArray(noStyle, "az", catId)));
+      out.push(makeGroup("cloth-style-none", t("No style"), t("No style"), sortItemsArray(noStyle, "az", catId)));
     }
     return out;
   }
@@ -436,7 +438,7 @@ function getEffectiveSets(catId, sets) {
     const buckets = new Map();
     for (const it of allItems) {
       const det = window.ITEM_DETAILS[it[0]];
-      const rRu = (det && det.t === "c" && det.ru[0]) || t("slotOther");
+      const rRu = (det && det.t === "c" && det.ru[0]) || t("Other");
       const rEn = (det && det.t === "c" && det.en[0]) || rRu;
       if (!buckets.has(rRu)) buckets.set(rRu, { ru: rRu, en: rEn, items: [] });
       buckets.get(rRu).items.push(it);
@@ -456,8 +458,8 @@ function getEffectiveSets(catId, sets) {
       else crops.push(it);
     }
     const out = [];
-    if (crops.length) out.push(makeGroup("plant-kind-crop", t("plantCrops"), t("plantCrops"), sortItemsArray(crops, "az", catId)));
-    if (flowers.length) out.push(makeGroup("plant-kind-flower", t("plantFlowers"), t("plantFlowers"), sortItemsArray(flowers, "az", catId)));
+    if (crops.length) out.push(makeGroup("plant-kind-crop", t("Crops"), t("Crops"), sortItemsArray(crops, "az", catId)));
+    if (flowers.length) out.push(makeGroup("plant-kind-flower", t("Flowers"), t("Flowers"), sortItemsArray(flowers, "az", catId)));
     return out;
   }
 
@@ -528,7 +530,7 @@ function tickServerTimer() {
   const badgeEl = document.getElementById("serverPhaseBadge");
   if (badgeEl) {
     const hm = `${String(clk.hour).padStart(2, "0")}:${String(clk.minute).padStart(2, "0")}`;
-    const phaseTxt = clk.isDay ? t("phaseDay") : t("phaseNight");
+    const phaseTxt = clk.isDay ? t("Day") : t("Night");
     const nextBadge = `${phaseTxt} · ${hm}`;
     if (badgeEl.textContent !== nextBadge) badgeEl.textContent = nextBadge;
   }
@@ -539,9 +541,9 @@ function tickServerTimer() {
   }
   const accClock = document.getElementById("accSrvClock");
   if (accClock) {
-    const srvShort = serverId === "asia" ? t("srvAsiaShort") : (serverId === "na" ? t("srvNaShort") : t("srvEuShort"));
+    const srvShort = serverId === "asia" ? t("Asia") : (serverId === "na" ? t("America") : t("Europe"));
     const hm = `${String(clk.hour).padStart(2, "0")}:${String(clk.minute).padStart(2, "0")}`;
-    const nextAcc = `${srvShort} · ${hm} · ${t("resetIn")} ${fmtCountdown(clk.msToReset)}`;
+    const nextAcc = `${srvShort} · ${hm} · ${t("Reset in")} ${fmtCountdown(clk.msToReset)}`;
     if (accClock.textContent !== nextAcc) accClock.textContent = nextAcc;
   }
   updateHomeCountdowns(false);
@@ -698,19 +700,19 @@ function renderAchCardHtml(catId, setId, it, isEn) {
     const lv = idx + 1;
     const on = lv <= tot.lv;
     const goal = isEn ? s[4] : s[3];
-    const tip = `${t("achStageN", { n: lv })}: ${goal} (+${fmtSp(s[1])} / +${s[2]} ${isEn ? "Luca" : "Лука"})`;
+    const tip = `${t("Lv. {n}", { n: lv })}: ${goal} (+${fmtSp(s[1])} / +${s[2]} ${isEn ? "Luca" : "Лука"})`;
     return `<button type="button" class="ach-paw-btn${on ? " on" : ""}" data-ach-key="${esc(key)}" data-ach-lv="${lv}" title="${esc(tip)}" aria-label="${esc(tip)}">${PAW_SVG}</button>`;
   }).join("");
   const nextHtml = isDone
-    ? `<span class="ach-next is-done">${esc(t("achDoneLbl"))}</span>`
-    : `<span class="ach-next">${esc(t("achNextStage", { goal: isEn ? stArr[tot.lv][4] : stArr[tot.lv][3] }))} · +${stArr[tot.lv][2]}</span>`;
+    ? `<span class="ach-next is-done">${esc(t("Maxed"))}</span>`
+    : `<span class="ach-next">${esc(t("Next: {goal}", { goal: isEn ? stArr[tot.lv][4] : stArr[tot.lv][3] }))} · +${stArr[tot.lv][2]}</span>`;
   return `
     <div class="ach-card ${cls}" data-col-item="${esc(key)}" data-open-cat="${esc(catId)}" data-open-set="${esc(setId)}" data-open-key="${esc(key)}" role="button" tabindex="0">
       <div class="ach-head">
         <div class="ach-title-wrap">
           <div class="ach-title">${esc(name)}</div>
           ${desc ? `<div class="ach-desc">${esc(desc)}</div>` : ""}
-          ${det && det.hid ? `<span class="ach-hidden-tag">${esc(t("achHiddenTag"))}</span>` : ""}
+          ${det && det.hid ? `<span class="ach-hidden-tag">${esc(t("Hidden"))}</span>` : ""}
         </div>
         <div class="ach-badges">
           <span class="ach-stage-pill num" data-ach-pill="${esc(key)}">${tot.lv}/${tot.max}</span>
@@ -744,10 +746,10 @@ function updateAchCardUi(key) {
     const nextEl = card.querySelector(".ach-next");
     if (nextEl) {
       if (isDone) {
-        nextEl.textContent = t("achDoneLbl");
+        nextEl.textContent = t("Maxed");
         nextEl.classList.add("is-done");
       } else {
-        nextEl.textContent = `${t("achNextStage", { goal: isEn ? stArr[tot.lv][4] : stArr[tot.lv][3] })} · +${stArr[tot.lv][2]}`;
+        nextEl.textContent = `${t("Next: {goal}", { goal: isEn ? stArr[tot.lv][4] : stArr[tot.lv][3] })} · +${stArr[tot.lv][2]}`;
         nextEl.classList.remove("is-done");
       }
     }
@@ -782,7 +784,7 @@ function renderSetCardHtml(catId, s, visibleItems, ctx) {
   const setTitle = isEn ? s.en : s.ru;
   const setSub = isAch ? (isEn ? (s.pathEn || "") : (s.pathRu || "")) : (isEn ? s.ru : s.en);
   const reward = isEn ? s.rwEn : s.rwRu;
-  const metaLabel = s.isBanner ? t("bannerLabel") : t("rewardLabel");
+  const metaLabel = s.isBanner ? t("Banner") : t("Reward");
 
   const gridHtml = isAch
     ? `<div class="ach-grid">${visibleItems.map(it => renderAchCardHtml(catId, s.id, it, isEn)).join("")}</div>`
@@ -803,8 +805,8 @@ function renderSetCardHtml(catId, s, visibleItems, ctx) {
             ? `<div class="dish-ings">${rec.ings.map(ig => renderIngChip(ig, isEn)).join("")}</div>`
             : (note ? `<div class="dish-note">${esc(note)}</div>` : "");
           const metaParts = [];
-          if (rec && rec.pwr) metaParts.push(`<span class="num">${esc(t("staminaShort"))}: ${rec.pwr}</span>`);
-          if (rec && rec.cl) metaParts.push(`<span class="num">${esc(t("levelShort"))} ${rec.cl}</span>`);
+          if (rec && rec.pwr) metaParts.push(`<span class="num">${esc(t("Stamina"))}: ${rec.pwr}</span>`);
+          if (rec && rec.cl) metaParts.push(`<span class="num">${esc(t("Lv."))} ${rec.cl}</span>`);
           if (buff) metaParts.push(`<span class="dish-buff">${esc(buff)}</span>`);
           return `
             <div class="dish-card ${done ? "done" : ""}" data-col-item="${esc(key)}" data-open-cat="${esc(catId)}" data-open-set="${esc(s.id)}" data-open-key="${esc(key)}" role="button" tabindex="0">
@@ -821,7 +823,7 @@ function renderSetCardHtml(catId, s, visibleItems, ctx) {
                 </div>
               </div>
               <div class="col-right">
-                <button type="button" class="wish-btn${wished ? " active" : ""}" data-wish-key="${esc(key)}" title="${esc(wished ? t("wishRemove") : t("wishAdd"))}" aria-label="${esc(t("wishAdd"))}">♥</button>
+                <button type="button" class="wish-btn${wished ? " active" : ""}" data-wish-key="${esc(key)}" title="${esc(wished ? t("Wishlisted") : t("Wishlist"))}" aria-label="${esc(t("Wishlist"))}">♥</button>
                 <label class="check-hit">
                   <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
                 </label>
@@ -847,22 +849,22 @@ function renderSetCardHtml(catId, s, visibleItems, ctx) {
             const sRu = cd.ru[2] || "";
             const tRu = cd.ru[3] || "";
             const wRu = cd.ru[4] || "";
-            if (tRu === "Ночь") tags.push(`<span class="col-tag t-night">${esc(t("timeNight"))}</span>`);
-            else if (tRu === "День") tags.push(`<span class="col-tag t-day">${esc(t("timeDay"))}</span>`);
-            if (wRu === "Дождь") tags.push(`<span class="col-tag t-weather">${esc(t("weatherRain"))}</span>`);
-            else if (wRu === "Снег") tags.push(`<span class="col-tag t-weather">${esc(t("weatherSnow"))}</span>`);
+            if (tRu === "Ночь") tags.push(`<span class="col-tag t-night">${esc(t("Night"))}</span>`);
+            else if (tRu === "День") tags.push(`<span class="col-tag t-day">${esc(t("Day"))}</span>`);
+            if (wRu === "Дождь") tags.push(`<span class="col-tag t-weather">${esc(t("Rain"))}</span>`);
+            else if (wRu === "Снег") tags.push(`<span class="col-tag t-weather">${esc(t("Snow"))}</span>`);
             if (sRu && sRu !== "Весь год" && sRu !== "Нет данных") {
               const sTxt = isEn ? (cd.en[2] || sRu) : sRu;
               tags.push(`<span class="col-tag">${esc(sTxt)}</span>`);
             }
-            if (state.donated && state.donated[`col-${key}`]) tags.push(`<span class="col-tag t-donated" title="${esc(t("donatedLabel"))}">✓</span>`);
+            if (state.donated && state.donated[`col-${key}`]) tags.push(`<span class="col-tag t-donated" title="${esc(t("Donated to Ecohouse"))}">✓</span>`);
             const stN = state.stars && state.stars[`col-${key}`];
             if (stN) tags.push(`<span class="col-tag t-star">${"★".repeat(stN)}</span>`);
             if (showPriceBadge && cd.pr) tags.push(`<span class="col-tag t-price num">${cd.pr}</span>`);
           }
           if ((isClothing || isFurniture) && metaMap[key]) {
             const m = metaMap[key];
-            if (m.cx === "event") { tags.push(`<span class="col-tag t-event">${esc(t("tagEvent"))}</span>`); icoAccent = " accent-event"; }
+            if (m.cx === "event") { tags.push(`<span class="col-tag t-event">${esc(t("Event@@tagEvent"))}</span>`); icoAccent = " accent-event"; }
             if (!hideBannerTag && m.bn && banners[m.bn]) {
               const bnName = isEn ? banners[m.bn].en : banners[m.bn].ru;
               tags.push(`<span class="col-tag t-gacha">${esc(bnName)}</span>`);
@@ -887,7 +889,7 @@ function renderSetCardHtml(catId, s, visibleItems, ctx) {
                 ${tagsHtml}
               </span>
               <span class="col-right">
-                <button type="button" class="wish-btn${wished ? " active" : ""}" data-wish-key="${esc(key)}" title="${esc(wished ? t("wishRemove") : t("wishAdd"))}" aria-label="${esc(t("wishAdd"))}">♥</button>
+                <button type="button" class="wish-btn${wished ? " active" : ""}" data-wish-key="${esc(key)}" title="${esc(wished ? t("Wishlisted") : t("Wishlist"))}" aria-label="${esc(t("Wishlist"))}">♥</button>
                 <label class="check-hit">
                   <input type="checkbox" data-col-key="${esc(key)}" ${done ? "checked" : ""}>
                 </label>
@@ -914,7 +916,7 @@ function renderSetCardHtml(catId, s, visibleItems, ctx) {
           ${lucaPill}
           <div class="mini-bar"><i style="transform:scaleX(${ratio})"></i></div>
           <span class="species-count num ${allDone ? "complete" : ""}" data-set-badge="${esc(s.id)}">${doneCount} / ${totalCount}</span>
-          <button type="button" class="btn btn-sm" data-toggle-set="${esc(s.id)}">${esc(allDone ? t("unmarkSet") : t("markSet"))}</button>
+          <button type="button" class="btn btn-sm" data-toggle-set="${esc(s.id)}">${esc(allDone ? t("Clear") : t("Mark all"))}</button>
         </div>
       </div>
       ${gridHtml}
@@ -930,7 +932,7 @@ function renderOmnidexList(catId, sets) {
   colActiveCtx = { catId, sets, viewSets, byId: new Map(viewSets.map(s => [s.id, s])) };
 
   if (!blocks.length) {
-    listEl.innerHTML = `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("nothingFound"))}</div></div>`;
+    listEl.innerHTML = `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("No matching entries"))}</div></div>`;
     return;
   }
 
@@ -978,7 +980,7 @@ function updateSetCardUi(setObj, catIdOpt) {
   const bar = card.querySelector(".mini-bar i");
   if (bar) bar.style.transform = `scaleX(${ratio})`;
   const btn = card.querySelector(`[data-toggle-set="${setObj.id}"]`);
-  if (btn) btn.textContent = allDone ? t("unmarkSet") : t("markSet");
+  if (btn) btn.textContent = allDone ? t("Clear") : t("Mark all");
 }
 
 function bindOmnidexDelegation() {
@@ -1098,42 +1100,42 @@ function bindOmnidexDelegation() {
 
 function getSortOptionsForCat(catId) {
   const opts = [
-    ["default", t("sortBySets")],
-    ["az", t("sortAZ")],
-    ["za", t("sortZA")],
-    ["todoFirst", t("sortTodoFirst")],
-    ["doneFirst", t("sortDoneFirst")]
+    ["default", t("By sets")],
+    ["az", t("Alphabetical A→Z")],
+    ["za", t("Alphabetical Z→A")],
+    ["todoFirst", t("Missing first")],
+    ["doneFirst", t("Collected first")]
   ];
   if (catId === "clothing") {
     opts.splice(1, 0,
-      ["byBanner", t("sortByBanner")],
-      ["bySlot", t("sortByClothSlot")],
-      ["byStyle", t("sortByClothStyle")]
+      ["byBanner", t("By banners")],
+      ["bySlot", t("By slot / type")],
+      ["byStyle", t("By style")]
     );
   } else if (catId === "furniture") {
     opts.splice(1, 0,
-      ["byBanner", t("sortByBanner")],
-      ["byType", t("sortByFurnType")],
-      ["priceDesc", t("sortPriceDesc")],
-      ["priceAsc", t("sortPriceAsc")]
+      ["byBanner", t("By banners")],
+      ["byType", t("By furniture type")],
+      ["priceDesc", t("Price: high → low")],
+      ["priceAsc", t("Price: low → high")]
     );
   } else if (catId === "cooking") {
     opts.splice(1, 0,
-      ["lvAsc", t("sortCookLvAsc")],
-      ["lvDesc", t("sortCookLvDesc")],
-      ["pwrDesc", t("sortCookPwrDesc")],
-      ["clAsc", t("sortCookClAsc")]
+      ["lvAsc", t("Simple → Miracle")],
+      ["lvDesc", t("Miracle → Simple")],
+      ["pwrDesc", t("Stamina ↓")],
+      ["clAsc", t("Cooking lv. ↑")]
     );
   } else if (catId === "creatures") {
     opts.splice(1, 0,
-      ["byRegion", t("sortCreaRegion")],
-      ["priceDesc", t("sortPriceDesc")],
-      ["priceAsc", t("sortPriceAsc")]
+      ["byRegion", t("By region")],
+      ["priceDesc", t("Price: high → low")],
+      ["priceAsc", t("Price: low → high")]
     );
   } else if (catId === "plants") {
-    opts.splice(1, 0, ["byKind", t("sortPlantKind")]);
+    opts.splice(1, 0, ["byKind", t("Crops / Flowers")]);
   } else if (catId === "achievements") {
-    opts.splice(1, 0, ["lucaDesc", t("sortLucaDesc")]);
+    opts.splice(1, 0, ["lucaDesc", t("Most Luca bottles")]);
   }
   return opts;
 }

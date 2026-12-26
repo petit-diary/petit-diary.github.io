@@ -56,7 +56,7 @@ function flowerRecipeMatchesQuery(recipe, slug, q) {
 }
 
 function getFlowerStepMeta(step) {
-  const title = step === 1 ? t("step1Title") : (step === 2 ? t("step2Title") : t("step3Title"));
+  const title = step === 1 ? t("Step 1 · From base") : (step === 2 ? t("Step 2 · Rare") : t("Step 3 · Stellar"));
   const reverts = step === 1 ? 7 : (step === 2 ? 6 : 5);
   return { title, reverts };
 }
@@ -70,17 +70,17 @@ function renderFlowerCardHtml({ i, j, r, step, slug, displayName, region, colorG
   const p1 = trColor(slug, r[0]);
   const p2 = trColor(slug, r[1]);
   const res = trColor(slug, r[2]);
-  const stepTag = step === 1 ? t("step1Tag") : (step === 2 ? t("step2Tag") : t("step3Tag"));
+  const stepTag = step === 1 ? t("2nd Gen") : (step === 2 ? t("Rare") : t("Stellar"));
   const stepTagCls = step === 1 ? "tag-step-1" : (step === 2 ? "tag-step-2" : "tag-step-3");
   return `
     <label class="recipe-card tier-${gRes} ${done ? "done" : ""}" data-recipe-card="${id}">
       <div class="recipe-top">
         <span class="recipe-check">
           <input type="checkbox" data-fl-id="${id}" data-species-idx="${i}" data-tier-idx="${gRes}" ${done ? "checked" : ""}>
-          <span>${esc(t("obtained"))}</span>
+          <span>${esc(t("Obtained"))}</span>
         </span>
         <span class="recipe-top-right">
-          ${step >= 2 ? `<button type="button" class="recipe-path-btn" data-plan-sp="${i}" data-plan-col="${esc(r[2])}" data-plan-j="${j}">${esc(t("plannerPathBtn"))}</button>` : ""}
+          ${step >= 2 ? `<button type="button" class="recipe-path-btn" data-plan-sp="${i}" data-plan-col="${esc(r[2])}" data-plan-j="${j}">${esc(t("Path"))}</button>` : ""}
           <span class="tag ${stepTagCls}">${esc(stepTag)}</span>
         </span>
       </div>
@@ -133,18 +133,18 @@ function renderFlowerListHtml() {
       return a.resName.localeCompare(b.resName, loc);
     });
     if (!flatItems.length) {
-      return `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("nothingFound"))}</div></div>`;
+      return `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("No matching entries"))}</div></div>`;
     }
     const doneCnt = flatItems.filter(x => x.done).length;
     const ratio = flatItems.length ? doneCnt / flatItems.length : 0;
-    const title = flowerSort === "az" ? t("flSortAZ") : (flowerSort === "todoFirst" ? t("flSortTodo") : t("flSortDone"));
+    const title = flowerSort === "az" ? t("Alphabetical A→Z") : (flowerSort === "todoFirst" ? t("Missing first") : t("Collected first"));
     return `
       <article class="species-card">
         <div class="species-head">
           <div class="species-id">
             <div>
               <h3 class="species-name">${esc(title)}</h3>
-              <div class="species-meta"><span class="num">${flatItems.length} ${esc(t("combinations"))}</span></div>
+              <div class="species-meta"><span class="num">${flatItems.length} ${esc(t("recipes"))}</span></div>
             </div>
           </div>
           <div class="species-prog">
@@ -202,16 +202,16 @@ function renderFlowerListHtml() {
               <div>
                 <h3 class="species-name">${esc(stepTitle)}</h3>
                 <div class="species-meta">
-                  <span class="num">${items.length} ${esc(t("combinations"))}</span>
+                  <span class="num">${items.length} ${esc(t("recipes"))}</span>
                   <span>·</span>
-                  <span class="num">${esc(t("revertHint", { n: reverts }))}</span>
+                  <span class="num">${esc(t("reverts: {n}×", { n: reverts }))}</span>
                 </div>
               </div>
             </div>
             <div class="species-prog">
               <div class="mini-bar"><i style="transform:scaleX(${ratio})"></i></div>
               <span class="species-count num ${tt.done === tt.total && tt.total > 0 ? "complete" : ""}" data-tier-badge="${tier}">${tt.done} / ${tt.total}</span>
-              <button type="button" class="btn btn-sm" data-toggle-tier="${tier}">${esc(tt.done === tt.total && tt.total > 0 ? t("unmarkSet") : t("markSet"))}</button>
+              <button type="button" class="btn btn-sm" data-toggle-tier="${tier}">${esc(tt.done === tt.total && tt.total > 0 ? t("Clear") : t("Mark all"))}</button>
             </div>
           </div>
           <div class="recipe-grid">
@@ -221,7 +221,7 @@ function renderFlowerListHtml() {
       `);
     }
 
-    return blocks.join("") || `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("nothingFound"))}</div></div>`;
+    return blocks.join("") || `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("No matching entries"))}</div></div>`;
   }
 
   flowerData.forEach((f, i) => {
@@ -266,7 +266,7 @@ function renderFlowerListHtml() {
               <span class="breed-step-dot" aria-hidden="true"></span>
               ${esc(stepTitle)}
             </span>
-            <span class="breed-step-meta">${esc(t("revertHint", { n: reverts }))}</span>
+            <span class="breed-step-meta">${esc(t("reverts: {n}×", { n: reverts }))}</span>
           </div>
           <div class="recipe-grid">
             ${stepItems.map(({ r, j }) => renderFlowerCardHtml({ i, j, r, step, slug, displayName, region, colorGen }, false)).join("")}
@@ -292,14 +292,14 @@ function renderFlowerListHtml() {
                 <span>·</span>
                 <span>${esc(tr(region))}</span>
                 <span>·</span>
-                <span class="num">${recipes.length} ${esc(t("combinations"))}</span>
+                <span class="num">${recipes.length} ${esc(t("recipes"))}</span>
               </div>
             </div>
           </div>
           <div class="species-prog">
             <div class="mini-bar"><i style="transform:scaleX(${ratio})"></i></div>
             <span class="species-count num ${doneCount === recipes.length ? "complete" : ""}" data-species-badge="${i}">${doneCount} / ${recipes.length}</span>
-            <button type="button" class="btn btn-sm" data-toggle-species="${i}">${esc(doneCount === recipes.length ? t("unmarkSet") : t("markSet"))}</button>
+            <button type="button" class="btn btn-sm" data-toggle-species="${i}">${esc(doneCount === recipes.length ? t("Clear") : t("Mark all"))}</button>
           </div>
         </div>
 
@@ -308,7 +308,7 @@ function renderFlowerListHtml() {
     `);
   });
 
-  return blocks.join("") || `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("nothingFound"))}</div></div>`;
+  return blocks.join("") || `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("No matching entries"))}</div></div>`;
 }
 
 let plannerSpeciesIdx = 6;
@@ -942,7 +942,7 @@ function updatePlannerTargetOptions() {
     plannerTargetColor = "__all__";
   }
   const [slug] = FLOWER_META[plannerSpeciesIdx];
-  tgtSel.innerHTML = `<option value="__all__" ${plannerTargetColor === "__all__" ? "selected" : ""}>${esc(t("plannerAllTargets"))}</option>` +
+  tgtSel.innerHTML = `<option value="__all__" ${plannerTargetColor === "__all__" ? "selected" : ""}>${esc(t("All species hybrids"))}</option>` +
     hybrids.map(h =>
       `<option value="${esc(h.color)}" ${h.color === plannerTargetColor ? "selected" : ""}>${esc(trColor(slug, h.color))}${h.done ? " ✓" : ""}</option>`
     ).join("");
@@ -959,7 +959,7 @@ function refreshBreedPlanner() {
   if (toggleBtn) {
     const { allKeys } = getPlannerSpeciesKeys(plannerSpeciesIdx);
     const allDone = allKeys.length > 0 && allKeys.every(k => !!state.owned[k]);
-    toggleBtn.textContent = allDone ? t("unmarkSet") : t("markSet");
+    toggleBtn.textContent = allDone ? t("Clear") : t("Mark all");
   }
 }
 
@@ -996,7 +996,7 @@ function syncBreedPlannerDoneState() {
   if (toggleBtn) {
     const { allKeys } = getPlannerSpeciesKeys(plannerSpeciesIdx);
     const allDone = allKeys.length > 0 && allKeys.every(k => !!state.owned[k]);
-    toggleBtn.textContent = allDone ? t("unmarkSet") : t("markSet");
+    toggleBtn.textContent = allDone ? t("Clear") : t("Mark all");
   }
 }
 
@@ -1068,7 +1068,7 @@ function bindPlannerChecks() {
       const bar = document.querySelector(`[data-species="${si}"] .mini-bar i`);
       if (bar) bar.style.transform = `scaleX(${recipes.length ? doneCount / recipes.length : 0})`;
       const spBtn = document.querySelector(`[data-toggle-species="${si}"]`);
-      if (spBtn) spBtn.textContent = doneCount === recipes.length ? t("unmarkSet") : t("markSet");
+      if (spBtn) spBtn.textContent = doneCount === recipes.length ? t("Clear") : t("Mark all");
 
       syncBreedPlannerDoneState();
     };
@@ -1114,7 +1114,7 @@ function bindFlowerCards() {
         }
         const bar = spCard.querySelector(".mini-bar i");
         if (bar) bar.style.transform = `scaleX(${next && recipes.length ? 1 : 0})`;
-        btn.textContent = next ? t("unmarkSet") : t("markSet");
+        btn.textContent = next ? t("Clear") : t("Mark all");
       } else {
         const listEl = document.getElementById("flowerList");
         if (listEl) listEl.innerHTML = renderFlowerListHtml();
@@ -1167,7 +1167,7 @@ function bindFlowerCards() {
       const bar = document.querySelector(`[data-species="${si}"] .mini-bar i`);
       if (bar) bar.style.transform = `scaleX(${recipes.length ? doneCount / recipes.length : 0})`;
       const spBtn = document.querySelector(`[data-toggle-species="${si}"]`);
-      if (spBtn) spBtn.textContent = doneCount === recipes.length ? t("unmarkSet") : t("markSet");
+      if (spBtn) spBtn.textContent = doneCount === recipes.length ? t("Clear") : t("Mark all");
 
       const tierBadge = document.querySelector(`[data-tier-badge="${ti}"]`);
       if (tierBadge) {
@@ -1188,7 +1188,7 @@ function bindFlowerCards() {
         const tBar = document.querySelector(`[data-tier-card="${ti}"] .mini-bar i`);
         if (tBar) tBar.style.transform = `scaleX(${tTotal ? tDone / tTotal : 0})`;
         const tBtn = document.querySelector(`[data-toggle-tier="${ti}"]`);
-        if (tBtn) tBtn.textContent = tTotal > 0 && tDone === tTotal ? t("unmarkSet") : t("markSet");
+        if (tBtn) tBtn.textContent = tTotal > 0 && tDone === tTotal ? t("Clear") : t("Mark all");
       }
 
       if (flowerStatus !== "all") {
@@ -1219,8 +1219,8 @@ function renderFlowerView() {
         <div class="cat-header">
           <div class="cat-icon-box">${renderCatIcon("flowers")}</div>
           <div>
-            <h2>${esc(t("flowersTitle"))}</h2>
-            <p>${esc(t("flowersSub"))}</p>
+            <h2>${esc(t("Flower breeding"))}</h2>
+            <p>${esc(t("Check off obtained hybrids: parent 1 × parent 2 → result"))}</p>
           </div>
         </div>
       </div>
@@ -1235,24 +1235,24 @@ function renderFlowerView() {
 
       <div class="planner-head">
         <div>
-          <h3>${esc(t("plannerTitle"))}</h3>
-          <p>${esc(t("plannerSub"))}</p>
+          <h3>${esc(t("Breeding path planner"))}</h3>
+          <p>${esc(t("Interactive breeding tree — click any flower to track progress"))}</p>
         </div>
         <button type="button" class="btn btn-sm" id="plannerToggleAllBtn"></button>
       </div>
       <div class="planner-controls">
-        <select id="plannerSpeciesSel" class="select" aria-label="${esc(t("plannerSpecies"))}">
+        <select id="plannerSpeciesSel" class="select" aria-label="${esc(t("Flower species"))}">
           ${flowerData.map((f, idx) => `<option value="${idx}" ${idx === plannerSpeciesIdx ? "selected" : ""}>${esc(language === "en" ? f[1] : f[0])}</option>`).join("")}
         </select>
-        <select id="plannerTargetSel" class="select" aria-label="${esc(t("plannerTarget"))}"></select>
+        <select id="plannerTargetSel" class="select" aria-label="${esc(t("Target hybrid"))}"></select>
       </div>
       <div id="breedPlannerBody"></div>
 
       <div class="breed-legend" aria-label="Color legend" style="margin-top:8px">
-        <span class="breed-legend-item"><span class="breed-legend-dot gen-0" aria-hidden="true"></span>${esc(t("legendBase"))}</span>
-        <span class="breed-legend-item"><span class="breed-legend-dot gen-1" aria-hidden="true"></span>${esc(t("legendGen2"))}</span>
-        <span class="breed-legend-item"><span class="breed-legend-dot gen-2" aria-hidden="true"></span>${esc(t("legendRare"))}</span>
-        <span class="breed-legend-item"><span class="breed-legend-dot gen-3" aria-hidden="true"></span>${esc(t("legendSuper"))}</span>
+        <span class="breed-legend-item"><span class="breed-legend-dot gen-0" aria-hidden="true"></span>${esc(t("Base@@legendBase"))}</span>
+        <span class="breed-legend-item"><span class="breed-legend-dot gen-1" aria-hidden="true"></span>${esc(t("2nd Gen@@legendGen2"))}</span>
+        <span class="breed-legend-item"><span class="breed-legend-dot gen-2" aria-hidden="true"></span>${esc(t("Rare@@legendRare"))}</span>
+        <span class="breed-legend-item"><span class="breed-legend-dot gen-3" aria-hidden="true"></span>${esc(t("Stellar@@legendSuper"))}</span>
       </div>
     </section>
 
@@ -1260,11 +1260,11 @@ function renderFlowerView() {
       <div class="toolbar">
         <div class="search-box">
           ${ICONS.search}
-          <input id="flowerSearch" class="input" type="search" value="${esc(flowerQuery)}" placeholder="${esc(t("searchFlowers"))}">
+          <input id="flowerSearch" class="input" type="search" value="${esc(flowerQuery)}" placeholder="${esc(t("Search flowers"))}">
         </div>
         <button type="button" class="btn filter-toggle-btn${flowerFiltersOpen ? " active" : ""}" id="flowerFiltersToggle" aria-expanded="${flowerFiltersOpen ? "true" : "false"}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-          <span>${esc(flowerFiltersOpen ? t("filtersHide") : t("filtersBtn"))}</span>
+          <span>${esc(flowerFiltersOpen ? t("Hide filters") : t("Filters"))}</span>
           <span class="filter-active-dot${(flowerSort !== "species" || flowerStatus !== "all" || flowerRegion !== "" || flowerTier !== 0) ? "" : " hidden"}" id="flowerFiltersDot"></span>
         </button>
       </div>
@@ -1272,27 +1272,27 @@ function renderFlowerView() {
       <div class="filters-drawer${flowerFiltersOpen ? "" : " hidden"}" id="flowerFiltersDrawer">
         <div class="toolbar toolbar-sub">
           <select id="flowerSortSelect" class="select" aria-label="Sort">
-            <option value="species" ${flowerSort === "species" ? "selected" : ""}>${esc(t("flowerSortSpecies"))}</option>
-            <option value="tierAsc" ${flowerSort === "tierAsc" ? "selected" : ""}>${esc(t("flowerSortTierAsc"))}</option>
-            <option value="tierDesc" ${flowerSort === "tierDesc" ? "selected" : ""}>${esc(t("flowerSortTierDesc"))}</option>
-            <option value="az" ${flowerSort === "az" ? "selected" : ""}>${esc(t("flSortAZ"))}</option>
-            <option value="todoFirst" ${flowerSort === "todoFirst" ? "selected" : ""}>${esc(t("flSortTodo"))}</option>
-            <option value="doneFirst" ${flowerSort === "doneFirst" ? "selected" : ""}>${esc(t("flSortDone"))}</option>
+            <option value="species" ${flowerSort === "species" ? "selected" : ""}>${esc(t("By species"))}</option>
+            <option value="tierAsc" ${flowerSort === "tierAsc" ? "selected" : ""}>${esc(t("2nd Gen → Stellar"))}</option>
+            <option value="tierDesc" ${flowerSort === "tierDesc" ? "selected" : ""}>${esc(t("Stellar → 2nd Gen"))}</option>
+            <option value="az" ${flowerSort === "az" ? "selected" : ""}>${esc(t("Alphabetical A→Z"))}</option>
+            <option value="todoFirst" ${flowerSort === "todoFirst" ? "selected" : ""}>${esc(t("Missing first"))}</option>
+            <option value="doneFirst" ${flowerSort === "doneFirst" ? "selected" : ""}>${esc(t("Collected first"))}</option>
           </select>
           <select id="statusFilter" class="select" aria-label="Status">
-            <option value="all" ${flowerStatus === "all" ? "selected" : ""}>${esc(t("filterAll"))}</option>
-            <option value="todo" ${flowerStatus === "todo" ? "selected" : ""}>${esc(t("filterTodo"))}</option>
-            <option value="done" ${flowerStatus === "done" ? "selected" : ""}>${esc(t("filterDone"))}</option>
+            <option value="all" ${flowerStatus === "all" ? "selected" : ""}>${esc(t("All"))}</option>
+            <option value="todo" ${flowerStatus === "todo" ? "selected" : ""}>${esc(t("Missing"))}</option>
+            <option value="done" ${flowerStatus === "done" ? "selected" : ""}>${esc(t("Collected"))}</option>
           </select>
           <select id="flowerRegionSelect" class="select" aria-label="Region">
-            <option value="" ${flowerRegion === "" ? "selected" : ""}>${esc(t("allRegions"))} (${flowerTotal})</option>
+            <option value="" ${flowerRegion === "" ? "selected" : ""}>${esc(t("All regions"))} (${flowerTotal})</option>
             ${regions.map(r => `<option value="${esc(r)}" ${flowerRegion === r ? "selected" : ""}>${esc(tr(r))} (${regionCounts.get(r) || 0})</option>`).join("")}
           </select>
           <select id="flowerTierSelect" class="select" aria-label="Tier">
-            <option value="0" ${flowerTier === 0 ? "selected" : ""}>${esc(t("allTiers"))} (${flowerTotal})</option>
-            <option value="1" ${flowerTier === 1 ? "selected" : ""}>${esc(t("legendGen2"))} (${tierCounts[1]})</option>
-            <option value="2" ${flowerTier === 2 ? "selected" : ""}>${esc(t("legendRare"))} (${tierCounts[2]})</option>
-            <option value="3" ${flowerTier === 3 ? "selected" : ""}>${esc(t("legendSuper"))} (${tierCounts[3]})</option>
+            <option value="0" ${flowerTier === 0 ? "selected" : ""}>${esc(t("All tiers"))} (${flowerTotal})</option>
+            <option value="1" ${flowerTier === 1 ? "selected" : ""}>${esc(t("2nd Gen@@legendGen2"))} (${tierCounts[1]})</option>
+            <option value="2" ${flowerTier === 2 ? "selected" : ""}>${esc(t("Rare@@legendRare"))} (${tierCounts[2]})</option>
+            <option value="3" ${flowerTier === 3 ? "selected" : ""}>${esc(t("Stellar@@legendSuper"))} (${tierCounts[3]})</option>
           </select>
         </div>
       </div>
@@ -1301,8 +1301,8 @@ function renderFlowerView() {
     <div id="flowerList">${renderFlowerListHtml()}</div>
 
     <details class="rules" style="margin-top:16px">
-      <summary>${ICONS.info}<span>${esc(t("rulesTitle"))}</span></summary>
-      <p>${esc(t("rulesBody"))}</p>
+      <summary>${ICONS.info}<span>${esc(t("Planting & wilting notes"))}</span></summary>
+      <p>${esc(t("Plant two flowers of the same species side by side, leave adjacent tiles open, and water daily before reset. Friend watering can improve mutation odds. Harvesting too often reverts hybrids to a base color: after 7 harvests for blue, 6 for purple, and 5 for gold — keep spare parent plants."))}</p>
     </details>
   `;
 
@@ -1332,7 +1332,7 @@ function renderFlowerView() {
       btn.classList.toggle("active", flowerFiltersOpen);
       btn.setAttribute("aria-expanded", flowerFiltersOpen ? "true" : "false");
       const lbl = btn.querySelector("span");
-      if (lbl) lbl.textContent = flowerFiltersOpen ? t("filtersHide") : t("filtersBtn");
+      if (lbl) lbl.textContent = flowerFiltersOpen ? t("Hide filters") : t("Filters");
     }
   };
   document.getElementById("flowerSortSelect").onchange = e => {
@@ -1384,7 +1384,7 @@ function renderFlowerView() {
       const bar = spCard.querySelector(".mini-bar i");
       if (bar) bar.style.transform = `scaleX(${next && recipeKeys.length ? 1 : 0})`;
       const spBtn = spCard.querySelector(`[data-toggle-species="${plannerSpeciesIdx}"]`);
-      if (spBtn) spBtn.textContent = next ? t("unmarkSet") : t("markSet");
+      if (spBtn) spBtn.textContent = next ? t("Clear") : t("Mark all");
     } else {
       updateFlowerList();
     }

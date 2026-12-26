@@ -6,19 +6,19 @@ const homeExpandedBanners = new Set();
 let _lastHomeCdTick = 0;
 
 function formatRemaining(isoEnd, nowMs) {
-  if (!isoEnd) return { text: t("homeStatusPermanent"), short: t("homeStatusPermanent"), urgent: false, ended: false, permanent: true };
+  if (!isoEnd) return { text: t("Ongoing"), short: t("Ongoing"), urgent: false, ended: false, permanent: true };
   const endMs = Date.parse(isoEnd);
   if (!Number.isFinite(endMs)) return { text: "", short: "", urgent: false, ended: false };
   const diff = endMs - nowMs;
   if (diff <= 0) {
-    return { text: t("homeStatusEnded"), short: t("homeStatusEnded"), urgent: false, ended: true };
+    return { text: t("Ended"), short: t("Ended"), urgent: false, ended: true };
   }
   const mins = Math.floor(diff / 60000);
   const hours = Math.floor(mins / 60);
   const days = Math.floor(hours / 24);
   const remH = hours % 24;
   const remM = mins % 60;
-  const dS = t("cdDaysShort"), hS = t("cdHoursShort"), mS = t("cdMinsShort");
+  const dS = t("d"), hS = t("h"), mS = t("m");
   if (days >= 1) {
     return {
       text: `${days}${dS} ${remH}${hS}`,
@@ -36,8 +36,8 @@ function formatRemaining(isoEnd, nowMs) {
     };
   }
   return {
-    text: remM > 0 ? `${remM}${mS}` : t("cdLessMin"),
-    short: remM > 0 ? `${remM}${mS}` : t("cdLessMin"),
+    text: remM > 0 ? `${remM}${mS}` : t("< 1m"),
+    short: remM > 0 ? `${remM}${mS}` : t("< 1m"),
     urgent: true,
     ended: false
   };
