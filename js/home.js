@@ -1,9 +1,6 @@
 // Home screen composition and event bindings.
 
 function bindHomeHubEvents() {
-  const hb = document.getElementById("homeBdayBanner");
-  if (hb) hb.onclick = () => switchActiveTab("neighbors");
-
   const content = document.getElementById("content");
   if (!content) return;
 
@@ -216,7 +213,6 @@ function renderHomeView() {
   document.getElementById("content").innerHTML = `
     <div id="homeTopArea">${renderHomeIntroAndPromoHtml(nowMs)}</div>
 
-    ${renderBirthdayBanner('id="homeBdayBanner" style="margin-bottom:16px;margin-top:0;cursor:pointer"')}
     <div id="homePromoBannerArea">${renderHomePromoBannerHtml(nowMs)}</div>
     ${renderHomeSeasonHtml(nowMs)}
     ${renderHomeTimelineHtml(nowMs)}
