@@ -76,7 +76,7 @@ function sanitizeProfile(raw) {
     }
   }
   const rawBg = VALID_CARD_BGS.includes(p.cardBg) ? p.cardBg : (VALID_CARD_BGS.includes(fb.cardBg) ? fb.cardBg : "snowfall");
-  const rawFav = (typeof p.favNeighbor === "string" && p.favNeighbor.trim()) ? p.favNeighbor : (typeof fb.favNeighbor === "string" ? fb.favNeighbor : "");
+  const rawFav = (typeof p.favNeighbor === "string") ? p.favNeighbor : (typeof fb.favNeighbor === "string" ? fb.favNeighbor : "");
   const rawGal = (p.galaxy === "taffeh" || p.galaxy === "hexia") ? p.galaxy : (fb.galaxy === "taffeh" ? "taffeh" : "hexia");
   const rawPl = (typeof p.planetName === "string" && p.planetName.trim()) ? p.planetName : (typeof fb.planetName === "string" ? fb.planetName : "");
   const cardBg = rawBg;

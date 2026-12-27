@@ -109,13 +109,15 @@
   border-radius:999px;
   background-color:var(--surface-raised);
   color:var(--ink);
-  font-family:var(--font-display);
+  font-family:var(--font-ui);
   font-size:13px;
   font-weight:600;
   box-shadow:0 2px 0 var(--card-lip);
   cursor:pointer;
   transition:border-color 150ms var(--ease),background-color 150ms var(--ease),color 150ms var(--ease),transform 120ms var(--ease),box-shadow 120ms var(--ease);
 }
+.tag{font-family:var(--font-ui)}
+.dish-name{font-family:var(--font-ui)}
 .btn:hover{border-color:var(--accent-border)}
 .btn:active{transform:translateY(1px);box-shadow:0 1px 0 var(--card-lip)}
 .btn-primary{

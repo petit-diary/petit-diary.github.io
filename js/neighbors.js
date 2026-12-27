@@ -74,6 +74,12 @@ function getNeighborOrigin(n) {
   return null;
 }
 
+function getLovedNeighborId() {
+  const profFav = state.profile?.favNeighbor;
+  const nbs = (window.NEIGHBORS_DATA && window.NEIGHBORS_DATA.neighbors) || [];
+  return (profFav && nbs.some(n => n.id === profFav)) ? profFav : "";
+}
+
 function toggleResidentNeighbor(id) {
   if (NEIGHBOR_UNRELEASED_IDS.has(id)) return;
   if (!state.residents) state.residents = {};
@@ -95,7 +101,7 @@ function renderNeighborsQuickPickerHtml() {
   if (!data) return "";
   const isEn = language === "en";
   const res = state.residents || {};
-  const lovedId = getDefaultFavNeighborId();
+  const lovedId = getLovedNeighborId();
   const starSet = new Set(state.favNeighbors || []);
   const released = data.neighbors.filter(n => !NEIGHBOR_UNRELEASED_IDS.has(n.id));
   const resCnt = released.filter(n => !!res[n.id]).length;
@@ -124,7 +130,7 @@ function renderNeighborsListHtml() {
   const isEn = language === "en";
   const q = neighborQuery.trim().toLowerCase();
   const res = state.residents || {};
-  const lovedId = getDefaultFavNeighborId();
+  const lovedId = getLovedNeighborId();
   const starArr = state.favNeighbors || [];
   const starSet = new Set(starArr);
 
@@ -349,7 +355,7 @@ function renderNeighborDetailView(nbId) {
         </div>
         ${NEIGHBOR_UNRELEASED_IDS.has(n.id) ? "" : `<button type="button" class="nb-res-btn${state.residents?.[n.id] ? " active" : ""}" data-res-nb="${esc(n.id)}" title="${esc(t("On my planet"))}" aria-label="${esc(t("On my planet"))}" aria-pressed="${!!state.residents?.[n.id]}">${NB_HOME_SVG}</button>`}
         <button type="button" class="nb-star-btn${(state.favNeighbors || []).includes(n.id) ? " active" : ""}" data-star-nb="${esc(n.id)}" title="${esc(t("Star ★"))}" aria-label="${esc(t("Star ★"))}" aria-pressed="${(state.favNeighbors || []).includes(n.id)}">★</button>
-        <button type="button" class="nb-fav-btn${getDefaultFavNeighborId() === n.id ? " active" : ""}" data-loved-nb="${esc(n.id)}" title="${esc(t("Favorite neighbor ♥"))}" aria-label="${esc(t("Favorite neighbor ♥"))}" aria-pressed="${getDefaultFavNeighborId() === n.id}">♥</button>
+        <button type="button" class="nb-fav-btn${getLovedNeighborId() === n.id ? " active" : ""}" data-loved-nb="${esc(n.id)}" title="${esc(t("Favorite neighbor ♥"))}" aria-label="${esc(t("Favorite neighbor ♥"))}" aria-pressed="${getLovedNeighborId() === n.id}">♥</button>
         <div class="trust-ctrl" aria-label="${esc(t("Trust"))}">
           <button type="button" class="trust-btn" data-trust-id="${esc(n.id)}" data-trust-delta="-1" aria-label="-">−</button>
           <span class="trust-val${lv >= 8 ? " max" : ""}" data-trust-val="${esc(n.id)}">${lv}/8</span>
@@ -487,7 +493,8 @@ function bindNeighborEvents() {
   document.querySelectorAll("[data-loved-nb]").forEach(btn => {
     btn.onclick = (e) => {
       e.stopPropagation();
-      saveCardPrefs({ favNeighbor: btn.dataset.lovedNb });
+      const id = btn.dataset.lovedNb;
+      saveCardPrefs({ favNeighbor: getLovedNeighborId() === id ? "" : id });
       refreshNeighborsUi();
     };
   });

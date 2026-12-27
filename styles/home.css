@@ -250,7 +250,7 @@
   border:0;
   background:transparent;
   color:var(--ink-secondary);
-  font-family:var(--font-display);
+  font-family:var(--font-ui);
   font-size:12.5px;
   font-weight:600;
   padding:5px 12px;
@@ -263,7 +263,7 @@
 .home-pill.active{
   background:var(--btn-primary-bg,#f6ca51);
   color:var(--btn-primary-ink,#3e3529);
-  font-weight:700;
+  font-weight:600;
   box-shadow:0 2px 0 var(--accent-edge,#c99f33);
 }
 .home-pill .cnt{

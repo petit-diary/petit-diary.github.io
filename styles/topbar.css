@@ -48,10 +48,10 @@
   display:inline-flex;
   align-items:center;
   gap:0;
-  font-family:var(--font-display);
+  font-family:'Fraunces',Georgia,serif;
   font-size:30px;
   font-weight:700;
-  letter-spacing:-0.015em;
+  letter-spacing:-0.02em;
   line-height:1;
   padding-top:2px;
   color:var(--ink);
@@ -60,15 +60,17 @@
   transition:opacity 140ms var(--ease);
 }
 .brand-title .bt-diary{
+  font-style:italic;
+  font-weight:600;
   color:var(--accent);
-  margin-left:5px;
+  margin-left:6px;
 }
 .brand-title .bt-star{
   color:var(--btn-primary-bg);
   font-size:13px;
   line-height:1;
-  margin-left:3px;
-  transform:translateY(-10px);
+  margin-left:4px;
+  transform:translateY(-8px);
   display:inline-block;
   transition:transform 200ms var(--ease);
 }
