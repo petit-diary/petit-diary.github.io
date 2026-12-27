@@ -625,11 +625,12 @@ function collectOmnidexBlocks(catId, sets) {
         if (cookLevel && (!rec || rec.lvRu !== cookLevel)) return false;
         if (cookBuff && (!rec || rec.buffRu !== cookBuff)) return false;
       }
-      if (isPlants && plantKind) {
+      if (isPlants && (plantKind || plantTier)) {
         const det = window.ITEM_DETAILS && window.ITEM_DETAILS[key];
         const isFl = det && det.t === "fl";
         if (plantKind === "flower" && !isFl) return false;
         if (plantKind === "crop" && isFl) return false;
+        if (plantTier && (!isFl || !det.ru || det.ru[0] !== plantTier)) return false;
       }
       if (isCreatures) {
         const det = window.ITEM_DETAILS[key];

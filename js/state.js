@@ -235,6 +235,7 @@ let creaSeason = "";
 let creaRegion = "";
 let creaHabitat = "";
 let plantKind = "";
+let plantTier = "";
 let achPath = "";
 let neighborQuery = "";
 

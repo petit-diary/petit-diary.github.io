@@ -4,7 +4,7 @@ function hasActiveCatFilters(catId) {
   if (catId === "furniture") return !!(furnGroup || furnType);
   if (catId === "cooking") return !!(cookTool || cookLevel || cookBuff);
   if (catId === "creatures") return !!(creaNow || creaTime || creaWeather || creaSeason || creaRegion || creaHabitat);
-  if (catId === "plants") return !!plantKind;
+  if (catId === "plants") return !!(plantKind || plantTier);
   if (catId === "achievements") return !!achPath;
   return false;
 }
@@ -214,12 +214,24 @@ function renderOmnidexCategoryView(c, sets) {
       </div>
     `;
   } else if (isPlants) {
+    const PLANT_TIERS = [
+      { ru: "Обычный", en: "Common" },
+      { ru: "Синий", en: "Blue" },
+      { ru: "Фиолетовый", en: "Purple" },
+      { ru: "Золотой", en: "Gold" }
+    ];
     let cropCnt = 0;
     let flCnt = 0;
+    const tierCounts = new Map(PLANT_TIERS.map(tr => [tr.ru, 0]));
     for (const it of allItems) {
       const det = window.ITEM_DETAILS && window.ITEM_DETAILS[it[0]];
-      if (det && det.t === "fl") flCnt++;
-      else cropCnt++;
+      if (det && det.t === "fl") {
+        flCnt++;
+        const trRu = det.ru && det.ru[0];
+        if (trRu && tierCounts.has(trRu)) tierCounts.set(trRu, tierCounts.get(trRu) + 1);
+      } else {
+        cropCnt++;
+      }
     }
     subBarHtml = `
       <div class="toolbar toolbar-sub">
@@ -227,6 +239,10 @@ function renderOmnidexCategoryView(c, sets) {
           <option value="" ${plantKind === "" ? "selected" : ""}>${esc(t("All plants"))} (${allItems.length})</option>
           <option value="crop" ${plantKind === "crop" ? "selected" : ""}>${esc(t("Crops"))} (${cropCnt})</option>
           <option value="flower" ${plantKind === "flower" ? "selected" : ""}>${esc(t("Flowers"))} (${flCnt})</option>
+        </select>
+        <select id="plantTierSelect" class="select" aria-label="Tier">
+          <option value="" ${plantTier === "" ? "selected" : ""}>${esc(t("All tiers"))} (${flCnt})</option>
+          ${PLANT_TIERS.map(tr => `<option value="${esc(tr.ru)}" ${plantTier === tr.ru ? "selected" : ""}>${esc(isEn ? tr.en : tr.ru)} (${tierCounts.get(tr.ru)})</option>`).join("")}
         </select>
       </div>
     `;
@@ -376,7 +392,7 @@ function renderOmnidexCategoryView(c, sets) {
     if (isClothing) { clothGroup = ""; clothSlot = ""; clothStyle = ""; }
     if (isFurniture) { furnGroup = ""; furnType = ""; }
     if (isCreatures) { creaNow = false; creaTime = ""; creaWeather = ""; creaSeason = ""; creaRegion = ""; creaHabitat = ""; }
-    if (isPlants) { plantKind = ""; }
+    if (isPlants) { plantKind = ""; plantTier = ""; }
     if (isAch) { achPath = ""; }
     renderOmnidexCategoryView(c, sets);
   };
@@ -411,6 +427,7 @@ function renderOmnidexCategoryView(c, sets) {
   }
   if (isPlants) {
     document.getElementById("plantKindSelect").onchange = e => { plantKind = e.target.value; refreshList(); };
+    document.getElementById("plantTierSelect").onchange = e => { plantTier = e.target.value; refreshList(); };
   }
   if (isAch) {
     const pSel = document.getElementById("achPathSelect");
