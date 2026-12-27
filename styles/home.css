@@ -218,7 +218,18 @@
   margin-bottom:14px;
 }
 .home-sec-head-left{min-width:0}
-.home-sec-head .home-sec-title{margin:0}
+.home-sec-head .home-sec-title{
+  margin:0;
+  font-family:var(--font-display);
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:-0.02em;
+  line-height:1.2;
+  color:var(--ink);
+}
+@media (max-width:600px){
+  .home-sec-head .home-sec-title{font-size:18px}
+}
 .home-sec-sub{
   margin:3px 0 0;
   font-size:12px;
@@ -316,9 +327,13 @@
 }
 .tl-canvas{
   position:relative;
-  min-width:620px;
+  min-width:0;
+  width:100%;
   padding-top:26px;
   padding-bottom:4px;
+}
+@media (max-width:600px){
+  .tl-canvas{min-width:480px}
 }
 .tl-axis{
   position:relative;
@@ -456,12 +471,25 @@
   opacity:.92;
 }
 .tl-bar:hover .tl-bar-bg{transform:scale(1.04)}
+.tl-head-right{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:flex-end;
+}
 .tl-bar.has-prev{
   border-top-left-radius:3px;
   border-bottom-left-radius:3px;
 }
 .tl-bar.has-prev::before{
   opacity:.5;
+}
+.tl-bar.has-next{
+  border-top-right-radius:3px;
+  border-bottom-right-radius:3px;
+  border-right-style:dashed;
+  border-right-color:rgba(255,255,255,.55);
 }
 .tl-bar.is-urgent{
   border-color:rgba(245,158,11,.65);
@@ -1187,3 +1215,314 @@
 }
 .gf-sub img{width:14px;height:14px;border-radius:50%;object-fit:cover}
 .gf-heart{color:#f43f5e;font-size:11px}
+
+/* Current Season */
+.season-card{
+  padding:0;
+  overflow:hidden;
+  border-color:color-mix(in srgb,var(--sn-c,var(--accent)) 42%,var(--border));
+}
+.season-hero{
+  position:relative;
+  min-height:196px;
+  display:flex;
+  align-items:stretch;
+  background:linear-gradient(135deg,#0c2340 0%,#16324f 52%,#1e3a5f 100%);
+  overflow:hidden;
+}
+.season-bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 38%;
+  pointer-events:none;
+}
+.season-hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    90deg,
+    rgba(9,18,32,.90) 0%,
+    rgba(11,24,42,.74) 55%,
+    rgba(11,24,42,.42) 100%
+  );
+  pointer-events:none;
+}
+.season-content{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  padding:20px 22px;
+  color:#f8fafc;
+}
+.season-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.season-badges{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.season-badge-main{
+  display:inline-flex;
+  align-items:center;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  padding:4px 9px;
+  border-radius:999px;
+  background:color-mix(in srgb,var(--sn-c,#38bdf8) 28%,rgba(15,23,42,.7));
+  border:1px solid color-mix(in srgb,var(--sn-c,#38bdf8) 65%,rgba(255,255,255,.35));
+  color:#e0f2fe;
+}
+.season-title{
+  margin:0;
+  font-family:var(--font-display);
+  font-size:24px;
+  font-weight:800;
+  line-height:1.15;
+  letter-spacing:-0.015em;
+  color:#f8fafc;
+  text-shadow:0 2px 10px rgba(0,0,0,.35);
+}
+.season-desc{
+  margin:0;
+  max-width:64ch;
+  font-size:13.5px;
+  line-height:1.48;
+  color:rgba(241,245,249,.9);
+}
+.season-cd{
+  margin-left:auto;
+  height:32px;
+  padding:0 13px;
+  font-size:12.5px;
+  gap:6px;
+}
+.season-cd::before{
+  width:7px;
+  height:7px;
+}
+.season-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:6px;
+}
+.season-action-btn,.season-action-link{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  height:32px;
+  padding:0 13px;
+  border-radius:999px;
+  font:inherit;
+  font-size:12.5px;
+  font-weight:600;
+  text-decoration:none;
+  cursor:pointer;
+  transition:background-color 140ms var(--ease),border-color 140ms var(--ease),transform 140ms var(--ease);
+}
+.season-action-btn{
+  border:1px solid rgba(255,255,255,.28);
+  background:rgba(15,23,42,.58);
+  color:#f8fafc;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+.season-action-btn:hover{
+  background:color-mix(in srgb,var(--sn-c,#38bdf8) 32%,rgba(15,23,42,.82));
+  border-color:color-mix(in srgb,var(--sn-c,#38bdf8) 70%,rgba(255,255,255,.5));
+}
+.season-action-link{
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.12);
+  color:#e0f2fe;
+}
+.season-action-link:hover{
+  background:rgba(255,255,255,.22);
+  border-color:rgba(255,255,255,.35);
+}
+@media (max-width:600px){
+  .season-hero{min-height:172px}
+  .season-hero::after{
+    background:linear-gradient(
+      180deg,
+      rgba(9,18,32,.66) 0%,
+      rgba(9,18,32,.86) 55%,
+      rgba(9,18,32,.93) 100%
+    );
+  }
+  .season-content{padding:16px}
+  .season-title{font-size:20px}
+  .season-desc{font-size:12.5px}
+  .season-actions{gap:6px}
+  .season-action-btn,.season-action-link{height:30px;padding:0 11px;font-size:12px}
+  .season-cd{height:30px;padding:0 11px;font-size:12px;gap:5px}
+  .season-cd::before{width:6px;height:6px}
+}
+.season-checklist{
+  padding:14px 22px 16px;
+  border-top:1px solid var(--border);
+  background:var(--surface);
+}
+.season-checklist.is-complete{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:11px 22px;
+  background:color-mix(in srgb,var(--sn-c,var(--accent)) 10%,var(--surface));
+}
+.season-cl-done-ico{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:var(--sn-c,var(--accent));
+  color:#082f49;
+  font-size:12px;
+  font-weight:800;
+  flex-shrink:0;
+}
+.season-cl-done-txt{
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink);
+  flex:1;
+}
+.season-cl-done-cnt{
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--ink-secondary);
+}
+.season-cl-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:6px;
+}
+.season-cl-head b{
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--ink-secondary);
+}
+.season-cl-bar{
+  height:5px;
+  width:100%;
+  border-radius:999px;
+  background:var(--track);
+  overflow:hidden;
+  margin-bottom:11px;
+}
+.season-cl-bar i{
+  display:block;
+  height:100%;
+  width:100%;
+  border-radius:inherit;
+  background:var(--sn-c,var(--accent));
+  transform-origin:left center;
+  transition:transform 200ms var(--ease);
+}
+.season-cl-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  min-width:0;
+}
+.season-cl-item{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+  padding:9px 11px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  background:var(--surface-raised);
+  color:var(--ink);
+  font:inherit;
+  font-size:12.5px;
+  font-weight:500;
+  text-align:left;
+  cursor:pointer;
+  transition:border-color 140ms var(--ease),background-color 140ms var(--ease);
+}
+.season-cl-item:hover{
+  border-color:color-mix(in srgb,var(--sn-c,var(--accent)) 55%,var(--border));
+}
+.season-cl-box{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:18px;
+  height:18px;
+  border-radius:5px;
+  border:1.5px solid var(--border-strong);
+  background:var(--surface);
+  color:transparent;
+  font-size:11.5px;
+  font-weight:800;
+  line-height:1;
+  flex-shrink:0;
+  transition:background-color 140ms var(--ease),border-color 140ms var(--ease),color 140ms var(--ease);
+}
+.season-cl-item.done .season-cl-box{
+  background:var(--sn-c,var(--accent));
+  border-color:var(--sn-c,var(--accent));
+  color:#082f49;
+}
+.season-cl-lbl{
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.season-cl-item.done .season-cl-lbl{
+  color:var(--ink-muted);
+  text-decoration:line-through;
+}
+.season-cl-cnt{
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:600;
+  color:var(--ink-secondary);
+  padding:2px 6px;
+  border-radius:999px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  flex-shrink:0;
+}
+.season-cl-item.done .season-cl-cnt{
+  border-color:color-mix(in srgb,var(--sn-c,var(--accent)) 45%,var(--border));
+  color:var(--ink);
+}
+@media (max-width:640px){
+  .season-cl-grid{grid-template-columns:minmax(0,1fr)}
+  .season-cl-lbl{white-space:normal;line-height:1.25}
+}
+@media (max-width:600px){
+  .season-checklist{padding:12px 16px 14px}
+}

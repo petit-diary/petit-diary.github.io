@@ -64,7 +64,7 @@ const tabHistory = [];
 let _handlingPopstate = false;
 let _appHistoryDepth = 0;
 
-const VALID_TABS = new Set(["home", "flowers", "plants", "creatures", "cooking", "furniture", "clothing", "neighbors", "other", "achievements", "voyage", "games", "sources"]);
+const VALID_TABS = new Set(["home", "flowers", "plants", "creatures", "cooking", "furniture", "clothing", "neighbors", "gifts", "other", "achievements", "voyage", "games", "sources"]);
 
 function getTabHash(tab, neighborId) {
   if (!tab || tab === "home") return "#home";
@@ -298,6 +298,7 @@ const PHONE_ICONS = {
   other: "assets/phone/other.svg?v=3",
   achievements: "assets/phone/achievements.svg?v=3",
   sources: "assets/phone/sources.svg?v=3",
+  gifts: "assets/phone/gifts.svg?v=1",
   share: "assets/phone/share.svg?v=3"
 };
 const GAME_ICONS = {
@@ -310,7 +311,8 @@ const GAME_ICONS = {
   neighbors: "assets/ui/neighbors.png",
   other: "assets/ui/other.png",
   voyage: "assets/ui/voyage.png",
-  sources: "assets/ui/sources.png"
+  sources: "assets/ui/sources.png",
+  gifts: "assets/ui/gifts.png"
 };
 const PHONE_APP_COLORS = {
   flowers: ["#b5a6d4", "#2d243c"],
@@ -323,6 +325,7 @@ const PHONE_APP_COLORS = {
   other: ["#9eb9cd", "#1c2d3a"],
   achievements: ["#d7bd68", "#3a2f12"],
   sources: ["#99a7d6", "#1f2642"],
+  gifts: ["#e69db2", "#4a192c"],
   voyage: ["#7c9cd8", "#182746"],
   games: ["#8ec5b0", "#17332a"]
 };
@@ -344,8 +347,10 @@ function renderTabs() {
   const orderKey = order.join(",");
 
   const voyageVisited = window.PPT_VOYAGE ? window.PPT_VOYAGE.ISLETS.filter(x => !!state.owned[`vy-visit-${x.id}`]).length : 0;
+  const giftStats = typeof getNeighborGiftStats === "function" ? getNeighborGiftStats() : { done: 0, total: 0 };
   const appById = {
     sources: { id: "sources", label: t("Sources"), showBadge: false },
+    gifts: { id: "gifts", label: t("Keepsakes"), done: giftStats.done, total: giftStats.total, pct: giftStats.total ? Math.round((giftStats.done / giftStats.total) * 100) : 0, showBadge: true },
     voyage: { id: "voyage", label: t("Starsea"), done: voyageVisited, total: 36, pct: Math.round((voyageVisited / 36) * 100), showBadge: true },
     games: { id: "games", label: t("Games"), showBadge: false }
   };

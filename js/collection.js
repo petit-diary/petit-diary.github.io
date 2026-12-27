@@ -570,10 +570,14 @@ function collectOmnidexBlocks(catId, sets) {
   const metaMap = window.ITEM_META || {};
   const banners = window.GACHA_BANNERS || {};
   const origGrpMap = (isClothing || isFurniture) ? getItemOrigGrpMap(sets) : null;
+  const seasonGiftSetIds = (isFurniture && furnGroup === "seasonGifts" && Array.isArray(window.EVENTS_DATA?.season?.giftSets))
+    ? window.EVENTS_DATA.season.giftSets
+    : null;
   const viewSets = getEffectiveSets(catId, sets);
   const blocks = [];
 
   for (const s of viewSets) {
+    if (seasonGiftSetIds && !seasonGiftSetIds.includes(s.id)) continue;
     if (isAch && achPath && s.pathRu && s.pathRu !== achPath) continue;
     const setMatches = !q ||
       s.ru.toLowerCase().includes(q) ||
@@ -617,7 +621,7 @@ function collectOmnidexBlocks(catId, sets) {
         if (furnGroup === "event" && (!meta || meta.cx !== "event")) return false;
         else if (furnGroup === "gacha" && (!meta || (!meta.bn && meta.cx !== "gacha"))) return false;
         else if (furnGroup === "diy" && (!meta || !meta.diy)) return false;
-        else if (furnGroup && furnGroup !== "event" && furnGroup !== "gacha" && furnGroup !== "diy" && origGrpMap.get(key) !== furnGroup) return false;
+        else if (furnGroup && furnGroup !== "event" && furnGroup !== "gacha" && furnGroup !== "diy" && furnGroup !== "seasonGifts" && origGrpMap.get(key) !== furnGroup) return false;
         if (furnType && (!meta || meta.fg !== furnType)) return false;
       }
       if (isCooking) {

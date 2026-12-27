@@ -192,8 +192,13 @@ function renderOmnidexCategoryView(c, sets) {
       if (m.diy) grpCounts.diy++;
       if (m.fg) typeCounts.set(m.fg, (typeCounts.get(m.fg) || 0) + 1);
     }
+    const seasonGiftIds = Array.isArray(window.EVENTS_DATA?.season?.giftSets) ? window.EVENTS_DATA.season.giftSets : [];
+    const seasonGiftCnt = seasonGiftIds.length
+      ? sets.filter(st => seasonGiftIds.includes(st.id)).reduce((n, st) => n + (st.items ? st.items.length : 0), 0)
+      : 0;
     const grpOpts = [
       ["", t("All furniture"), allItems.length],
+      ["seasonGifts", t("Seasonal keepsake gifts"), seasonGiftCnt],
       ["sets", t("Sets"), grpCounts.sets],
       ["event", t("Event furniture"), grpCounts.event],
       ["gacha", t("Banners (Gacha)"), grpCounts.gacha],

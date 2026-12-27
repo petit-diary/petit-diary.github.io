@@ -1,4 +1,4 @@
-const CACHE_NAME = "ppt-v4";
+const CACHE_NAME = "ppt-v13";
 
 self.addEventListener("install", () => {
   self.skipWaiting();

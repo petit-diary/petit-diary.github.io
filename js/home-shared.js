@@ -2,6 +2,7 @@
 
 let homeBannerFilter = "all";
 let homeEventsTab = "limited";
+var homeTimelineRange = "month";
 const homeExpandedBanners = new Set();
 let _lastHomeCdTick = 0;
 

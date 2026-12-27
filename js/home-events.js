@@ -1,12 +1,144 @@
-// Home events hub: timeline, banners and events/news tabs.
+// Home events hub: current season, timeline, banners and events/news tabs.
+
+function getSeasonChecklistItems(s) {
+  const list = Array.isArray(s.checklist) ? s.checklist : [];
+  return list.map(item => {
+    const label = pickText(item.ru, item.en);
+    if (item.auto === "neighbors") {
+      const ids = Array.isArray(s.neighbors) ? s.neighbors : [];
+      const res = state.residents || {};
+      const d = ids.filter(id => !!res[id]).length;
+      const total = ids.length;
+      return { id: item.id, label, done: total > 0 && d >= total, countText: `${d}/${total}`, tab: "neighbors" };
+    }
+    if (item.auto === "seasonGifts") {
+      if (typeof getNeighborGiftGroups === "function") {
+        const groups = getNeighborGiftGroups().filter(g => g.origin && g.origin.key === "snowfall");
+        let d = 0, total = 0;
+        for (const g of groups) {
+          for (const tr of (g.tiers || [])) {
+            total++;
+            if (state.owned && state.owned[`ks-${g.neighbor.id}-${tr.t}`]) d++;
+          }
+        }
+        return { id: item.id, label, done: total > 0 && d >= total, countText: `${d}/${total}`, tab: "seasonGifts" };
+      }
+      return { id: item.id, label, done: false, countText: "0/36", tab: "seasonGifts" };
+    }
+    if (item.auto === "voyage" && window.PPT_VOYAGE && s.voyageZone) {
+      const islets = (window.PPT_VOYAGE.ISLETS || []).filter(x => x.zone === s.voyageZone);
+      const d = islets.filter(x => !!state.owned[`vy-visit-${x.id}`]).length;
+      const total = islets.length;
+      return { id: item.id, label, done: total > 0 && d >= total, countText: `${d}/${total}`, tab: "voyage" };
+    }
+    if (item.auto === "flowerBase" && typeof flowerData !== "undefined" && s.flowerRu) {
+      const fi = flowerData.findIndex(f => f[0] === s.flowerRu);
+      const keys = (fi >= 0 && typeof getPlannerSpeciesKeys === "function") ? getPlannerSpeciesKeys(fi).baseKeys : [];
+      const d = keys.filter(k => !!state.owned[k]).length;
+      const total = keys.length;
+      return { id: item.id, label, done: total > 0 && d >= total, countText: `${d}/${total}`, tab: "flowers", flowerRu: s.flowerRu };
+    }
+    if (item.auto === "flower" && typeof flowerData !== "undefined" && s.flowerRu) {
+      const fi = flowerData.findIndex(f => f[0] === s.flowerRu);
+      const recipes = fi >= 0 ? (flowerData[fi][3] || []) : [];
+      const d = fi >= 0 ? recipes.filter((_, j) => !!state.owned[`fl-${fi}-${j}`]).length : 0;
+      const total = recipes.length;
+      return { id: item.id, label, done: total > 0 && d >= total, countText: `${d}/${total}`, tab: "flowers", flowerRu: s.flowerRu };
+    }
+    const stateKey = `sn-${s.id}-${item.id}`;
+    return { id: item.id, label, done: !!state.owned[stateKey], countText: "", tab: "", stateKey };
+  });
+}
+
+function renderHomeSeasonHtml(nowMs) {
+  const s = window.EVENTS_DATA && window.EVENTS_DATA.season;
+  if (!s || (s.end && Date.parse(s.end) <= nowMs)) return "";
+  const rem = formatRemaining(s.end, nowMs);
+  const pillCls = countdownPillClass(rem);
+  const title = pickText(s.ru, s.en);
+  const desc = pickText(s.descRu, s.descEn);
+  const postUrl = pickText(s.urlRu, s.urlEn) || "#";
+  const startMs = s.start ? Date.parse(s.start) : NaN;
+  const endMs = s.end ? Date.parse(s.end) : NaN;
+  const hasRange = Number.isFinite(startMs) && Number.isFinite(endMs) && endMs > startMs;
+  const ratio = hasRange ? Math.max(0, Math.min(1, (nowMs - startMs) / (endMs - startMs))) : 0;
+  const pct = ratio * 100;
+  const tasks = getSeasonChecklistItems(s);
+  const tasksDone = tasks.filter(x => x.done).length;
+  const allTasksDone = tasks.length > 0 && tasksDone === tasks.length;
+  const clRatio = tasks.length ? tasksDone / tasks.length : 0;
+
+  return `
+    <section class="card home-hub-sec season-card" id="homeSeasonSec" style="--sn-c:${esc(s.color || "var(--accent)")}">
+      <div class="season-hero">
+        ${s.img ? `<img class="season-bg" src="${esc(resolveImg(s.img))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
+        <div class="season-content">
+          <div class="season-top">
+            <h2 class="season-title">${esc(title)}</h2>
+            <span class="season-badge-main">${esc(t("Current Season"))}</span>
+          </div>
+          ${desc ? `<p class="season-desc">${esc(desc)}</p>` : ""}
+          <div class="season-actions">
+            <button type="button" class="season-action-btn" data-open-season-neighbors="snowfall">${esc(t("Neighbors →"))}</button>
+            <button type="button" class="season-action-btn" data-open-season-gifts="1">${esc(t("Keepsakes →"))}</button>
+            <button type="button" class="season-action-btn" data-open-season-voyage="${esc(s.voyageZone || "h84")}">${esc(t("Starsea Voyage →"))}</button>
+            <button type="button" class="season-action-btn" ${s.flowerRu ? `data-open-season-flower="${esc(s.flowerRu)}"` : `data-open-season-tab="plants"`}>${esc(s.flowerRu ? `${pickText(s.flowerRu, "Winter Adonis")} →` : t("Plants →"))}</button>
+            <a class="season-action-link" href="${esc(postUrl)}" target="_blank" rel="noopener noreferrer">${esc(t("Official post ↗"))}</a>
+            ${s.end ? `<span class="${pillCls} season-cd" data-countdown-end="${esc(s.end)}">${esc(rem.text)}</span>` : ""}
+          </div>
+        </div>
+      </div>
+      ${allTasksDone ? `
+        <div class="season-checklist is-complete">
+          <span class="season-cl-done-ico" aria-hidden="true">✓</span>
+          <span class="season-cl-done-txt">${esc(t("All seasonal goals completed"))}</span>
+          <b class="season-cl-done-cnt">${tasksDone} / ${tasks.length}</b>
+        </div>
+      ` : (tasks.length ? `
+        <div class="season-checklist">
+          <div class="season-cl-head">
+            <span>${esc(t("Season Checklist"))}</span>
+            <b>${tasksDone} / ${tasks.length}</b>
+          </div>
+          <div class="season-cl-bar"><i style="transform:scaleX(${clRatio.toFixed(4)})"></i></div>
+          <div class="season-cl-grid">
+            ${tasks.map(it => {
+              const attr = it.flowerRu
+                ? `data-open-season-flower="${esc(it.flowerRu)}"`
+                : it.tab === "neighbors"
+                  ? `data-open-season-neighbors="snowfall"`
+                  : it.tab === "seasonGifts"
+                    ? `data-open-season-gifts="1"`
+                    : it.tab === "voyage"
+                      ? `data-open-season-voyage="${esc(s.voyageZone || "h84")}"`
+                      : it.tab
+                        ? `data-open-season-tab="${esc(it.tab)}"`
+                        : `data-season-toggle="${esc(it.stateKey)}"`;
+              return `
+                <button type="button" class="season-cl-item${it.done ? " done" : ""}" ${attr}>
+                  <span class="season-cl-box" aria-hidden="true">${it.done ? "✓" : ""}</span>
+                  <span class="season-cl-lbl">${esc(it.label)}</span>
+                  ${it.countText ? `<span class="season-cl-cnt">${esc(it.countText)}</span>` : ""}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      ` : "")}
+    </section>
+  `;
+}
 
 function renderHomeTimelineHtml(nowMs) {
   const data = window.EVENTS_DATA;
   if (!data) return "";
   const DAY = 86400000;
+  const season = data.season && data.season.start && data.season.end && Date.parse(data.season.end) > nowMs
+    ? data.season
+    : null;
   const activeBanners = (data.banners || []).filter(b => Date.parse(b.end) > nowMs);
   const activeEvents = (data.events || []).filter(e => e.type === "limited" && Date.parse(e.end) > nowMs);
-  const all = [...activeBanners, ...activeEvents];
+  const all = [...(season ? [season] : []), ...activeBanners, ...activeEvents];
   if (!all.length) {
     return `
       <div class="card home-hub-sec" id="homeTimelineCard">
@@ -18,7 +150,7 @@ function renderHomeTimelineHtml(nowMs) {
 
   const startMs = nowMs - 2 * DAY;
   const maxEnd = Math.max(...all.map(x => Date.parse(x.end)));
-  const endMs = Math.max(startMs + 14 * DAY, maxEnd + 2 * DAY);
+  const endMs = Math.min(Math.max(startMs + 14 * DAY, maxEnd + 2 * DAY), startMs + 32 * DAY);
   const span = endMs - startMs;
   const pctOf = ms => Math.max(0, Math.min(100, ((ms - startMs) / span) * 100));
   const nowPct = pctOf(nowMs);
@@ -53,16 +185,21 @@ function renderHomeTimelineHtml(nowMs) {
     const iStart = Date.parse(item.start);
     const iEnd = Date.parse(item.end);
     const hasPrev = iStart < startMs;
+    const hasNext = iEnd > endMs;
     const leftPct = pctOf(Math.max(iStart, startMs));
-    const rightPct = pctOf(iEnd);
+    const rightPct = pctOf(Math.min(iEnd, endMs));
     const widthPct = Math.max(4, rightPct - leftPct);
     const rem = formatRemaining(item.end, nowMs);
     const title = pickText(item.ru, item.en);
-    const imgPath = pickText(item.imgRu, item.imgEn);
-    const targetAttr = kind === "banner" ? `data-tl-banner="${esc(item.id)}"` : `data-tl-event="${esc(item.id)}"`;
+    const imgPath = item.img || pickText(item.imgRu, item.imgEn);
+    const targetAttr = kind === "season"
+      ? `data-tl-season="1"`
+      : kind === "banner"
+        ? `data-tl-banner="${esc(item.id)}"`
+        : `data-tl-event="${esc(item.id)}"`;
     return `
       <div class="tl-row">
-        <button type="button" class="tl-bar${hasPrev ? " has-prev" : ""}${rem.urgent ? " is-urgent" : ""}" ${targetAttr}
+        <button type="button" class="tl-bar${hasPrev ? " has-prev" : ""}${hasNext ? " has-next" : ""}${rem.urgent ? " is-urgent" : ""}" ${targetAttr}
           style="left:${leftPct.toFixed(2)}%;width:${widthPct.toFixed(2)}%;--tl-c:${esc(item.color || "var(--accent)")}"
           title="${esc(title)} · ${esc(fmtShortDate(item.end))} (${esc(rem.text)})">
           <img class="tl-bar-bg${item.containImg ? " is-contain" : ""}" src="${esc(resolveImg(imgPath))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
@@ -79,9 +216,12 @@ function renderHomeTimelineHtml(nowMs) {
   return `
     <div class="card home-hub-sec" id="homeTimelineCard">
       ${renderHomeSectionHead(t("Events & Banners Timeline"), t("Updated {d}").replace("{d}", data.updatedAt), `
-        <div class="tl-legend-items" style="font-size:11.5px;color:var(--ink-muted)">
-          <span class="tl-legend-dot"><i style="background:#a78bfa"></i>${esc(t("Banners"))} (${bSorted.length})</span>
-          <span class="tl-legend-dot"><i style="background:#f59e0b"></i>${esc(t("Events"))} (${eSorted.length})</span>
+        <div class="tl-head-right">
+          <div class="tl-legend-items" style="font-size:11.5px;color:var(--ink-muted)">
+            ${season ? `<span class="tl-legend-dot"><i style="background:${esc(season.color || "#38bdf8")}"></i>${esc(t("Season"))}</span>` : ""}
+            <span class="tl-legend-dot"><i style="background:#a78bfa"></i>${esc(t("Banners"))} (${bSorted.length})</span>
+            <span class="tl-legend-dot"><i style="background:#f59e0b"></i>${esc(t("Events"))} (${eSorted.length})</span>
+          </div>
         </div>
       `)}
       <div class="tl-scroll">
@@ -96,6 +236,7 @@ function renderHomeTimelineHtml(nowMs) {
           <div class="tl-gridlines">
             ${ticks.map(tk => `<span class="tl-gridline" style="left:${tk.p.toFixed(2)}%"></span>`).join("")}
           </div>
+          ${season ? `<div class="tl-group-lbl">${esc(t("Season"))}</div>${renderRow(season, "season")}` : ""}
           ${bSorted.length ? `<div class="tl-group-lbl">${esc(t("Banners"))}</div>${bSorted.map(b => renderRow(b, "banner")).join("")}` : ""}
           ${eSorted.length ? `<div class="tl-group-lbl">${esc(t("Events"))}</div>${eSorted.map(e => renderRow(e, "event")).join("")}` : ""}
         </div>

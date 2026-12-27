@@ -51,9 +51,31 @@ function findOmnidexItemLoc(key) {
 }
 
 let neighborFilter = "all";
+var neighborOriginFilter = "all";
+const NEIGHBOR_UNRELEASED_IDS = new Set(["frostia", "nerina"]);
+const NEIGHBOR_SEASON_IDS = new Set(["medowlyn", "rebella", "heyu"]);
 const NB_HOME_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>`;
 
+function getNeighborOrigin(n) {
+  if (NEIGHBOR_UNRELEASED_IDS.has(n.id)) {
+    return { key: "unreleased", ru: "Не вышел", en: "Unreleased", cls: "nb-orig-unreleased" };
+  }
+  const seasonIds = window.EVENTS_DATA?.season?.neighbors;
+  if ((Array.isArray(seasonIds) && seasonIds.includes(n.id)) || NEIGHBOR_SEASON_IDS.has(n.id)) {
+    return { key: "snowfall", ru: "Снежный сезон", en: "Snowfall", cls: "nb-orig-snowfall" };
+  }
+  const g = `${n.galaxyRu || ""} ${n.galaxyEn || ""}`.toLowerCase();
+  if (g.includes("хэся") || g.includes("hexia")) {
+    return { key: "hexia", ru: "Хэся", en: "Hexia", cls: "nb-orig-hexia" };
+  }
+  if (g.includes("тафис") || g.includes("taffeh")) {
+    return { key: "taffeh", ru: "Тафис", en: "Taffeh", cls: "nb-orig-taffeh" };
+  }
+  return null;
+}
+
 function toggleResidentNeighbor(id) {
+  if (NEIGHBOR_UNRELEASED_IDS.has(id)) return;
   if (!state.residents) state.residents = {};
   if (state.residents[id]) delete state.residents[id];
   else state.residents[id] = true;
@@ -75,15 +97,16 @@ function renderNeighborsQuickPickerHtml() {
   const res = state.residents || {};
   const lovedId = getDefaultFavNeighborId();
   const starSet = new Set(state.favNeighbors || []);
-  const resCnt = data.neighbors.filter(n => !!res[n.id]).length;
+  const released = data.neighbors.filter(n => !NEIGHBOR_UNRELEASED_IDS.has(n.id));
+  const resCnt = released.filter(n => !!res[n.id]).length;
   return `
     <div class="nb-quick-picker" id="nbQuickPicker">
       <div class="nb-qp-head">
         <span>${esc(t("Neighbors on your planet"))}</span>
-        <b>${resCnt} / ${data.neighbors.length}</b>
+        <b>${resCnt} / ${released.length}</b>
       </div>
       <div class="nb-qp-row">
-        ${data.neighbors.map(n => {
+        ${released.map(n => {
           const isRes = !!res[n.id];
           const isLoved = n.id === lovedId;
           const isStar = starSet.has(n.id);
@@ -108,6 +131,10 @@ function renderNeighborsListHtml() {
   const filtered = data.neighbors.filter(n => {
     if (neighborFilter === "residents" && !res[n.id]) return false;
     if (neighborFilter === "favorites" && !starSet.has(n.id)) return false;
+    if (neighborOriginFilter !== "all") {
+      const orig = getNeighborOrigin(n);
+      if (!orig || orig.key !== neighborOriginFilter) return false;
+    }
     if (!q) return true;
     if (n.ru.toLowerCase().includes(q) || n.en.toLowerCase().includes(q)) return true;
     if (n.loved.some(g => g.ru.toLowerCase().includes(q) || g.en.toLowerCase().includes(q))) return true;
@@ -127,6 +154,9 @@ function renderNeighborsListHtml() {
     }
     const ra = res[a.id] ? 1 : 0, rb = res[b.id] ? 1 : 0;
     if (ra !== rb) return rb - ra;
+    const ua = NEIGHBOR_UNRELEASED_IDS.has(a.id) ? 1 : 0;
+    const ub = NEIGHBOR_UNRELEASED_IDS.has(b.id) ? 1 : 0;
+    if (ua !== ub) return ua - ub;
     return 0;
   });
 
@@ -134,6 +164,11 @@ function renderNeighborsListHtml() {
     const isLoved = n.id === lovedId;
     const isStar = starSet.has(n.id);
     const isRes = !!res[n.id];
+    const orig = getNeighborOrigin(n);
+    const isUnreleased = orig && orig.key === "unreleased";
+    const origPill = orig
+      ? `<span class="nb-orig-pill ${orig.cls}">${esc(isEn ? orig.en : orig.ru)}</span>`
+      : "";
     const name = pickText(n.ru, n.en);
     const altName = pickText(n.en, n.ru);
     const bdayFmt = formatNeighborBirthday(n.bday);
@@ -148,14 +183,14 @@ function renderNeighborsListHtml() {
     }).join("");
 
     return `
-      <article class="neighbor-card is-clickable${isLoved ? " is-fav" : ""}${isStar ? " is-star" : ""}${isRes ? " is-res" : ""}" data-nb-card="${esc(n.id)}" data-open-nb="${esc(n.id)}" role="button" tabindex="0">
+      <article class="neighbor-card is-clickable${isLoved ? " is-fav" : ""}${isStar ? " is-star" : ""}${isRes ? " is-res" : ""}${isUnreleased ? " is-unreleased" : ""}" data-nb-card="${esc(n.id)}" data-open-nb="${esc(n.id)}" role="button" tabindex="0">
         <div class="neighbor-head">
           <img class="neighbor-avatar" src="${esc(n.img)}" alt="${esc(name)}" loading="lazy">
           <div class="neighbor-title">
             <h3 class="neighbor-name">${esc(name)}</h3>
-            <div class="neighbor-meta">${esc(altName)}${bdayFmt ? ` · ${isEn ? "Birthday" : "ДР"}: ${bdayFmt}` : ""}</div>
+            <div class="neighbor-meta">${esc(altName)}${bdayFmt ? ` · ${isEn ? "Birthday" : "ДР"}: ${bdayFmt}` : ""}${origPill ? ` ${origPill}` : ""}</div>
           </div>
-          <button type="button" class="nb-res-btn${isRes ? " active" : ""}" data-res-nb="${esc(n.id)}" onclick="event.stopPropagation()" title="${esc(t("On my planet"))}" aria-label="${esc(t("On my planet"))}" aria-pressed="${isRes}">${NB_HOME_SVG}</button>
+          ${isUnreleased ? "" : `<button type="button" class="nb-res-btn${isRes ? " active" : ""}" data-res-nb="${esc(n.id)}" onclick="event.stopPropagation()" title="${esc(t("On my planet"))}" aria-label="${esc(t("On my planet"))}" aria-pressed="${isRes}">${NB_HOME_SVG}</button>`}
           <button type="button" class="nb-star-btn${isStar ? " active" : ""}" data-star-nb="${esc(n.id)}" onclick="event.stopPropagation()" title="${esc(t("Star ★"))}" aria-label="${esc(t("Star ★"))}" aria-pressed="${isStar}">★</button>
           <button type="button" class="nb-fav-btn${isLoved ? " active" : ""}" data-loved-nb="${esc(n.id)}" onclick="event.stopPropagation()" title="${esc(t("Favorite neighbor ♥"))}" aria-label="${esc(t("Favorite neighbor ♥"))}" aria-pressed="${isLoved}">♥</button>
           <div class="trust-ctrl" onclick="event.stopPropagation()" aria-label="${esc(t("Trust"))}">
@@ -196,6 +231,32 @@ function renderNeighborDetailView(nbId) {
   const name = pickText(n.ru, n.en);
   const altName = pickText(n.en, n.ru);
   const bdayFmt = formatNeighborBirthday(n.bday);
+  const orig = getNeighborOrigin(n);
+  const origPill = orig
+    ? `<span class="nb-orig-pill ${orig.cls}">${esc(isEn ? orig.en : orig.ru)}</span>`
+    : "";
+  const nickname = window.KEEPSAKES_DATA?.nicknames?.[n.id] || "";
+  const ksNb = window.KEEPSAKES_DATA?.neighbors?.[n.id] || null;
+  const ksCurr = ksNb ? window.KEEPSAKES_DATA?.currencies?.[ksNb.archiboo] : null;
+  const ksTotalTiers = ksNb ? ksNb.tiers.length : 0;
+  const ksDoneTiers = ksNb ? ksNb.tiers.filter(tr => !!state.owned?.[`ks-${n.id}-${tr.t}`]).length : 0;
+  const ksTotalCost = ksNb ? ksNb.tiers.reduce((sum, tr) => sum + tr.cost, 0) : 0;
+  const ksLeftCost = ksNb ? ksNb.tiers.reduce((sum, tr) => sum + (state.owned?.[`ks-${n.id}-${tr.t}`] ? 0 : tr.cost), 0) : 0;
+  const ksSummaryCardHtml = ksNb && ksCurr ? `
+    <div class="card" style="margin-top:14px">
+      <div class="ks-nb-summary">
+        <div class="ks-nb-summary-info">
+          <h3 style="margin:0 0 6px;font-size:15px;font-weight:600">${esc(t("Keepsakes & Archiboo"))}</h3>
+          <div class="ks-arch-pill">
+            <img src="${esc(ksCurr.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+            <span>${esc(pickText(ksCurr.ru, ksCurr.en))}: <b>${ksLeftCost}</b> / ${ksTotalCost}</span>
+          </div>
+          <span class="ks-nb-tiers-txt">${esc(t("Tier"))} ${ksDoneTiers} / ${ksTotalTiers}</span>
+        </div>
+        <button type="button" class="btn btn-sm" data-open-nb-gifts="${esc(orig ? orig.key : "all")}">${esc(t("Open in Keepsakes →"))}</button>
+      </div>
+    </div>
+  ` : "";
   const lv = state.neighbors?.[n.id] || 0;
   const ratio = lv / 8;
   const quote = isEn ? n.quoteEn : n.quoteRu;
@@ -279,12 +340,14 @@ function renderNeighborDetailView(nbId) {
           <h2>${esc(name)}</h2>
           <div class="nb-hero-sub">${esc(altName)}</div>
           <div class="nb-facts-row">
+            ${origPill}
+            ${nickname ? `<span class="nb-fact-pill"><small>${esc(t("Nickname"))}:</small> <b>${esc(nickname)}</b></span>` : ""}
             ${bdayFmt ? `<span class="nb-fact-pill"><small>${esc(t("Birthday"))}:</small> <b>${bdayFmt}</b></span>` : ""}
             ${galaxy ? `<span class="nb-fact-pill"><small>${esc(t("Galaxy"))}:</small> <b>${esc(galaxy)}</b></span>` : ""}
             ${job ? `<span class="nb-fact-pill"><small>${esc(t("Role"))}:</small> <b>${esc(job)}</b></span>` : ""}
           </div>
         </div>
-        <button type="button" class="nb-res-btn${state.residents?.[n.id] ? " active" : ""}" data-res-nb="${esc(n.id)}" title="${esc(t("On my planet"))}" aria-label="${esc(t("On my planet"))}" aria-pressed="${!!state.residents?.[n.id]}">${NB_HOME_SVG}</button>
+        ${NEIGHBOR_UNRELEASED_IDS.has(n.id) ? "" : `<button type="button" class="nb-res-btn${state.residents?.[n.id] ? " active" : ""}" data-res-nb="${esc(n.id)}" title="${esc(t("On my planet"))}" aria-label="${esc(t("On my planet"))}" aria-pressed="${!!state.residents?.[n.id]}">${NB_HOME_SVG}</button>`}
         <button type="button" class="nb-star-btn${(state.favNeighbors || []).includes(n.id) ? " active" : ""}" data-star-nb="${esc(n.id)}" title="${esc(t("Star ★"))}" aria-label="${esc(t("Star ★"))}" aria-pressed="${(state.favNeighbors || []).includes(n.id)}">★</button>
         <button type="button" class="nb-fav-btn${getDefaultFavNeighborId() === n.id ? " active" : ""}" data-loved-nb="${esc(n.id)}" title="${esc(t("Favorite neighbor ♥"))}" aria-label="${esc(t("Favorite neighbor ♥"))}" aria-pressed="${getDefaultFavNeighborId() === n.id}">♥</button>
         <div class="trust-ctrl" aria-label="${esc(t("Trust"))}">
@@ -296,6 +359,8 @@ function renderNeighborDetailView(nbId) {
       <div class="cat-view-progress" style="margin:14px 0 0" aria-hidden="true"><i id="nbDetailBar" style="transform:scaleX(${ratio})"></i></div>
       ${quote ? `<blockquote class="nb-quote">${esc(quote)}</blockquote>` : ""}
     </div>
+
+    ${ksSummaryCardHtml}
 
     <div class="card" style="margin-top:14px">
       <h3 style="margin:0 0 12px;font-size:15px;font-weight:500">${esc(t("Loves"))} &amp; ${esc(t("Likes (tags)"))}</h3>
@@ -400,6 +465,7 @@ function bindNeighborEvents() {
     const fRes = document.getElementById("nbCntRes"); if (fRes) fRes.textContent = String(resCnt);
     const fFav = document.getElementById("nbCntFav"); if (fFav) fFav.textContent = String(favCnt);
     document.querySelectorAll("[data-nb-filter]").forEach(b => b.classList.toggle("active", b.dataset.nbFilter === neighborFilter));
+    document.querySelectorAll("[data-nb-origin]").forEach(b => b.classList.toggle("active", b.dataset.nbOrigin === neighborOriginFilter));
     const listEl = document.getElementById("neighborsList");
     if (listEl) listEl.innerHTML = renderNeighborsListHtml();
     bindNeighborEvents();
@@ -433,6 +499,21 @@ function bindNeighborEvents() {
       refreshNeighborsUi();
     };
   });
+  document.querySelectorAll("[data-nb-origin]").forEach(btn => {
+    btn.onclick = () => {
+      const o = btn.dataset.nbOrigin;
+      if (o === neighborOriginFilter) return;
+      neighborOriginFilter = o;
+      refreshNeighborsUi();
+    };
+  });
+  document.querySelectorAll("[data-open-nb-gifts]").forEach(btn => {
+    btn.onclick = () => {
+      window.giftsOriginFilter = btn.dataset.openNbGifts || "all";
+      switchActiveTab("gifts");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+  });
 }
 
 function updateNeighborStats() {
@@ -463,6 +544,11 @@ function renderNeighborsView() {
   const nbRatio = maxTotal ? curTotal / maxTotal : 0;
   const nbPct = Math.round(nbRatio * 100);
   const bdayBanner = renderBirthdayBanner();
+  const originCounts = { all: data.neighbors.length, hexia: 0, taffeh: 0, snowfall: 0, unreleased: 0 };
+  data.neighbors.forEach(nb => {
+    const o = getNeighborOrigin(nb);
+    if (o && originCounts[o.key] !== undefined) originCounts[o.key]++;
+  });
 
   const npcsHtml = data.npcs.map(np => `
     <div class="npc-card">
@@ -500,6 +586,15 @@ function renderNeighborsView() {
           <button type="button" class="home-pill${neighborFilter === "all" ? " active" : ""}" data-nb-filter="all">${esc(t("All"))}<span class="cnt">${data.neighbors.length}</span></button>
           <button type="button" class="home-pill${neighborFilter === "residents" ? " active" : ""}" data-nb-filter="residents">${esc(t("On planet"))}<span class="cnt" id="nbCntRes">${data.neighbors.filter(n => !!state.residents?.[n.id]).length}</span></button>
           <button type="button" class="home-pill${neighborFilter === "favorites" ? " active" : ""}" data-nb-filter="favorites">${esc(t("Starred ★"))}<span class="cnt" id="nbCntFav">${(state.favNeighbors || []).length}</span></button>
+        </div>
+      </div>
+      <div class="nb-origin-bar">
+        <div class="home-pills" role="tablist" aria-label="Origin filter">
+          <button type="button" class="home-pill${neighborOriginFilter === "all" ? " active" : ""}" data-nb-origin="all">${esc(t("All"))}<span class="cnt">${originCounts.all}</span></button>
+          <button type="button" class="home-pill${neighborOriginFilter === "hexia" ? " active" : ""}" data-nb-origin="hexia">${esc(t("Hexia"))}<span class="cnt">${originCounts.hexia}</span></button>
+          <button type="button" class="home-pill${neighborOriginFilter === "taffeh" ? " active" : ""}" data-nb-origin="taffeh">${esc(t("Taffeh"))}<span class="cnt">${originCounts.taffeh}</span></button>
+          <button type="button" class="home-pill${neighborOriginFilter === "snowfall" ? " active" : ""}" data-nb-origin="snowfall">${esc(t("Snowfall"))}<span class="cnt">${originCounts.snowfall}</span></button>
+          <button type="button" class="home-pill${neighborOriginFilter === "unreleased" ? " active" : ""}" data-nb-origin="unreleased">${esc(t("Unreleased"))}<span class="cnt">${originCounts.unreleased}</span></button>
         </div>
       </div>
       ${bdayBanner}
@@ -554,4 +649,400 @@ function renderNeighborsView() {
     else debouncedNbSearch();
   };
   bindNeighborEvents();
+}
+
+/* ----------------------------------------------------------
+   Dedicated Keepsake Gifts & Archiboo Page
+---------------------------------------------------------- */
+var giftsOriginFilter = "all";
+let giftsQuery = "";
+let giftsStatus = "all";
+let _neighborGiftGroupsCache = null;
+
+function getNeighborGiftGroups() {
+  if (_neighborGiftGroupsCache) return _neighborGiftGroupsCache;
+  const nd = window.NEIGHBORS_DATA;
+  const ks = window.KEEPSAKES_DATA;
+  if (!nd || !nd.neighbors || !ks || !ks.neighbors) return [];
+
+  const groups = [];
+  for (const n of nd.neighbors) {
+    const entry = ks.neighbors[n.id];
+    if (!entry || !Array.isArray(entry.tiers) || !entry.tiers.length) continue;
+    groups.push({
+      neighbor: n,
+      origin: getNeighborOrigin(n),
+      archiboo: entry.archiboo,
+      tiers: entry.tiers,
+      totalCost: entry.tiers.reduce((sum, tr) => sum + tr.cost, 0)
+    });
+  }
+  const orderRank = { snowfall: 0, hexia: 1, taffeh: 2, unreleased: 3 };
+  groups.sort((a, b) => (orderRank[a.origin?.key] ?? 9) - (orderRank[b.origin?.key] ?? 9));
+  _neighborGiftGroupsCache = groups;
+  return groups;
+}
+
+function getNeighborGiftStats() {
+  const groups = getNeighborGiftGroups();
+  const wonder = window.KEEPSAKES_DATA?.wonderSnowfall || [];
+  let done = 0, total = 0;
+  let snowLeft = 0, snowTotal = 0, whiteLeft = 0, whiteTotal = 0;
+  for (const g of groups) {
+    for (const tr of g.tiers) {
+      const ok = !!(state.owned && state.owned[`ks-${g.neighbor.id}-${tr.t}`]);
+      total++;
+      if (ok) done++;
+      if (g.archiboo === "snowspring") {
+        snowTotal += tr.cost;
+        if (!ok) snowLeft += tr.cost;
+      } else {
+        whiteTotal += tr.cost;
+        if (!ok) whiteLeft += tr.cost;
+      }
+    }
+  }
+  for (const w of wonder) {
+    total++;
+    if (state.owned && state.owned[`ks-wonder-${w.id}`]) done++;
+  }
+  return { done, total, snowLeft, snowTotal, whiteLeft, whiteTotal };
+}
+
+function renderKsRewardHtml(rw, label, isEn) {
+  if (!rw) return "";
+  const title = isEn ? rw.en : rw.ru;
+  const clickable = rw.key && rw.cat;
+  const inner = `
+    <span class="ks-rw-ico">
+      ${rw.img ? `<img src="${esc(resolveImg(rw.img))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
+    </span>
+    <span class="ks-rw-text">
+      ${label ? `<span class="ks-rw-lbl">${esc(label)}</span>` : ""}
+      <span class="ks-rw-name">${esc(title)}</span>
+    </span>
+  `;
+  if (clickable) {
+    return `<button type="button" class="ks-rw is-link" data-ks-open-cat="${esc(rw.cat)}" data-ks-open-key="${esc(rw.key)}" title="${esc(title)}">${inner}</button>`;
+  }
+  return `<div class="ks-rw">${inner}</div>`;
+}
+
+function renderGiftsListHtml() {
+  const groups = getNeighborGiftGroups();
+  const ks = window.KEEPSAKES_DATA;
+  const currencies = ks?.currencies || {};
+  const isEn = language === "en";
+  const q = giftsQuery.trim().toLowerCase();
+  const cards = [];
+
+  if (giftsOriginFilter === "all" || giftsOriginFilter === "snowfall") {
+    const wonder = ks?.wonderSnowfall || [];
+    const visWonder = wonder.filter(w => {
+      const done = !!(state.owned && state.owned[`ks-wonder-${w.id}`]);
+      if (giftsStatus === "todo" && done) return false;
+      if (giftsStatus === "done" && !done) return false;
+      if (!q) return true;
+      return w.ru.toLowerCase().includes(q) || w.en.toLowerCase().includes(q) || "wonder".includes(q) || "чудес".includes(q);
+    });
+    if (visWonder.length) {
+      const wDone = wonder.filter(w => !!(state.owned && state.owned[`ks-wonder-${w.id}`])).length;
+      const wLeft = wonder.reduce((s, w) => s + (state.owned?.[`ks-wonder-${w.id}`] ? 0 : w.cost), 0);
+      const mira = currencies.mirabell || {};
+      cards.push(`
+        <article class="set-card" data-gifts-wonder="1">
+          <div class="set-head">
+            <div class="gifts-nb-head">
+              <img class="gifts-nb-ava is-curr" src="${esc(mira.img || "")}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              <div>
+                <div class="set-title-row" style="gap:8px">
+                  <span class="gifts-nb-link" style="cursor:default">${esc(t("Wonder Keepsakes"))}</span>
+                  <span class="nb-orig-pill nb-orig-snowfall">${esc(t("Snowfall"))}</span>
+                </div>
+                <div class="set-meta">
+                  <span class="ks-arch-inline"><img src="${esc(mira.img || "")}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">${esc(t("Archiboo left"))}: <b>${wLeft}</b> / ${wonder.length} ${esc(pickText(mira.ru, mira.en))}</span>
+                </div>
+              </div>
+            </div>
+            <div class="set-actions">
+              <span class="species-count num${wDone === wonder.length ? " complete" : ""}">${wDone} / ${wonder.length}</span>
+            </div>
+          </div>
+          <div class="ks-grid">
+            ${visWonder.map(w => {
+              const key = `ks-wonder-${w.id}`;
+              const done = !!(state.owned && state.owned[key]);
+              return `
+                <div class="ks-tier${done ? " done" : ""}" data-ks-card="${esc(key)}" role="button" tabindex="0">
+                  <div class="ks-tier-head">
+                    <span class="ks-tier-badge">${esc(t("Chapter"))} ${w.ch}</span>
+                    <span class="ks-cost-pill"><img src="${esc(mira.img || "")}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">×${w.cost}</span>
+                    <label class="check-hit ks-check"><input type="checkbox" data-ks-key="${esc(key)}" ${done ? "checked" : ""}></label>
+                  </div>
+                  <div class="ks-tier-body">
+                    ${renderKsRewardHtml(w, "", isEn)}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </article>
+      `);
+    }
+  }
+
+  for (const g of groups) {
+    if (giftsOriginFilter !== "all" && g.origin?.key !== giftsOriginFilter) continue;
+    const n = g.neighbor;
+    const curr = currencies[g.archiboo] || {};
+    const nbMatches = !q || n.ru.toLowerCase().includes(q) || n.en.toLowerCase().includes(q);
+    const visTiers = g.tiers.filter(tr => {
+      const done = !!(state.owned && state.owned[`ks-${n.id}-${tr.t}`]);
+      if (giftsStatus === "todo" && done) return false;
+      if (giftsStatus === "done" && !done) return false;
+      if (nbMatches) return true;
+      const hay = [tr.free?.ru, tr.free?.en, tr.pass?.ru, tr.pass?.en].filter(Boolean).join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+    if (!visTiers.length) continue;
+
+    const nbDone = g.tiers.filter(tr => !!(state.owned && state.owned[`ks-${n.id}-${tr.t}`])).length;
+    const nbTotal = g.tiers.length;
+    const nbLeftCost = g.tiers.reduce((s, tr) => s + (state.owned?.[`ks-${n.id}-${tr.t}`] ? 0 : tr.cost), 0);
+    const ratio = nbTotal ? nbDone / nbTotal : 0;
+    const origPill = g.origin
+      ? `<span class="nb-orig-pill ${g.origin.cls}">${esc(isEn ? g.origin.en : g.origin.ru)}</span>`
+      : "";
+    const nbName = pickText(n.ru, n.en);
+    const nick = ks?.nicknames?.[n.id] || "";
+
+    cards.push(`
+      <article class="set-card" id="gifts-nb-${esc(n.id)}" data-gifts-nb="${esc(n.id)}">
+        <div class="set-head">
+          <div class="gifts-nb-head">
+            <img class="gifts-nb-ava" src="${esc(n.img)}" alt="${esc(nbName)}" loading="lazy">
+            <div>
+              <div class="set-title-row" style="gap:8px">
+                <button type="button" class="gifts-nb-link" data-gifts-open-nb="${esc(n.id)}">${esc(nbName)}</button>
+                ${origPill}
+              </div>
+              <div class="set-meta">
+                <span>${esc(isEn ? n.ru : n.en)}${nick ? ` · «${esc(nick)}»` : ""}</span>
+                <span class="ks-arch-inline"><img src="${esc(curr.img || "")}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">${esc(t("Archiboo left"))}: <b>${nbLeftCost}</b> / ${g.totalCost}</span>
+              </div>
+            </div>
+          </div>
+          <div class="set-actions">
+            <div class="mini-bar"><i style="transform:scaleX(${ratio})"></i></div>
+            <span class="species-count num${nbDone === nbTotal ? " complete" : ""}">${nbDone} / ${nbTotal}</span>
+            <button type="button" class="btn btn-sm" data-gifts-toggle-nb="${esc(n.id)}">${esc(nbDone === nbTotal ? t("Clear") : t("Mark all"))}</button>
+          </div>
+        </div>
+        <div class="ks-grid">
+          ${visTiers.map(tr => {
+            const key = `ks-${n.id}-${tr.t}`;
+            const done = !!(state.owned && state.owned[key]);
+            const hasBoth = tr.free && tr.pass;
+            return `
+              <div class="ks-tier${done ? " done" : ""}${tr.passOnly ? " is-pass-only" : ""}" data-ks-card="${esc(key)}" role="button" tabindex="0">
+                <div class="ks-tier-head">
+                  <span class="ks-tier-badge">${esc(t("Tier"))} ${tr.t}</span>
+                  <span class="ks-cost-pill">
+                    <img src="${esc(curr.img || "")}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+                    ×${tr.cost}
+                    ${tr.again ? `<small>(${esc(t("Repurchase"))} ×${tr.again})</small>` : ""}
+                  </span>
+                  <label class="check-hit ks-check"><input type="checkbox" data-ks-key="${esc(key)}" ${done ? "checked" : ""}></label>
+                </div>
+                <div class="ks-tier-body${hasBoth ? " has-both" : ""}">
+                  ${tr.free ? renderKsRewardHtml(tr.free, hasBoth ? t("Free") : "", isEn) : ""}
+                  ${tr.pass ? renderKsRewardHtml(tr.pass, t("Pass"), isEn) : ""}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </article>
+    `);
+  }
+
+  return cards.join("") || `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("No matching entries"))}</div></div>`;
+}
+
+function updateGiftsProgressUi() {
+  const st = getNeighborGiftStats();
+  const ratio = st.total ? st.done / st.total : 0;
+  const txt = document.getElementById("giftsProgText");
+  const bar = document.getElementById("giftsProgBar");
+  const pct = document.getElementById("giftsProgPct");
+  if (txt) txt.textContent = `${st.done} / ${st.total}`;
+  if (bar) bar.style.transform = `scaleX(${ratio})`;
+  if (pct) pct.textContent = `${Math.round(ratio * 100)}%`;
+  const sl = document.getElementById("ksSnowLeft"); if (sl) sl.textContent = String(st.snowLeft);
+  const wl = document.getElementById("ksWhiteLeft"); if (wl) wl.textContent = String(st.whiteLeft);
+  renderStats();
+  renderTabs();
+}
+
+function bindGiftsEvents() {
+  const listEl = document.getElementById("giftsList");
+  if (!listEl) return;
+
+  const rerender = () => {
+    updateGiftsProgressUi();
+    listEl.innerHTML = renderGiftsListHtml();
+    bindGiftsEvents();
+  };
+
+  listEl.querySelectorAll("[data-ks-key]").forEach(inp => {
+    inp.onclick = e => e.stopPropagation();
+    inp.onchange = () => {
+      const key = inp.dataset.ksKey;
+      if (inp.checked) state.owned[key] = true;
+      else delete state.owned[key];
+      save();
+      rerender();
+    };
+  });
+
+  listEl.querySelectorAll("[data-ks-card]").forEach(card => {
+    card.onclick = e => {
+      if (e.target.closest("label, input, button")) return;
+      const key = card.dataset.ksCard;
+      const next = !state.owned[key];
+      if (next) state.owned[key] = true;
+      else delete state.owned[key];
+      save();
+      rerender();
+    };
+    card.onkeydown = e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        card.click();
+      }
+    };
+  });
+
+  listEl.querySelectorAll("[data-ks-open-key]").forEach(btn => {
+    btn.onclick = e => {
+      e.stopPropagation();
+      const cat = btn.dataset.ksOpenCat;
+      const key = btn.dataset.ksOpenKey;
+      const loc = findOmnidexItemLoc(key);
+      openItemModal(loc ? loc.catId : cat, loc ? loc.setId : "", key);
+    };
+  });
+
+  listEl.querySelectorAll("[data-gifts-toggle-nb]").forEach(btn => {
+    btn.onclick = () => {
+      const g = getNeighborGiftGroups().find(x => x.neighbor.id === btn.dataset.giftsToggleNb);
+      if (!g) return;
+      const allDone = g.tiers.every(tr => !!(state.owned && state.owned[`ks-${g.neighbor.id}-${tr.t}`]));
+      g.tiers.forEach(tr => {
+        const k = `ks-${g.neighbor.id}-${tr.t}`;
+        if (allDone) delete state.owned[k];
+        else state.owned[k] = true;
+      });
+      save();
+      rerender();
+    };
+  });
+
+  listEl.querySelectorAll("[data-gifts-open-nb]").forEach(btn => {
+    btn.onclick = () => {
+      activeNeighborId = btn.dataset.giftsOpenNb;
+      switchActiveTab("neighbors");
+    };
+  });
+}
+
+function renderGiftsView() {
+  const groups = getNeighborGiftGroups();
+  const st = getNeighborGiftStats();
+  const currencies = window.KEEPSAKES_DATA?.currencies || {};
+  const snowCurr = currencies.snowspring || {};
+  const whiteCurr = currencies.white || {};
+  const ratio = st.total ? st.done / st.total : 0;
+  const origCounts = { all: groups.length, snowfall: 0, hexia: 0, taffeh: 0 };
+  for (const g of groups) {
+    if (g.origin && origCounts[g.origin.key] !== undefined) origCounts[g.origin.key]++;
+  }
+
+  document.getElementById("content").innerHTML = `
+    <div class="card" style="margin-bottom:16px">
+      <div class="section-head">
+        <div class="cat-header">
+          <div class="cat-icon-box">${renderCatIcon("gifts")}</div>
+          <div>
+            <h2>${esc(t("Keepsakes"))}</h2>
+            <p>${esc(t("Furniture and souvenirs gifted by neighbors"))}</p>
+          </div>
+        </div>
+      </div>
+      <div class="cat-view-prog-row">
+        <b class="num" id="giftsProgText">${st.done} / ${st.total}</b>
+        <div class="cat-view-progress" aria-hidden="true"><i id="giftsProgBar" style="transform:scaleX(${ratio})"></i></div>
+        <span class="num" id="giftsProgPct">${st.total ? Math.round(ratio * 100) : 0}%</span>
+      </div>
+      <div class="ks-summary-row">
+        <div class="ks-arch-pill">
+          <img src="${esc(snowCurr.img || "")}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+          <span>${esc(pickText(snowCurr.ru, snowCurr.en))}: <b id="ksSnowLeft">${st.snowLeft}</b> / ${st.snowTotal}</span>
+        </div>
+        <div class="ks-arch-pill">
+          <img src="${esc(whiteCurr.img || "")}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+          <span>${esc(pickText(whiteCurr.ru, whiteCurr.en))}: <b id="ksWhiteLeft">${st.whiteLeft}</b> / ${st.whiteTotal}</span>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="search-box">
+          ${ICONS.search}
+          <input id="giftsSearch" class="input" type="search" value="${esc(giftsQuery)}" placeholder="${esc(t("Search gift or neighbor"))}">
+        </div>
+        <div class="home-pills" role="tablist" aria-label="Status filter">
+          <button type="button" class="home-pill${giftsStatus === "all" ? " active" : ""}" data-gifts-status="all">${esc(t("All"))}</button>
+          <button type="button" class="home-pill${giftsStatus === "todo" ? " active" : ""}" data-gifts-status="todo">${esc(t("Remaining"))}</button>
+          <button type="button" class="home-pill${giftsStatus === "done" ? " active" : ""}" data-gifts-status="done">${esc(t("Collected"))}</button>
+        </div>
+      </div>
+      <div class="nb-origin-bar">
+        <div class="home-pills" role="tablist" aria-label="Origin filter">
+          <button type="button" class="home-pill${giftsOriginFilter === "all" ? " active" : ""}" data-gifts-origin="all">${esc(t("All"))}<span class="cnt">${origCounts.all}</span></button>
+          <button type="button" class="home-pill${giftsOriginFilter === "snowfall" ? " active" : ""}" data-gifts-origin="snowfall">${esc(t("Snowfall"))}<span class="cnt">${origCounts.snowfall}</span></button>
+          <button type="button" class="home-pill${giftsOriginFilter === "hexia" ? " active" : ""}" data-gifts-origin="hexia">${esc(t("Hexia"))}<span class="cnt">${origCounts.hexia}</span></button>
+          <button type="button" class="home-pill${giftsOriginFilter === "taffeh" ? " active" : ""}" data-gifts-origin="taffeh">${esc(t("Taffeh"))}<span class="cnt">${origCounts.taffeh}</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="giftsList">${renderGiftsListHtml()}</div>
+  `;
+
+  const refreshGiftsList = () => {
+    const el = document.getElementById("giftsList");
+    if (!el) return;
+    el.innerHTML = renderGiftsListHtml();
+    bindGiftsEvents();
+  };
+  const debouncedSearch = debounce(refreshGiftsList, 100);
+  document.getElementById("giftsSearch").oninput = e => {
+    giftsQuery = e.target.value;
+    if (!giftsQuery) refreshGiftsList();
+    else debouncedSearch();
+  };
+  document.querySelectorAll("[data-gifts-status]").forEach(btn => {
+    btn.onclick = () => {
+      giftsStatus = btn.dataset.giftsStatus;
+      document.querySelectorAll("[data-gifts-status]").forEach(b => b.classList.toggle("active", b.dataset.giftsStatus === giftsStatus));
+      refreshGiftsList();
+    };
+  });
+  document.querySelectorAll("[data-gifts-origin]").forEach(btn => {
+    btn.onclick = () => {
+      giftsOriginFilter = btn.dataset.giftsOrigin;
+      document.querySelectorAll("[data-gifts-origin]").forEach(b => b.classList.toggle("active", b.dataset.giftsOrigin === giftsOriginFilter));
+      refreshGiftsList();
+    };
+  });
+  bindGiftsEvents();
 }

@@ -2,7 +2,7 @@
 import { readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { HUB_LINKS, CODES, MANUAL_EVENTS, BANNER_OVERRIDES } from "./manual-content.mjs";
+import { HUB_LINKS, CURRENT_SEASON, CODES, MANUAL_EVENTS, BANNER_OVERRIDES } from "./manual-content.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUT = path.join(ROOT, "data", "events.js");
@@ -408,9 +408,13 @@ async function main() {
     .filter(banner => Date.parse(banner.end) > nowMs);
   const events = buildEvents(MANUAL_EVENTS, eventsRu, eventsEn, nowMs);
   const news = buildNews(announcementsRu, announcementsEn);
+  const season = CURRENT_SEASON && (!CURRENT_SEASON.end || Date.parse(CURRENT_SEASON.end) > nowMs)
+    ? CURRENT_SEASON
+    : null;
   const data = {
     updatedAt: now.toISOString().slice(0, 10),
     hubLinks: HUB_LINKS,
+    season,
     banners,
     events,
     news,

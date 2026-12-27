@@ -66,6 +66,7 @@ function renderContent() {
   if (active === "home") renderHomeView();
   else if (active === "flowers") renderFlowerView();
   else if (active === "neighbors") renderNeighborsView();
+  else if (active === "gifts") renderGiftsView();
   else if (active === "voyage") renderVoyageView();
   else if (active === "games") renderGamesView();
   else if (cat) renderCategoryView(cat);

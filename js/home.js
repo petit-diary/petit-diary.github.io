@@ -65,6 +65,65 @@ function bindHomeHubEvents() {
     btn.onclick = () => openCatalogGacha(btn.dataset.openGacha);
   });
 
+  content.querySelectorAll("[data-open-season-tab]").forEach(btn => {
+    btn.onclick = () => switchActiveTab(btn.dataset.openSeasonTab);
+  });
+
+  content.querySelectorAll("[data-open-season-neighbors]").forEach(btn => {
+    btn.onclick = () => {
+      activeNeighborId = "";
+      neighborFilter = "all";
+      window.neighborOriginFilter = btn.dataset.openSeasonNeighbors || "all";
+      switchActiveTab("neighbors");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+  });
+
+  content.querySelectorAll("[data-open-season-gifts]").forEach(btn => {
+    btn.onclick = () => {
+      window.giftsOriginFilter = "snowfall";
+      switchActiveTab("gifts");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+  });
+
+  content.querySelectorAll("[data-open-season-voyage]").forEach(btn => {
+    btn.onclick = () => {
+      const zoneId = btn.dataset.openSeasonVoyage;
+      if (zoneId && window.PPT_VOYAGE?.selectZone) {
+        window.PPT_VOYAGE.selectZone(zoneId);
+      }
+      switchActiveTab("voyage");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+  });
+
+  content.querySelectorAll("[data-tl-season]").forEach(btn => {
+    btn.onclick = () => scrollToHomeTarget("homeSeasonSec");
+  });
+
+  content.querySelectorAll("[data-open-season-flower]").forEach(btn => {
+    btn.onclick = () => {
+      const name = btn.dataset.openSeasonFlower;
+      const query = pickText(name, "Winter Adonis") || "Горицвет";
+      switchActiveTab("plants");
+      itemQuery = query;
+      colStatus = "all";
+      tabSharedFilters.plants = { itemQuery, itemSub: "", colStatus };
+      renderContent();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+  });
+
+  content.querySelectorAll("[data-season-toggle]").forEach(btn => {
+    btn.onclick = () => {
+      const key = btn.dataset.seasonToggle;
+      state.owned[key] = !state.owned[key];
+      save();
+      replaceHomePart("homeSeasonSec", renderHomeSeasonHtml(Date.now()));
+    };
+  });
+
   const codesToggle = document.getElementById("codesExpandBtn");
   if (codesToggle) {
     codesToggle.onclick = () => {
@@ -159,6 +218,7 @@ function renderHomeView() {
 
     ${renderBirthdayBanner('id="homeBdayBanner" style="margin-bottom:16px;margin-top:0;cursor:pointer"')}
     <div id="homePromoBannerArea">${renderHomePromoBannerHtml(nowMs)}</div>
+    ${renderHomeSeasonHtml(nowMs)}
     ${renderHomeTimelineHtml(nowMs)}
     ${renderHomeCalcAreaHtml()}
     ${renderHomeBannersHtml(nowMs)}

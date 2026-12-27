@@ -86,13 +86,13 @@ function sanitizeProfile(raw) {
   return { nick, avatar, starCode, cardBg, favNeighbor, galaxy, planetName };
 }
 
-const DEFAULT_PHONE_ORDER = ["flowers", "plants", "creatures", "neighbors", "achievements", "cooking", "voyage", "games", "clothing", "furniture", "other", "sources"];
+const DEFAULT_PHONE_ORDER = ["flowers", "plants", "creatures", "neighbors", "achievements", "cooking", "voyage", "games", "clothing", "furniture", "other", "gifts"];
 function normalizePhoneOrder(rawArr) {
   const valid = new Set(DEFAULT_PHONE_ORDER);
   const out = [];
   if (Array.isArray(rawArr)) {
     for (const rawId of rawArr) {
-      const id = rawId === "share" ? "voyage" : rawId;
+      const id = rawId === "share" ? "voyage" : (rawId === "sources" ? "gifts" : rawId);
       if (typeof id === "string" && valid.has(id) && !out.includes(id)) out.push(id);
     }
   }

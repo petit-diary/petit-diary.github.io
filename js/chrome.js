@@ -88,6 +88,15 @@ function applyChromeText() {
   document.getElementById("syncNow").textContent = t("Sync now");
   document.getElementById("authMessage").textContent = t("Email verification may be required after registration");
   document.getElementById("footerNote").textContent = t("Fan-made companion for Petit Planet. Not affiliated with HoYoverse.");
+  const fsEl = document.getElementById("footerSourcesLink");
+  if (fsEl) {
+    fsEl.textContent = t("Sources");
+    fsEl.onclick = e => {
+      e.preventDefault();
+      switchActiveTab("sources");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+  }
   const fpEl = document.getElementById("footerPrivacyLink"); if (fpEl) fpEl.textContent = t("Privacy");
   const ftEl = document.getElementById("footerTermsLink"); if (ftEl) ftEl.textContent = t("Terms");
   if (typeof renderVisitCount === "function") renderVisitCount();

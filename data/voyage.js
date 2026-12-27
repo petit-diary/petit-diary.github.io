@@ -784,18 +784,10 @@
     const starRatio = total.maxStars ? total.stars / total.maxStars : 0;
     const zoneCreRatio = zoneCreatures.length ? zoneCreDone / zoneCreatures.length : 0;
 
-    // Zone info chips (chest set or Snowfall neighbors)
+    // Zone info chips (chest set)
     let zoneExtraHtml = "";
     if (zone.chestSetRu) {
       zoneExtraHtml = `<span class="vy-prep-chip">${tLocal(isEn, "Сет из сундуков:", "Chest set:")} <b>${esc(isEn ? zone.chestSetEn : zone.chestSetRu)}</b></span>`;
-    } else if (zone.eventNeighbors && zone.eventNeighbors.length) {
-      const nd = api.getNeighbors ? api.getNeighbors() : window.NEIGHBORS_DATA;
-      const nbChips = zone.eventNeighbors.map(nid => {
-        const nb = nd && nd.neighbors ? nd.neighbors.find(x => x.id === nid) : null;
-        if (!nb) return "";
-        return `<button type="button" class="vy-mini-nb" data-vy-nb="${esc(nid)}"><img src="${esc(nb.img)}" alt="" loading="lazy"><span>${esc(isEn ? nb.en : nb.ru)}</span></button>`;
-      }).join("");
-      zoneExtraHtml = `<span class="vy-prep-chip vy-prep-nbs"><span>${tLocal(isEn, "Соседи сектора:", "Zone neighbors:")}</span>${nbChips}</span>`;
     }
 
     // Map pins for active zone

@@ -7,6 +7,69 @@ window.EVENTS_DATA = {
     "siteRu": "https://planet.hoyoverse.com/ru-ru/news",
     "siteEn": "https://planet.hoyoverse.com/en-us/news"
   },
+  "season": {
+    "id": "season-snowfall",
+    "ru": "Снежный сезон",
+    "en": "Season of Snowfall",
+    "subtitleRu": "Текущий сезон",
+    "subtitleEn": "Current Season",
+    "start": "2026-12-04T06:00:00+08:00",
+    "end": "2027-02-24T05:29:59+08:00",
+    "descRu": "Временные соседи сектора Хэся H84 (Мэдоулин, Ребелла, Хэюй), 12 зимних островков Астровояжа и сезонный цветок Горицвет.",
+    "descEn": "Limited-time Hexia H84 neighbors (Medowlyn, Rebella, Heyu), 12 snowy Starsea Voyage islets, and the seasonal Winter Adonis flower.",
+    "tagsRu": [
+      "Соседи H84",
+      "12 островков",
+      "Горицвет"
+    ],
+    "tagsEn": [
+      "H84 Neighbors",
+      "12 Islets",
+      "Winter Adonis"
+    ],
+    "img": "assets/cards/snowfall.webp",
+    "urlRu": "https://planet.hoyoverse.com/ru-ru/news?detail=168255",
+    "urlEn": "https://planet.hoyoverse.com/en-us/news?detail=168255",
+    "voyageZone": "h84",
+    "flowerRu": "Горицвет",
+    "neighbors": [
+      "medowlyn",
+      "rebella",
+      "heyu"
+    ],
+    "giftSets": [
+      "s28",
+      "s38",
+      "s41"
+    ],
+    "color": "#38bdf8",
+    "checklist": [
+      {
+        "id": "neighbors",
+        "ru": "Пригласить сезонных соседей",
+        "en": "Invite seasonal neighbors",
+        "auto": "neighbors"
+      },
+      {
+        "id": "gifts",
+        "ru": "Получить памятные подарки от соседей",
+        "en": "Get keepsake gifts from neighbors",
+        "auto": "seasonGifts"
+      },
+      {
+        "id": "h84",
+        "ru": "Посетить зимние островки H84",
+        "en": "Visit snowy H84 islets",
+        "auto": "voyage"
+      },
+      {
+        "id": "flower",
+        "ru": "Собрать семена Горицвета",
+        "en": "Collect Winter Adonis seeds",
+        "auto": "flowerBase"
+      }
+    ]
+  },
   "banners": [
     {
       "id": "p300001",
