@@ -125,7 +125,7 @@ const I18N_RU = {
   "Visit Galactic Bazaar": "Посетить Галактический Базар",
   "Complete Daily Footprints": "Выполнить ежедневные следы",
   "Buy 3 Star Anchors": "Купить 3 Звёздных якоря",
-  "Water flowers, crops & Luca Arbor": "Полить цветы, посевы и дерево Луки",
+  "Water flowers & crops": "Полить цветы и посевы",
   "Check Glenn's Greenmarket & shops": "Проверить лавку Гленна и магазины",
   "Complete StarDash deliveries": "Выполнить доставки StarDash",
   "Talk to neighbors & give gifts": "Поговорить с соседями и подарить подарки",

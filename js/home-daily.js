@@ -7,7 +7,7 @@ const DAILY_DEFAULT_TASKS = [
   { id: "galactic_bazaar", labelKey: "Visit Galactic Bazaar" },
   { id: "daily_footprints", labelKey: "Complete Daily Footprints" },
   { id: "star_anchors", labelKey: "Buy 3 Star Anchors" },
-  { id: "water_flowers", labelKey: "Water flowers, crops & Luca Arbor" },
+  { id: "water_flowers", labelKey: "Water flowers & crops" },
   { id: "glenn_shops", labelKey: "Check Glenn's Greenmarket & shops" },
   { id: "stardash", labelKey: "Complete StarDash deliveries" },
   { id: "talk_neighbors", labelKey: "Talk to neighbors & give gifts" },
@@ -150,6 +150,9 @@ function renderTopbarDailyUi() {
     drop.style.top = "";
   }
 
+  const prevList = drop.querySelector(".tbd-list");
+  const prevScrollTop = prevList ? prevList.scrollTop : 0;
+
   drop.innerHTML = `
     <div class="tbd-head">
       <div class="tbd-title-wrap">
@@ -179,6 +182,9 @@ function renderTopbarDailyUi() {
       <button type="button" class="btn btn-sm tbd-edit-btn" id="tbdEditBtn">${esc(t("Edit"))}</button>
     </div>
   `;
+
+  const nextList = drop.querySelector(".tbd-list");
+  if (nextList && prevScrollTop) nextList.scrollTop = prevScrollTop;
 
   const allBtn = document.getElementById("tbdToggleAllBtn");
   if (allBtn) {
