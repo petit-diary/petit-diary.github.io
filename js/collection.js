@@ -884,6 +884,14 @@ function renderSetCardHtml(catId, s, visibleItems, ctx) {
             if (showPriceBadge && m.pr) tags.push(`<span class="col-tag t-price num">${m.pr}</span>`);
           }
           const tagsHtml = tags.length ? `<span class="col-tags">${tags.join("")}</span>` : "";
+          const fRec = (isFurniture && window.FURNITURE_RECIPES) ? window.FURNITURE_RECIPES[key] : null;
+          const craftRowHtml = (fRec && Array.isArray(fRec.ings) && fRec.ings.length)
+            ? `<span class="col-craft-row">${fRec.ings.map(([mEn, qty]) => {
+                const mat = window.FURNITURE_MATERIALS?.[mEn] || { ru: mEn, en: mEn, img: "" };
+                const mName = isEn ? mat.en : mat.ru;
+                return `<span class="col-craft-chip" title="${esc(mName)} ×${qty}">${mat.img ? `<img src="${esc(mat.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}×${qty}</span>`;
+              }).join("")}</span>`
+            : "";
           return `
             <div class="col-item ${done ? "done" : ""}" data-col-item="${esc(key)}" data-open-cat="${esc(catId)}" data-open-set="${esc(s.id)}" data-open-key="${esc(key)}" role="button" tabindex="0">
               <span class="col-icon${icoAccent}" aria-hidden="true">
@@ -893,6 +901,7 @@ function renderSetCardHtml(catId, s, visibleItems, ctx) {
                 <span class="col-name">${esc(name)}</span>
                 ${achSub ? `<span class="col-sub">${esc(achSub)}</span>` : ""}
                 ${tagsHtml}
+                ${craftRowHtml}
               </span>
               <span class="col-right">
                 <button type="button" class="wish-btn${wished ? " active" : ""}" data-wish-key="${esc(key)}" title="${esc(wished ? t("Wishlisted") : t("Wishlist"))}" aria-label="${esc(t("Wishlist"))}">♥</button>

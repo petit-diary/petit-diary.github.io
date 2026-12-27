@@ -3,10 +3,11 @@
   display:flex;
   align-items:center;
   gap:10px;
-  padding:10px 12px;
-  border-radius:var(--radius-sm);
-  border:1px solid var(--border);
-  background-color:var(--surface-raised);
+  padding:10px 14px;
+  border-radius:18px;
+  border:1.5px solid var(--border);
+  background-color:var(--surface);
+  box-shadow:0 4px 0 var(--card-lip),var(--shadow-sm);
   margin-top:12px;
   font-size:13px;
   color:var(--ink);
@@ -26,10 +27,11 @@
   gap:12px;
 }
 .neighbor-card{
-  background-color:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius-md);
+  background-color:var(--surface-raised);
+  border:1.5px solid var(--border);
+  border-radius:18px;
   padding:16px;
+  box-shadow:0 3px 0 var(--card-lip);
   display:flex;
   flex-direction:column;
   gap:12px;
@@ -52,8 +54,9 @@
 }
 .neighbor-title{min-width:0;flex:1}
 .neighbor-name{
-  font-size:15px;
-  font-weight:500;
+  font-family:var(--font-display);
+  font-size:16px;
+  font-weight:700;
   color:var(--ink);
   margin:0;
 }
@@ -169,9 +172,10 @@
   align-items:center;
   gap:10px;
   padding:12px;
-  border-radius:var(--radius-md);
-  border:1px solid var(--border);
-  background-color:var(--surface);
+  border-radius:18px;
+  border:1.5px solid var(--border);
+  background-color:var(--surface-raised);
+  box-shadow:0 3px 0 var(--card-lip);
 }
 .npc-card img{
   width:44px;
@@ -347,7 +351,7 @@
   border:2px solid var(--border-strong);background-color:var(--surface-raised);flex-shrink:0;
 }
 .nb-hero-info{min-width:0;flex:1}
-.nb-hero-info h2{margin:0;font-size:22px;font-weight:600;color:var(--ink)}
+.nb-hero-info h2{margin:0;font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--ink)}
 .nb-hero-sub{font-size:13px;color:var(--ink-secondary);margin-top:2px}
 .nb-quote{
   margin:12px 0 0;padding:10px 14px;border-left:2px solid var(--accent-border);
@@ -597,9 +601,9 @@
   border:0;
   background:transparent;
   padding:0;
-  font:inherit;
-  font-size:16px;
-  font-weight:600;
+  font-family:var(--font-display);
+  font-size:17px;
+  font-weight:700;
   color:var(--ink);
   cursor:pointer;
   text-align:left;
@@ -693,15 +697,16 @@
   display:flex;
   flex-direction:column;
   gap:7px;
-  padding:9px 10px;
-  border-radius:var(--radius-sm);
-  border:1px solid var(--border);
-  background:var(--surface);
+  padding:10px 11px;
+  border-radius:16px;
+  border:1.5px solid var(--border);
+  background:var(--surface-raised);
+  box-shadow:0 3px 0 var(--card-lip);
   cursor:pointer;
   min-width:0;
-  transition:border-color 140ms var(--ease),background-color 140ms var(--ease);
+  transition:border-color 140ms var(--ease),background-color 140ms var(--ease),transform 120ms var(--ease);
 }
-.ks-tier:hover{border-color:var(--border-strong)}
+.ks-tier:hover{border-color:var(--accent-border);transform:translateY(-1px)}
 .ks-tier.done{
   border-color:var(--accent-border);
   background:var(--surface-raised);

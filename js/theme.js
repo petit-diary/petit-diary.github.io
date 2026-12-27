@@ -138,34 +138,33 @@ const SKY_KEYFRAMES = [
 ];
 
 const UI_FRAMES = [
-  { p: 0,   bg: "#0f1f22",    surf: "rgba(20,39,43,0.88)",    raised: "rgba(28,53,58,0.92)",    deep: "rgba(13,27,30,0.86)",    top: "rgba(14,29,32,0.86)",    acc: "#52d6a4", line: "#b0e2d2", lineA: [0.14,0.26,0.12] },
-  { p: 20,  bg: "#0a181e",    surf: "rgba(14,32,38,0.84)",    raised: "rgba(22,46,54,0.90)",    deep: "rgba(8,20,25,0.84)",     top: "rgba(10,25,31,0.84)",    acc: "#4cd4bc", line: "#a8e0dc", lineA: [0.14,0.25,0.11] },
-  { p: 35,  bg: "#1a1e2a",    surf: "rgba(34,38,52,0.84)",    raised: "rgba(46,50,66,0.90)",    deep: "rgba(20,24,34,0.82)",    top: "rgba(24,28,40,0.82)",    acc: "#ec9668",line: "#f2e0da", lineA: [0.13,0.24,0.12] },
-  { p: 44,  bg: "#3a3040",    surf: "rgba(66,54,72,0.85)",    raised: "rgba(82,66,86,0.90)",    deep: "rgba(48,38,54,0.82)",    top: "rgba(58,48,64,0.82)",    acc: "#ee9e6c",line: "#f8e2dc", lineA: [0.15,0.26,0.13] },
-  { p: 48,  bg: "#645666",  surf: "rgba(110,94,110,0.86)",  raised: "rgba(126,108,124,0.90)", deep: "rgba(86,72,88,0.82)",    top: "rgba(100,86,102,0.84)",  acc: "#e68864",line: "#ffeee6", lineA: [0.18,0.30,0.14] },
-  { p: 52,  bg: "#b8aeae", surf: "rgba(194,184,182,0.88)", raised: "rgba(206,196,192,0.92)", deep: "rgba(170,160,160,0.80)", top: "rgba(190,180,178,0.86)", acc: "#c46050",  line: "#423632", lineA: [0.14,0.24,0.12] },
-  { p: 56,  bg: "#e0dcd4", surf: "rgba(234,230,222,0.90)", raised: "rgba(226,222,212,0.93)", deep: "rgba(214,208,198,0.78)", top: "rgba(236,232,224,0.86)", acc: "#18664c", line: "#2e443a", lineA: [0.12,0.22,0.10] },
-  { p: 62,  bg: "#e8eee8", surf: "rgba(255,253,249,0.92)", raised: "rgba(244,239,230,0.94)", deep: "rgba(230,226,216,0.78)", top: "rgba(252,249,243,0.88)", acc: "#248b63",  line: "#2e443a", lineA: [0.12,0.22,0.10] },
-  { p: 80,  bg: "#ecf0e8", surf: "rgba(255,253,249,0.93)", raised: "rgba(244,240,230,0.95)", deep: "rgba(232,226,214,0.79)", top: "rgba(252,249,243,0.88)", acc: "#228860",  line: "#2e443a", lineA: [0.12,0.22,0.10] },
-  { p: 100, bg: "#f3efe6", surf: "rgba(255,253,249,0.95)", raised: "rgba(244,239,230,0.96)", deep: "rgba(232,226,214,0.82)", top: "rgba(252,249,243,0.92)", acc: "#248b63",  line: "#2e443a", lineA: [0.12,0.22,0.10] }
+  { p: 0,   bg: "#0e1948", surf: "rgba(29,46,77,0.94)",    raised: "rgba(38,59,94,0.96)",    deep: "rgba(21,34,60,0.92)",    top: "rgba(13,24,68,0.92)",    acc: "#f6ca51", line: "#a8c6f0", lineA: [0.22,0.36,0.18] },
+  { p: 20,  bg: "#101e56", surf: "rgba(29,46,77,0.94)",    raised: "rgba(38,59,94,0.96)",    deep: "rgba(21,34,60,0.92)",    top: "rgba(13,24,68,0.92)",    acc: "#f6ca51", line: "#a8c6f0", lineA: [0.22,0.36,0.18] },
+  { p: 35,  bg: "#1d2258", surf: "rgba(38,44,78,0.94)",    raised: "rgba(50,56,94,0.96)",    deep: "rgba(27,32,62,0.92)",    top: "rgba(16,22,62,0.92)",    acc: "#f6ca51", line: "#cfc2f2", lineA: [0.22,0.36,0.18] },
+  { p: 44,  bg: "#2b2a64", surf: "rgba(44,44,82,0.94)",    raised: "rgba(56,56,98,0.96)",    deep: "rgba(32,32,64,0.92)",    top: "rgba(19,22,64,0.92)",    acc: "#f6ca51", line: "#f0dce8", lineA: [0.24,0.38,0.18] },
+  { p: 48,  bg: "#363472", surf: "rgba(48,46,86,0.95)",    raised: "rgba(62,58,104,0.96)",   deep: "rgba(36,34,68,0.92)",    top: "rgba(21,24,68,0.92)",    acc: "#f6ca51", line: "#f4e6f0", lineA: [0.25,0.40,0.20] },
+  { p: 52,  bg: "#e0dcd4", surf: "rgba(255,253,249,0.93)", raised: "rgba(248,244,234,0.95)", deep: "rgba(236,230,216,0.82)", top: "rgba(252,249,243,0.88)", acc: "#c88d16", line: "#5a4632", lineA: [0.14,0.24,0.12] },
+  { p: 56,  bg: "#e4e6dc", surf: "rgba(255,253,249,0.93)", raised: "rgba(248,244,234,0.95)", deep: "rgba(236,230,216,0.82)", top: "rgba(252,249,243,0.88)", acc: "#c88d16", line: "#5a4632", lineA: [0.14,0.24,0.12] },
+  { p: 62,  bg: "#e8eee8", surf: "rgba(255,253,249,0.93)", raised: "rgba(248,244,234,0.95)", deep: "rgba(236,230,216,0.82)", top: "rgba(252,249,243,0.88)", acc: "#c88d16", line: "#5a4632", lineA: [0.14,0.24,0.12] },
+  { p: 80,  bg: "#ecf0e8", surf: "rgba(255,253,249,0.94)", raised: "rgba(248,244,234,0.96)", deep: "rgba(236,230,216,0.82)", top: "rgba(252,249,243,0.88)", acc: "#c88d16", line: "#5a4632", lineA: [0.14,0.24,0.12] },
+  { p: 100, bg: "#f3efe6", surf: "rgba(255,253,249,0.96)", raised: "rgba(248,244,234,0.97)", deep: "rgba(236,230,216,0.84)", top: "rgba(252,249,243,0.92)", acc: "#c88d16", line: "#5a4632", lineA: [0.14,0.24,0.12] }
 ];
 
 // The surface palettes never blend across the 50% tone switch: crossfading them
 // through mid-gray made captions and accent labels unreadable around twilight.
 const TWILIGHT_DARK_FRAMES = [
-  { p: 35, surf: "rgba(34,38,52,0.84)",   raised: "rgba(46,50,66,0.90)",   deep: "rgba(20,24,34,0.82)",   top: "rgba(24,28,40,0.82)",   acc: "#ec9668", line: "#f2e0da", lineA: [0.13,0.24,0.12], ink: "#f4ede8", sec: "#c4b3bc", mut: "#978796", warn: "#f2b66d", danger: "#f0656a", onAcc: "#26160e" },
-  { p: 44, surf: "rgba(62,50,74,0.88)",   raised: "rgba(78,62,90,0.92)",   deep: "rgba(45,36,54,0.84)",   top: "rgba(55,44,65,0.86)",   acc: "#ffc28c", line: "#ffecf0", lineA: [0.18,0.30,0.15], ink: "#f7f1ee", sec: "#e8dae3", mut: "#d9cad6", warn: "#ffd9a3", danger: "#ffb3b6", onAcc: "#26160e" },
-  { p: 45, surf: "rgba(66,53,78,0.88)",   raised: "rgba(80,64,92,0.92)",   deep: "rgba(47,37,56,0.85)",   top: "rgba(57,45,67,0.86)",   acc: "#ffc490", line: "#ffeef2", lineA: [0.18,0.30,0.15], ink: "#f7f1ee", sec: "#e8dae3", mut: "#d9cad6", warn: "#ffd9a3", danger: "#ffb3b6", onAcc: "#26160e" },
-  { p: 50, surf: "rgba(70,56,82,0.90)",   raised: "rgba(84,68,96,0.93)",   deep: "rgba(50,40,60,0.86)",   top: "rgba(60,48,70,0.88)",   acc: "#ffca98", line: "#ffeef2", lineA: [0.20,0.34,0.16], ink: "#f7f1ee", sec: "#e8dae3", mut: "#d9cad6", warn: "#ffd9a3", danger: "#ffb3b6", onAcc: "#26160e" }
+  { p: 35, surf: "rgba(38,44,78,0.94)", raised: "rgba(50,56,94,0.96)",  deep: "rgba(27,32,62,0.92)", top: "rgba(16,22,62,0.92)", acc: "#f6ca51", line: "#cfc2f2", lineA: [0.22,0.36,0.18], ink: "#faf6e8", sec: "#e4decb", mut: "#b8c6e0", warn: "#f6ca51", danger: "#ff8c90", onAcc: "#3e3529" },
+  { p: 44, surf: "rgba(44,44,82,0.94)", raised: "rgba(56,56,98,0.96)",  deep: "rgba(32,32,64,0.92)", top: "rgba(19,22,64,0.92)", acc: "#f6ca51", line: "#f0dce8", lineA: [0.24,0.38,0.18], ink: "#faf6e8", sec: "#ece4d6", mut: "#c8c9e2", warn: "#ffd56b", danger: "#ff9aa0", onAcc: "#3e3529" },
+  { p: 45, surf: "rgba(46,45,84,0.95)", raised: "rgba(58,57,100,0.96)", deep: "rgba(34,33,66,0.92)", top: "rgba(20,23,66,0.92)", acc: "#f6ca51", line: "#f2e0ec", lineA: [0.24,0.38,0.19], ink: "#faf6e8", sec: "#ece4d6", mut: "#cacae4", warn: "#ffd56b", danger: "#ff9aa0", onAcc: "#3e3529" },
+  { p: 50, surf: "rgba(48,46,86,0.95)", raised: "rgba(62,58,104,0.96)", deep: "rgba(36,34,68,0.92)", top: "rgba(21,24,68,0.92)", acc: "#f6ca51", line: "#f4e6f0", lineA: [0.25,0.40,0.20], ink: "#faf6e8", sec: "#f0e8da", mut: "#cfcfe8", warn: "#ffd56b", danger: "#ff9aa0", onAcc: "#3e3529" }
 ];
 const TWILIGHT_LIGHT_FRAMES = [
-  { p: 50, surf: "rgba(255,250,247,0.88)", raised: "rgba(255,252,249,0.94)", deep: "rgba(241,235,232,0.90)", top: "rgba(252,247,244,0.90)", acc: "#8f3824", line: "#2e2328", lineA: [0.16,0.28,0.12], ink: "#161b20", sec: "#303b42", mut: "#3f4a51", warn: "#754000", danger: "#9f1c22", onAcc: "#fffaf7" },
-  { p: 52, surf: "rgba(255,251,247,0.88)", raised: "rgba(252,245,238,0.94)", deep: "rgba(241,233,225,0.90)", top: "rgba(250,242,234,0.90)", acc: "#8a3824", line: "#2e2328", lineA: [0.16,0.28,0.12], ink: "#141a1f", sec: "#2c383f", mut: "#3a454c", warn: "#704002", danger: "#9b1c22", onAcc: "#fffaf7" },
-  { p: 54, surf: "rgba(250,244,236,0.90)", raised: "rgba(248,240,230,0.94)", deep: "rgba(238,230,220,0.90)", top: "rgba(246,238,229,0.90)", acc: "#18664c", line: "#322a22", lineA: [0.16,0.28,0.12], ink: "#141a1f", sec: "#2c383f", mut: "#3a454c", warn: "#704002", danger: "#9b1c22", onAcc: "#fffaf7" },
-  { p: 56, surf: "rgba(234,230,222,0.90)", raised: "rgba(226,222,212,0.93)", deep: "rgba(214,208,198,0.78)", top: "rgba(236,232,224,0.86)", acc: "#18664c", line: "#2e443a", lineA: [0.12,0.22,0.10], ink: "#141a1f", sec: "#2c383f", mut: "#3a454c", warn: "#704002", danger: "#9b1c22", onAcc: "#fffaf7" },
-  { p: 62, surf: "rgba(255,253,249,0.92)", raised: "rgba(244,239,230,0.94)", deep: "rgba(230,226,216,0.78)", top: "rgba(252,249,243,0.88)", acc: "#248b63", line: "#2e443a", lineA: [0.12,0.22,0.10], ink: "#171c22", sec: "#4b5562", mut: "#6c7684", warn: "#a16207", danger: "#dc2626", onAcc: "#fffaf7" }
+  { p: 50, surf: "rgba(255,253,249,0.93)", raised: "rgba(248,244,234,0.95)", deep: "rgba(236,230,216,0.82)", top: "rgba(252,249,243,0.88)", acc: "#c88d16", line: "#5a4632", lineA: [0.14,0.24,0.12], ink: "#3e3529", sec: "#5a4632", mut: "#7c6a52", warn: "#b85c06", danger: "#c93d35", onAcc: "#3e3529" },
+  { p: 52, surf: "rgba(255,253,249,0.93)", raised: "rgba(248,244,234,0.95)", deep: "rgba(236,230,216,0.82)", top: "rgba(252,249,243,0.88)", acc: "#c88d16", line: "#5a4632", lineA: [0.14,0.24,0.12], ink: "#3e3529", sec: "#5a4632", mut: "#7c6a52", warn: "#b85c06", danger: "#c93d35", onAcc: "#3e3529" },
+  { p: 56, surf: "rgba(255,253,249,0.93)", raised: "rgba(248,244,234,0.95)", deep: "rgba(236,230,216,0.82)", top: "rgba(252,249,243,0.88)", acc: "#c88d16", line: "#5a4632", lineA: [0.14,0.24,0.12], ink: "#3e3529", sec: "#5a4632", mut: "#7c6a52", warn: "#b85c06", danger: "#c93d35", onAcc: "#3e3529" },
+  { p: 62, surf: "rgba(255,253,249,0.93)", raised: "rgba(248,244,234,0.95)", deep: "rgba(236,230,216,0.82)", top: "rgba(252,249,243,0.88)", acc: "#c88d16", line: "#5a4632", lineA: [0.14,0.24,0.12], ink: "#3e3529", sec: "#5a4632", mut: "#7c6a52", warn: "#b85c06", danger: "#c93d35", onAcc: "#3e3529" }
 ];
-const TWILIGHT_INK_PROPS = ["--ink", "--ink-secondary", "--ink-muted", "--warn-ink", "--danger", "--on-accent"];
+const TWILIGHT_INK_PROPS = ["--ink", "--ink-secondary", "--ink-muted", "--warn-ink", "--danger"];
 
 function getPhaseAtPos(p) {
   if (p < 30) return "night";
@@ -216,9 +215,15 @@ function applySkyAtPos(pos) {
     "--border": rgbaStr(withAlpha(ui.line, ui.lineA[0])),
     "--border-strong": rgbaStr(withAlpha(ui.line, ui.lineA[1])),
     "--track": rgbaStr(withAlpha(ui.line, ui.lineA[2])),
+    "--card-lip": tone === "dark" ? "#101b33" : "#d9cca8",
     "--accent": rgbStr(accent),
-    "--accent-soft": rgbaStr(withAlpha(accent, tone === "dark" ? 0.14 : 0.11)),
-    "--accent-border": rgbaStr(withAlpha(accent, tone === "dark" ? 0.34 : 0.28))
+    "--accent-edge": tone === "dark" ? "#b8912f" : "#c99f33",
+    "--accent-soft": tone === "dark" ? "rgba(246,202,81,0.18)" : "rgba(246,202,81,0.26)",
+    "--accent-border": tone === "dark" ? "rgba(246,202,81,0.45)" : "rgba(201,159,51,0.58)",
+    "--btn-primary-bg": "#f6ca51",
+    "--btn-primary-hover": "#fad46b",
+    "--btn-primary-ink": "#3e3529",
+    "--on-accent": "#3e3529"
   });
   if (twilightUi) {
     setCssVars(root, {

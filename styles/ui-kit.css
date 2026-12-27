@@ -52,10 +52,29 @@
 .card{
   background-color:var(--surface);
   border:1.5px solid var(--border);
-  border-radius:var(--radius-lg);
+  border-radius:22px;
   padding:20px;
   margin-bottom:16px;
-  box-shadow:0 3px 0 var(--card-lip),var(--highlight),var(--shadow-sm);
+  box-shadow:0 4px 0 var(--card-lip),var(--highlight),var(--shadow-sm);
+}
+.input,.select{
+  border:1.5px solid var(--border-strong);
+  border-radius:14px;
+  background-color:var(--surface-raised);
+  color:var(--ink);
+  transition:border-color 140ms var(--ease),box-shadow 140ms var(--ease),background-color 140ms var(--ease);
+}
+.input:focus,.select:focus{
+  outline:none;
+  border-color:var(--accent-edge,#c99f33);
+  box-shadow:0 0 0 3px var(--accent-soft);
+}
+.progress-fill,
+.cat-view-progress i,
+.cat-prog-bar i,
+.mini-bar i,
+.nav-mini-bar i{
+  background:linear-gradient(90deg,#f6ca51 0%,#e0a31e 100%);
 }
 .section-head{
   display:flex;
@@ -87,29 +106,31 @@
   height:36px;
   padding:0 16px;
   border:1.5px solid var(--border-strong);
-  border-radius:12px;
+  border-radius:999px;
   background-color:var(--surface-raised);
   color:var(--ink);
+  font-family:var(--font-display);
   font-size:13px;
-  font-weight:700;
+  font-weight:600;
+  box-shadow:0 2px 0 var(--card-lip);
   cursor:pointer;
   transition:border-color 150ms var(--ease),background-color 150ms var(--ease),color 150ms var(--ease),transform 120ms var(--ease),box-shadow 120ms var(--ease);
 }
-.btn:hover{border-color:var(--border-strong)}
-.btn:active{transform:scale(0.97)}
+.btn:hover{border-color:var(--accent-border)}
+.btn:active{transform:translateY(1px);box-shadow:0 1px 0 var(--card-lip)}
 .btn-primary{
   background-color:var(--btn-primary-bg);
-  border-color:rgba(0,0,0,0.12);
+  border-color:var(--accent-edge,#c79f3a);
   color:var(--btn-primary-ink);
-  box-shadow:0 3px 0 rgba(154,52,38,0.46);
+  box-shadow:0 3px 0 var(--accent-edge,#c79f3a);
 }
 .btn-primary:hover{
   background-color:var(--btn-primary-hover);
-  border-color:rgba(0,0,0,0.14);
+  border-color:var(--accent-edge,#c79f3a);
 }
 .btn-primary:active{
   transform:translateY(2px);
-  box-shadow:0 1px 0 rgba(154,52,38,0.46);
+  box-shadow:0 1px 0 var(--accent-edge,#c79f3a);
 }
 .btn-danger{
   color:var(--danger);

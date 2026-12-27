@@ -311,6 +311,24 @@ function openItemModal(catId, setId, key) {
       </div>`
     : "";
 
+  const furnRecipe = (catId === "furniture" && window.FURNITURE_RECIPES) ? window.FURNITURE_RECIPES[key] : null;
+  const furnCraftHtml = (furnRecipe && Array.isArray(furnRecipe.ings) && furnRecipe.ings.length)
+    ? `<div class="modal-rel-sec modal-craft-sec">
+        <div class="modal-rel-title">${esc(t("Crafting materials"))} · ${esc(t("DIY Bench"))}${furnRecipe.srcRu || furnRecipe.srcEn ? ` · ${esc(t("Inspo Card"))}: ${esc(isEn ? (furnRecipe.srcEn || furnRecipe.srcRu) : (furnRecipe.srcRu || furnRecipe.srcEn))}` : ""}</div>
+        <div class="modal-craft-chips">
+          ${furnRecipe.ings.map(([mEn, qty]) => {
+            const mat = window.FURNITURE_MATERIALS?.[mEn] || { ru: mEn, en: mEn, img: "" };
+            const mName = isEn ? mat.en : mat.ru;
+            const clickable = mat.key && mat.cat;
+            if (clickable) {
+              return `<button type="button" class="craft-mat-chip is-link" data-craft-cat="${esc(mat.cat)}" data-craft-key="${esc(mat.key)}">${mat.img ? `<img src="${esc(mat.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<span>${esc(mName)}</span><b>×${qty}</b></button>`;
+            }
+            return `<span class="craft-mat-chip">${mat.img ? `<img src="${esc(mat.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<span>${esc(mName)}</span><b>×${qty}</b></span>`;
+          }).join("")}
+        </div>
+      </div>`
+    : "";
+
   document.getElementById("itemModalTitle").textContent = title;
   document.getElementById("itemModalBody").innerHTML = `
     ${renderItemHeroHtml(imgPath, altTitle, title, setTitle)}
@@ -324,6 +342,7 @@ function openItemModal(catId, setId, key) {
         ${wished ? "♥" : "♡"}
       </button>
     </div>
+    ${furnCraftHtml}
     ${relIsletHtml}
     ${relNbHtml}
     ${relDishHtml}
@@ -437,6 +456,9 @@ function openItemModal(catId, setId, key) {
   });
   document.querySelectorAll("[data-rel-sibling]").forEach(b => {
     b.onclick = () => openItemModal(catId, bnObj ? "" : setObj.id, b.dataset.relSibling);
+  });
+  document.querySelectorAll("[data-craft-key]").forEach(b => {
+    b.onclick = () => openItemModal(b.dataset.craftCat, "", b.dataset.craftKey);
   });
 
   itemModal.classList.remove("hidden");

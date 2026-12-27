@@ -13,10 +13,10 @@
   width:100%;
   max-width:420px;
   background-color:var(--surface);
-  border:1px solid var(--border-strong);
-  border-radius:var(--radius-lg);
+  border:2px solid var(--border-strong);
+  border-radius:24px;
   padding:24px;
-  box-shadow:var(--shadow-float);
+  box-shadow:0 6px 0 var(--card-lip),var(--shadow-float);
 }
 .modal-head{
   display:flex;
@@ -26,8 +26,9 @@
   margin-bottom:8px;
 }
 .modal-head h3{
-  font-size:18px;
-  font-weight:500;
+  font-family:var(--font-display);
+  font-size:20px;
+  font-weight:700;
   margin:0;
   color:var(--ink);
 }
@@ -442,9 +443,9 @@
 .detail-icon{
   width:80px;
   height:80px;
-  border-radius:var(--radius-md);
-  border:1px solid var(--border);
-  background-color:var(--surface-raised);
+  border-radius:16px;
+  border:1.5px solid var(--border);
+  background-color:var(--surface-deep);
   display:grid;
   place-items:center;
   overflow:hidden;
