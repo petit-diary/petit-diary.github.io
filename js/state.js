@@ -305,6 +305,7 @@ let creaNow = false;
 let creaTime = "";
 let creaWeather = "";
 let creaSeason = "";
+let creaKind = "";
 let creaRegion = "";
 let creaHabitat = "";
 let plantKind = "";

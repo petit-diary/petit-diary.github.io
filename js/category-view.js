@@ -3,7 +3,7 @@ function hasActiveCatFilters(catId) {
   if (catId === "clothing") return !!(clothGroup || clothSlot || clothStyle);
   if (catId === "furniture") return !!(furnGroup || furnType);
   if (catId === "cooking") return !!(cookTool || cookLevel || cookBuff);
-  if (catId === "creatures") return !!(creaNow || creaTime || creaWeather || creaSeason || creaRegion || creaHabitat);
+  if (catId === "creatures") return !!(creaNow || creaKind || creaTime || creaWeather || creaSeason || creaRegion || creaHabitat);
   if (catId === "plants") return !!(plantKind || plantTier);
   if (catId === "achievements") return !!achPath;
   return false;
@@ -87,9 +87,12 @@ function renderOmnidexCategoryView(c, sets) {
     const curP = clk.isDay ? t("Day") : t("Night");
     const regMap = new Map();
     const habMap = new Map();
+    const kindCounts = { water: 0, land: 0, shore: 0 };
     for (const it of allItems) {
       const det = window.ITEM_DETAILS[it[0]];
       if (!det || det.t !== "c") continue;
+      const kd = getCreatureKind(det);
+      if (kd) kindCounts[kd]++;
       if (det.ru[0]) {
         if (!regMap.has(det.ru[0])) regMap.set(det.ru[0], { en: det.en[0] || det.ru[0], count: 0 });
         regMap.get(det.ru[0]).count++;
@@ -107,6 +110,12 @@ function renderOmnidexCategoryView(c, sets) {
           <span>${esc(t("Catch now"))}</span>
           <span class="tab-count" style="opacity:0.8">· ${esc(curP)}, ${esc(curS)}</span>
         </button>
+        <select id="creaKindSelect" class="select" aria-label="Creature type">
+          <option value="" ${creaKind === "" ? "selected" : ""}>${esc(t("All creatures"))}</option>
+          <option value="water" ${creaKind === "water" ? "selected" : ""}>${esc(t("Aquatic creatures"))} (${kindCounts.water})</option>
+          <option value="land" ${creaKind === "land" ? "selected" : ""}>${esc(t("Land creatures"))} (${kindCounts.land})</option>
+          <option value="shore" ${creaKind === "shore" ? "selected" : ""}>${esc(t("Shore dwellers"))} (${kindCounts.shore})</option>
+        </select>
         <select id="creaTimeSelect" class="select" aria-label="Time" ${creaNow ? "disabled" : ""}>
           <option value="" ${creaTime === "" ? "selected" : ""}>${esc(t("Any time"))}</option>
           <option value="day" ${creaTime === "day" ? "selected" : ""}>${esc(t("Day"))}</option>
@@ -412,7 +421,7 @@ function renderOmnidexCategoryView(c, sets) {
     if (isCooking) { cookTool = ""; cookLevel = ""; cookBuff = ""; }
     if (isClothing) { clothGroup = ""; clothSlot = ""; clothStyle = ""; }
     if (isFurniture) { furnGroup = ""; furnType = ""; }
-    if (isCreatures) { creaNow = false; creaTime = ""; creaWeather = ""; creaSeason = ""; creaRegion = ""; creaHabitat = ""; }
+    if (isCreatures) { creaNow = false; creaKind = ""; creaTime = ""; creaWeather = ""; creaSeason = ""; creaRegion = ""; creaHabitat = ""; }
     if (isPlants) { plantKind = ""; plantTier = ""; }
     if (isAch) { achPath = ""; }
     renderOmnidexCategoryView(c, sets);
@@ -431,6 +440,7 @@ function renderOmnidexCategoryView(c, sets) {
       creaNow = !creaNow;
       renderOmnidexCategoryView(c, sets);
     };
+    document.getElementById("creaKindSelect").onchange = e => { creaKind = e.target.value; refreshList(); };
     document.getElementById("creaTimeSelect").onchange = e => { creaTime = e.target.value; refreshList(); };
     document.getElementById("creaWeatherSelect").onchange = e => { creaWeather = e.target.value; refreshList(); };
     document.getElementById("creaSeasonSelect").onchange = e => { creaSeason = e.target.value; refreshList(); };

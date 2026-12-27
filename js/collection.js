@@ -491,6 +491,18 @@ function renderIngChip(ig, isEn) {
   return `<span class="ing-chip">${igVisual}<span>${esc(igName)}</span>${igQual ? `<span class="ing-qual">${esc(igQual)}</span>` : ""}</span>`;
 }
 
+const CREA_WATER_HABITATS = new Set(["Горное озеро", "Под водопадом", "Прибрежье", "Равнинное озеро", "Река"]);
+const CREA_SHORE_HABITATS = new Set(["Приливная зона"]);
+const CREA_LAND_HABITATS = new Set(["В воздухе", "Жеода", "На стволах и ветвях", "Рядом с кустами", "Рядом с посевами", "Рядом с цветами", "Скала", "Трава"]);
+
+function getCreatureKind(det) {
+  const hab = (det && det.ru && det.ru[1]) || "";
+  if (CREA_WATER_HABITATS.has(hab)) return "water";
+  if (CREA_SHORE_HABITATS.has(hab)) return "shore";
+  if (CREA_LAND_HABITATS.has(hab)) return "land";
+  return "";
+}
+
 function getServerClock() {
   const srv = SERVERS[serverId] || SERVERS.eu;
   const now = new Date();
@@ -639,6 +651,7 @@ function collectOmnidexBlocks(catId, sets) {
       if (isCreatures) {
         const det = window.ITEM_DETAILS[key];
         if (det && det.t === "c") {
+          if (creaKind && getCreatureKind(det) !== creaKind) return false;
           if (creaRegion && det.ru[0] !== creaRegion) return false;
           if (creaHabitat && det.ru[1] !== creaHabitat) return false;
           const seasonRu = (det.ru[2] || "").toLowerCase();
