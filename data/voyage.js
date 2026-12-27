@@ -1771,9 +1771,9 @@
       }
     });
     if (results.length === 0 && (!catId || catId === "flowers" || catId === "plants")) {
-      const si = FLOWER_EN_SPECIES.findIndex(sp => sp && target.endsWith(normName(sp)));
-      if (si >= 0) {
-        findIsletsForFlowerSpecies(si).forEach(m => {
+      const spHit = Object.entries(FLOWER_EN_SPECIES).find(([, sp]) => sp && target.endsWith(normName(sp)));
+      if (spHit) {
+        findIsletsForFlowerSpecies(Number(spHit[0])).forEach(m => {
           results.push({ islet: m.islet, zone: m.zone, kind: "flower", timeFlag: "" });
         });
       }
