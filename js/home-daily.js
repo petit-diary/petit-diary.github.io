@@ -6,6 +6,7 @@
 const DAILY_DEFAULT_TASKS = [
   { id: "galactic_bazaar", labelKey: "Visit Galactic Bazaar" },
   { id: "daily_footprints", labelKey: "Complete Daily Footprints" },
+  { id: "snowfall_daily_milestones", labelKey: "Season of Snowfall Daily Footprints" },
   { id: "star_anchors", labelKey: "Buy 3 Star Anchors" },
   { id: "water_flowers", labelKey: "Water flowers & crops" },
   { id: "glenn_shops", labelKey: "Check Glenn's Greenmarket & shops" },

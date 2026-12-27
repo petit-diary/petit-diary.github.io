@@ -21,9 +21,14 @@ function getSeasonChecklistItems(s) {
             if (state.owned && state.owned[`ks-${g.neighbor.id}-${tr.t}`]) d++;
           }
         }
+        const wonder = (window.KEEPSAKES_DATA && window.KEEPSAKES_DATA.wonderSnowfall) || [];
+        for (const w of wonder) {
+          total++;
+          if (state.owned && state.owned[`ks-wonder-${w.id}`]) d++;
+        }
         return { id: item.id, label, done: total > 0 && d >= total, countText: `${d}/${total}`, tab: "seasonGifts" };
       }
-      return { id: item.id, label, done: false, countText: "0/36", tab: "seasonGifts" };
+      return { id: item.id, label, done: false, countText: "0/39", tab: "seasonGifts" };
     }
     if (item.auto === "voyage" && window.PPT_VOYAGE && s.voyageZone) {
       const islets = (window.PPT_VOYAGE.ISLETS || []).filter(x => x.zone === s.voyageZone);

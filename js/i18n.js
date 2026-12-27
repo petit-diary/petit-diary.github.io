@@ -124,6 +124,7 @@ const I18N_RU = {
   "{done} of {total} tasks done": "Выполнено {done} из {total}",
   "Visit Galactic Bazaar": "Посетить Галактический Базар",
   "Complete Daily Footprints": "Выполнить ежедневные следы",
+  "Season of Snowfall Daily Footprints": "Ежедневные вехи Снежного сезона",
   "Buy 3 Star Anchors": "Купить 3 Звёздных якоря",
   "Water flowers & crops": "Полить цветы и посевы",
   "Check Glenn's Greenmarket & shops": "Проверить лавку Гленна и магазины",
