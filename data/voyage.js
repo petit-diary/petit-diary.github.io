@@ -1758,7 +1758,7 @@
           results.push({ islet: isl, zone, kind: "mat", timeFlag: "" });
         }
       }
-      if (!seen.has(isl.id) && (!catId || catId === "flowers")) {
+      if (!seen.has(isl.id) && (!catId || catId === "flowers" || catId === "plants")) {
         const hitFl = (isl.flowers || []).some(([si, colRu]) => {
           const spEn = FLOWER_EN_SPECIES[si] || "";
           const cEn = FLOWER_EN_COLORS[colRu] || "";
@@ -1770,6 +1770,14 @@
         }
       }
     });
+    if (results.length === 0 && (!catId || catId === "flowers" || catId === "plants")) {
+      const si = FLOWER_EN_SPECIES.findIndex(sp => sp && target.endsWith(normName(sp)));
+      if (si >= 0) {
+        findIsletsForFlowerSpecies(si).forEach(m => {
+          results.push({ islet: m.islet, zone: m.zone, kind: "flower", timeFlag: "" });
+        });
+      }
+    }
     results.sort((a, b) => (zoneOrder[a.islet.zone] ?? 9) - (zoneOrder[b.islet.zone] ?? 9) || a.islet.ru.localeCompare(b.islet.ru, "ru"));
     return results;
   }
@@ -1787,6 +1795,19 @@
       .sort((a, b) => (zoneOrder[a.islet.zone] ?? 9) - (zoneOrder[b.islet.zone] ?? 9));
   }
 
+  function findZonesForNeighbor(neighborId) {
+    if (!neighborId) return [];
+    const res = [];
+    ZONES.forEach(zone => {
+      (zone.firstNeighbors || []).forEach(fn => {
+        if (fn.id === neighborId) {
+          res.push({ zone, noteRu: fn.noteRu || "", noteEn: fn.noteEn || "" });
+        }
+      });
+    });
+    return res;
+  }
+
   window.PPT_VOYAGE = {
     ZONES,
     TYPES,
@@ -1794,6 +1815,7 @@
     ISLETS,
     findIsletsForItem,
     findIsletsForFlowerSpecies,
+    findZonesForNeighbor,
     selectIslet(isletId) {
       const isl = ISLETS.find(x => x.id === isletId);
       if (!isl) return false;

@@ -9,6 +9,19 @@ function openVoyageIslet(isletId) {
   });
 }
 
+function openVoyageZone(zoneId) {
+  if (!window.PPT_VOYAGE) return;
+  const m = document.getElementById("itemModal");
+  if (m) m.classList.add("hidden");
+  if (zoneId && window.PPT_VOYAGE.selectZone) {
+    window.PPT_VOYAGE.selectZone(zoneId);
+  }
+  switchActiveTab("voyage");
+  requestAnimationFrame(() => {
+    document.getElementById("vyInspector")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
 function renderVoyageView() {
   const host = document.getElementById("content");
   if (!host || !window.PPT_VOYAGE) return;

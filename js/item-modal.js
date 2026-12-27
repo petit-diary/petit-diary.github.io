@@ -254,6 +254,27 @@ function openItemModal(catId, setId, key) {
   const relIslets = (window.PPT_VOYAGE && (catId === "creatures" || catId === "plants" || catId === "other" || catId === "flowers"))
     ? window.PPT_VOYAGE.findIsletsForItem(enName, catId)
     : [];
+  let relVoyageZones = [];
+  if (relIslets.length === 0 && window.PPT_VOYAGE) {
+    const det = window.ITEM_DETAILS && window.ITEM_DETAILS[key];
+    const hintParts = [];
+    if (det && Array.isArray(det.ru) && det.ru[0]) hintParts.push(String(det.ru[0]));
+    if (det && det.t === "fl" && window.FLOWER_PLANT_DETAILS && window.FLOWER_PLANT_DETAILS[det.fid]?.ru) {
+      hintParts.push(window.FLOWER_PLANT_DETAILS[det.fid].ru.join(" "));
+    }
+    const hintText = hintParts.join(" ").toLowerCase();
+    if (/астровояж|остров|снежный сезон|хэся|тафис/.test(hintText)) {
+      const matchedIds = new Set();
+      if (hintText.includes("снежный сезон")) matchedIds.add("h84");
+      if (hintText.includes("хэся")) matchedIds.add("h83");
+      if (hintText.includes("тафис")) matchedIds.add("t31");
+      if (matchedIds.size > 0) {
+        relVoyageZones = window.PPT_VOYAGE.ZONES.filter(z => matchedIds.has(z.id));
+      } else {
+        relVoyageZones = window.PPT_VOYAGE.ZONES.slice();
+      }
+    }
+  }
   const relIsletHtml = relIslets.length
     ? `<div class="modal-rel-sec">
         <div class="modal-rel-title">${esc(isEn ? "Starsea Voyage islets" : "Островки Астровояжа")} (${relIslets.length})</div>
@@ -264,7 +285,14 @@ function openItemModal(catId, setId, key) {
           }).join("")}
         </div>
       </div>`
-    : "";
+    : (relVoyageZones.length
+      ? `<div class="modal-rel-sec">
+          <div class="modal-rel-title">${esc(isEn ? "Starsea Voyage" : "Астровояж")}</div>
+          <div class="modal-rel-chips">
+            ${relVoyageZones.map(z => `<button type="button" class="rel-chip voyage" data-rel-voyage-zone="${esc(z.id)}"><span class="vy-rc-zone">${esc(z.code)}</span><span>${esc(isEn ? z.en : z.ru)}</span></button>`).join("")}
+          </div>
+        </div>`
+      : "");
 
   const itemBn = (catId === "furniture" || catId === "clothing") ? (window.ITEM_META?.[key]?.bn || "") : "";
   const bnObj = itemBn && window.GACHA_BANNERS?.[itemBn] ? window.GACHA_BANNERS[itemBn] : null;
@@ -393,6 +421,9 @@ function openItemModal(catId, setId, key) {
   }
   document.querySelectorAll("[data-rel-islet]").forEach(b => {
     b.onclick = () => openVoyageIslet(b.dataset.relIslet);
+  });
+  document.querySelectorAll("[data-rel-voyage-zone]").forEach(b => {
+    b.onclick = () => openVoyageZone(b.dataset.relVoyageZone);
   });
   document.querySelectorAll("[data-rel-nb]").forEach(b => {
     b.onclick = () => {

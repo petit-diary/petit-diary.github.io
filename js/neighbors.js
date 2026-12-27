@@ -245,6 +245,15 @@ function renderNeighborDetailView(nbId) {
   const skillsHtml = (trData.skills || []).map(sk => `<span class="nb-tag-good">${sk.pro ? "★ " : ""}${esc(isEn ? sk.en : sk.ru)}</span>`).join("");
   const weakHtml = (isEn ? (trData.weakEn || []) : (trData.weakRu || [])).map(x => `<span class="nb-tag-bad">${esc(x)}</span>`).join("");
   const meetTxt = isEn ? (trData.meetEn || "") : (trData.meetRu || "");
+  const nbZones = window.PPT_VOYAGE?.findZonesForNeighbor ? window.PPT_VOYAGE.findZonesForNeighbor(n.id) : [];
+  const nbZonesHtml = nbZones.length
+    ? `<div style="margin-top:10px">
+        <div class="nb-sec-lbl">${esc(isEn ? "Starsea Voyage islets" : "Островки Астровояжа")}</div>
+        <div class="modal-rel-chips">
+          ${nbZones.map(z => `<button type="button" class="rel-chip voyage" data-open-voyage-zone="${esc(z.zone.id)}"><span class="vy-rc-zone">${esc(z.zone.code)}</span><span>${esc(isEn ? z.noteEn : z.noteRu)}</span></button>`).join("")}
+        </div>
+      </div>`
+    : "";
 
   const cleanHelps = (n.helps || []).filter(h => h.lv > 0 && (h.titleRu || h.titleEn));
   const helpsHtml = cleanHelps.map(h => `
@@ -295,14 +304,15 @@ function renderNeighborDetailView(nbId) {
       ${(disItemsHtml || disTagsHtml) ? `<div><div class="nb-sec-lbl">${esc(t("Dislikes"))}</div><div class="nb-gifts">${disItemsHtml}${disTagsHtml}</div></div>` : ""}
     </div>
 
-    ${(helpsHtml || skillsHtml || weakHtml || meetTxt) ? `
+    ${(helpsHtml || skillsHtml || weakHtml || meetTxt || nbZonesHtml) ? `
     <div class="card" style="margin-top:14px">
       ${helpsHtml ? `<h3 style="margin:0 0 10px;font-size:15px;font-weight:500">${esc(t("Planet help"))}</h3><div class="nb-helps" style="border-top:0;padding-top:0;margin-bottom:14px">${helpsHtml}</div>` : ""}
-      ${(skillsHtml || weakHtml || meetTxt) ? `
+      ${(skillsHtml || weakHtml || meetTxt || nbZonesHtml) ? `
         <h3 style="margin:0 0 10px;font-size:15px;font-weight:500">${esc(t("Starsea companion skills"))}</h3>
         ${skillsHtml ? `<div style="margin-bottom:8px"><div class="nb-sec-lbl">${esc(t("Good at"))}</div><div class="nb-gifts">${skillsHtml}</div></div>` : ""}
         ${weakHtml ? `<div style="margin-bottom:8px"><div class="nb-sec-lbl">${esc(t("Cannot do"))}</div><div class="nb-gifts">${weakHtml}</div></div>` : ""}
         ${meetTxt ? `<div class="nb-facts-row" style="margin-top:6px"><span class="nb-fact-pill">${esc(meetTxt)}</span></div>` : ""}
+        ${nbZonesHtml}
       ` : ""}
     </div>` : ""}
 
@@ -333,6 +343,9 @@ function bindNeighborEvents() {
         openNeighborDetail(card.dataset.openNb);
       }
     };
+  });
+  document.querySelectorAll("[data-open-voyage-zone]").forEach(btn => {
+    btn.onclick = () => openVoyageZone(btn.dataset.openVoyageZone);
   });
   document.querySelectorAll("[data-trust-id]").forEach(btn => {
     btn.onclick = () => {

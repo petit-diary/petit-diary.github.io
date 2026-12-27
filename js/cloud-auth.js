@@ -9,8 +9,12 @@ function setCloudStatus(msg, mode) {
   if (mini) mini.textContent = currentUser ? msg : "";
   if (dot) {
     dot.classList.remove("online", "syncing");
-    if (mode === "online") dot.classList.add("online");
-    if (mode === "syncing") dot.classList.add("syncing");
+    if (currentUser) {
+      dot.classList.add("online");
+    } else {
+      if (mode === "online") dot.classList.add("online");
+      if (mode === "syncing") dot.classList.add("syncing");
+    }
   }
 }
 
@@ -143,6 +147,16 @@ function updateAccountUI() {
   const outBar = document.getElementById("accSignedOutBar");
   const signed = document.getElementById("signedIn");
   const badge = document.getElementById("accountBadge");
+  const dot = document.getElementById("headerDot");
+
+  if (dot) {
+    if (currentUser) {
+      dot.classList.remove("syncing");
+      dot.classList.add("online");
+    } else {
+      dot.classList.remove("online", "syncing");
+    }
+  }
 
   if (currentUser) {
     if (mainView) mainView.classList.remove("hidden");
