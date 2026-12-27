@@ -994,22 +994,6 @@
                 </span>`;
               })() : ""}
             </div>
-            ${!searchingAll ? (() => {
-              const zoneStars = zoneIslets.filter(x => !!owned[`vy-star-${x.id}`]).length;
-              const zoneTotal = zoneIslets.length;
-              const zvRatio = zoneTotal ? zoneVisited / zoneTotal : 0;
-              const zsRatio = zoneTotal ? zoneStars / zoneTotal : 0;
-              return `<div class="vy-zone-kpis">
-                <div class="vy-zone-kpi">
-                  <div class="vy-kpi-top"><span>${tLocal(isEn, "Посещено", "Visited")}</span><b class="num" id="vyZoneStatVisit">${zoneVisited} / ${zoneTotal}</b></div>
-                  <div class="cat-view-progress"><i id="vyZoneBarVisit" style="transform:scaleX(${zvRatio})"></i></div>
-                </div>
-                <div class="vy-zone-kpi">
-                  <div class="vy-kpi-top"><span>${tLocal(isEn, "Звёзды", "Stars")}</span><b class="num" id="vyZoneStatStars">${zoneStars} / ${zoneTotal} ★</b></div>
-                  <div class="cat-view-progress"><i id="vyZoneBarStars" style="transform:scaleX(${zsRatio});background:#e0b548"></i></div>
-                </div>
-              </div>`;
-            })() : ""}
             <div class="vy-list" id="vyList">${listHtml}</div>
           </div>
         </div>
@@ -1259,18 +1243,6 @@
     const bc = root.querySelector("#vyBarZoneCre");
     if (sc) sc.textContent = `${zoneCreDone} / ${zoneCreatures.length}`;
     if (bc) bc.style.transform = `scaleX(${zoneCreatures.length ? zoneCreDone / zoneCreatures.length : 0})`;
-
-    const zIslets = ISLETS.filter(x => x.zone === zone.id);
-    const zVisited = zIslets.filter(x => !!owned[`vy-visit-${x.id}`]).length;
-    const zStars = zIslets.filter(x => !!owned[`vy-star-${x.id}`]).length;
-    const zvEl = root.querySelector("#vyZoneStatVisit");
-    const zbvEl = root.querySelector("#vyZoneBarVisit");
-    if (zvEl) zvEl.textContent = `${zVisited} / ${zIslets.length}`;
-    if (zbvEl) zbvEl.style.transform = `scaleX(${zIslets.length ? zVisited / zIslets.length : 0})`;
-    const zsEl = root.querySelector("#vyZoneStatStars");
-    const zbsEl = root.querySelector("#vyZoneBarStars");
-    if (zsEl) zsEl.textContent = `${zStars} / ${zIslets.length} ★`;
-    if (zbsEl) zbsEl.style.transform = `scaleX(${zIslets.length ? zStars / zIslets.length : 0})`;
 
     // Update zone tab visited counts
     ZONES.forEach(z => {
