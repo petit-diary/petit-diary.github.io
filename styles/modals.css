@@ -618,3 +618,11 @@
   font-size:12px;
   color:var(--ink-muted);
 }
+
+/* Modal layout utilities */
+.header-avatar-wrap{display:inline-flex;align-items:center}
+.btn-flex{flex:1}
+.modal-head--end{justify-content:flex-end;margin-bottom:4px}
+.puzzles-actions{justify-content:center}
+.share-card-canvas{width:100%;height:auto;border-radius:var(--radius-md);border:1px solid var(--border-strong);display:block}
+.share-card-actions{margin-top:14px}

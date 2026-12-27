@@ -182,3 +182,16 @@
   color:var(--ink-secondary);
   white-space:nowrap;
 }
+
+/* Account modal layout utilities */
+.profile-preview--clickable{cursor:pointer}
+.profile-avatar-bar{margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.profile-actions--flush{margin-top:0}
+.profile-star-input{flex:1;min-width:160px;height:36px}
+.profile-planet-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.profile-planet-field{height:36px;width:100%}
+.acc-status-row{display:flex;align-items:center;gap:8px}
+.acc-cloud-status{font-size:12px;color:var(--ink-muted)}
+.acc-signed-actions{margin-top:10px;flex-wrap:wrap}
+.acc-auth-intro{margin:2px 0 0;font-size:13px;color:var(--ink-secondary)}
+.acc-auth-submit-row{margin-top:16px}
