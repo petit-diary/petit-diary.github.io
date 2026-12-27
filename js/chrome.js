@@ -6,6 +6,43 @@ function syncServerPickButtons() {
   });
 }
 
+function populateDaytimeSelects() {
+  const startSel = document.getElementById("dayStartSelect");
+  const endSel = document.getElementById("dayEndSelect");
+  [startSel, endSel].forEach(sel => {
+    if (!sel || sel.options.length > 0) return;
+    for (let h = 0; h < 24; h++) {
+      const opt = document.createElement("option");
+      opt.value = String(h);
+      opt.textContent = `${String(h).padStart(2, "0")}:00`;
+      sel.appendChild(opt);
+    }
+  });
+}
+
+function syncDaytimeControls() {
+  const startSel = document.getElementById("dayStartSelect");
+  const endSel = document.getElementById("dayEndSelect");
+  const resetBtn = document.getElementById("topbarDayReset");
+  if (startSel) startSel.value = String(dayStartHour);
+  if (endSel) endSel.value = String(dayEndHour);
+  if (resetBtn) {
+    resetBtn.classList.toggle("hidden", dayStartHour === DEFAULT_DAY_START && dayEndHour === DEFAULT_DAY_END);
+  }
+}
+
+function setDaytimeHours(startH, endH) {
+  const s = Number.isInteger(startH) && startH >= 0 && startH <= 23 ? startH : DEFAULT_DAY_START;
+  const e = Number.isInteger(endH) && endH >= 0 && endH <= 23 ? endH : DEFAULT_DAY_END;
+  dayStartHour = s;
+  dayEndHour = e;
+  localStorage.setItem("ppt_day_start", String(dayStartHour));
+  localStorage.setItem("ppt_day_end", String(dayEndHour));
+  syncDaytimeControls();
+  tickServerTimer();
+  if (active === "home" || active === "creatures") renderContent();
+}
+
 function setServerChoice(id) {
   serverId = id;
   localStorage.setItem("ppt_server", serverId);
@@ -46,6 +83,12 @@ function applyChromeText() {
   const tsAsia = document.getElementById("topSrvAsia"); if (tsAsia) tsAsia.textContent = t("Asia (UTC+8)");
   const tsNa = document.getElementById("topSrvNa"); if (tsNa) tsNa.textContent = t("America (UTC-5)");
   syncServerPickButtons();
+  const tdTitle = document.getElementById("topbarDayTitle"); if (tdTitle) tdTitle.textContent = t("Daytime");
+  const tdReset = document.getElementById("topbarDayReset"); if (tdReset) tdReset.textContent = t("Reset");
+  const dsSel = document.getElementById("dayStartSelect"); if (dsSel) dsSel.setAttribute("aria-label", t("Daytime start"));
+  const deSel = document.getElementById("dayEndSelect"); if (deSel) deSel.setAttribute("aria-label", t("Daytime end"));
+  populateDaytimeSelects();
+  syncDaytimeControls();
   document.getElementById("shareCardTitle").textContent = t("Player card@@shareCardTitle");
   document.getElementById("downloadCardBtn").textContent = t("Download PNG");
   document.getElementById("copyCardTextBtn").textContent = t("Copy text");

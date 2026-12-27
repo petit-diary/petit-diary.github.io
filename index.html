@@ -51,7 +51,7 @@
 <link rel="stylesheet" href="styles/base.css?v=17">
 <link rel="stylesheet" href="styles/topbar.css?v=17">
 <link rel="stylesheet" href="styles/sky.css?v=15">
-<link rel="stylesheet" href="styles/layout.css?v=15">
+<link rel="stylesheet" href="styles/layout.css?v=16">
 <link rel="stylesheet" href="styles/home.css?v=15">
 <link rel="stylesheet" href="styles/catalog.css?v=14">
 <link rel="stylesheet" href="styles/quick-strip.css?v=14">
@@ -150,6 +150,16 @@
         <button type="button" class="topbar-srv-opt" role="menuitemradio" data-srv-pick="eu"><span id="topSrvEu">Европа (UTC+1)</span><span class="topbar-srv-check" aria-hidden="true">✓</span></button>
         <button type="button" class="topbar-srv-opt" role="menuitemradio" data-srv-pick="asia"><span id="topSrvAsia">Азия (UTC+8)</span><span class="topbar-srv-check" aria-hidden="true">✓</span></button>
         <button type="button" class="topbar-srv-opt" role="menuitemradio" data-srv-pick="na"><span id="topSrvNa">Америка (UTC-5)</span><span class="topbar-srv-check" aria-hidden="true">✓</span></button>
+        <div class="topbar-srv-sep" role="separator"></div>
+        <div class="topbar-day-head">
+          <div class="topbar-srv-title" id="topbarDayTitle">Дневное время</div>
+          <button type="button" class="topbar-day-reset" id="topbarDayReset">Сброс</button>
+        </div>
+        <div class="topbar-day-row">
+          <select id="dayStartSelect" class="topbar-day-select" aria-label="Начало дня"></select>
+          <span class="topbar-day-dash" aria-hidden="true">—</span>
+          <select id="dayEndSelect" class="topbar-day-select" aria-label="Конец дня"></select>
+        </div>
       </div>
     </div>
 

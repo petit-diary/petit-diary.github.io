@@ -345,6 +345,16 @@ const FURN_GROUPS = [
 let activeNeighborId = "";
 let serverId = localStorage.getItem("ppt_server") || "eu";
 if (!["eu", "asia", "na"].includes(serverId)) serverId = "eu";
+const DEFAULT_DAY_START = 6;
+const DEFAULT_DAY_END = 19;
+function loadDayHour(key, fallback) {
+  const raw = localStorage.getItem(key);
+  if (raw === null || raw === "") return fallback;
+  const n = parseInt(raw, 10);
+  return Number.isInteger(n) && n >= 0 && n <= 23 ? n : fallback;
+}
+let dayStartHour = loadDayHour("ppt_day_start", DEFAULT_DAY_START);
+let dayEndHour = loadDayHour("ppt_day_end", DEFAULT_DAY_END);
 const SERVERS = {
   eu: { offset: 1, labelKey: "serverEu" },
   asia: { offset: 8, labelKey: "serverAsia" },

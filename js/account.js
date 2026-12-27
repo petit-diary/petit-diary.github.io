@@ -52,7 +52,10 @@ if (topbarTimerBtn) {
     const willOpen = drop.classList.contains("hidden");
     drop.classList.toggle("hidden", !willOpen);
     topbarTimerBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
-    if (willOpen) syncServerPickButtons();
+    if (willOpen) {
+      syncServerPickButtons();
+      syncDaytimeControls();
+    }
   };
 }
 document.addEventListener("click", e => {
@@ -64,6 +67,22 @@ document.querySelectorAll("[data-srv-pick]").forEach(btn => {
     closeTopbarSrvDrop();
   };
 });
+const dayStartSelect = document.getElementById("dayStartSelect");
+const dayEndSelect = document.getElementById("dayEndSelect");
+const onDaytimeSelectChange = () => {
+  const s = dayStartSelect ? parseInt(dayStartSelect.value, 10) : dayStartHour;
+  const e = dayEndSelect ? parseInt(dayEndSelect.value, 10) : dayEndHour;
+  setDaytimeHours(s, e);
+};
+if (dayStartSelect) dayStartSelect.onchange = onDaytimeSelectChange;
+if (dayEndSelect) dayEndSelect.onchange = onDaytimeSelectChange;
+const topbarDayReset = document.getElementById("topbarDayReset");
+if (topbarDayReset) {
+  topbarDayReset.onclick = e => {
+    e.stopPropagation();
+    setDaytimeHours(DEFAULT_DAY_START, DEFAULT_DAY_END);
+  };
+}
 
 const saveNick = () => {
   const inp = document.getElementById("profileNickInput");

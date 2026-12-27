@@ -513,7 +513,11 @@ function getServerClock() {
   const second = sDate.getSeconds();
   const month = sDate.getMonth() + 1;
   const day = sDate.getDate();
-  const isDay = hour >= 6 && hour < 19;
+  const isDay = dayStartHour === dayEndHour
+    ? true
+    : (dayStartHour < dayEndHour
+      ? (hour >= dayStartHour && hour < dayEndHour)
+      : (hour >= dayStartHour || hour < dayEndHour));
   const season = (month === 12 || month <= 2) ? "winter" : ((month <= 5) ? "spring" : ((month <= 8) ? "summer" : "spring"));
   const seasonRu = season === "winter" ? "зима" : (season === "summer" ? "лето" : "весна");
   const nextReset = new Date(sDate);

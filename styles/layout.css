@@ -1054,6 +1054,55 @@
   line-height:1;
 }
 .topbar-srv-opt.active .topbar-srv-check{opacity:1}
+.topbar-srv-sep{
+  height:1px;
+  margin:4px 6px;
+  background:var(--border);
+}
+.topbar-day-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:2px 10px 4px;
+}
+.topbar-day-head .topbar-srv-title{padding:0}
+.topbar-day-reset{
+  background:none;
+  border:0;
+  padding:2px 4px;
+  font:inherit;
+  font-size:11px;
+  font-weight:600;
+  color:var(--ink-muted);
+  cursor:pointer;
+  transition:color 130ms var(--ease);
+}
+.topbar-day-reset:hover{color:var(--accent)}
+.topbar-day-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:2px 6px 6px;
+}
+.topbar-day-select{
+  flex:1;
+  height:32px;
+  padding:0 8px;
+  border:1px solid var(--border-strong);
+  border-radius:var(--radius-sm);
+  background-color:var(--surface-raised);
+  color:var(--ink);
+  font:inherit;
+  font-size:13px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  cursor:pointer;
+}
+.topbar-day-dash{
+  color:var(--ink-muted);
+  font-size:12px;
+}
 .topbar-timer .server-pill{
   height:36px;
   padding:0 12px;
