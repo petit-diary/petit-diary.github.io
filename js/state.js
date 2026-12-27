@@ -174,6 +174,76 @@ function normalizeState(raw) {
       favNeighbors.push(id);
     }
   }
+  const rawDaily = (s.daily && typeof s.daily === "object") ? s.daily : {};
+  const dailyCustom = [];
+  const dailyCustomSeen = new Set();
+  if (Array.isArray(rawDaily.custom)) {
+    for (const item of rawDaily.custom) {
+      if (!item || typeof item !== "object") continue;
+      const id = typeof item.id === "string" ? item.id.trim().slice(0, 40) : "";
+      const text = typeof item.text === "string" ? item.text.trim().slice(0, 60) : "";
+      if (id && text && !dailyCustomSeen.has(id) && dailyCustom.length < 20) {
+        dailyCustomSeen.add(id);
+        dailyCustom.push({ id, text });
+      }
+    }
+  }
+  const daily = {
+    dateKey: typeof rawDaily.dateKey === "string" ? rawDaily.dateKey.trim().slice(0, 16) : "",
+    checked: pruneBoolMap(rawDaily.checked),
+    custom: dailyCustom,
+    hidden: pruneBoolMap(rawDaily.hidden)
+  };
+  const giftLog = {};
+  if (s.giftLog && typeof s.giftLog === "object") {
+    for (const [nbId, entry] of Object.entries(s.giftLog)) {
+      if (!nbId || !entry || typeof entry !== "object") continue;
+      const hist = [];
+      const hSeen = new Set();
+      if (Array.isArray(entry.history)) {
+        for (const h of entry.history) {
+          if (typeof h === "string") {
+            const val = h.trim().slice(0, 80);
+            if (val && !hSeen.has(val) && hist.length < 6) {
+              hSeen.add(val);
+              hist.push(val);
+            }
+          }
+        }
+      }
+      const todayDate = typeof entry.todayDate === "string" ? entry.todayDate.trim().slice(0, 16) : "";
+      const todayItem = typeof entry.todayItem === "string" ? entry.todayItem.trim().slice(0, 80) : "";
+      if (hist.length || todayDate || todayItem) {
+        giftLog[nbId] = { history: hist, todayDate, todayItem };
+      }
+    }
+  }
+  const boards = [];
+  const boardIds = new Set();
+  if (Array.isArray(s.boards)) {
+    for (const b of s.boards) {
+      if (!b || typeof b !== "object" || boards.length >= 30) continue;
+      const id = typeof b.id === "string" ? b.id.trim().slice(0, 40) : "";
+      const kind = (b.kind === "clothing" || b.kind === "furniture") ? b.kind : "";
+      const name = typeof b.name === "string" ? b.name.trim().slice(0, 40) : "";
+      if (!id || !kind || !name || boardIds.has(id)) continue;
+      boardIds.add(id);
+      const items = [];
+      const iSeen = new Set();
+      if (Array.isArray(b.items)) {
+        for (const k of b.items) {
+          if (typeof k === "string") {
+            const kv = k.trim().slice(0, 40);
+            if (kv && !iSeen.has(kv) && items.length < 40) {
+              iSeen.add(kv);
+              items.push(kv);
+            }
+          }
+        }
+      }
+      boards.push({ id, kind, name, items });
+    }
+  }
   return {
     owned: pruneBoolMap(s.owned),
     wish: pruneBoolMap(s.wish),
@@ -189,7 +259,10 @@ function normalizeState(raw) {
     favNeighbors,
     achStages: achSt,
     phoneOrder,
-    profile
+    profile,
+    daily,
+    giftLog,
+    boards
   };
 }
 

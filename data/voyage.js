@@ -880,7 +880,7 @@
 
     return `
       <div class="card vy-head-card">
-        <div class="section-head">
+        <div class="section-head vy-head-row">
           <div class="cat-header">
             <div class="cat-icon-box" style="--app-bg:#7c9cd8;--app-fg:#182746">
               ${api.renderCatIcon ? api.renderCatIcon("voyage") : `<svg viewBox="0 0 24 24" class="icon-chunky" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>`}
@@ -890,28 +890,21 @@
               <p>${tLocal(isEn, "Интерактивная карта 36 островков Звёздного моря: существа, ресурсы, шансы и спутники", "Interactive map of all 36 Starsea islets: creatures, specialties, odds & companions")}</p>
             </div>
           </div>
-        </div>
-
-        <div class="vy-kpis">
-          <div class="vy-kpi">
-            <div class="vy-kpi-top"><span>${tLocal(isEn, "Посещено островков", "Islets visited")}</span><b class="num" id="vyStatVisit">${total.visited} / ${total.totalIslets}</b></div>
-            <div class="cat-view-progress"><i id="vyBarVisit" style="transform:scaleX(${visitRatio})"></i></div>
-          </div>
-          <div class="vy-kpi">
-            <div class="vy-kpi-top"><span>${tLocal(isEn, "Странствующие звёзды", "Wandering Stars")}</span><b class="num" id="vyStatStars">${total.stars} / ${total.maxStars} ★</b></div>
-            <div class="cat-view-progress"><i id="vyBarStars" style="transform:scaleX(${starRatio});background:#e0b548"></i></div>
-          </div>
-          <div class="vy-kpi">
-            <div class="vy-kpi-top"><span>${tLocal(isEn, "Существ в секторе", "Zone creatures")} (${esc(zone.code)})</span><b class="num" id="vyStatZoneCre">${zoneCreDone} / ${zoneCreatures.length}</b></div>
-            <div class="cat-view-progress"><i id="vyBarZoneCre" style="transform:scaleX(${zoneCreRatio});background:#38bdf8"></i></div>
+          <div class="vy-kpis vy-kpis-compact">
+            <div class="vy-kpi">
+              <div class="vy-kpi-top"><span>${tLocal(isEn, "Посещено", "Visited")}</span><b class="num" id="vyStatVisit">${total.visited} / ${total.totalIslets}</b></div>
+              <div class="cat-view-progress"><i id="vyBarVisit" style="transform:scaleX(${visitRatio})"></i></div>
+            </div>
+            <div class="vy-kpi">
+              <div class="vy-kpi-top"><span>${tLocal(isEn, "Звёзды", "Stars")}</span><b class="num" id="vyStatStars">${total.stars} / ${total.maxStars} ★</b></div>
+              <div class="cat-view-progress"><i id="vyBarStars" style="transform:scaleX(${starRatio});background:#e0b548"></i></div>
+            </div>
           </div>
         </div>
 
         <div class="vy-prep-strip">
           <span class="vy-prep-chip">${clk.isDay ? tLocal(isEn, "Сейчас день", "Daytime now") : tLocal(isEn, "Сейчас ночь", "Nighttime now")}</span>
           <span class="vy-prep-chip">${tLocal(isEn, "Якоря:", "Anchors:")} <b>${tLocal(isEn, "3/день · макс. 10", "3/day · max 10")}</b></span>
-          <span class="vy-prep-chip">${tLocal(isEn, "Инструменты:", "Tools:")} <b>${tLocal(isEn, "Кирка · Лопата · Сачок", "Pickaxe · Shovel · Net")}</b></span>
-          ${zoneExtraHtml}
         </div>
       </div>
 
@@ -983,6 +976,10 @@
                 ? `<span class="vy-unlock-ok">✓ ${tLocal(isEn, `Все 12 островков сектора ${zone.code} открыты`, `All 12 islets in ${zone.code} unlocked`)}</span>`
                 : `<span>${tLocal(isEn, `До открытия редких 4 островков: ${zoneVisited} / 8 посещено`, `Unlock 4 late islets: ${zoneVisited} / 8 visited`)}</span>`}
             </div>
+            <div class="vy-map-cre-bar">
+              <div class="vy-kpi-top"><span>${tLocal(isEn, `Существ в секторе (${zone.code})`, `Creatures in ${zone.code}`)}</span><b class="num" id="vyStatZoneCre">${zoneCreDone} / ${zoneCreatures.length}</b></div>
+              <div class="cat-view-progress"><i id="vyBarZoneCre" style="transform:scaleX(${zoneCreRatio});background:#38bdf8"></i></div>
+            </div>
           </div>
 
           <div class="vy-list-col">
@@ -997,6 +994,22 @@
                 </span>`;
               })() : ""}
             </div>
+            ${!searchingAll ? (() => {
+              const zoneStars = zoneIslets.filter(x => !!owned[`vy-star-${x.id}`]).length;
+              const zoneTotal = zoneIslets.length;
+              const zvRatio = zoneTotal ? zoneVisited / zoneTotal : 0;
+              const zsRatio = zoneTotal ? zoneStars / zoneTotal : 0;
+              return `<div class="vy-zone-kpis">
+                <div class="vy-zone-kpi">
+                  <div class="vy-kpi-top"><span>${tLocal(isEn, "Посещено", "Visited")}</span><b class="num" id="vyZoneStatVisit">${zoneVisited} / ${zoneTotal}</b></div>
+                  <div class="cat-view-progress"><i id="vyZoneBarVisit" style="transform:scaleX(${zvRatio})"></i></div>
+                </div>
+                <div class="vy-zone-kpi">
+                  <div class="vy-kpi-top"><span>${tLocal(isEn, "Звёзды", "Stars")}</span><b class="num" id="vyZoneStatStars">${zoneStars} / ${zoneTotal} ★</b></div>
+                  <div class="cat-view-progress"><i id="vyZoneBarStars" style="transform:scaleX(${zsRatio});background:#e0b548"></i></div>
+                </div>
+              </div>`;
+            })() : ""}
             <div class="vy-list" id="vyList">${listHtml}</div>
           </div>
         </div>
@@ -1246,6 +1259,18 @@
     const bc = root.querySelector("#vyBarZoneCre");
     if (sc) sc.textContent = `${zoneCreDone} / ${zoneCreatures.length}`;
     if (bc) bc.style.transform = `scaleX(${zoneCreatures.length ? zoneCreDone / zoneCreatures.length : 0})`;
+
+    const zIslets = ISLETS.filter(x => x.zone === zone.id);
+    const zVisited = zIslets.filter(x => !!owned[`vy-visit-${x.id}`]).length;
+    const zStars = zIslets.filter(x => !!owned[`vy-star-${x.id}`]).length;
+    const zvEl = root.querySelector("#vyZoneStatVisit");
+    const zbvEl = root.querySelector("#vyZoneBarVisit");
+    if (zvEl) zvEl.textContent = `${zVisited} / ${zIslets.length}`;
+    if (zbvEl) zbvEl.style.transform = `scaleX(${zIslets.length ? zVisited / zIslets.length : 0})`;
+    const zsEl = root.querySelector("#vyZoneStatStars");
+    const zbsEl = root.querySelector("#vyZoneBarStars");
+    if (zsEl) zsEl.textContent = `${zStars} / ${zIslets.length} ★`;
+    if (zbsEl) zbsEl.style.transform = `scaleX(${zIslets.length ? zStars / zIslets.length : 0})`;
 
     // Update zone tab visited counts
     ZONES.forEach(z => {

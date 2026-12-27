@@ -295,11 +295,24 @@ function renderOmnidexCategoryView(c, sets) {
 
   const showReset = hasActiveCatFilters(c.id);
 
+  const rewardDone = isAch ? achStats.doneStages : st.doneItems;
+  const rewardTotal = isAch ? achStats.totalStages : st.totalItems;
+  const rewardChipHtml = (typeof renderCollectionRewardHtml === "function")
+    ? renderCollectionRewardHtml(c.id, rewardDone, rewardTotal, isAch)
+    : "";
+
   document.getElementById("content").innerHTML = `
     <div class="card">
-      ${renderCategoryHeader(c.id, tr(c.name), tr(c.desc))}
-
-      ${statsHtml}
+      <div class="section-head cat-head-with-reward">
+        <div class="cat-header">
+          <div class="cat-icon-box">${renderCatIcon(c.id)}</div>
+          <div>
+            <h2>${esc(tr(c.name))}</h2>
+            <p>${esc(tr(c.desc))}</p>
+          </div>
+        </div>
+        ${rewardChipHtml}
+      </div>
 
       <div class="toolbar">
         <div class="search-box">
@@ -311,6 +324,7 @@ function renderOmnidexCategoryView(c, sets) {
           <span>${esc(colFiltersOpen ? t("Hide filters") : t("Filters"))}</span>
           <span class="filter-active-dot${showReset ? "" : " hidden"}" id="colFiltersDot"></span>
         </button>
+        ${((isClothing || isFurniture) && typeof renderPlannerToggleBtnHtml === "function") ? renderPlannerToggleBtnHtml(c.id) : ""}
         ${!isAch ? `
           <div class="view-toggle" role="group" aria-label="View mode">
             <button type="button" class="view-btn${colViewMode === "cards" ? " active" : ""}" id="viewCardsBtn" title="${esc(t("Cards"))}" aria-label="${esc(t("Cards"))}">
@@ -336,6 +350,8 @@ function renderOmnidexCategoryView(c, sets) {
       </div>
     </div>
 
+    <div id="plannerPanelHost">${((isClothing || isFurniture) && typeof renderPlannerPanelHtml === "function") ? renderPlannerPanelHtml(c.id) : ""}</div>
+    ${(isCreatures && typeof renderHomeCatchNowHtml === "function") ? renderHomeCatchNowHtml() : ""}
     <div id="colList"></div>
     ${legacyHtml}
   `;
@@ -440,6 +456,8 @@ function renderOmnidexCategoryView(c, sets) {
   }
 
   bindOmnidexDelegation();
+  if ((isClothing || isFurniture) && typeof bindPlannerEvents === "function") bindPlannerEvents(c.id);
+  if (isCreatures && typeof bindHomeCatchNowEvents === "function") bindHomeCatchNowEvents();
   renderOmnidexList(c.id, sets);
   if (legacyList.length) bindCategoryItems(c.id);
 }

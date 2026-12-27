@@ -103,4 +103,5 @@ function applyChromeText() {
   const gLblEl = document.getElementById("signInGoogleLbl"); if (gLblEl) gLblEl.textContent = t("Continue with Google");
   applyTheme();
   updateAccountUI();
+  if (typeof renderTopbarDailyUi === "function") renderTopbarDailyUi();
 }

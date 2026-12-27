@@ -71,6 +71,7 @@ function renderContent() {
   else if (active === "games") renderGamesView();
   else if (cat) renderCategoryView(cat);
   else if (active === "sources") renderSourcesView();
+  else if (active === "daily" && typeof renderDailyEditView === "function") renderDailyEditView();
   else { active = "home"; renderHomeView(); }
 }
 

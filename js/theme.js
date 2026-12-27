@@ -407,6 +407,19 @@ function getPhoneNotifItems() {
   }
 
   all.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  if (typeof getDailyStats === "function") {
+    const ds = getDailyStats();
+    if (ds.total > 0 && ds.done < ds.total) {
+      all.unshift({
+        id: "daily:pending",
+        kind: "daily",
+        title: t("Daily checklist"),
+        sub: t("{done} of {total} tasks done", { done: ds.done, total: ds.total }),
+        date: "",
+        read: false
+      });
+    }
+  }
   const unread = all.filter(it => !it.read);
   return { unread, all };
 }
@@ -429,7 +442,7 @@ function renderPhoneNotifs() {
             ? unread.map(it => `
                 <button type="button" class="phone-notif-item" data-notif-id="${esc(it.id)}" data-notif-kind="${esc(it.kind)}">
                   <span class="phone-notif-meta">
-                    <span class="phone-notif-tag is-${esc(it.kind)}">${esc(it.kind === "code" ? t("Promo code") : t("News item"))}</span>
+                    <span class="phone-notif-tag is-${esc(it.kind)}">${esc(it.kind === "daily" ? t("Daily") : (it.kind === "code" ? t("Promo code") : t("News item")))}</span>
                     ${it.date ? `<span class="phone-notif-date">${esc(it.date)}</span>` : ""}
                   </span>
                   <span class="phone-notif-title">${esc(it.title)}</span>
@@ -464,22 +477,31 @@ function renderPhoneNotifs() {
   if (readAllBtn) {
     readAllBtn.onclick = () => {
       const readMap = loadNotifReadMap();
-      all.forEach(it => { readMap[it.id] = true; });
+      all.forEach(it => { if (it.kind !== "daily") readMap[it.id] = true; });
       saveNotifReadMap(readMap);
       renderPhoneNotifs();
     };
   }
   box.querySelectorAll("[data-notif-id]").forEach(btn => {
-    btn.onclick = () => {
+    btn.onclick = e => {
       const id = btn.dataset.notifId;
       const kind = btn.dataset.notifKind;
-      const readMap = loadNotifReadMap();
-      readMap[id] = true;
-      saveNotifReadMap(readMap);
+      if (kind !== "daily") {
+        const readMap = loadNotifReadMap();
+        readMap[id] = true;
+        saveNotifReadMap(readMap);
+      } else {
+        e.stopPropagation();
+      }
       phoneNotifOpen = false;
       renderPhoneNotifs();
 
-      if (kind === "code") {
+      if (kind === "daily") {
+        if (typeof closeMobileSidebar === "function") closeMobileSidebar();
+        setTimeout(() => {
+          if (typeof openTopbarDaily === "function") openTopbarDaily(true);
+        }, 0);
+      } else if (kind === "code") {
         homeCodesOpen = true;
         if (active !== "home") {
           switchActiveTab("home");

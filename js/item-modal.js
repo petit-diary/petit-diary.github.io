@@ -342,6 +342,7 @@ function openItemModal(catId, setId, key) {
         ${wished ? "♥" : "♡"}
       </button>
     </div>
+    ${typeof renderItemModalBoardAction === "function" ? renderItemModalBoardAction(catId, key) : ""}
     ${furnCraftHtml}
     ${relIsletHtml}
     ${relNbHtml}
@@ -460,6 +461,7 @@ function openItemModal(catId, setId, key) {
   document.querySelectorAll("[data-craft-key]").forEach(b => {
     b.onclick = () => openItemModal(b.dataset.craftCat, "", b.dataset.craftKey);
   });
+  if (typeof bindItemModalBoardAction === "function") bindItemModalBoardAction(catId, key);
 
   itemModal.classList.remove("hidden");
 }

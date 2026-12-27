@@ -64,7 +64,7 @@ const tabHistory = [];
 let _handlingPopstate = false;
 let _appHistoryDepth = 0;
 
-const VALID_TABS = new Set(["home", "flowers", "plants", "creatures", "cooking", "furniture", "clothing", "neighbors", "gifts", "other", "achievements", "voyage", "games", "sources"]);
+const VALID_TABS = new Set(["home", "flowers", "plants", "creatures", "cooking", "furniture", "clothing", "neighbors", "gifts", "other", "achievements", "voyage", "games", "sources", "daily"]);
 
 function getTabHash(tab, neighborId) {
   if (!tab || tab === "home") return "#home";
