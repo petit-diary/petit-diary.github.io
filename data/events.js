@@ -212,28 +212,6 @@ window.EVENTS_DATA = {
   ],
   "events": [
     {
-      "id": "x-starry",
-      "type": "limited",
-      "ru": "Праздник звёздных сюрпризов",
-      "en": "Starry Surprise Day",
-      "start": "2026-12-16T06:00:00+08:00",
-      "end": "2026-12-28T05:59:59+08:00",
-      "tagsRu": [
-        "Праздник",
-        "Мебель"
-      ],
-      "tagsEn": [
-        "Festival",
-        "Furniture"
-      ],
-      "descRu": "Сбивай звёздными колокольчиками шарики и получай праздничную мебель, а потом обменяйся подарком на Планете подарков.",
-      "descEn": "Knock Starry Surprise Balloons out of the sky with Starry Surprise Bells to earn festive furniture and swap gifts on Gift Planet.",
-      "imgRu": "/img/events/ru/x-starry.webp?v=fa832ecadd",
-      "imgEn": "/img/events/en/x-starry.webp?v=18ef8cff11",
-      "url": "https://www.hoyolab.com/article/47798202",
-      "color": "#f59e0b"
-    },
-    {
       "id": "x-discord",
       "type": "limited",
       "ru": "Discord Quest",
