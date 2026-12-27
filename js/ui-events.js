@@ -1,5 +1,7 @@
 const brandEl = document.querySelector(".brand");
-const goHomeFromBrand = () => {
+const goHomeFromBrand = e => {
+  if (isNewTabClick(e)) return;
+  if (e && e.preventDefault) e.preventDefault();
   activeNeighborId = "";
   switchActiveTab("home");
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -7,7 +9,7 @@ const goHomeFromBrand = () => {
 if (brandEl) {
   brandEl.onclick = goHomeFromBrand;
   brandEl.addEventListener("keydown", e => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goHomeFromBrand(); }
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goHomeFromBrand(e); }
   });
 }
 
@@ -28,7 +30,11 @@ if (closeSidebarBtn) closeSidebarBtn.onclick = closeMobileSidebar;
 const phoneBackBtn = document.getElementById("phoneBackBtn");
 if (phoneBackBtn) phoneBackBtn.onclick = goBackPhone;
 const phoneHomeBtn = document.getElementById("phoneHomeBtn");
-if (phoneHomeBtn) phoneHomeBtn.onclick = () => switchActiveTab("home");
+if (phoneHomeBtn) phoneHomeBtn.onclick = e => {
+  if (isNewTabClick(e)) return;
+  e.preventDefault();
+  switchActiveTab("home");
+};
 const phoneEditBtn = document.getElementById("phoneEditBtn");
 if (phoneEditBtn) phoneEditBtn.onclick = () => setPhoneEditMode(!phoneEditMode);
 
@@ -57,14 +63,22 @@ document.addEventListener("keydown", e => {
 });
 
 window.addEventListener("popstate", e => {
-  if (!e.state || !e.state.pptApp) return;
+  const route = (e.state && e.state.pptApp) ? e.state : parseLocationHash();
   _handlingPopstate = true;
   try {
     _appHistoryDepth = Math.max(0, _appHistoryDepth - 1);
     if (tabHistory.length) tabHistory.pop();
-    activeNeighborId = e.state.neighborId || "";
-    switchActiveTab(e.state.tab || "home", true);
+    activeNeighborId = route.neighborId || "";
+    switchActiveTab(route.tab || "home", true);
   } finally {
     _handlingPopstate = false;
+  }
+});
+
+window.addEventListener("hashchange", () => {
+  const route = parseLocationHash();
+  if (route.tab !== active || route.neighborId !== activeNeighborId) {
+    activeNeighborId = route.neighborId || "";
+    switchActiveTab(route.tab, true);
   }
 });

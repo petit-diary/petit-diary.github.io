@@ -64,17 +64,42 @@ const tabHistory = [];
 let _handlingPopstate = false;
 let _appHistoryDepth = 0;
 
+const VALID_TABS = new Set(["home", "flowers", "plants", "creatures", "cooking", "furniture", "clothing", "neighbors", "other", "achievements", "voyage", "games", "sources"]);
+
+function getTabHash(tab, neighborId) {
+  if (!tab || tab === "home") return "#home";
+  if (tab === "neighbors" && neighborId) return "#neighbors/" + encodeURIComponent(neighborId);
+  return "#" + tab;
+}
+
+function parseLocationHash() {
+  const raw = (location.hash || "").replace(/^#\/?/, "");
+  const parts = raw.split("/").filter(Boolean);
+  if (parts.length && VALID_TABS.has(parts[0])) {
+    let neighborId = "";
+    if (parts[0] === "neighbors" && parts[1]) {
+      try { neighborId = decodeURIComponent(parts[1]); } catch { neighborId = parts[1]; }
+    }
+    return { tab: parts[0], neighborId };
+  }
+  return { tab: "home", neighborId: "" };
+}
+
+function isNewTabClick(e) {
+  return Boolean(e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0));
+}
+
 function pushAppHistory(tab, neighborId) {
   if (_handlingPopstate) return;
   try {
-    history.pushState({ pptApp: true, tab: tab || "home", neighborId: neighborId || "" }, "");
+    history.pushState({ pptApp: true, tab: tab || "home", neighborId: neighborId || "" }, "", getTabHash(tab, neighborId));
     _appHistoryDepth++;
   } catch {}
 }
 
 function replaceAppHistory(tab, neighborId) {
   try {
-    history.replaceState({ pptApp: true, tab: tab || "home", neighborId: neighborId || "" }, "");
+    history.replaceState({ pptApp: true, tab: tab || "home", neighborId: neighborId || "" }, "", getTabHash(tab, neighborId));
   } catch {}
 }
 
@@ -178,6 +203,7 @@ function goBackPhone() {
 }
 
 const tabSharedFilters = {};
+const tabScrollY = {};
 
 function switchActiveTab(tabId, skipHistory) {
   if (active === "games" && tabId !== "games" && window.PPT_GAMES) {
@@ -186,6 +212,7 @@ function switchActiveTab(tabId, skipHistory) {
   colRenderToken++;
   const prevTab = active;
   const prevNb = activeNeighborId;
+  tabScrollY[prevTab] = window.scrollY || document.documentElement.scrollTop || 0;
   active = tabId;
   state.tab = active;
   if (tabId !== prevTab) {
@@ -207,7 +234,11 @@ function switchActiveTab(tabId, skipHistory) {
   renderTabs();
   renderCategoryProgressGrid();
   updatePhoneNavButtons();
-  window.scrollTo({ top: 0, behavior: "instant" });
+  const targetY = tabId === prevTab ? (window.scrollY || document.documentElement.scrollTop || 0) : (tabScrollY[tabId] || 0);
+  window.scrollTo({ top: targetY, behavior: "instant" });
+  if (targetY > 0) {
+    requestAnimationFrame(() => window.scrollTo({ top: targetY, behavior: "instant" }));
+  }
   queueCloudSave();
 }
 
@@ -220,18 +251,22 @@ function renderCategoryProgressGrid() {
     const pct = Math.round(ratio * 100);
     const complete = it.total > 0 && it.done === it.total;
     return `
-      <button type="button" class="cat-prog-card${active === it.id ? " active" : ""}${complete ? " complete" : ""}" data-prog-tab="${esc(it.id)}">
+      <a class="cat-prog-card${active === it.id ? " active" : ""}${complete ? " complete" : ""}" href="${esc(getTabHash(it.id))}" data-prog-tab="${esc(it.id)}">
         <div class="cat-prog-top">
           <span class="cat-prog-name">${it.icon}<span>${esc(it.label)}</span></span>
           <span class="cat-prog-pct">${pct}%</span>
         </div>
         <div class="cat-prog-bar"><i style="transform:scaleX(${ratio})"></i></div>
         <div class="cat-prog-sub">${it.done} / ${it.total}</div>
-      </button>
+      </a>
     `;
   }).join("");
   el.querySelectorAll("[data-prog-tab]").forEach(btn => {
-    btn.onclick = () => switchActiveTab(btn.dataset.progTab);
+    btn.onclick = e => {
+      if (isNewTabClick(e)) return;
+      e.preventDefault();
+      switchActiveTab(btn.dataset.progTab);
+    };
   });
 }
 
@@ -357,10 +392,10 @@ function renderTabs() {
       ? `<span class="phone-app-ico has-game-ic" style="--app-bg:${appColors[0]};--app-fg:${appColors[1]}">${renderCatIcon(app.id)}</span>`
       : `<span class="phone-app-ico"><img src="${esc(PHONE_ICONS[app.id] || PHONE_ICONS.other)}" alt="" loading="lazy" decoding="async" draggable="false"></span>`;
     return `
-      <button type="button" class="phone-app${isActive ? " active" : ""}${isPicked ? " is-picked" : ""}" data-tab="${esc(app.id)}" draggable="${phoneEditMode ? "true" : "false"}" title="${esc(tip)}" aria-label="${esc(tip)}">
+      <a class="phone-app${isActive ? " active" : ""}${isPicked ? " is-picked" : ""}" href="${esc(getTabHash(app.id))}" data-tab="${esc(app.id)}" draggable="${phoneEditMode ? "true" : "false"}" title="${esc(tip)}" aria-label="${esc(tip)}">
         ${icoHtml}
         <span class="phone-app-lbl">${esc(app.label)}</span>
-      </button>
+      </a>
     `;
   }).join("")}</div>`;
 
@@ -375,8 +410,9 @@ function renderTabs() {
 
   nav.querySelectorAll("[data-tab]").forEach(btn => {
     const id = btn.dataset.tab;
-    btn.onclick = () => {
+    btn.onclick = e => {
       if (phoneEditMode) {
+        e.preventDefault();
         if (!phonePickedId) {
           phonePickedId = id;
         } else if (phonePickedId === id) {
@@ -389,12 +425,11 @@ function renderTabs() {
         renderTabs();
         return;
       }
-      activeNeighborId = "";
-      neighborQuery = "";
-      neighborFilter = "all";
-      flowerQuery = "";
-      flowerRegion = "";
-      flowerStatus = "all";
+      if (isNewTabClick(e)) return;
+      e.preventDefault();
+      if (id === "neighbors" && active === "neighbors") {
+        activeNeighborId = "";
+      }
       switchActiveTab(id);
     };
     if (phoneEditMode) {

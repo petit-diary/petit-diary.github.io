@@ -1,4 +1,7 @@
 initSkyScene();
+const _initRoute = parseLocationHash();
+active = _initRoute.tab;
+if (_initRoute.neighborId) activeNeighborId = _initRoute.neighborId;
 replaceAppHistory(active, activeNeighborId);
 render();
 tickServerTimer();

@@ -210,10 +210,12 @@ async function syncFromCloud() {
         await syncToCloud();
       } else {
         applyingRemote = true;
+        const prevScrollY = window.scrollY || document.documentElement.scrollTop || 0;
         state = remoteState;
         if (!active) active = "home";
         try { localStorage.setItem("ppt_state", JSON.stringify(state)); } catch {}
         render();
+        window.scrollTo({ top: prevScrollY, behavior: "instant" });
         applyingRemote = false;
         setCloudStatus(t("Synced@@cloudSynced") + " · " + new Date().toLocaleTimeString(), "online");
       }
@@ -295,7 +297,7 @@ async function initCloud() {
     currentUser = session?.user || null;
     updateAccountUI();
     if (currentUser) {
-      if (event === "SIGNED_IN" || currentUser.id !== syncedUserId) {
+      if (currentUser.id !== syncedUserId) {
         await syncFromCloud();
       }
     } else {

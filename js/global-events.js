@@ -18,3 +18,13 @@ document.getElementById("languageSelect").addEventListener("change", e => {
   localStorage.setItem("ppt_language", language);
   render();
 });
+
+window.addEventListener("storage", e => {
+  if (e.key !== "ppt_state") return;
+  const prevScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  state = normalizeState(loadStoredState());
+  renderStats();
+  renderTabs();
+  renderContent();
+  window.scrollTo({ top: prevScrollY, behavior: "instant" });
+});
