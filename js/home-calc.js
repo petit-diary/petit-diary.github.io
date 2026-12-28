@@ -2,8 +2,41 @@
 
 let homeCalcOpen = false;
 let homeCalcBannerId = "";
-let homeCalcTokens = 0;
-let homeCalcWhistles = 0;
+const HOME_CALC_STORAGE_KEY = "ppt_calc_balances";
+function loadHomeCalcBalances() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(HOME_CALC_STORAGE_KEY) || "null");
+    if (raw && typeof raw === "object") {
+      return {
+        tokens: (raw.tokens && typeof raw.tokens === "object") ? raw.tokens : {},
+        whistles: (raw.whistles && typeof raw.whistles === "object") ? raw.whistles : {}
+      };
+    }
+  } catch {}
+  return { tokens: {}, whistles: {} };
+}
+let homeCalcBalances = loadHomeCalcBalances();
+function saveHomeCalcBalances() {
+  try { localStorage.setItem(HOME_CALC_STORAGE_KEY, JSON.stringify(homeCalcBalances)); } catch {}
+}
+function getCalcTokenKey(b) { return (b && (b.tokEn || b.tokRu || b.id)) || "tokens"; }
+function getCalcWhistleKey(b) { return (b && (b.currEn || b.currRu || b.mode)) || "whistles"; }
+function getCalcActiveBanner() {
+  const banners = (window.EVENTS_DATA && window.EVENTS_DATA.banners) || [];
+  return banners.find(x => x.id === homeCalcBannerId) || banners[0] || null;
+}
+function getCalcTokens(b) { return Math.max(0, Number(homeCalcBalances.tokens[getCalcTokenKey(b)]) || 0); }
+function getCalcWhistles(b) { return Math.max(0, Number(homeCalcBalances.whistles[getCalcWhistleKey(b)]) || 0); }
+function setCalcTokens(b, val) {
+  if (!b) return;
+  homeCalcBalances.tokens[getCalcTokenKey(b)] = Math.max(0, Number(val) || 0);
+  saveHomeCalcBalances();
+}
+function setCalcWhistles(b, val) {
+  if (!b) return;
+  homeCalcBalances.whistles[getCalcWhistleKey(b)] = Math.max(0, Number(val) || 0);
+  saveHomeCalcBalances();
+}
 
 const BANNER_FULL_COST = {
   p300004: 745,
@@ -42,10 +75,10 @@ function getBannerCalcMetrics(b) {
   const estNeedTotal = hasExactPrices
     ? items.reduce((s, it) => s + (state.owned[`col-${it[0]}`] ? 0 : BANNER_ITEM_COST[it[0]]), 0)
     : Math.round(cap * remRatio);
-  const needAfterTokens = Math.max(0, estNeedTotal - homeCalcTokens);
+  const needAfterTokens = Math.max(0, estNeedTotal - getCalcTokens(b));
   const perPull = b.mode === "produce" ? 3.5 : 10;
   const estPullsRaw = (done >= total || needAfterTokens <= 0) ? 0 : Math.ceil(needAfterTokens / perPull);
-  const pullsAfterWhistles = Math.max(0, estPullsRaw - homeCalcWhistles);
+  const pullsAfterWhistles = Math.max(0, estPullsRaw - getCalcWhistles(b));
   return { total, done, cap, estNeedTotal, needAfterTokens, estPullsRaw, pullsAfterWhistles };
 }
 
@@ -105,11 +138,11 @@ function renderHomeCalcAreaHtml() {
             </select>
             <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-secondary)">
               <span>${isEn ? "Have" : "Есть"} «${esc(tokName)}»:</span>
-              <input id="homeCalcTokensInp" class="input" type="number" min="0" value="${homeCalcTokens}" style="width:92px">
+              <input id="homeCalcTokensInp" class="input" type="number" min="0" value="${getCalcTokens(b)}" style="width:92px">
             </label>
             <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-secondary)">
               <span>${isEn ? "Have" : "Есть"} «${esc(currName)}»:</span>
-              <input id="homeCalcWhistlesInp" class="input" type="number" min="0" value="${homeCalcWhistles}" style="width:92px">
+              <input id="homeCalcWhistlesInp" class="input" type="number" min="0" value="${getCalcWhistles(b)}" style="width:92px">
             </label>
           </div>
           <div class="calc-summary">

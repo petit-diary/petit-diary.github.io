@@ -193,14 +193,14 @@ function bindHomeHubEvents() {
   const calcTok = document.getElementById("homeCalcTokensInp");
   if (calcTok) {
     calcTok.oninput = e => {
-      homeCalcTokens = Math.max(0, Number(e.target.value) || 0);
+      setCalcTokens(getCalcActiveBanner(), e.target.value);
       updateHomeCalcStats();
     };
   }
   const calcWh = document.getElementById("homeCalcWhistlesInp");
   if (calcWh) {
     calcWh.oninput = e => {
-      homeCalcWhistles = Math.max(0, Number(e.target.value) || 0);
+      setCalcWhistles(getCalcActiveBanner(), e.target.value);
       updateHomeCalcStats();
     };
   }
