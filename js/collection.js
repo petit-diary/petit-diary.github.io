@@ -480,7 +480,35 @@ function resolveImg(path) {
   return (path.startsWith("http") || path.startsWith("assets/")) ? path : (window.OMNIDEX_BASE || "https://mumu-petitplanet.com") + path;
 }
 
-function renderIngChip(ig, isEn) {
+let _omnidexNameMap = null;
+function findOmnidexItemByName(enName, ruName) {
+  if (!_omnidexNameMap) {
+    const map = new Map();
+    const od = window.OMNIDEX_DATA || {};
+    for (const cId of ["plants", "creatures", "other", "cooking"]) {
+      const sets = od[cId];
+      if (!Array.isArray(sets)) continue;
+      for (const s of sets) {
+        if (!Array.isArray(s.items)) continue;
+        for (const it of s.items) {
+          const hit = { catId: cId, setId: s.id, key: it[0] };
+          const enLow = (it[2] || "").trim().toLowerCase();
+          const ruLow = (it[1] || "").trim().toLowerCase();
+          if (enLow && !map.has("e:" + enLow)) map.set("e:" + enLow, hit);
+          if (ruLow && !map.has("r:" + ruLow)) map.set("r:" + ruLow, hit);
+        }
+      }
+    }
+    _omnidexNameMap = map;
+  }
+  const enKey = (enName || "").trim().toLowerCase();
+  if (enKey && _omnidexNameMap.has("e:" + enKey)) return _omnidexNameMap.get("e:" + enKey);
+  const ruKey = (ruName || "").trim().toLowerCase();
+  if (ruKey && _omnidexNameMap.has("r:" + ruKey)) return _omnidexNameMap.get("r:" + ruKey);
+  return null;
+}
+
+function renderIngChip(ig, isEn, interactive) {
   const igName = isEn ? ig[1] : ig[0];
   const igQual = isEn ? ig[3] : ig[2];
   const iconSpec = ig[4] || "";
@@ -497,7 +525,14 @@ function renderIngChip(ig, isEn) {
   } else if (iconSpec) {
     igVisual = `<img src="${esc(resolveImg(iconSpec))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`;
   }
-  return `<span class="ing-chip">${igVisual}<span>${esc(igName)}</span>${igQual ? `<span class="ing-qual">${esc(igQual)}</span>` : ""}</span>`;
+  const inner = `${igVisual}<span>${esc(igName)}</span>${igQual ? `<span class="ing-qual">${esc(igQual)}</span>` : ""}`;
+  if (interactive) {
+    const target = findOmnidexItemByName(ig[1], ig[0]);
+    if (target) {
+      return `<button type="button" class="ing-chip is-link" data-ing-cat="${esc(target.catId)}" data-ing-set="${esc(target.setId)}" data-ing-key="${esc(target.key)}">${inner}</button>`;
+    }
+  }
+  return `<span class="ing-chip">${inner}</span>`;
 }
 
 const CREA_WATER_HABITATS = new Set(["Горное озеро", "Под водопадом", "Прибрежье", "Равнинное озеро", "Река"]);

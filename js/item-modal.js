@@ -30,12 +30,73 @@ function renderItemHeroHtml(imgPath, altTitle, title, setText) {
   `;
 }
 
+let _furnByMatCache = null;
+function getFurnitureByMaterial(key, enName) {
+  if (!_furnByMatCache) {
+    const byKey = new Map();
+    const byEn = new Map();
+    const recipes = window.FURNITURE_RECIPES || {};
+    const mats = window.FURNITURE_MATERIALS || {};
+    const fSets = (window.OMNIDEX_DATA && window.OMNIDEX_DATA.furniture) || [];
+    const furnMap = new Map();
+    for (const s of fSets) {
+      if (!Array.isArray(s.items)) continue;
+      for (const it of s.items) {
+        if (!furnMap.has(it[0])) furnMap.set(it[0], { key: it[0], ru: it[1] || "", en: it[2] || it[1] || "", img: it[3] || "" });
+      }
+    }
+    for (const [fKey, rec] of Object.entries(recipes)) {
+      if (!rec || !Array.isArray(rec.ings)) continue;
+      const fItem = furnMap.get(fKey);
+      if (!fItem) continue;
+      for (const [mEn] of rec.ings) {
+        if (!mEn) continue;
+        const mLow = String(mEn).toLowerCase();
+        if (!byEn.has(mLow)) byEn.set(mLow, []);
+        byEn.get(mLow).push(fItem);
+        const mObj = mats[mEn];
+        if (mObj && mObj.key) {
+          if (!byKey.has(mObj.key)) byKey.set(mObj.key, []);
+          byKey.get(mObj.key).push(fItem);
+        }
+      }
+    }
+    _furnByMatCache = { byKey, byEn };
+  }
+  const seen = new Set();
+  const out = [];
+  const addAll = arr => {
+    if (!arr) return;
+    for (const f of arr) {
+      if (seen.has(f.key)) continue;
+      seen.add(f.key);
+      out.push(f);
+    }
+  };
+  if (key) addAll(_furnByMatCache.byKey.get(key));
+  if (enName) addAll(_furnByMatCache.byEn.get(String(enName).toLowerCase()));
+  return out;
+}
+
 let activeModalCtx = null;
 function openItemModal(catId, setId, key) {
-  const sets = getOmnidexSets(catId);
-  if (!sets) return;
-  const setObj = sets.find(s => s.id === setId) || sets.find(s => s.items.some(it => it[0] === key));
-  const item = setObj ? setObj.items.find(it => it[0] === key) : null;
+  let sets = getOmnidexSets(catId);
+  let setObj = sets ? (sets.find(s => s.id === setId) || sets.find(s => s.items.some(it => it[0] === key))) : null;
+  let item = setObj ? setObj.items.find(it => it[0] === key) : null;
+  if (!item && window.OMNIDEX_DATA) {
+    for (const cId of Object.keys(window.OMNIDEX_DATA)) {
+      const cSets = window.OMNIDEX_DATA[cId];
+      if (!Array.isArray(cSets)) continue;
+      const s = cSets.find(x => Array.isArray(x.items) && x.items.some(it => it[0] === key));
+      if (s) {
+        catId = cId;
+        sets = cSets;
+        setObj = s;
+        item = s.items.find(it => it[0] === key);
+        break;
+      }
+    }
+  }
   if (!item) return;
 
   const [, ruName, enName, imgPath] = item;
@@ -67,7 +128,7 @@ function openItemModal(catId, setId, key) {
     addRow(t("Utensil"), isEn ? rec.toolEn : rec.toolRu);
     addRow(t("Quality"), isEn ? rec.lvEn : rec.lvRu);
     if (rec.ings && rec.ings.length) {
-      const chips = rec.ings.map(ig => renderIngChip(ig, isEn)).join("");
+      const chips = rec.ings.map(ig => renderIngChip(ig, isEn, true)).join("");
       addRow(t("Ingredients"), `<div class="detail-ings">${chips}</div>`, true);
     } else if (rec.noteRu || rec.noteEn) {
       addRow(t("Where to find"), isEn ? rec.noteEn : rec.noteRu);
@@ -251,6 +312,17 @@ function openItemModal(catId, setId, key) {
       </div>`
     : "";
 
+  const relFurn = (catId === "creatures" || catId === "plants" || catId === "other") ? getFurnitureByMaterial(key, enName) : [];
+  const relFurnHtml = relFurn.length
+    ? `<div class="modal-rel-sec">
+        <div class="modal-rel-title">${esc(t("Used in furniture crafting"))} (${relFurn.length})</div>
+        <div class="modal-rel-chips">
+          ${relFurn.slice(0, 24).map(f => `<button type="button" class="rel-chip furn" data-rel-furn="${esc(f.key)}"><img src="${esc(resolveImg(f.img))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span>${esc(isEn ? f.en : f.ru)}</span></button>`).join("")}
+          ${relFurn.length > 24 ? `<span class="rel-chip" style="cursor:default;opacity:.7">+${relFurn.length - 24}</span>` : ""}
+        </div>
+      </div>`
+    : "";
+
   const relIslets = (window.PPT_VOYAGE && (catId === "creatures" || catId === "plants" || catId === "other" || catId === "flowers"))
     ? window.PPT_VOYAGE.findIsletsForItem(enName, catId)
     : [];
@@ -347,6 +419,7 @@ function openItemModal(catId, setId, key) {
     ${relIsletHtml}
     ${relNbHtml}
     ${relDishHtml}
+    ${relFurnHtml}
     ${relSetHtml}
   `;
 
@@ -455,6 +528,12 @@ function openItemModal(catId, setId, key) {
   });
   document.querySelectorAll("[data-rel-dish]").forEach(b => {
     b.onclick = () => openItemModal("cooking", "", b.dataset.relDish);
+  });
+  document.querySelectorAll("[data-rel-furn]").forEach(b => {
+    b.onclick = () => openItemModal("furniture", "", b.dataset.relFurn);
+  });
+  document.querySelectorAll("[data-ing-key]").forEach(b => {
+    b.onclick = () => openItemModal(b.dataset.ingCat, b.dataset.ingSet, b.dataset.ingKey);
   });
   document.querySelectorAll("[data-rel-sibling]").forEach(b => {
     b.onclick = () => openItemModal(catId, bnObj ? "" : setObj.id, b.dataset.relSibling);

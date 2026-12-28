@@ -91,9 +91,18 @@
   border-radius:var(--radius-xs);
   border:1px solid var(--border);
   background-color:var(--surface-raised);
+  font:inherit;
   font-size:12px;
   color:var(--ink);
   line-height:1.25;
+}
+.ing-chip.is-link{
+  cursor:pointer;
+  transition:border-color .15s,background-color .15s;
+}
+.ing-chip.is-link:hover{
+  border-color:var(--accent-border,var(--accent,#4c9a5f));
+  background-color:var(--accent-soft,rgba(90,160,100,0.12));
 }
 .dish-card.done .ing-chip{background-color:var(--surface)}
 .ing-chip img{

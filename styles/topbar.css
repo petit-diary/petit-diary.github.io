@@ -77,6 +77,14 @@
 .brand:hover .bt-star{
   transform:translateY(-11px) rotate(18deg) scale(1.12);
 }
+@media (max-width:1160px){
+  .topbar-inner{padding:0 16px;gap:10px}
+  .brand{flex-shrink:0}
+  .brand-title{font-size:24px}
+  .brand-title .bt-star{font-size:12px;transform:translateY(-7px)}
+  .global-search{flex:1 1 140px;min-width:110px;max-width:210px;width:auto}
+  .global-search:focus-within{max-width:230px;width:auto}
+}
 @media (max-width:960px){
   .topbar-inner{padding:0 14px;gap:10px}
   .brand{gap:8px;min-width:0}

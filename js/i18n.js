@@ -116,6 +116,7 @@ const I18N_RU = {
   "Inspo Card learned": "Карта идей выучена",
   "Neighbor gifts": "Подарки соседям",
   "Used in recipes": "Используется в рецептах",
+  "Used in furniture crafting": "Используется в крафте мебели",
   "In this set": "Из этого комплекта",
   "Cards": "Карточки",
   "Rows": "Строки",
