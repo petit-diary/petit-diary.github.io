@@ -44,7 +44,17 @@ function getBannerCalcMetrics(b) {
     : Math.round(cap * remRatio);
   const needAfterTokens = Math.max(0, estNeedTotal - homeCalcTokens);
   const perPull = b.mode === "produce" ? 3.5 : 10;
-  const estPullsRaw = done >= total ? 0 : (b.mode === "produce" ? Math.ceil(needAfterTokens / perPull) : Math.ceil(Math.max(0, (total - done)) * 4));
+  let estPullsRaw = 0;
+  if (done < total && needAfterTokens > 0) {
+    if (b.mode === "produce") {
+      estPullsRaw = Math.ceil(needAfterTokens / perPull);
+    } else {
+      const baseCallPulls = Math.max(0, total - done) * 4;
+      estPullsRaw = estNeedTotal > 0
+        ? Math.ceil(baseCallPulls * (needAfterTokens / estNeedTotal))
+        : Math.ceil(baseCallPulls);
+    }
+  }
   const pullsAfterWhistles = Math.max(0, estPullsRaw - homeCalcWhistles);
   return { total, done, cap, estNeedTotal, needAfterTokens, estPullsRaw, pullsAfterWhistles };
 }
@@ -57,7 +67,7 @@ function updateHomeCalcStats() {
   const elNeed = document.getElementById("calcNeedVal");
   const elPulls = document.getElementById("calcPullsVal");
   if (elNeed) elNeed.textContent = fmtSp(m.needAfterTokens);
-  if (elPulls) elPulls.textContent = m.done >= m.total ? "0 ✓" : `~${m.pullsAfterWhistles}`;
+  if (elPulls) elPulls.textContent = (m.done >= m.total || m.pullsAfterWhistles === 0) ? "0 ✓" : `~${m.pullsAfterWhistles}`;
 }
 
 
@@ -115,7 +125,7 @@ function renderHomeCalcAreaHtml() {
           <div class="calc-summary">
             <div class="calc-stat"><span>${esc(t("Owned from banner"))}</span><b>${m.done} / ${m.total}</b></div>
             <div class="calc-stat"><span>${isEn ? "Needed" : "Осталось"} (${esc(tokName)})</span><b id="calcNeedVal">${fmtSp(m.needAfterTokens)}</b><small>${isEn ? "Full set" : "Полный комплект"}: ${fmtSp(m.cap)}</small></div>
-            <div class="calc-stat"><span>${isEn ? "Est. needed" : "Ещё нужно"} (${esc(currName)})</span><b id="calcPullsVal">${m.done >= m.total ? "0 ✓" : `~${m.pullsAfterWhistles}`}</b></div>
+            <div class="calc-stat"><span>${isEn ? "Est. needed" : "Ещё нужно"} (${esc(currName)})</span><b id="calcPullsVal">${(m.done >= m.total || m.pullsAfterWhistles === 0) ? "0 ✓" : `~${m.pullsAfterWhistles}`}</b></div>
           </div>
           <p class="calc-note">${esc(calcNote)}</p>
         </section>
