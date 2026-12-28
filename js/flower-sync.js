@@ -2,6 +2,7 @@
    Flower Breeding <-> Plants Omnidex Auto-Sync
 ---------------------------------------------------------- */
 let _flowerPlantIdMap = null;
+let _plantFlowerMap = null;
 
 function slugifyFlowerToken(str) {
   return String(str || "")
@@ -121,5 +122,49 @@ function setFlowerOwnedKey(key, owned) {
     const cSlug = baseMatch[2];
     const plantId = getPlantIdForFlowerColor(si, cSlug);
     if (plantId) state.owned[`col-${plantId}`] = next;
+  }
+}
+
+function getPlantFlowerMap() {
+  if (_plantFlowerMap) return _plantFlowerMap;
+  const fMap = getFlowerPlantMap();
+  if (!fMap) return null;
+  const rev = Object.create(null);
+  const seen = Object.create(null);
+  for (const key of Object.keys(fMap)) {
+    const plantId = fMap[key];
+    const sep = key.indexOf(":");
+    if (sep < 0) continue;
+    const si = Number(key.slice(0, sep));
+    const cSlug = key.slice(sep + 1);
+    const dedupeKey = `${plantId}:${si}:${cSlug}`;
+    if (seen[dedupeKey]) continue;
+    seen[dedupeKey] = true;
+    if (!rev[plantId]) rev[plantId] = [];
+    rev[plantId].push({ si, cSlug });
+  }
+  _plantFlowerMap = rev;
+  return rev;
+}
+
+function syncPlantOwnedToFlowers(plantId, owned) {
+  if (!plantId || typeof flowerData === "undefined" || typeof FLOWER_META === "undefined") return;
+  const rev = getPlantFlowerMap();
+  const entries = rev && rev[plantId];
+  if (!entries || !entries.length) return;
+  const next = !!owned;
+  for (const { si, cSlug } of entries) {
+    const sp = flowerData[si];
+    if (!sp) continue;
+    const speciesSlug = FLOWER_META[si]?.[0] || "";
+    const baseKey = `flb-${si}-${cSlug}`;
+    const baseKeys = typeof getPlannerSpeciesKeys === "function" ? getPlannerSpeciesKeys(si).baseKeys : [];
+    if (baseKeys.includes(baseKey)) state.owned[baseKey] = next;
+    const recipes = Array.isArray(sp[3]) ? sp[3] : [];
+    recipes.forEach((r, j) => {
+      if (getFlowerColorSlugForSync(speciesSlug, r?.[2]) === cSlug) {
+        state.owned[`fl-${si}-${j}`] = next;
+      }
+    });
   }
 }

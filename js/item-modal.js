@@ -354,6 +354,7 @@ function openItemModal(catId, setId, key) {
   document.getElementById("itemModalToggle").onclick = () => {
     const next = !state.owned[`col-${key}`];
     state.owned[`col-${key}`] = next;
+    if (typeof syncPlantOwnedToFlowers === "function") syncPlantOwnedToFlowers(key, next);
     save();
     document.querySelectorAll(`[data-col-item="${key}"]`).forEach(el => {
       el.classList.toggle("done", next);

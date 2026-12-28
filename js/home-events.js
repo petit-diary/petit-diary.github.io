@@ -39,7 +39,15 @@ function getSeasonChecklistItems(s) {
     if (item.auto === "flowerBase" && typeof flowerData !== "undefined" && s.flowerRu) {
       const fi = flowerData.findIndex(f => f[0] === s.flowerRu);
       const keys = (fi >= 0 && typeof getPlannerSpeciesKeys === "function") ? getPlannerSpeciesKeys(fi).baseKeys : [];
-      const d = keys.filter(k => !!state.owned[k]).length;
+      const d = keys.filter(k => {
+        if (!state.owned[k]) return false;
+        const m = /^flb-(\d+)-([a-z0-9-]+)$/.exec(k);
+        if (m && typeof getPlantIdForFlowerColor === "function") {
+          const plantId = getPlantIdForFlowerColor(Number(m[1]), m[2]);
+          if (plantId && state.owned[`col-${plantId}`] === false) return false;
+        }
+        return true;
+      }).length;
       const total = keys.length;
       return { id: item.id, label, done: total > 0 && d >= total, countText: `${d}/${total}`, tab: "flowers", flowerRu: s.flowerRu };
     }

@@ -353,6 +353,7 @@ function bindPlannerEvents(catId) {
       const k = inp.dataset.plOwned;
       if (inp.checked) state.owned[`col-${k}`] = true;
       else delete state.owned[`col-${k}`];
+      if (typeof syncPlantOwnedToFlowers === "function") syncPlantOwnedToFlowers(k, inp.checked);
       save();
       rerenderPlannerHost(catId);
       const sets = getOmnidexSets(catId);

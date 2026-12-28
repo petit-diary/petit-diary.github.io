@@ -1065,6 +1065,9 @@ function bindOmnidexDelegation() {
       const affectedKeys = new Set();
       for (const it of s.items) {
         state.owned[`col-${it[0]}`] = next;
+        if (ctx.catId === "plants" && typeof syncPlantOwnedToFlowers === "function") {
+          syncPlantOwnedToFlowers(it[0], next);
+        }
         affectedKeys.add(it[0]);
       }
       save();
@@ -1116,6 +1119,9 @@ function bindOmnidexDelegation() {
     const key = inp.dataset.colKey;
     const checked = inp.checked;
     state.owned[`col-${key}`] = checked;
+    if (ctx.catId === "plants" && typeof syncPlantOwnedToFlowers === "function") {
+      syncPlantOwnedToFlowers(key, checked);
+    }
     save();
     listEl.querySelectorAll(`[data-col-item="${key}"]`).forEach(lbl => {
       lbl.classList.toggle("done", checked);
