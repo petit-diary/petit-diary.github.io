@@ -236,10 +236,14 @@ function renderOmnidexCategoryView(c, sets) {
     ];
     let cropCnt = 0;
     let flCnt = 0;
+    let floraCnt = 0;
     const tierCounts = new Map(PLANT_TIERS.map(tr => [tr.ru, 0]));
     for (const it of allItems) {
       const det = window.ITEM_DETAILS && window.ITEM_DETAILS[it[0]];
-      if (det && det.t === "fl") {
+      const kind = getPlantItemKind(it[0], det);
+      if (kind === "flora") {
+        floraCnt++;
+      } else if (kind === "flower") {
         flCnt++;
         const trRu = det.ru && det.ru[0];
         if (trRu && tierCounts.has(trRu)) tierCounts.set(trRu, tierCounts.get(trRu) + 1);
@@ -253,6 +257,7 @@ function renderOmnidexCategoryView(c, sets) {
           <option value="" ${plantKind === "" ? "selected" : ""}>${esc(t("All plants"))} (${allItems.length})</option>
           <option value="crop" ${plantKind === "crop" ? "selected" : ""}>${esc(t("Crops"))} (${cropCnt})</option>
           <option value="flower" ${plantKind === "flower" ? "selected" : ""}>${esc(t("Flowers"))} (${flCnt})</option>
+          <option value="flora" ${plantKind === "flora" ? "selected" : ""}>${esc(t("Trees, bushes & mushrooms"))} (${floraCnt})</option>
         </select>
         <select id="plantTierSelect" class="select" aria-label="Tier">
           <option value="" ${plantTier === "" ? "selected" : ""}>${esc(t("All tiers"))} (${flCnt})</option>

@@ -218,7 +218,13 @@ function renderPlannerPanelHtml(catId) {
     <div class="card planner-panel" id="plannerPanel">
       <div class="pl-top">
         <div class="pl-title">${esc(title)}</div>
-        ${canCompare ? `<button type="button" class="btn btn-sm${isCompare ? " btn-primary" : ""}" id="plCompareToggle">${esc(isCompare ? t("Exit compare") : t("Compare boards"))}</button>` : ""}
+        <div class="pl-top-actions">
+          ${canCompare ? `<button type="button" class="btn btn-sm${isCompare ? " btn-primary" : ""}" id="plCompareToggle">${esc(isCompare ? t("Exit compare") : t("Compare boards"))}</button>` : ""}
+          <button type="button" class="btn btn-sm pl-collapse-btn" id="plCollapseBtn" title="${esc(t("Collapse"))}" aria-label="${esc(t("Collapse"))}">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+            <span>${esc(t("Collapse"))}</span>
+          </button>
+        </div>
       </div>
       <div class="pl-boards-bar">
         ${boards.map(b => `<button type="button" class="pl-pill${!isCompare && b.id === activeId ? " active" : ""}" data-pl-board="${esc(b.id)}">${esc(b.name)} <span class="num">${b.items.length}</span></button>`).join("")}
@@ -288,6 +294,13 @@ function bindPlannerEvents(catId) {
   if (cmpToggle) {
     cmpToggle.onclick = () => {
       plannerCompareByCat[catId] = !plannerCompareByCat[catId];
+      rerenderPlannerHost(catId);
+    };
+  }
+  const collapseBtn = document.getElementById("plCollapseBtn");
+  if (collapseBtn) {
+    collapseBtn.onclick = () => {
+      plannerOpenByCat[catId] = false;
       rerenderPlannerHost(catId);
     };
   }

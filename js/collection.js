@@ -452,18 +452,27 @@ function getEffectiveSets(catId, sets) {
   if (catId === "plants" && sort === "byKind") {
     const crops = [];
     const flowers = [];
+    const flora = [];
     for (const it of allItems) {
-      const det = window.ITEM_DETAILS && window.ITEM_DETAILS[it[0]];
-      if (det && det.t === "fl") flowers.push(it);
+      const kind = getPlantItemKind(it[0]);
+      if (kind === "flora") flora.push(it);
+      else if (kind === "flower") flowers.push(it);
       else crops.push(it);
     }
     const out = [];
     if (crops.length) out.push(makeGroup("plant-kind-crop", t("Crops"), t("Crops"), sortItemsArray(crops, "az", catId)));
     if (flowers.length) out.push(makeGroup("plant-kind-flower", t("Flowers"), t("Flowers"), sortItemsArray(flowers, "az", catId)));
+    if (flora.length) out.push(makeGroup("plant-kind-flora", t("Trees, bushes & mushrooms"), t("Trees, bushes & mushrooms"), sortItemsArray(flora, "az", catId)));
     return out;
   }
 
   return sets;
+}
+
+function getPlantItemKind(key, det) {
+  if (key && String(key).startsWith("mat-")) return "flora";
+  const d = det !== undefined ? det : (window.ITEM_DETAILS && window.ITEM_DETAILS[key]);
+  return (d && d.t === "fl") ? "flower" : "crop";
 }
 
 function resolveImg(path) {
@@ -647,10 +656,9 @@ function collectOmnidexBlocks(catId, sets) {
       }
       if (isPlants && (plantKind || plantTier)) {
         const det = window.ITEM_DETAILS && window.ITEM_DETAILS[key];
-        const isFl = det && det.t === "fl";
-        if (plantKind === "flower" && !isFl) return false;
-        if (plantKind === "crop" && isFl) return false;
-        if (plantTier && (!isFl || !det.ru || det.ru[0] !== plantTier)) return false;
+        const kind = getPlantItemKind(key, det);
+        if (plantKind && kind !== plantKind) return false;
+        if (plantTier && (kind !== "flower" || !det || !det.ru || det.ru[0] !== plantTier)) return false;
       }
       if (isCreatures) {
         const det = window.ITEM_DETAILS[key];

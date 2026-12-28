@@ -425,6 +425,7 @@ const I18N_RU = {
   "All buffs": "Все баффы",
   "All plants": "Все растения",
   "Crops": "Урожай",
+  "Trees, bushes & mushrooms": "Деревья, кусты и грибы",
   "By sets": "По комплектам",
   "Alphabetical A→Z": "По алфавиту А→Я",
   "Alphabetical Z→A": "По алфавиту Я→А",
