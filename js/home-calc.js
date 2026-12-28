@@ -44,17 +44,7 @@ function getBannerCalcMetrics(b) {
     : Math.round(cap * remRatio);
   const needAfterTokens = Math.max(0, estNeedTotal - homeCalcTokens);
   const perPull = b.mode === "produce" ? 3.5 : 10;
-  let estPullsRaw = 0;
-  if (done < total && needAfterTokens > 0) {
-    if (b.mode === "produce") {
-      estPullsRaw = Math.ceil(needAfterTokens / perPull);
-    } else {
-      const baseCallPulls = Math.max(0, total - done) * 4;
-      estPullsRaw = estNeedTotal > 0
-        ? Math.ceil(baseCallPulls * (needAfterTokens / estNeedTotal))
-        : Math.ceil(baseCallPulls);
-    }
-  }
+  const estPullsRaw = (done >= total || needAfterTokens <= 0) ? 0 : Math.ceil(needAfterTokens / perPull);
   const pullsAfterWhistles = Math.max(0, estPullsRaw - homeCalcWhistles);
   return { total, done, cap, estNeedTotal, needAfterTokens, estPullsRaw, pullsAfterWhistles };
 }
