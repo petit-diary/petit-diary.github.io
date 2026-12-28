@@ -131,6 +131,15 @@ function applyChromeText() {
   document.getElementById("syncNow").textContent = t("Sync now");
   document.getElementById("authMessage").textContent = t("Email verification may be required after registration");
   document.getElementById("footerNote").textContent = t("Fan-made companion for Petit Planet. Not affiliated with HoYoverse.");
+  const fclEl = document.getElementById("footerChangelogLink");
+  if (fclEl) {
+    fclEl.textContent = t("What's New");
+    fclEl.onclick = e => {
+      e.preventDefault();
+      switchActiveTab("changelog");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+  }
   const fsEl = document.getElementById("footerSourcesLink");
   if (fsEl) {
     fsEl.textContent = t("Sources");

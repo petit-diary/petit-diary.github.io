@@ -5,6 +5,9 @@
    English strings that have different Russian translations.
 ---------------------------------------------------------- */
 const I18N_RU = {
+  "What's New": "Что нового",
+  "Feature updates by day": "История обновлений по дням",
+  "Added": "Добавлено",
   "Encyclopedia & tracker": "Энциклопедия и трекер",
   "Petit Diary": "Petit Diary",
   "Personal journal for Petit Planet collections, flowers, neighbors & Starsea": "Личный дневник коллекций, цветов, соседей и Астровояжа Petit Planet",
