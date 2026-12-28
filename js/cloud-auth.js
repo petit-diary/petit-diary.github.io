@@ -310,11 +310,16 @@ async function initCloud() {
     }
   });
 
+  let _lastAuthActionAt = 0;
+  let _lastOtpAt = 0;
   document.getElementById("signIn").onclick = async () => {
+    const now = Date.now();
+    if (now - _lastAuthActionAt < 3000) return;
     const email = document.getElementById("authEmail").value.trim();
     const pwEl = document.getElementById("authPassword");
     const password = pwEl.value;
     if (!email || !password) return setAuthMessage(t("Enter your email and password"));
+    _lastAuthActionAt = now;
     setAuthMessage(t("Signing in"));
     const { error } = await cloud.auth.signInWithPassword({ email, password });
     if (!error) {
@@ -324,10 +329,13 @@ async function initCloud() {
     setAuthMessage(error ? error.message : t("Signed in"));
   };
   document.getElementById("signUp").onclick = async () => {
+    const now = Date.now();
+    if (now - _lastAuthActionAt < 3000) return;
     const email = document.getElementById("authEmail").value.trim();
     const pwEl = document.getElementById("authPassword");
     const password = pwEl.value;
     if (!email || password.length < 6) return setAuthMessage(t("Password must be at least 6 characters"));
+    _lastAuthActionAt = now;
     setAuthMessage(t("Creating account"));
     const { data, error } = await cloud.auth.signUp({ email, password });
     if (!error) {
@@ -337,8 +345,11 @@ async function initCloud() {
     setAuthMessage(error ? error.message : (data.session ? t("Account created") : t("Account created. Confirm your email, then sign in")));
   };
   document.getElementById("signInMagic").onclick = async () => {
+    const now = Date.now();
+    if (now - _lastOtpAt < 15000) return;
     const email = document.getElementById("authEmail").value.trim();
     if (!email) return setAuthMessage(t("Enter your email address"));
+    _lastOtpAt = now;
     setAuthMessage(t("Sending sign-in link…"));
     const opts = location.protocol.startsWith("http")
       ? { emailRedirectTo: location.origin + location.pathname }

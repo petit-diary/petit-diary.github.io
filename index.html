@@ -14,26 +14,89 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
 <meta name="description" content="Petit Diary — личный дневник коллекций, скрещивания цветов, карты Астровояжа и соседей Petit Planet.">
+<meta name="keywords" content="Petit Diary, Petit Planet, Petit Planet tracker, Petit Planet wiki, трекер Petit Planet, скрещивание цветов Petit Planet, цветы Petit Planet, подарки соседям Petit Planet, карта Астровояжа, омнидекс Petit Planet, flower breeding Petit Planet, gift finder Petit Planet, HoYoverse Petit Planet">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Petit Diary">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://rcryjeoxfbxkltwglzyq.supabase.co wss://rcryjeoxfbxkltwglzyq.supabase.co https://abacus.jasoncameron.dev https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="canonical" href="https://petit-diary.github.io/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Petit Diary",
-  "alternateName": ["Petit Planet Tracker", "Трекер Petit Planet"],
-  "url": "https://petit-diary.github.io/",
-  "inLanguage": ["ru", "en"],
-  "description": "Личный дневник и трекер коллекций Petit Planet: скрещивание цветов, растения, существа, соседи, кулинария, одежда, мебель, карта Астровояжа, промокоды и мини-игры. Personal Petit Planet companion and tracker."
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "Petit Diary",
+      "alternateName": ["Petit Planet Tracker", "Трекер Petit Planet"],
+      "url": "https://petit-diary.github.io/",
+      "inLanguage": ["ru", "en"],
+      "description": "Личный дневник и трекер коллекций Petit Planet: скрещивание цветов, растения, существа, соседи, кулинария, одежда, мебель, карта Астровояжа, промокоды и мини-игры. Personal Petit Planet companion and tracker."
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Petit Diary",
+      "url": "https://petit-diary.github.io/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "inLanguage": ["ru", "en"],
+      "featureList": [
+        "Калькулятор и трекер скрещивания цветов / Flower breeding calculator and tracker",
+        "Омнидекс коллекций (растения, существа, кулинария, одежда, мебель) / Omnidex collection tracker",
+        "Подбор подарков соседям / Neighbor gift finder",
+        "Интерактивная карта Астровояжа / Astro-Voyage interactive map",
+        "Актуальные промокоды / Active promo codes",
+        "Облачная синхронизация прогресса / Optional cloud sync"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Что такое Petit Diary?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Petit Diary — это фанатский дневник и интерактивный трекер для игры Petit Planet: скрещивание цветов, омнидекс коллекций, подбор подарков соседям, карта Астровояжа, промокоды и мини-игры."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сайт бесплатный?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, Petit Diary полностью бесплатный и работает без рекламы и обязательной регистрации."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как сохраняется прогресс?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Весь прогресс автоматически сохраняется локально в вашем браузере. При желании можно подключить бесплатную облачную синхронизацию между устройствами."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Petit Diary">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Petit Diary — Дневник и трекер Petit Planet">
 <meta property="og:description" content="Petit Diary — личный дневник коллекций, скрещивания цветов, карты Астровояжа и соседей Petit Planet.">
 <meta property="og:url" content="https://petit-diary.github.io/">
 <meta property="og:image" content="https://petit-diary.github.io/assets/icons/og-flower.png?v=2">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Petit Diary — Petit Planet tracker and companion">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Petit Diary — Дневник и трекер Petit Planet">
 <meta name="twitter:description" content="Petit Diary — личный дневник коллекций, скрещивания цветов, карты Астровояжа и соседей Petit Planet.">
@@ -389,5 +452,19 @@
 <script src="js/puzzles.js" defer></script>
 <script src="js/ui-events.js" defer></script>
 <script src="js/init.js" defer></script>
+<noscript>
+  <section style="max-width:720px;margin:2rem auto;padding:1.5rem;font-family:sans-serif;line-height:1.6;">
+    <h1>Petit Diary — Дневник и трекер Petit Planet</h1>
+    <p>Для работы интерактивного трекера требуется JavaScript. Petit Diary — бесплатный фанатский компаньон для игры Petit Planet на русском и английском языках.</p>
+    <ul>
+      <li>Скрещивание цветов / Flower Breeding — схемы, формулы и прогресс по видам и оттенкам.</li>
+      <li>Подарки соседям / Gift Finder — любимые подарки и предпочтения соседей.</li>
+      <li>Карта Астровояжа / Astro-Voyage Map — интерактивная карта зон и островков.</li>
+      <li>Омнидекс коллекций / Omnidex Tracker — растения, существа, кулинария, одежда и мебель.</li>
+      <li>Промокоды / Promo Codes — список актуальных кодов с отметкой использованных.</li>
+    </ul>
+    <p>A free bilingual (RU/EN) Petit Planet companion featuring a flower breeding tracker, gift finder, Astro-Voyage map, omnidex collection tracker, and promo codes.</p>
+  </section>
+</noscript>
 </body>
 </html>
