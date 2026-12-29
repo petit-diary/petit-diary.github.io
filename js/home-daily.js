@@ -57,7 +57,7 @@ function ensureDailyStateCurrent() {
   if (state.daily.dateKey !== todayKey) {
     state.daily.dateKey = todayKey;
     state.daily.checked = {};
-    save();
+    try { localStorage.setItem("ppt_state", JSON.stringify(state)); } catch {}
   }
   return state.daily;
 }

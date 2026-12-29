@@ -181,12 +181,19 @@ let cloudSyncInFlight = false;
 let cloudRetryTimer = null;
 let syncedUserId = null;
 let cloudListenersBound = false;
+let lastCloudPullAt = 0;
+let currentAccessToken = "";
 
 function hasUserProgress(s) {
   if (!s || typeof s !== "object") return false;
   const mapKeys = ["owned", "wish", "donated", "stars", "diyLearned", "usedCodes", "custom", "harvests", "neighbors", "residents", "achStages"];
   for (const k of mapKeys) {
     if (s[k] && typeof s[k] === "object" && Object.keys(s[k]).length > 0) return true;
+  }
+  if (s.daily && typeof s.daily === "object") {
+    if (s.daily.checked && typeof s.daily.checked === "object" && Object.keys(s.daily.checked).length > 0) return true;
+    if (Array.isArray(s.daily.custom) && s.daily.custom.length > 0) return true;
+    if (s.daily.hidden && typeof s.daily.hidden === "object" && Object.keys(s.daily.hidden).length > 0) return true;
   }
   if (Array.isArray(s.favNeighbors) && s.favNeighbors.length > 0) return true;
   const p = s.profile;
@@ -209,14 +216,17 @@ async function syncFromCloud() {
       if (!hasUserProgress(remoteState) && hasUserProgress(state)) {
         await syncToCloud();
       } else {
-        applyingRemote = true;
-        const prevScrollY = window.scrollY || document.documentElement.scrollTop || 0;
-        state = remoteState;
-        if (!active) active = "home";
-        try { localStorage.setItem("ppt_state", JSON.stringify(state)); } catch {}
-        render();
-        window.scrollTo({ top: prevScrollY, behavior: "instant" });
-        applyingRemote = false;
+        const unchanged = JSON.stringify(remoteState) === JSON.stringify(state);
+        if (!unchanged) {
+          applyingRemote = true;
+          const prevScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+          state = remoteState;
+          if (!active) active = "home";
+          try { localStorage.setItem("ppt_state", JSON.stringify(state)); } catch {}
+          render();
+          window.scrollTo({ top: prevScrollY, behavior: "instant" });
+          applyingRemote = false;
+        }
         setCloudStatus(t("Synced@@cloudSynced") + " · " + new Date().toLocaleTimeString(), "online");
       }
     } else if (hasUserProgress(state)) {
@@ -225,9 +235,42 @@ async function syncFromCloud() {
       setCloudStatus(t("Synced@@cloudSynced") + " · " + new Date().toLocaleTimeString(), "online");
     }
     syncedUserId = currentUser.id;
+    lastCloudPullAt = Date.now();
   } finally {
     cloudSyncInFlight = false;
   }
+}
+
+function flushCloudSaveOnLeave() {
+  if (!cloudDirty || !currentUser) return;
+  clearTimeout(saveTimer);
+  clearTimeout(cloudRetryTimer);
+  cloudRetryTimer = null;
+  const body = JSON.stringify({ user_id: currentUser.id, data: state, updated_at: new Date().toISOString() });
+  if (currentAccessToken && body.length <= 60000 && typeof SUPABASE_URL === "string" && typeof SUPABASE_KEY === "string") {
+    cloudDirty = false;
+    try {
+      fetch(`${SUPABASE_URL}/rest/v1/tracker_data?on_conflict=user_id`, {
+        method: "POST",
+        keepalive: true,
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${currentAccessToken}`,
+          "Content-Type": "application/json",
+          Prefer: "resolution=merge-duplicates,return=minimal"
+        },
+        body
+      }).then(res => {
+        if (!res.ok) cloudDirty = true;
+      }).catch(() => {
+        cloudDirty = true;
+      });
+      return;
+    } catch {
+      cloudDirty = true;
+    }
+  }
+  syncToCloud();
 }
 
 async function syncToCloud() {
@@ -277,24 +320,34 @@ async function initCloud() {
 
   if (!cloudListenersBound) {
     cloudListenersBound = true;
+    const maybePullOnReturn = () => {
+      if (currentUser && !cloudDirty && !cloudSaveInFlight && !cloudSyncInFlight && Date.now() - lastCloudPullAt > 5000) {
+        syncFromCloud();
+      }
+    };
     window.addEventListener("online", () => {
       if (cloudDirty && currentUser) syncToCloud();
+      else maybePullOnReturn();
     });
+    window.addEventListener("focus", maybePullOnReturn);
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden" && cloudDirty && currentUser) syncToCloud();
+      if (document.visibilityState === "hidden" && cloudDirty && currentUser) flushCloudSaveOnLeave();
+      else if (document.visibilityState === "visible") maybePullOnReturn();
     });
     window.addEventListener("pagehide", () => {
-      if (cloudDirty && currentUser) syncToCloud();
+      if (cloudDirty && currentUser) flushCloudSaveOnLeave();
     });
   }
 
   const { data: { session } } = await cloud.auth.getSession();
   currentUser = session?.user || null;
+  currentAccessToken = session?.access_token || "";
   updateAccountUI();
   if (currentUser) await syncFromCloud();
 
   cloud.auth.onAuthStateChange(async (event, session) => {
     currentUser = session?.user || null;
+    currentAccessToken = session?.access_token || "";
     updateAccountUI();
     if (currentUser) {
       if (currentUser.id !== syncedUserId) {
@@ -302,6 +355,7 @@ async function initCloud() {
       }
     } else {
       syncedUserId = null;
+      lastCloudPullAt = 0;
       cloudDirty = false;
       clearTimeout(saveTimer);
       clearTimeout(cloudRetryTimer);
