@@ -976,6 +976,7 @@ function renderSetCardHtml(catId, s, visibleItems, ctx) {
 
   const numPill = (isAch && s.num) ? `<span class="set-num-pill">${esc(s.num)}</span>` : "";
   const lucaPill = isAch ? `<span class="set-luca-pill" data-set-luca="${esc(s.id)}">${LUCA_BOTTLE_SVG}<span>${secDoneLuca}/${secMaxLuca}</span></span>` : "";
+  const visAllDone = visibleItems.length > 0 && visibleItems.every(it => isAch ? getAchStage(it[0]) >= getAchMaxStage(it[0]) : !!state.owned[`col-${it[0]}`]);
 
   return `
     <article class="set-card" data-set-card="${esc(s.id)}">
@@ -991,7 +992,7 @@ function renderSetCardHtml(catId, s, visibleItems, ctx) {
           ${lucaPill}
           <div class="mini-bar"><i style="transform:scaleX(${ratio})"></i></div>
           <span class="species-count num ${allDone ? "complete" : ""}" data-set-badge="${esc(s.id)}">${doneCount} / ${totalCount}</span>
-          <button type="button" class="btn btn-sm" data-toggle-set="${esc(s.id)}">${esc(allDone ? t("Clear") : t("Mark all"))}</button>
+          <button type="button" class="btn btn-sm" data-toggle-set="${esc(s.id)}">${esc(visAllDone ? t("Clear") : t("Mark all"))}</button>
         </div>
       </div>
       ${gridHtml}
@@ -1004,7 +1005,7 @@ function renderOmnidexList(catId, sets) {
   const listEl = document.getElementById("colList");
   if (!listEl) return;
   const { viewSets, blocks, ctx } = collectOmnidexBlocks(catId, sets);
-  colActiveCtx = { catId, sets, viewSets, byId: new Map(viewSets.map(s => [s.id, s])) };
+  colActiveCtx = { catId, sets, viewSets, byId: new Map(viewSets.map(s => [s.id, s])), visibleById: new Map(blocks.map(b => [b.set.id, b.visibleItems])) };
 
   if (!blocks.length) {
     listEl.innerHTML = `<div class="card"><div class="empty" style="border:0;padding:20px 0">${esc(t("No matching entries"))}</div></div>`;
@@ -1055,7 +1056,11 @@ function updateSetCardUi(setObj, catIdOpt) {
   const bar = card.querySelector(".mini-bar i");
   if (bar) bar.style.transform = `scaleX(${ratio})`;
   const btn = card.querySelector(`[data-toggle-set="${setObj.id}"]`);
-  if (btn) btn.textContent = allDone ? t("Clear") : t("Mark all");
+  if (btn) {
+    const visItems = (colActiveCtx && colActiveCtx.visibleById && colActiveCtx.visibleById.get(setObj.id)) || setObj.items;
+    const btnAllDone = visItems.length > 0 && visItems.every(it => isAch ? getAchStage(it[0]) >= getAchMaxStage(it[0]) : !!state.owned[`col-${it[0]}`]);
+    btn.textContent = btnAllDone ? t("Clear") : t("Mark all");
+  }
 }
 
 function bindOmnidexDelegation() {
@@ -1087,10 +1092,11 @@ function bindOmnidexDelegation() {
     if (toggleBtn) {
       const s = ctx.byId.get(toggleBtn.dataset.toggleSet);
       if (!s) return;
+      const targetItems = (ctx.visibleById && ctx.visibleById.get(s.id)) || s.items;
       if (ctx.catId === "achievements") {
-        const allDone = s.items.length > 0 && s.items.every(it => getAchStage(it[0]) >= getAchMaxStage(it[0]));
+        const allDone = targetItems.length > 0 && targetItems.every(it => getAchStage(it[0]) >= getAchMaxStage(it[0]));
         const affectedKeys = new Set();
-        for (const it of s.items) {
+        for (const it of targetItems) {
           setAchStage(it[0], allDone ? 0 : getAchMaxStage(it[0]));
           affectedKeys.add(it[0]);
         }
@@ -1103,10 +1109,10 @@ function bindOmnidexDelegation() {
         if (colStatus !== "all") renderOmnidexList(ctx.catId, ctx.sets);
         return;
       }
-      const allDone = s.items.length > 0 && s.items.every(it => !!state.owned[`col-${it[0]}`]);
+      const allDone = targetItems.length > 0 && targetItems.every(it => !!state.owned[`col-${it[0]}`]);
       const next = !allDone;
       const affectedKeys = new Set();
-      for (const it of s.items) {
+      for (const it of targetItems) {
         state.owned[`col-${it[0]}`] = next;
         if (ctx.catId === "plants" && typeof syncPlantOwnedToFlowers === "function") {
           syncPlantOwnedToFlowers(it[0], next);
