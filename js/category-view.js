@@ -455,8 +455,19 @@ function renderOmnidexCategoryView(c, sets) {
       if (!btn) return;
       const val = btn.dataset.quickVal;
       if (isCreatures) creaKind = val;
-      else if (isClothing) clothSlot = val;
-      else if (isFurniture) furnType = val;
+      else if (isClothing) {
+        clothSlot = val;
+        const nextSort = val ? "bySlot" : "default";
+        setColSort(c.id, nextSort);
+        const sortSel = document.getElementById("colSortSelect");
+        if (sortSel) sortSel.value = nextSort;
+      } else if (isFurniture) {
+        furnType = val;
+        const nextSort = val ? "byType" : "default";
+        setColSort(c.id, nextSort);
+        const sortSel = document.getElementById("colSortSelect");
+        if (sortSel) sortSel.value = nextSort;
+      }
       quickBar.querySelectorAll("[data-quick-val]").forEach(b => {
         const isAct = b === btn;
         b.classList.toggle("active", isAct);
