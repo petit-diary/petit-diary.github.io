@@ -314,32 +314,26 @@ let achPath = "";
 let neighborQuery = "";
 
 const CLOTH_SLOTS = [
-  { id: "eyes", ru: "Глаза", en: "Eyes" },
-  { id: "hair", ru: "Причёска", en: "Hairstyles" },
-  { id: "makeup", ru: "Макияж", en: "Makeup" },
-  { id: "head", ru: "Головные уборы", en: "Headwear" },
+  { id: "accessories", ru: "Аксессуары", en: "Accessories" },
+  { id: "onepiece", ru: "Слитная одежда", en: "One-Pieces" },
   { id: "top", ru: "Верх", en: "Tops" },
   { id: "bottom", ru: "Низ", en: "Bottoms" },
-  { id: "onepiece", ru: "Слитная одежда", en: "One-Pieces" },
+  { id: "hair", ru: "Причёска", en: "Hairstyle" },
   { id: "shoes", ru: "Обувь", en: "Footwear" },
   { id: "socks", ru: "Носки", en: "Socks" },
-  { id: "gloves", ru: "Перчатки", en: "Gloves" },
-  { id: "handheld", ru: "В руках", en: "Handhelds" },
-  { id: "back", ru: "На спину", en: "Back Accessories" },
-  { id: "face", ru: "Лицо и очки", en: "Face & Glasses" },
+  { id: "eyes", ru: "Глаза", en: "Eyes" },
+  { id: "eyebrows", ru: "Брови", en: "Eyebrows" },
+  { id: "makeup", ru: "Макияж", en: "Face Makeup" },
   { id: "tool", ru: "Облики инструмента", en: "Tool Skins" }
 ];
 
 const FURN_GROUPS = [
-  { id: "seating", ru: "Сиденья", en: "Seating" },
-  { id: "tables", ru: "Столы и шкафы", en: "Tables & Storage" },
-  { id: "bedbath", ru: "Кровати и ванная", en: "Bed & Bath" },
-  { id: "lighting", ru: "Освещение", en: "Lighting" },
-  { id: "appliances", ru: "Техника и устройства", en: "Appliances" },
-  { id: "decor", ru: "Декор", en: "Decor" },
-  { id: "walls", ru: "Стены и полы", en: "Walls & Floors" },
-  { id: "plants", ru: "Растения", en: "Plants" },
-  { id: "outdoor", ru: "Для улицы", en: "Outdoor" },
+  { id: "living", ru: "Быт", en: "Living" },
+  { id: "functional", ru: "Полезное", en: "Functional" },
+  { id: "interior", ru: "Интерьер", en: "Interior Fixtures" },
+  { id: "decorations", ru: "Декор", en: "Decorations" },
+  { id: "outdoor", ru: "Улица", en: "Outdoor Features" },
+  { id: "greenery", ru: "Растения", en: "Greenery" },
   { id: "other", ru: "Прочее", en: "Other" }
 ];
 let activeNeighborId = "";
