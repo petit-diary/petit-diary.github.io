@@ -347,6 +347,11 @@ function getEffectiveSets(catId, sets) {
 
   // Clothing slot grouping
   if (catId === "clothing" && sort === "bySlot") {
+    const byClothOrder = (a, b) => {
+      const ca = (metaMap[a[0]] && metaMap[a[0]].co) || 99999;
+      const cb = (metaMap[b[0]] && metaMap[b[0]].co) || 99999;
+      return ca - cb;
+    };
     const buckets = new Map(CLOTH_SLOTS.map(sl => [sl.id, []]));
     const other = [];
     for (const it of allItems) {
@@ -358,9 +363,11 @@ function getEffectiveSets(catId, sets) {
     for (const sl of CLOTH_SLOTS) {
       const arr = buckets.get(sl.id);
       if (!arr.length) continue;
+      arr.sort(byClothOrder);
       out.push(makeGroup(`cloth-slot-${sl.id}`, sl.ru, sl.en, arr));
     }
     if (other.length) {
+      other.sort(byClothOrder);
       out.push(makeGroup("cloth-slot-other", t("Other"), t("Other"), other));
     }
     return out;
