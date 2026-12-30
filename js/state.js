@@ -330,10 +330,10 @@ const CLOTH_SLOTS = [
 const FURN_GROUPS = [
   { id: "living", ru: "Быт", en: "Living" },
   { id: "functional", ru: "Полезное", en: "Functional" },
-  { id: "interior", ru: "Интерьер", en: "Interior Fixtures" },
-  { id: "decorations", ru: "Декор", en: "Decorations" },
-  { id: "outdoor", ru: "Улица", en: "Outdoor Features" },
-  { id: "greenery", ru: "Растения", en: "Greenery" },
+  { id: "interior", ru: "Отделка", en: "Interior Fixtures" },
+  { id: "decorations", ru: "Украшения", en: "Decorations" },
+  { id: "greenery", ru: "Зелень", en: "Greenery" },
+  { id: "outdoor", ru: "Декор снаружи", en: "Outdoor Features" },
   { id: "other", ru: "Прочее", en: "Other" }
 ];
 let activeNeighborId = "";
