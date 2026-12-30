@@ -48,6 +48,7 @@ function renderOmnidexCategoryView(c, sets) {
   ` : "";
 
   let subBarHtml = "";
+  let quickBarHtml = "";
   if (isCooking) {
     const toolMap = new Map();
     const buffMap = new Map();
@@ -104,18 +105,20 @@ function renderOmnidexCategoryView(c, sets) {
     }
     const regs = [...regMap.entries()].sort((a, b) => (isEn ? a[1].en : a[0]).localeCompare(isEn ? b[1].en : b[0], loc));
     const habs = [...habMap.entries()].sort((a, b) => (isEn ? a[1].en : a[0]).localeCompare(isEn ? b[1].en : b[0], loc));
+    quickBarHtml = `
+      <div class="quick-filter-bar" id="quickFilterBar" role="tablist" aria-label="Creature type">
+        <button type="button" class="btn quick-filter-pill${creaKind === "" ? " active" : ""}" data-quick-val="" role="tab" aria-selected="${creaKind === "" ? "true" : "false"}"><span>${esc(t("All creatures"))}</span><span class="qf-count">${allItems.length}</span></button>
+        <button type="button" class="btn quick-filter-pill${creaKind === "water" ? " active" : ""}" data-quick-val="water" role="tab" aria-selected="${creaKind === "water" ? "true" : "false"}"><span>${esc(t("Aquatic creatures"))}</span><span class="qf-count">${kindCounts.water}</span></button>
+        <button type="button" class="btn quick-filter-pill${creaKind === "land" ? " active" : ""}" data-quick-val="land" role="tab" aria-selected="${creaKind === "land" ? "true" : "false"}"><span>${esc(t("Land creatures"))}</span><span class="qf-count">${kindCounts.land}</span></button>
+        <button type="button" class="btn quick-filter-pill${creaKind === "shore" ? " active" : ""}" data-quick-val="shore" role="tab" aria-selected="${creaKind === "shore" ? "true" : "false"}"><span>${esc(t("Shore dwellers"))}</span><span class="qf-count">${kindCounts.shore}</span></button>
+      </div>
+    `;
     subBarHtml = `
       <div class="toolbar toolbar-sub">
         <button type="button" class="btn catch-now-btn${creaNow ? " active" : ""}" id="catchNowBtn">
           <span>${esc(t("Catch now"))}</span>
           <span class="tab-count" style="opacity:0.8">· ${esc(curP)}, ${esc(curS)}</span>
         </button>
-        <select id="creaKindSelect" class="select" aria-label="Creature type">
-          <option value="" ${creaKind === "" ? "selected" : ""}>${esc(t("All creatures"))}</option>
-          <option value="water" ${creaKind === "water" ? "selected" : ""}>${esc(t("Aquatic creatures"))} (${kindCounts.water})</option>
-          <option value="land" ${creaKind === "land" ? "selected" : ""}>${esc(t("Land creatures"))} (${kindCounts.land})</option>
-          <option value="shore" ${creaKind === "shore" ? "selected" : ""}>${esc(t("Shore dwellers"))} (${kindCounts.shore})</option>
-        </select>
         <select id="creaTimeSelect" class="select" aria-label="Time" ${creaNow ? "disabled" : ""}>
           <option value="" ${creaTime === "" ? "selected" : ""}>${esc(t("Any time"))}</option>
           <option value="day" ${creaTime === "day" ? "selected" : ""}>${esc(t("Day"))}</option>
@@ -172,14 +175,16 @@ function renderOmnidexCategoryView(c, sets) {
       ["other", t("Other"), grpCounts.other]
     ].filter(([k, , cnt]) => k === "" || cnt > 0);
     const styles = [...styleMap.entries()].sort((a, b) => (isEn ? a[1].en : a[0]).localeCompare(isEn ? b[1].en : b[0], loc));
+    quickBarHtml = `
+      <div class="quick-filter-bar" id="quickFilterBar" role="tablist" aria-label="Clothing type">
+        <button type="button" class="btn quick-filter-pill${clothSlot === "" ? " active" : ""}" data-quick-val="" role="tab" aria-selected="${clothSlot === "" ? "true" : "false"}"><span>${esc(t("All types"))}</span><span class="qf-count">${allItems.length}</span></button>
+        ${CLOTH_SLOTS.filter(sl => slotCounts.get(sl.id) > 0).map(sl => `<button type="button" class="btn quick-filter-pill${clothSlot === sl.id ? " active" : ""}" data-quick-val="${esc(sl.id)}" role="tab" aria-selected="${clothSlot === sl.id ? "true" : "false"}"><span>${esc(isEn ? sl.en : sl.ru)}</span><span class="qf-count">${slotCounts.get(sl.id)}</span></button>`).join("")}
+      </div>
+    `;
     subBarHtml = `
       <div class="toolbar toolbar-sub">
         <select id="clothGrpSelect" class="select" aria-label="Clothing section">
           ${grpOpts.map(([k, label, cnt]) => `<option value="${esc(k)}" ${clothGroup === k ? "selected" : ""}>${esc(label)} (${cnt})</option>`).join("")}
-        </select>
-        <select id="clothSlotSelect" class="select" aria-label="Clothing type">
-          <option value="" ${clothSlot === "" ? "selected" : ""}>${esc(t("All types"))} (${allItems.length})</option>
-          ${CLOTH_SLOTS.filter(sl => slotCounts.get(sl.id) > 0).map(sl => `<option value="${esc(sl.id)}" ${clothSlot === sl.id ? "selected" : ""}>${esc(isEn ? sl.en : sl.ru)} (${slotCounts.get(sl.id)})</option>`).join("")}
         </select>
         <select id="clothStyleSelect" class="select" aria-label="Clothing style">
           <option value="" ${clothStyle === "" ? "selected" : ""}>${esc(t("All styles"))}</option>
@@ -216,14 +221,16 @@ function renderOmnidexCategoryView(c, sets) {
       ["neighbors", t("Neighbors"), grpCounts.neighbors],
       ["other", t("Lumix-Store & other"), grpCounts.other]
     ].filter(([k, , cnt]) => k === "" || cnt > 0);
+    quickBarHtml = `
+      <div class="quick-filter-bar" id="quickFilterBar" role="tablist" aria-label="Furniture type">
+        <button type="button" class="btn quick-filter-pill${furnType === "" ? " active" : ""}" data-quick-val="" role="tab" aria-selected="${furnType === "" ? "true" : "false"}"><span>${esc(t("All furniture types"))}</span><span class="qf-count">${allItems.length}</span></button>
+        ${FURN_GROUPS.filter(fg => typeCounts.get(fg.id) > 0).map(fg => `<button type="button" class="btn quick-filter-pill${furnType === fg.id ? " active" : ""}" data-quick-val="${esc(fg.id)}" role="tab" aria-selected="${furnType === fg.id ? "true" : "false"}"><span>${esc(isEn ? fg.en : fg.ru)}</span><span class="qf-count">${typeCounts.get(fg.id)}</span></button>`).join("")}
+      </div>
+    `;
     subBarHtml = `
       <div class="toolbar toolbar-sub">
         <select id="furnGrpSelect" class="select" aria-label="Furniture section">
           ${grpOpts.map(([k, label, cnt]) => `<option value="${esc(k)}" ${furnGroup === k ? "selected" : ""}>${esc(label)} (${cnt})</option>`).join("")}
-        </select>
-        <select id="furnTypeSelect" class="select" aria-label="Furniture type">
-          <option value="" ${furnType === "" ? "selected" : ""}>${esc(t("All furniture types"))} (${allItems.length})</option>
-          ${FURN_GROUPS.filter(fg => typeCounts.get(fg.id) > 0).map(fg => `<option value="${esc(fg.id)}" ${furnType === fg.id ? "selected" : ""}>${esc(isEn ? fg.en : fg.ru)} (${typeCounts.get(fg.id)})</option>`).join("")}
         </select>
       </div>
     `;
@@ -350,6 +357,7 @@ function renderOmnidexCategoryView(c, sets) {
           </div>
         ` : ""}
       </div>
+      ${quickBarHtml}
       <div class="filters-drawer${colFiltersOpen ? "" : " hidden"}" id="colFiltersDrawer">
         <div class="toolbar toolbar-sub">
           <select id="colSortSelect" class="select" aria-label="Sort">
@@ -440,12 +448,28 @@ function renderOmnidexCategoryView(c, sets) {
     if (lvSel) lvSel.onchange = e => { cookLevel = e.target.value; refreshList(); };
     if (buffSel) buffSel.onchange = e => { cookBuff = e.target.value; refreshList(); };
   }
+  const quickBar = document.getElementById("quickFilterBar");
+  if (quickBar) {
+    quickBar.onclick = e => {
+      const btn = e.target.closest("[data-quick-val]");
+      if (!btn) return;
+      const val = btn.dataset.quickVal;
+      if (isCreatures) creaKind = val;
+      else if (isClothing) clothSlot = val;
+      else if (isFurniture) furnType = val;
+      quickBar.querySelectorAll("[data-quick-val]").forEach(b => {
+        const isAct = b === btn;
+        b.classList.toggle("active", isAct);
+        b.setAttribute("aria-selected", isAct ? "true" : "false");
+      });
+      refreshList();
+    };
+  }
   if (isCreatures) {
     document.getElementById("catchNowBtn").onclick = () => {
       creaNow = !creaNow;
       renderOmnidexCategoryView(c, sets);
     };
-    document.getElementById("creaKindSelect").onchange = e => { creaKind = e.target.value; refreshList(); };
     document.getElementById("creaTimeSelect").onchange = e => { creaTime = e.target.value; refreshList(); };
     document.getElementById("creaWeatherSelect").onchange = e => { creaWeather = e.target.value; refreshList(); };
     document.getElementById("creaSeasonSelect").onchange = e => { creaSeason = e.target.value; refreshList(); };
@@ -454,12 +478,10 @@ function renderOmnidexCategoryView(c, sets) {
   }
   if (isClothing) {
     document.getElementById("clothGrpSelect").onchange = e => { clothGroup = e.target.value; refreshList(); };
-    document.getElementById("clothSlotSelect").onchange = e => { clothSlot = e.target.value; refreshList(); };
     document.getElementById("clothStyleSelect").onchange = e => { clothStyle = e.target.value; refreshList(); };
   }
   if (isFurniture) {
     document.getElementById("furnGrpSelect").onchange = e => { furnGroup = e.target.value; refreshList(); };
-    document.getElementById("furnTypeSelect").onchange = e => { furnType = e.target.value; refreshList(); };
   }
   if (isPlants) {
     document.getElementById("plantKindSelect").onchange = e => { plantKind = e.target.value; refreshList(); };

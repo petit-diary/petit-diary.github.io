@@ -173,3 +173,39 @@ footer{
   .site-footer .footer-main{flex-basis:100%}
   .site-footer .footer-right{justify-content:flex-start}
 }
+
+/* Quick Filter Pills (single scrollable row) */
+.quick-filter-bar{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:6px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  margin-top:10px;
+  padding:2px 0 4px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+}
+.quick-filter-pill{
+  flex:0 0 auto;
+  white-space:nowrap;
+  border-radius:999px;
+  padding:6px 12px;
+  font-size:13px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.quick-filter-pill .qf-count{
+  font-size:11px;
+  opacity:0.72;
+}
+.quick-filter-pill.active{
+  background-color:var(--accent);
+  border-color:var(--accent);
+  color:#fff;
+}
+.quick-filter-pill.active .qf-count{
+  opacity:0.9;
+}
