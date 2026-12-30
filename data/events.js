@@ -404,6 +404,15 @@ window.EVENTS_DATA = {
   ],
   "news": [
     {
+      "date": "2026.12.30",
+      "tagRu": "Объявление",
+      "tagEn": "Announcement",
+      "ru": "О мерах в отношении нарушителей",
+      "en": "Account Penalty Notice",
+      "urlRu": "https://planet.hoyoverse.com/ru-ru/news?detail=168577",
+      "urlEn": "https://planet.hoyoverse.com/en-us/news?detail=168577"
+    },
+    {
       "date": "2026.12.24",
       "tagRu": "Объявление",
       "tagEn": "Announcement",
@@ -465,15 +474,6 @@ window.EVENTS_DATA = {
       "en": "Limited-Time Starsea Call: The Astral Dreamseeker and Galactic Dreamseeker outfits are now available for a limited time!",
       "urlRu": "https://planet.hoyoverse.com/ru-ru/news?detail=167618",
       "urlEn": "https://planet.hoyoverse.com/en-us/news?detail=167618"
-    },
-    {
-      "date": "2026.12.03",
-      "tagRu": "Объявление",
-      "tagEn": "Announcement",
-      "ru": "В Астральном призыве временное обновление: тематическая мебель «Цветочная обитель»!",
-      "en": "Limited-Time Starsea Call: Floradise furniture set now available for a limited time!",
-      "urlRu": "https://planet.hoyoverse.com/ru-ru/news?detail=167617",
-      "urlEn": "https://planet.hoyoverse.com/en-us/news?detail=167617"
     }
   ],
   "codes": [
