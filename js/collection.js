@@ -358,10 +358,10 @@ function getEffectiveSets(catId, sets) {
     for (const sl of CLOTH_SLOTS) {
       const arr = buckets.get(sl.id);
       if (!arr.length) continue;
-      out.push(makeGroup(`cloth-slot-${sl.id}`, sl.ru, sl.en, sortItemsArray(arr, "az", catId)));
+      out.push(makeGroup(`cloth-slot-${sl.id}`, sl.ru, sl.en, arr));
     }
     if (other.length) {
-      out.push(makeGroup("cloth-slot-other", t("Other"), t("Other"), sortItemsArray(other, "az", catId)));
+      out.push(makeGroup("cloth-slot-other", t("Other"), t("Other"), other));
     }
     return out;
   }
@@ -403,7 +403,7 @@ function getEffectiveSets(catId, sets) {
     for (const fg of FURN_GROUPS) {
       const arr = buckets.get(fg.id);
       if (!arr.length) continue;
-      out.push(makeGroup(`furn-type-${fg.id}`, fg.ru, fg.en, sortItemsArray(arr, "az", catId)));
+      out.push(makeGroup(`furn-type-${fg.id}`, fg.ru, fg.en, arr));
     }
     return out;
   }
