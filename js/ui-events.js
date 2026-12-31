@@ -13,11 +13,37 @@ if (brandEl) {
   });
 }
 
+const MOBILE_MENU_HINT_KEY = "petit_diary_menu_hint_v1";
+const mobileMenuHintEl = document.getElementById("mobileMenuHint");
+function dismissMobileMenuHint() {
+  if (mobileMenuHintEl) mobileMenuHintEl.classList.add("hidden");
+  try { localStorage.setItem(MOBILE_MENU_HINT_KEY, "1"); } catch {}
+}
+if (mobileMenuHintEl) {
+  let seen = false;
+  try { seen = Boolean(localStorage.getItem(MOBILE_MENU_HINT_KEY)); } catch {}
+  if (!seen) mobileMenuHintEl.classList.remove("hidden");
+  mobileMenuHintEl.onclick = () => {
+    dismissMobileMenuHint();
+    openMobileSidebar();
+  };
+}
+
 document.getElementById("mobileNavBtn").onclick = () => {
+  dismissMobileMenuHint();
   const sb = document.getElementById("sidebar");
   if (sb && sb.classList.contains("open")) closeMobileSidebar();
   else openMobileSidebar();
 };
+const mobileMenuFab = document.getElementById("mobileMenuFab");
+if (mobileMenuFab) {
+  mobileMenuFab.onclick = () => {
+    dismissMobileMenuHint();
+    const sb = document.getElementById("sidebar");
+    if (sb && sb.classList.contains("open")) closeMobileSidebar();
+    else openMobileSidebar();
+  };
+}
 window.addEventListener("resize", () => {
   if (window.innerWidth > 900 && document.body.classList.contains("sidebar-open")) {
     closeMobileSidebar();

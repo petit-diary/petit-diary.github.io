@@ -585,6 +585,7 @@ const I18N_RU = {
   "m": "м",
   "< 1m": "< 1м",
   "Menu": "Меню",
+  "All sections here": "Все разделы здесь",
   "Search site": "Поиск по сайту",
   "Reset in": "До сброса",
   "Server": "Сервер",

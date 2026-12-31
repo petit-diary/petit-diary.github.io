@@ -1010,10 +1010,10 @@
     position:fixed;
     left:12px;
     right:12px;
-    top:88px;
+    top:140px;
     width:auto;
     max-width:none;
-    max-height:calc(100vh - 108px);
+    max-height:calc(100vh - 156px);
     overflow-y:auto;
   }
 }

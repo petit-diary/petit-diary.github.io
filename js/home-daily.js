@@ -146,7 +146,9 @@ function renderTopbarDailyUi() {
   }
   if (window.matchMedia?.("(max-width: 720px)")?.matches) {
     const r = btn.getBoundingClientRect();
-    drop.style.top = `${Math.round(r.bottom + 8)}px`;
+    const bar = btn.closest(".topbar")?.getBoundingClientRect();
+    const topBase = Math.max(r.bottom, bar ? bar.bottom : 0);
+    drop.style.top = `${Math.round(topBase + 8)}px`;
   } else {
     drop.style.top = "";
   }

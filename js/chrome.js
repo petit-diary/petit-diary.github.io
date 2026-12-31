@@ -63,6 +63,9 @@ function applyChromeText() {
   const kp = document.getElementById("kpiPercentLabel"); if (kp) kp.textContent = t("Progress");
   const kh = document.getElementById("kpiHybridsLabel"); if (kh) kh.textContent = t("Hybrids");
   const mb = document.getElementById("mobileNavBtn"); if (mb) mb.setAttribute("aria-label", t("Menu"));
+  const mfab = document.getElementById("mobileMenuFab"); if (mfab) mfab.setAttribute("aria-label", t("Menu"));
+  const mfabLbl = document.getElementById("mobileMenuFabLabel"); if (mfabLbl) mfabLbl.textContent = t("Menu");
+  const mhintTxt = document.getElementById("mobileMenuHintText"); if (mhintTxt) mhintTxt.textContent = t("All sections here");
   document.getElementById("accountModalTitle").textContent = t("Cloud sync");
   const pst = document.getElementById("profileSecTitle"); if (pst) pst.textContent = t("Profile");
   document.getElementById("profileNickInput").placeholder = t("Your nickname");

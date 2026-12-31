@@ -461,8 +461,9 @@
   .account-btn{height:32px;padding:0 7px;gap:5px}
   .account-avatar{width:20px;height:20px}
   .mobile-nav-btn{width:32px;height:32px}
+  .topbar-inner::after{content:"";flex:1 0 100%;height:0;margin-top:-8px;order:3}
   .global-search{
-    order:4;
+    order:6;
     flex:1 0 100%;
     width:100%;
     max-width:none;
@@ -472,29 +473,107 @@
   .global-search input{height:34px;font-size:13px}
   .global-search-drop{left:0;right:0;width:100%;max-width:none}
   .topbar-timer{
-    order:3;
+    order:4;
     margin:0;
     display:flex;
-    flex:1 0 100%;
-    width:100%;
-    flex-shrink:0;
+    flex:1 1 auto;
+    width:auto;
+    min-width:0;
   }
-  .topbar-timer-btn{width:100%;justify-content:space-between;gap:6px}
-  .topbar-timer .server-pill{height:34px;padding:0 9px;gap:5px}
+  .topbar-timer-btn{width:100%;display:flex;align-items:center;gap:6px}
+  .topbar-timer .server-pill{flex:1 1 auto;justify-content:center;height:34px;padding:0 9px;gap:5px}
   .topbar-timer #resetLabel{display:inline;font-size:11.5px;color:var(--ink-muted)}
   .topbar-timer .server-timer{font-size:13px}
-  .topbar-timer #serverPhaseBadge{display:inline-flex;height:34px;padding:0 9px;font-size:12px}
+  .topbar-timer #serverPhaseBadge{display:inline-flex;flex:0 0 auto;justify-content:center;height:34px;padding:0 9px;font-size:12px}
+  .topbar-daily-wrap{order:5;margin-left:0;flex:0 0 auto}
+  .topbar-daily-btn{height:34px;padding:0 9px;gap:5px}
   .topbar-srv-drop{left:0;right:auto;transform:none}
 }
-@media(max-width:380px){
+@media(max-width:420px){
   .topbar-inner{padding:8px 10px;column-gap:6px}
   .topbar-timer .server-pill{padding:0 7px;gap:4px}
+  .topbar-timer .server-pill .icon{display:none}
+  .topbar-timer #serverPhaseBadge{padding:0 7px;font-size:11.5px}
+  .topbar-daily-btn{padding:0 8px;gap:4px}
   .brand-title{font-size:20px}
   .brand-title .bt-star{font-size:10px;transform:translateY(-6px)}
 }
+@media(max-width:380px){
+  .topbar-timer-btn{gap:4px}
+  .topbar-timer .server-pill{padding:0 6px;gap:3px}
+  .topbar-timer #resetLabel{font-size:10.5px}
+  .topbar-timer .server-timer{font-size:12px}
+  .topbar-timer #serverPhaseBadge{padding:0 6px;font-size:11px}
+  .topbar-daily-btn{padding:0 7px;gap:3px;font-size:11.5px}
+}
 
+.mobile-menu-fab-wrap{display:none}
 @media(max-width:900px){
   .overview{grid-template-columns:1fr;gap:16px}
+  .mobile-menu-fab-wrap{
+    position:fixed;
+    right:16px;
+    bottom:calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index:45;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:8px;
+    transition:opacity 180ms var(--ease),transform 180ms var(--ease);
+  }
+  body.sidebar-open .mobile-menu-fab-wrap{
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(12px);
+  }
+  .mobile-menu-fab{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    height:44px;
+    padding:0 16px;
+    border-radius:999px;
+    background:var(--btn-primary-bg,var(--accent));
+    color:var(--btn-primary-ink,#141415);
+    font:inherit;
+    font-size:14px;
+    font-weight:700;
+    border:1px solid color-mix(in srgb,var(--accent) 65%,#fff);
+    box-shadow:0 8px 24px rgba(0,0,0,0.35);
+    cursor:pointer;
+  }
+  .mobile-menu-fab .icon{
+    width:18px;
+    height:18px;
+    flex-shrink:0;
+  }
+  .mobile-menu-hint{
+    position:relative;
+    padding:7px 12px;
+    border-radius:12px;
+    background:var(--surface-raised,#1e293b);
+    color:var(--ink);
+    border:1px solid var(--accent-border,var(--border-strong));
+    font:inherit;
+    font-size:12.5px;
+    font-weight:600;
+    box-shadow:0 8px 22px rgba(0,0,0,0.35);
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .mobile-menu-hint::after{
+    content:"";
+    position:absolute;
+    right:20px;
+    bottom:-5px;
+    width:9px;
+    height:9px;
+    background:var(--surface-raised,#1e293b);
+    border-right:1px solid var(--accent-border,var(--border-strong));
+    border-bottom:1px solid var(--accent-border,var(--border-strong));
+    transform:rotate(45deg);
+  }
+  .mobile-menu-hint.hidden{display:none}
 }
 @media(max-width:600px){
   .brand-sub{display:none}
