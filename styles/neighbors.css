@@ -462,29 +462,33 @@
   .account-avatar{width:20px;height:20px}
   .mobile-nav-btn{width:32px;height:32px}
   .global-search{
-    order:3;
-    flex:1 1 150px;
-    width:auto;
+    order:4;
+    flex:1 0 100%;
+    width:100%;
+    max-width:none;
     min-width:0;
   }
-  .global-search:focus-within{width:auto}
+  .global-search:focus-within{width:100%;max-width:none}
   .global-search input{height:34px;font-size:13px}
   .global-search-drop{left:0;right:0;width:100%;max-width:none}
   .topbar-timer{
-    order:4;
+    order:3;
     margin:0;
-    display:inline-flex;
+    display:flex;
+    flex:1 0 100%;
+    width:100%;
     flex-shrink:0;
   }
+  .topbar-timer-btn{width:100%;justify-content:space-between;gap:6px}
   .topbar-timer .server-pill{height:34px;padding:0 9px;gap:5px}
+  .topbar-timer #resetLabel{display:inline;font-size:11.5px;color:var(--ink-muted)}
   .topbar-timer .server-timer{font-size:13px}
-  .topbar-srv-drop{left:auto;right:0;transform:none}
-}
-@media(max-width:540px){
-  .topbar-timer #serverPhaseBadge{display:none}
+  .topbar-timer #serverPhaseBadge{display:inline-flex;height:34px;padding:0 9px;font-size:12px}
+  .topbar-srv-drop{left:0;right:auto;transform:none}
 }
 @media(max-width:380px){
   .topbar-inner{padding:8px 10px;column-gap:6px}
+  .topbar-timer .server-pill{padding:0 7px;gap:4px}
   .brand-title{font-size:20px}
   .brand-title .bt-star{font-size:10px;transform:translateY(-6px)}
 }
