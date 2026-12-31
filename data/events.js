@@ -212,28 +212,6 @@ window.EVENTS_DATA = {
   ],
   "events": [
     {
-      "id": "x-discord",
-      "type": "limited",
-      "ru": "Discord Quest",
-      "en": "Discord Quest",
-      "start": "2026-12-04T00:00:00+08:00",
-      "end": "2026-12-31T23:59:00+08:00",
-      "tagsRu": [
-        "Вне игры",
-        "Discord"
-      ],
-      "tagsEn": [
-        "Outside game",
-        "Discord"
-      ],
-      "descRu": "Прими задание в Discord и поиграй в Petit Planet — получишь Discord Orbs или украшение аватара.",
-      "descEn": "Accept the Quest in Discord and play Petit Planet to earn Discord Orbs or an avatar decoration.",
-      "imgRu": "/img/events/ru/x-discord.webp?v=fd0a663717",
-      "imgEn": "/img/events/en/x-discord.webp?v=f9cb081f93",
-      "url": "https://www.hoyolab.com/article/47676815",
-      "color": "#6366f1"
-    },
-    {
       "id": "e3",
       "type": "limited",
       "ru": "Письмо Планетянину",
