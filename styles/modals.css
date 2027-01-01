@@ -32,6 +32,30 @@
   margin:0;
   color:var(--ink);
 }
+.modal-head .btn-icon{
+  width:34px;
+  height:34px;
+  padding:0;
+  border-radius:50%;
+  background-color:var(--surface-raised);
+  border:1.5px solid var(--border-strong);
+  color:var(--ink);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  transition:border-color 150ms var(--ease),color 150ms var(--ease),background-color 150ms var(--ease);
+}
+.modal-head .btn-icon svg{
+  width:18px;
+  height:18px;
+  stroke-width:2.2;
+}
+.modal-head .btn-icon:hover{
+  border-color:var(--accent-border);
+  background-color:var(--accent-soft);
+  color:var(--accent);
+}
 .field{
   display:flex;
   flex-direction:column;
@@ -634,29 +658,35 @@
   align-items:center;
   gap:8px;
 }
+.flower-title-row h2{
+  margin:0;
+}
 .flower-faq-btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  width:28px;
-  height:28px;
+  width:30px;
+  height:30px;
   padding:0;
   border-radius:50%;
-  border:1px solid var(--border);
-  background-color:var(--surface-raised);
-  color:var(--ink-secondary);
+  border:1.5px solid var(--accent-border);
+  background-color:var(--accent-soft);
+  color:var(--accent);
   cursor:pointer;
   flex-shrink:0;
-  transition:border-color 150ms var(--ease),color 150ms var(--ease),background-color 150ms var(--ease);
+  transform:translateY(-2px);
+  transition:border-color 150ms var(--ease),color 150ms var(--ease),background-color 150ms var(--ease),transform 120ms var(--ease);
 }
 .flower-faq-btn:hover{
-  border-color:var(--accent-border);
-  color:var(--accent);
-  background-color:var(--accent-soft, var(--surface));
+  border-color:var(--accent);
+  color:var(--accent-ink);
+  background-color:var(--accent);
+  transform:translateY(-2px) scale(1.06);
 }
 .flower-faq-btn .icon{
-  width:16px;
-  height:16px;
+  width:18px;
+  height:18px;
+  stroke-width:2.1;
 }
 .flower-faq-modal{
   max-width:680px;
@@ -709,4 +739,52 @@
   font-size:13px;
   line-height:1.5;
   color:var(--ink-secondary);
+}
+
+/* Lock background page scroll while any modal is open */
+html:has(.modal-backdrop:not(.hidden)),
+body:has(.modal-backdrop:not(.hidden)){
+  overflow:hidden !important;
+}
+.modal-backdrop{
+  overscroll-behavior:contain;
+}
+
+/* Smooth modal entrance & scroll containment */
+@keyframes modalPop{
+  from{opacity:0;transform:translateY(6px) scale(0.97)}
+  to{opacity:1;transform:none}
+}
+.modal-backdrop:not(.hidden) .modal{
+  animation:modalPop 150ms var(--ease);
+  overscroll-behavior:contain;
+}
+.modal,
+.flower-faq-list,
+#itemModalBody{
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:var(--border-strong) transparent;
+}
+.modal::-webkit-scrollbar,
+.flower-faq-list::-webkit-scrollbar,
+#itemModalBody::-webkit-scrollbar{
+  width:6px;
+  height:6px;
+}
+.modal::-webkit-scrollbar-track,
+.flower-faq-list::-webkit-scrollbar-track,
+#itemModalBody::-webkit-scrollbar-track{
+  background:transparent;
+}
+.modal::-webkit-scrollbar-thumb,
+.flower-faq-list::-webkit-scrollbar-thumb,
+#itemModalBody::-webkit-scrollbar-thumb{
+  background-color:var(--border-strong);
+  border-radius:999px;
+}
+.modal::-webkit-scrollbar-thumb:hover,
+.flower-faq-list::-webkit-scrollbar-thumb:hover,
+#itemModalBody::-webkit-scrollbar-thumb:hover{
+  background-color:var(--ink-muted);
 }

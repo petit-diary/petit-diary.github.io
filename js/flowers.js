@@ -1496,7 +1496,7 @@ function renderFlowerView() {
     <section class="card breed-planner" id="breedPlanner">
       <div class="section-head">
         <div class="cat-header">
-          <div class="cat-icon-box">${renderCatIcon("flowers")}</div>
+          <div class="cat-icon-box"${catIconBoxStyle("flowers")}>${renderCatIcon("flowers")}</div>
           <div>
             <div class="flower-title-row">
               <h2>${esc(t("Flower breeding"))}</h2>

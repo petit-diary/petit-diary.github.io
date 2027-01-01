@@ -13,7 +13,7 @@ function renderCategoryHeader(iconId, title, desc) {
   return `
     <div class="section-head">
       <div class="cat-header">
-        <div class="cat-icon-box">${renderCatIcon(iconId)}</div>
+        <div class="cat-icon-box"${catIconBoxStyle(iconId)}>${renderCatIcon(iconId)}</div>
         <div>
           <h2>${esc(title)}</h2>
           <p>${esc(desc)}</p>
@@ -328,7 +328,7 @@ function renderOmnidexCategoryView(c, sets) {
     <div class="card">
       <div class="section-head cat-head-with-reward">
         <div class="cat-header">
-          <div class="cat-icon-box">${renderCatIcon(c.id)}</div>
+          <div class="cat-icon-box"${catIconBoxStyle(c.id)}>${renderCatIcon(c.id)}</div>
           <div>
             <h2>${esc(tr(c.name))}</h2>
             <p>${esc(tr(c.desc))}</p>

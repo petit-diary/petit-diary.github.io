@@ -8,9 +8,9 @@
   width:40px;
   height:40px;
   border-radius:var(--radius-sm);
-  background-color:var(--surface-raised);
+  background-color:var(--app-bg,var(--surface-raised));
   border:1px solid var(--border);
-  color:var(--ink-secondary);
+  color:var(--app-fg,var(--ink-secondary));
   display:grid;
   place-items:center;
   flex-shrink:0;

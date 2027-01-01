@@ -10,6 +10,11 @@ function setPhoneEditMode(on) {
 const PHONE_PENCIL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
 const PHONE_CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>';
 
+function catIconBoxStyle(id) {
+  const c = typeof PHONE_APP_COLORS !== "undefined" && PHONE_APP_COLORS[id];
+  return c ? ` style="--app-bg:${c[0]};--app-fg:${c[1]}"` : "";
+}
+
 function getPhoneOrder() {
   return normalizePhoneOrder(state.phoneOrder);
 }
@@ -166,6 +171,14 @@ function updatePhoneNavButtons() {
     crBox.querySelectorAll("[data-alt-ru]").forEach(el => {
       el.alt = language === "en" ? el.dataset.altEn : el.dataset.altRu;
     });
+    const mobCr = document.getElementById("mobileCreditsWrap");
+    if (mobCr) {
+      const clone = crBox.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+      mobCr.innerHTML = "";
+      mobCr.appendChild(clone);
+    }
   }
   if (backBtn) {
     backBtn.title = t("Back");

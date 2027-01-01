@@ -605,7 +605,7 @@ function renderNeighborsView() {
     <div class="card">
       <div class="section-head">
         <div class="cat-header">
-          <div class="cat-icon-box">${renderCatIcon("neighbors")}</div>
+          <div class="cat-icon-box"${catIconBoxStyle("neighbors")}>${renderCatIcon("neighbors")}</div>
           <div>
             <div class="flower-title-row">
               <h2>${esc(t("Neighbors & gifts"))}</h2>
@@ -1024,7 +1024,7 @@ function renderGiftsView() {
     <div class="card" style="margin-bottom:16px">
       <div class="section-head">
         <div class="cat-header">
-          <div class="cat-icon-box">${renderCatIcon("gifts")}</div>
+          <div class="cat-icon-box"${catIconBoxStyle("gifts")}>${renderCatIcon("gifts")}</div>
           <div>
             <h2>${esc(t("Keepsakes"))}</h2>
             <p>${esc(t("Furniture and souvenirs gifted by neighbors"))}</p>
