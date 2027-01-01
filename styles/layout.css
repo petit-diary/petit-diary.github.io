@@ -973,7 +973,12 @@
     gap:14px;
     flex:1 0 auto;
   }
-  .phone-notch{
+  .phone-statusbar{
+    justify-content:flex-end;
+  }
+  .phone-clock,
+  .phone-notch,
+  .phone-sys > svg{
     display:none;
   }
   #sidebarNav{
