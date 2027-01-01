@@ -12,11 +12,11 @@
   max-width:var(--max-w);
   margin:0 auto;
   height:56px;
-  padding:0 24px;
+  padding:0 20px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:16px;
+  gap:12px;
 }
 .brand{
   display:flex;
@@ -76,6 +76,10 @@
 }
 .brand:hover .bt-star{
   transform:translateY(-11px) rotate(18deg) scale(1.12);
+}
+@media (max-width:1320px){
+  .topbar-inner{padding:0 16px;gap:10px}
+  .topbar-controls{gap:6px}
 }
 @media (max-width:1160px){
   .topbar-inner{padding:0 16px;gap:10px}

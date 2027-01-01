@@ -627,3 +627,86 @@
 .puzzles-actions{justify-content:center}
 .share-card-canvas{width:100%;height:auto;border-radius:var(--radius-md);border:1px solid var(--border-strong);display:block}
 .share-card-actions{margin-top:14px}
+
+/* Flower FAQ button & modal */
+.flower-title-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.flower-faq-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:28px;
+  height:28px;
+  padding:0;
+  border-radius:50%;
+  border:1px solid var(--border);
+  background-color:var(--surface-raised);
+  color:var(--ink-secondary);
+  cursor:pointer;
+  flex-shrink:0;
+  transition:border-color 150ms var(--ease),color 150ms var(--ease),background-color 150ms var(--ease);
+}
+.flower-faq-btn:hover{
+  border-color:var(--accent-border);
+  color:var(--accent);
+  background-color:var(--accent-soft, var(--surface));
+}
+.flower-faq-btn .icon{
+  width:16px;
+  height:16px;
+}
+.flower-faq-modal{
+  max-width:680px;
+  max-height:85vh;
+  display:flex;
+  flex-direction:column;
+}
+.flower-faq-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:8px;
+  overflow-y:auto;
+  padding-right:4px;
+}
+.flower-faq-item{
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  background-color:var(--surface-raised);
+  padding:10px 14px;
+}
+.flower-faq-item[open]{
+  border-color:var(--border-strong);
+}
+.flower-faq-item summary{
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--ink);
+  cursor:pointer;
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.flower-faq-item summary::-webkit-details-marker{display:none}
+.flower-faq-item summary::after{
+  content:"+";
+  font-size:16px;
+  font-weight:500;
+  color:var(--ink-muted);
+  flex-shrink:0;
+  line-height:1;
+}
+.flower-faq-item[open] summary::after{
+  content:"\2212";
+}
+.flower-faq-item p{
+  margin:8px 0 0;
+  font-size:13px;
+  line-height:1.5;
+  color:var(--ink-secondary);
+}

@@ -743,15 +743,18 @@
   height:28px;
 }
 .phone-app-lbl{
-  font-size:10.5px;
+  font-size:10px;
   font-weight:600;
   color:var(--ink-secondary);
-  line-height:1.2;
+  line-height:1.15;
   text-align:center;
   max-width:100%;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
   overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
+  white-space:normal;
+  word-break:break-word;
   padding:0 2px;
 }
 .phone-app.active .phone-app-lbl{
@@ -1145,13 +1148,12 @@
 }
 @media (max-width:1120px){
   .topbar-timer #resetLabel{display:none}
+  .topbar-timer .server-pill{padding:0 9px;gap:5px}
+  .topbar-timer .server-timer{font-size:13.5px}
+  .topbar-timer #serverPhaseBadge{padding:0 9px;font-size:12px}
+  .topbar-daily-lbl{display:none}
   .brand-sub{display:none}
 }
 @media (max-width:960px){
   .account-label{display:none}
-  .global-search{width:150px}
-  .global-search:focus-within{width:190px}
-}
-@media (max-width:860px){
-  .topbar-timer #serverPhaseBadge{display:none}
 }

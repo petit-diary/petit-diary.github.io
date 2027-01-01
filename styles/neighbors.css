@@ -433,7 +433,7 @@
   width:100%;
 }
 
-@media(max-width:720px){
+@media(max-width:900px){
   .topbar-inner{
     height:auto;
     padding:8px 12px;

@@ -935,6 +935,12 @@ function renderBreedPlannerBody() {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
     </div>
+    <div class="btree-desk-ind" aria-label="${esc(language === "en" ? "Flower species navigation" : "Навигация по видам цветов")}">
+      <span class="btree-desk-counter num">${plannerSpeciesIdx + 1} / ${flowerData.length}</span>
+      <div class="btree-desk-dots">
+        ${flowerData.map((sp, idx) => `<button type="button" class="btree-desk-dot${idx === plannerSpeciesIdx ? " active" : ""}" data-btree-idx="${idx}" title="${esc(language === "en" ? sp[1] : sp[0])}" aria-label="${esc(language === "en" ? sp[1] : sp[0])}"${idx === plannerSpeciesIdx ? ` aria-current="true"` : ""}></button>`).join("")}
+      </div>
+    </div>
     ${plannerIsletsHtml}
   `;
 }
@@ -1047,6 +1053,17 @@ function bindPlannerChecks() {
     btn.onclick = () => {
       const delta = Number(btn.dataset.btreeStep) || 0;
       plannerSpeciesIdx = (plannerSpeciesIdx + delta + flowerData.length) % flowerData.length;
+      plannerTargetColor = "__all__";
+      const spSel = document.getElementById("plannerSpeciesSel");
+      if (spSel) spSel.value = String(plannerSpeciesIdx);
+      refreshBreedPlanner();
+    };
+  });
+  document.querySelectorAll("[data-btree-idx]").forEach(btn => {
+    btn.onclick = () => {
+      const idx = Number(btn.dataset.btreeIdx);
+      if (Number.isNaN(idx) || idx === plannerSpeciesIdx) return;
+      plannerSpeciesIdx = idx;
       plannerTargetColor = "__all__";
       const spSel = document.getElementById("plannerSpeciesSel");
       if (spSel) spSel.value = String(plannerSpeciesIdx);
@@ -1230,6 +1247,237 @@ function bindFlowerCards() {
   });
 }
 
+const FLOWER_FAQ = [
+  {
+    qRu: "Как работает скрещивание цветов?",
+    qEn: "How does flower breeding work?",
+    aRu: "Посадите два взрослых растения одного вида рядом друг с другом и оставьте хотя бы одну свободную клетку земли поблизости, чтобы там мог появиться новый росток. Поливайте родительскую пару каждый день — шанс мутации проверяется после ежедневного сброса сервера (в 06:00 по времени сервера).",
+    aEn: "Place two mature plants of the same species next to each other and leave at least one empty soil tile nearby for a new sprout to appear. Water the parent pair daily — mutation checks run after the daily server reset (06:00 server time)."
+  },
+  {
+    qRu: "Как повысить шанс получения гибрида?",
+    qEn: "How do I increase hybrid chances?",
+    aRu: "Поливайте цветы каждый день и приглашайте друзей или соседей полить ваши грядки: полив от гостей повышает шанс мутации (обычно учитывается до 4–5 поливов от посетителей на цветок в день). Также следите, чтобы вокруг родительских цветов всегда оставались свободные клетки.",
+    aEn: "Water your flowers every day and invite friends or neighbors to water your beds: visitor watering boosts mutation odds (typically up to 4–5 visitor waterings per flower per day). Also keep empty soil tiles open around your parent pairs."
+  },
+  {
+    qRu: "Нужно ли поливать цветы в дождь или снег?",
+    qEn: "Do I need to water during rain or snow?",
+    aRu: "Нет, дождь и снег автоматически засчитываются как полив на этот день.",
+    aEn: "No, rain and snow count as automatic watering for that day."
+  },
+  {
+    qRu: "Какая схема посадки лучше всего?",
+    qEn: "What is the best planting layout?",
+    aRu: "Для скрещивания двух разных цветов удобнее два чередующихся ряда со свободными клетками рядом или между ними. Для скрещивания одного и того же цвета (например, бирюзовый × бирюзовый) хорошо подходит квадрат 2×2 со свободными клетками по периметру. В шахматной сетке ряды A и B чередуются по диагонали, чтобы каждая пустая клетка граничила сразу с обоими цветами.",
+    aEn: "For crossing two different colors, two alternating rows with empty tiles beside or between them work best. For same-color crosses (e.g. Teal × Teal), use a 2×2 square with empty tiles around the perimeter. In a checkerboard grid, rows A and B alternate diagonally so every empty tile borders both colors.",
+    extraFn: isEn => renderFlowerLayoutCardsHtml(isEn)
+  },
+  {
+    qRu: "Почему редкий гибрид вернулся к обычному цвету?",
+    qEn: "Why did my rare hybrid revert to a base color?",
+    aRu: "Редкие гибриды имеют лимит сборов, после которого они возвращаются к базовому цвету: примерно 7 сборов для синих (2-е поколение), 6 для фиолетовых (редкие) и 5 для золотых (звёздные). Держите отдельные нетронутые родительские пары специально для разведения.",
+    aEn: "Rare hybrids revert to a base color after a set number of harvests: roughly 7 harvests for Blue (2nd Gen), 6 for Purple (Rare), and 5 for Gold (Stellar). Keep spare unharvested parent pairs dedicated to breeding."
+  },
+  {
+    qRu: "Можно ли скрещивать разные виды цветов?",
+    qEn: "Can I crossbreed different flower species?",
+    aRu: "Нет, скрещиваются только два цветка одного и того же вида (например, ромашка × ромашка, лилия × лилия).",
+    aEn: "No, only two flowers of the exact same species can crossbreed (e.g. Daisy × Daisy, Lily × Lily)."
+  },
+  {
+    qRu: "Что делать с новым ростком гибрида?",
+    qEn: "What should I do with a new hybrid sprout?",
+    aRu: "Аккуратно выкопайте его лопатой и пересадите на отдельную грядку — так он не заблокирует появление следующих ростков и не будет случайно сорван.",
+    aEn: "Dig it up with a shovel and move it to a separate bed so it does not block future sprouts and is not accidentally harvested."
+  },
+  {
+    qRu: "Где брать базовые цвета цветов?",
+    qEn: "Where do I get base-color flowers?",
+    aRu: "Покупайте семена и растения в лавке Гленна или собирайте целые дикие растения на планетах и островах. Помните: сорванные бутоны не скрещиваются — для разведения нужно именно целое посаженное растение.",
+    aEn: "Buy seeds and plants in Glenn's Goods or gather wild whole plants on planets and islands. Remember: picked blooms cannot breed — you need the live planted flower."
+  }
+];
+
+function openSectionFaqModal(title, items) {
+  const isEn = language === "en";
+  let modal = document.getElementById("sectionFaqModal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "sectionFaqModal";
+    modal.className = "modal-backdrop hidden";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "sectionFaqTitle");
+    document.body.appendChild(modal);
+    modal.addEventListener("click", e => {
+      if (e.target === modal) modal.classList.add("hidden");
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+        modal.classList.add("hidden");
+      }
+    });
+  }
+  const closeLbl = isEn ? "Close" : "Закрыть";
+  modal.innerHTML = `
+    <div class="modal flower-faq-modal">
+      <div class="modal-head">
+        <h3 id="sectionFaqTitle">${esc(title)}</h3>
+        <button type="button" class="btn btn-icon" id="closeSectionFaqBtn" aria-label="${esc(closeLbl)}">
+          <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <div class="flower-faq-list">
+        ${items.map((item, idx) => `
+          <details class="flower-faq-item"${idx === 0 ? " open" : ""}>
+            <summary>${esc(isEn ? item.qEn : item.qRu)}</summary>
+            <p>${esc(isEn ? item.aEn : item.aRu)}</p>
+            ${typeof item.extraFn === "function" ? item.extraFn(isEn) : ""}
+          </details>
+        `).join("")}
+      </div>
+    </div>
+  `;
+  modal.querySelector("#closeSectionFaqBtn").onclick = () => modal.classList.add("hidden");
+  modal.classList.remove("hidden");
+}
+window.openSectionFaqModal = openSectionFaqModal;
+
+function openFlowerFaqModal() {
+  const isEn = language === "en";
+  openSectionFaqModal(isEn ? "Flower Breeding FAQ" : "Частые вопросы о цветах", FLOWER_FAQ);
+}
+
+function renderPlantGridSvg(grid, colors) {
+  const cell = 38;
+  const gap = 6;
+  const pad = 8;
+  const rows = grid.length;
+  const cols = grid[0].length;
+  const w = pad * 2 + cols * cell + (cols - 1) * gap;
+  const h = pad * 2 + rows * cell + (rows - 1) * gap;
+  const parts = [];
+  const flowerIcon = (cx, cy, petalFill, petalStroke, centerFill, label) => {
+    const pr = 6.2;
+    const off = 6.2;
+    const petals = [
+      [cx, cy - off],
+      [cx + off * 0.95, cy - off * 0.31],
+      [cx + off * 0.59, cy + off * 0.81],
+      [cx - off * 0.59, cy + off * 0.81],
+      [cx - off * 0.95, cy - off * 0.31]
+    ].map(([px, py]) => `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${pr}" fill="${petalFill}" stroke="${petalStroke}" stroke-width="1"/>`).join("");
+    return `${petals}<circle cx="${cx}" cy="${cy}" r="4.2" fill="${centerFill}"/><text x="${cx + 12}" y="${cy + 15}" font-size="9" font-weight="700" text-anchor="end" fill="${petalStroke}" font-family="var(--font-mono, monospace)">${label}</text>`;
+  };
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const ch = grid[r][c];
+      const x = pad + c * (cell + gap);
+      const y = pad + r * (cell + gap);
+      const cx = x + cell / 2;
+      const cy = y + cell / 2;
+      if (ch === ".") {
+        parts.push(`<rect class="fl-cell-empty" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="9"/>`);
+        parts.push(`<path class="fl-cell-plus" d="M${cx - 5},${cy} H${cx + 5} M${cx},${cy - 5} V${cy + 5}"/>`);
+      } else {
+        const pal = colors[ch];
+        parts.push(`<rect class="fl-cell-soil" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="9"/>`);
+        parts.push(flowerIcon(cx, cy - 1, pal.petal, pal.stroke, pal.center, pal.label));
+      }
+    }
+  }
+  return `<svg class="fl-layout-svg" viewBox="0 0 ${w} ${h}" role="img" aria-hidden="true">${parts.join("")}</svg>`;
+}
+
+function renderFlowerLayoutCardsHtml(isEn) {
+  const palAB = {
+    A: { petal: "#f8f3e3", stroke: "#8a7a5c", center: "#f4b942", label: "A" },
+    B: { petal: "#ffd766", stroke: "#9c6d0d", center: "#fff4cc", label: "B" }
+  };
+  const palSelf = {
+    A: { petal: "#77c2d6", stroke: "#28647a", center: "#f6e58d", label: "A" }
+  };
+  const palABC = {
+    A: { petal: "#f8f3e3", stroke: "#8a7a5c", center: "#f4b942", label: "A" },
+    B: { petal: "#ffd766", stroke: "#9c6d0d", center: "#fff4cc", label: "B" },
+    C: { petal: "#77c2d6", stroke: "#28647a", center: "#f6e58d", label: "C" }
+  };
+  const dualRows = [
+    ".....",
+    "ABABA",
+    "BABAB",
+    "....."
+  ];
+  const block2x2 = [
+    "....",
+    ".AA.",
+    ".AA.",
+    "...."
+  ];
+  const checker = [
+    "A.A.A",
+    ".B.B.",
+    "A.A.A"
+  ];
+  const tripleColors = [
+    ".....",
+    "ACBCA",
+    "BCACB",
+    "....."
+  ];
+  return `
+      <div class="fl-layout-grid">
+        <div class="fl-layout-item">
+          <div class="fl-layout-title">${esc(isEn ? "Alternating dual rows (A × B)" : "Два чередующихся ряда (A × B)")}</div>
+          ${renderPlantGridSvg(dualRows, palAB)}
+          <p class="fl-layout-desc">${esc(isEn ? "Best for crossing two different colors. Sprouts appear in the empty top and bottom rows." : "Лучше всего для разных цветов. Новые ростки появляются в верхнем и нижнем пустых рядах.")}</p>
+        </div>
+        <div class="fl-layout-item">
+          <div class="fl-layout-title">${esc(isEn ? "2×2 block (A × A)" : "Квадрат 2×2 (A × A)")}</div>
+          ${renderPlantGridSvg(block2x2, palSelf)}
+          <p class="fl-layout-desc">${esc(isEn ? "Best for same-color crosses (e.g. Teal × Teal). An open ring gives maximum spawn slots." : "Для скрещивания одного цвета (например, бирюзовый × бирюзовый). Свободный периметр даёт максимум мест.")}</p>
+        </div>
+        <div class="fl-layout-item">
+          <div class="fl-layout-title">${esc(isEn ? "Checkerboard grid (A × B)" : "Шахматная сетка (A × B)")}</div>
+          ${renderPlantGridSvg(checker, palAB)}
+          <p class="fl-layout-desc">${esc(isEn ? "Alternating A and B rows diagonally — every empty tile touches both colors." : "Ряды A и B чередуются по диагонали: каждая пустая клетка граничит сразу с обоими цветами.")}</p>
+        </div>
+        <div class="fl-layout-item">
+          <div class="fl-layout-title">${esc(isEn ? "3-color layout (A × B × C)" : "Для 3 цветов (A × B × C)")}</div>
+          ${renderPlantGridSvg(tripleColors, palABC)}
+          <p class="fl-layout-desc">${esc(isEn ? "C sits between A and B so it crossbreeds with both at once (C × A and C × B). Sprouts land in the top and bottom rows." : "C стоит между A и B и скрещивается сразу с обоими (C × A и C × B). Ростки появляются сверху и снизу.")}</p>
+        </div>
+      </div>
+      <div class="fl-layout-legend">
+        <span class="fl-leg-item"><span class="fl-leg-swatch fl-leg-a" aria-hidden="true"></span>${esc(isEn ? "Parent A (mature)" : "Родитель A (взрослый)")}</span>
+        <span class="fl-leg-item"><span class="fl-leg-swatch fl-leg-b" aria-hidden="true"></span>${esc(isEn ? "Parent B (mature)" : "Родитель B (взрослый)")}</span>
+        <span class="fl-leg-item"><span class="fl-leg-swatch fl-leg-c" aria-hidden="true"></span>${esc(isEn ? "Parent C (mature)" : "Родитель C (взрослый)")}</span>
+        <span class="fl-leg-item"><span class="fl-leg-swatch fl-leg-empty" aria-hidden="true">+</span>${esc(isEn ? "Empty soil (new sprout)" : "Пустая клетка (для ростка)")}</span>
+      </div>
+  `;
+}
+
+function renderFlowerLayoutsHtml() {
+  const isEn = language === "en";
+  return `
+    <details class="card flower-layouts-card" open>
+      <summary class="fl-layout-summary">
+        <span class="fl-layout-summary-l">
+          <span class="fl-layout-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </span>
+          <span>
+            <span class="fl-layout-heading">${esc(isEn ? "Best planting layouts for breeding" : "Схемы посадки для скрещивания")}</span>
+            <span class="fl-layout-sub">${esc(isEn ? "Leave empty soil tiles around parent flowers so new sprouts have room to appear" : "Оставляйте пустые клетки вокруг родительских цветов, чтобы новым росткам было где появиться")}</span>
+          </span>
+        </span>
+      </summary>
+      ${renderFlowerLayoutCardsHtml(isEn)}
+    </details>
+  `;
+}
+
 function renderFlowerView() {
   const regions = [...new Set(flowerData.map(f => f[2]))];
   const flowerTotal = flowerData.reduce((n, f) => n + f[3].length, 0);
@@ -1250,7 +1498,12 @@ function renderFlowerView() {
         <div class="cat-header">
           <div class="cat-icon-box">${renderCatIcon("flowers")}</div>
           <div>
-            <h2>${esc(t("Flower breeding"))}</h2>
+            <div class="flower-title-row">
+              <h2>${esc(t("Flower breeding"))}</h2>
+              <button type="button" class="flower-faq-btn" id="flowerFaqBtn" title="${esc(language === "en" ? "Frequently Asked Questions" : "Частые вопросы")}" aria-label="${esc(language === "en" ? "Frequently Asked Questions" : "Частые вопросы")}">
+                <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.7 2.2c-.8.4-1.2 1-1.2 1.8v.5"/><circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"/></svg>
+              </button>
+            </div>
             <p>${esc(t("Check off obtained hybrids: parent 1 × parent 2 → result"))}</p>
           </div>
         </div>
@@ -1287,6 +1540,8 @@ function renderFlowerView() {
       </div>
     </section>
 
+    ${renderFlowerLayoutsHtml()}
+
     <div class="card">
       <div class="toolbar">
         <div class="search-box">
@@ -1296,8 +1551,15 @@ function renderFlowerView() {
         <button type="button" class="btn filter-toggle-btn${flowerFiltersOpen ? " active" : ""}" id="flowerFiltersToggle" aria-expanded="${flowerFiltersOpen ? "true" : "false"}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
           <span>${esc(flowerFiltersOpen ? t("Hide filters") : t("Filters"))}</span>
-          <span class="filter-active-dot${(flowerSort !== "species" || flowerStatus !== "all" || flowerRegion !== "" || flowerTier !== 0) ? "" : " hidden"}" id="flowerFiltersDot"></span>
+          <span class="filter-active-dot${(flowerSort !== "species" || flowerStatus !== "all" || flowerRegion !== "") ? "" : " hidden"}" id="flowerFiltersDot"></span>
         </button>
+      </div>
+
+      <div class="quick-filter-bar" id="flowerQuickTierBar" role="tablist" aria-label="Tier">
+        <button type="button" class="btn quick-filter-pill${flowerTier === 0 ? " active" : ""}" data-quick-tier="0" role="tab" aria-selected="${flowerTier === 0 ? "true" : "false"}"><span>${esc(t("All tiers"))}</span><span class="qf-count">${flowerTotal}</span></button>
+        <button type="button" class="btn quick-filter-pill${flowerTier === 1 ? " active" : ""}" data-quick-tier="1" role="tab" aria-selected="${flowerTier === 1 ? "true" : "false"}"><span>${esc(t("2nd Gen@@legendGen2"))}</span><span class="qf-count">${tierCounts[1]}</span></button>
+        <button type="button" class="btn quick-filter-pill${flowerTier === 2 ? " active" : ""}" data-quick-tier="2" role="tab" aria-selected="${flowerTier === 2 ? "true" : "false"}"><span>${esc(t("Rare@@legendRare"))}</span><span class="qf-count">${tierCounts[2]}</span></button>
+        <button type="button" class="btn quick-filter-pill${flowerTier === 3 ? " active" : ""}" data-quick-tier="3" role="tab" aria-selected="${flowerTier === 3 ? "true" : "false"}"><span>${esc(t("Stellar@@legendSuper"))}</span><span class="qf-count">${tierCounts[3]}</span></button>
       </div>
 
       <div class="filters-drawer${flowerFiltersOpen ? "" : " hidden"}" id="flowerFiltersDrawer">
@@ -1318,12 +1580,6 @@ function renderFlowerView() {
           <select id="flowerRegionSelect" class="select" aria-label="Region">
             <option value="" ${flowerRegion === "" ? "selected" : ""}>${esc(t("All regions"))} (${flowerTotal})</option>
             ${regions.map(r => `<option value="${esc(r)}" ${flowerRegion === r ? "selected" : ""}>${esc(tr(r))} (${regionCounts.get(r) || 0})</option>`).join("")}
-          </select>
-          <select id="flowerTierSelect" class="select" aria-label="Tier">
-            <option value="0" ${flowerTier === 0 ? "selected" : ""}>${esc(t("All tiers"))} (${flowerTotal})</option>
-            <option value="1" ${flowerTier === 1 ? "selected" : ""}>${esc(t("2nd Gen@@legendGen2"))} (${tierCounts[1]})</option>
-            <option value="2" ${flowerTier === 2 ? "selected" : ""}>${esc(t("Rare@@legendRare"))} (${tierCounts[2]})</option>
-            <option value="3" ${flowerTier === 3 ? "selected" : ""}>${esc(t("Stellar@@legendSuper"))} (${tierCounts[3]})</option>
           </select>
         </div>
       </div>
@@ -1351,9 +1607,24 @@ function renderFlowerView() {
   };
   const syncFlowerFiltersDot = () => {
     const dot = document.getElementById("flowerFiltersDot");
-    const active = flowerSort !== "species" || flowerStatus !== "all" || flowerRegion !== "" || flowerTier !== 0;
+    const active = flowerSort !== "species" || flowerStatus !== "all" || flowerRegion !== "";
     if (dot) dot.classList.toggle("hidden", !active);
   };
+  const flowerQuickTierBar = document.getElementById("flowerQuickTierBar");
+  if (flowerQuickTierBar) {
+    flowerQuickTierBar.onclick = e => {
+      const btn = e.target.closest("[data-quick-tier]");
+      if (!btn) return;
+      flowerTier = Number(btn.dataset.quickTier) || 0;
+      flowerQuickTierBar.querySelectorAll("[data-quick-tier]").forEach(b => {
+        const isAct = b === btn;
+        b.classList.toggle("active", isAct);
+        b.setAttribute("aria-selected", isAct ? "true" : "false");
+      });
+      syncFlowerFiltersDot();
+      updateFlowerList();
+    };
+  }
   document.getElementById("flowerFiltersToggle").onclick = () => {
     flowerFiltersOpen = !flowerFiltersOpen;
     const btn = document.getElementById("flowerFiltersToggle");
@@ -1380,11 +1651,6 @@ function renderFlowerView() {
   };
   document.getElementById("flowerRegionSelect").onchange = e => {
     flowerRegion = e.target.value;
-    syncFlowerFiltersDot();
-    updateFlowerList();
-  };
-  document.getElementById("flowerTierSelect").onchange = e => {
-    flowerTier = Number(e.target.value);
     syncFlowerFiltersDot();
     updateFlowerList();
   };
@@ -1430,6 +1696,9 @@ function renderFlowerView() {
     plannerTargetColor = e.target.value;
     refreshBreedPlanner();
   };
+
+  const faqBtn = document.getElementById("flowerFaqBtn");
+  if (faqBtn) faqBtn.onclick = openFlowerFaqModal;
 
   bindFlowerCards();
 }

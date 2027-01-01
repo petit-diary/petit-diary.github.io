@@ -204,7 +204,7 @@ footer{
 .quick-filter-pill.active{
   background-color:var(--accent);
   border-color:var(--accent);
-  color:#fff;
+  color:var(--accent-ink);
 }
 .quick-filter-pill.active .qf-count{
   opacity:0.9;

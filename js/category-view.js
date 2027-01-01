@@ -258,14 +258,16 @@ function renderOmnidexCategoryView(c, sets) {
         cropCnt++;
       }
     }
+    quickBarHtml = `
+      <div class="quick-filter-bar" id="quickFilterBar" role="tablist" aria-label="Plant kind">
+        <button type="button" class="btn quick-filter-pill${plantKind === "" ? " active" : ""}" data-quick-val="" role="tab" aria-selected="${plantKind === "" ? "true" : "false"}"><span>${esc(t("All plants"))}</span><span class="qf-count">${allItems.length}</span></button>
+        <button type="button" class="btn quick-filter-pill${plantKind === "crop" ? " active" : ""}" data-quick-val="crop" role="tab" aria-selected="${plantKind === "crop" ? "true" : "false"}"><span>${esc(t("Crops"))}</span><span class="qf-count">${cropCnt}</span></button>
+        <button type="button" class="btn quick-filter-pill${plantKind === "flower" ? " active" : ""}" data-quick-val="flower" role="tab" aria-selected="${plantKind === "flower" ? "true" : "false"}"><span>${esc(t("Flowers"))}</span><span class="qf-count">${flCnt}</span></button>
+        <button type="button" class="btn quick-filter-pill${plantKind === "flora" ? " active" : ""}" data-quick-val="flora" role="tab" aria-selected="${plantKind === "flora" ? "true" : "false"}"><span>${esc(t("Trees, bushes & mushrooms"))}</span><span class="qf-count">${floraCnt}</span></button>
+      </div>
+    `;
     subBarHtml = `
       <div class="toolbar toolbar-sub">
-        <select id="plantKindSelect" class="select" aria-label="Plant kind">
-          <option value="" ${plantKind === "" ? "selected" : ""}>${esc(t("All plants"))} (${allItems.length})</option>
-          <option value="crop" ${plantKind === "crop" ? "selected" : ""}>${esc(t("Crops"))} (${cropCnt})</option>
-          <option value="flower" ${plantKind === "flower" ? "selected" : ""}>${esc(t("Flowers"))} (${flCnt})</option>
-          <option value="flora" ${plantKind === "flora" ? "selected" : ""}>${esc(t("Trees, bushes & mushrooms"))} (${floraCnt})</option>
-        </select>
         <select id="plantTierSelect" class="select" aria-label="Tier">
           <option value="" ${plantTier === "" ? "selected" : ""}>${esc(t("All tiers"))} (${flCnt})</option>
           ${PLANT_TIERS.map(tr => `<option value="${esc(tr.ru)}" ${plantTier === tr.ru ? "selected" : ""}>${esc(isEn ? tr.en : tr.ru)} (${tierCounts.get(tr.ru)})</option>`).join("")}
@@ -455,6 +457,7 @@ function renderOmnidexCategoryView(c, sets) {
       if (!btn) return;
       const val = btn.dataset.quickVal;
       if (isCreatures) creaKind = val;
+      else if (isPlants) plantKind = val;
       else if (isClothing) {
         clothSlot = val;
         const nextSort = val ? "bySlot" : "default";
@@ -495,7 +498,6 @@ function renderOmnidexCategoryView(c, sets) {
     document.getElementById("furnGrpSelect").onchange = e => { furnGroup = e.target.value; refreshList(); };
   }
   if (isPlants) {
-    document.getElementById("plantKindSelect").onchange = e => { plantKind = e.target.value; refreshList(); };
     document.getElementById("plantTierSelect").onchange = e => { plantTier = e.target.value; refreshList(); };
   }
   if (isAch) {

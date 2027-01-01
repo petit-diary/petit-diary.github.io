@@ -886,7 +886,12 @@
               ${api.renderCatIcon ? api.renderCatIcon("voyage") : `<svg viewBox="0 0 24 24" class="icon-chunky" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>`}
             </div>
             <div>
-              <h2>${tLocal(isEn, "Астровояж", "Starsea Voyage")}</h2>
+              <div class="flower-title-row">
+                <h2>${tLocal(isEn, "Астровояж", "Starsea Voyage")}</h2>
+                <button type="button" class="flower-faq-btn" id="voyageFaqBtn" title="${tLocal(isEn, "Частые вопросы", "Frequently Asked Questions")}" aria-label="${tLocal(isEn, "Частые вопросы", "Frequently Asked Questions")}">
+                  <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.7 2.2c-.8.4-1.2 1-1.2 1.8v.5"/><circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"/></svg>
+                </button>
+              </div>
               <p>${tLocal(isEn, "Интерактивная карта 36 островков Звёздного моря: существа, ресурсы, шансы и спутники", "Interactive map of all 36 Starsea islets: creatures, specialties, odds & companions")}</p>
             </div>
           </div>
@@ -1401,6 +1406,48 @@
       root.innerHTML = renderHtml(api);
       bind(root, api);
     };
+
+    const faqBtn = root.querySelector("#voyageFaqBtn");
+    if (faqBtn && typeof window.openSectionFaqModal === "function") {
+      faqBtn.onclick = () => {
+        const isEn = api.getLang() === "en";
+        window.openSectionFaqModal(
+          isEn ? "Starsea Voyage FAQ" : "Частые вопросы об Астровояже",
+          [
+            {
+              qRu: "Как работает Астровояж?",
+              qEn: "How does Starsea Voyage work?",
+              aRu: "Астровояж открывает доступ к 36 небольшим островкам Звёздного моря, сгруппированным по зонам. На каждом островке есть свои ресурсы, базовые семена цветов, существа и звёздные цели.",
+              aEn: "Starsea Voyage lets you visit 36 small islets grouped into zones. Each islet features unique specialties, base flower seeds, creatures, and star objectives."
+            },
+            {
+              qRu: "Когда обновляются островки и ресурсы?",
+              qEn: "When do islets and resources refresh?",
+              aRu: "Доступные вылазки и спавны ресурсов обновляются после ежедневного сброса сервера (проверяйте таймер до сброса в верхней панели сайта). Часть редких существ зависит от времени суток и погоды.",
+              aEn: "Trips and resource spawns refresh after the daily server reset (check the countdown timer in the top bar). Some rare creatures also depend on time of day and weather."
+            },
+            {
+              qRu: "Где искать базовые семена цветов?",
+              qEn: "Where can I find base flower seeds?",
+              aRu: "В разделе «Цветы» под деревом скрещивания указаны конкретные островки Астровояжа, на которых встречаются нужные базовые цвета — нажмите на чип островка, чтобы сразу открыть его здесь.",
+              aEn: "In the Flowers section, the chips beneath the breeding tree show which Starsea islets carry the needed base colors — click any chip to jump straight to that islet here."
+            },
+            {
+              qRu: "Зачем отмечать посещения и звёзды?",
+              qEn: "Why track visited islets and stars?",
+              aRu: "Отметки помогают не потерять, какие островки уже исследованы полностью, а на каких остались неоткрытые ресурсы, существа или звёздные задания.",
+              aEn: "Tracking helps you see at a glance which islets are fully completed and which still have missing specialties, creatures, or star goals."
+            },
+            {
+              qRu: "Стоит ли брать спутников?",
+              qEn: "Should I bring companions?",
+              aRu: "Да, спутники помогают в вылазках и дают полезные бонусы к сбору ресурсов и исследованию — подходящие варианты показаны в карточке выбранного островка.",
+              aEn: "Yes, companions provide helpful bonuses for gathering and exploring during voyages — recommended options are listed inside each islet's panel."
+            }
+          ]
+        );
+      };
+    }
 
     const searchEl = root.querySelector("#vySearch");
     if (searchEl) {

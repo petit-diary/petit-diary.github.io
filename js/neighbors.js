@@ -536,6 +536,39 @@ function updateNeighborStats() {
   if (pct) pct.textContent = `${maxTotal ? Math.round((curTotal / maxTotal) * 100) : 0}%`;
 }
 
+const NEIGHBORS_FAQ = [
+  {
+    qRu: "Как работает уровень дружбы (доверия) с соседями?",
+    qEn: "How does neighbor friendship (trust) work?",
+    aRu: "Общение, выполнение поручений и подарки повышают доверие каждого соседа (от 0 до 8 уровня). На новых уровнях открываются награды, рецепты и особые бонусы помощи на планете.",
+    aEn: "Chatting, completing errands, and giving gifts raise each neighbor's trust level (0 to 8). Reaching higher levels unlocks rewards, recipes, and special planet help perks."
+  },
+  {
+    qRu: "Какие подарки лучше дарить?",
+    qEn: "Which gifts should I give?",
+    aRu: "У каждого соседа есть любимые и нелюбимые предметы. Любимые подарки дают максимум очков дружбы — используйте блок «Подбор подарков», чтобы быстро найти подходящий предмет. Нелюбимые лучше не дарить.",
+    aEn: "Each neighbor has loved and disliked items. Loved gifts grant the most friendship points — use the Gift Finder below to quickly match items you have, and avoid disliked gifts."
+  },
+  {
+    qRu: "Сколько подарков можно дарить в день?",
+    qEn: "How many gifts can I give per day?",
+    aRu: "Обычно каждому соседу можно вручить ограниченное количество подарков до ежедневного сброса сервера, поэтому выгоднее сразу выбирать любимые вещи из их списка.",
+    aEn: "Each neighbor accepts a limited number of gifts before the daily server reset, so it is best to prioritize items from their loved list."
+  },
+  {
+    qRu: "Что даёт день рождения соседа?",
+    qEn: "What happens on a neighbor's birthday?",
+    aRu: "В день рождения соседа появляется баннер в верхней части раздела — подарок в этот день приносит повышенную награду и праздничную реакцию.",
+    aEn: "A banner appears at the top of this section on a neighbor's birthday — giving a gift on that day grants bonus points and a special greeting."
+  },
+  {
+    qRu: "Зачем отмечать соседей «На планете» и звёздочкой?",
+    qEn: "Why mark neighbors as On planet or Starred?",
+    aRu: "Фильтр «На планете» помогает видеть только тех, кто уже живёт у вас, а звёздочка выделяет приоритетных соседей, с которыми вы сейчас качаете дружбу.",
+    aEn: "The On planet filter shows only residents currently living on your planet, and starring lets you prioritize neighbors you are actively leveling up."
+  }
+];
+
 function renderNeighborsView() {
   const data = window.NEIGHBORS_DATA;
   if (!data) {
@@ -574,7 +607,12 @@ function renderNeighborsView() {
         <div class="cat-header">
           <div class="cat-icon-box">${renderCatIcon("neighbors")}</div>
           <div>
-            <h2>${esc(t("Neighbors & gifts"))}</h2>
+            <div class="flower-title-row">
+              <h2>${esc(t("Neighbors & gifts"))}</h2>
+              <button type="button" class="flower-faq-btn" id="neighborsFaqBtn" title="${esc(language === "en" ? "Frequently Asked Questions" : "Частые вопросы")}" aria-label="${esc(language === "en" ? "Frequently Asked Questions" : "Частые вопросы")}">
+                <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.7 2.2c-.8.4-1.2 1-1.2 1.8v.5"/><circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"/></svg>
+              </button>
+            </div>
             <p>${esc(t("Loved & disliked gifts, birthdays, help perks, and trust tracker"))}</p>
           </div>
         </div>
@@ -655,6 +693,13 @@ function renderNeighborsView() {
     if (!neighborQuery) updateNeighborsList();
     else debouncedNbSearch();
   };
+  const nbFaqBtn = document.getElementById("neighborsFaqBtn");
+  if (nbFaqBtn && typeof window.openSectionFaqModal === "function") {
+    nbFaqBtn.onclick = () => window.openSectionFaqModal(
+      language === "en" ? "Neighbors & Gifts FAQ" : "Частые вопросы о соседях",
+      NEIGHBORS_FAQ
+    );
+  }
   bindNeighborEvents();
 }
 
