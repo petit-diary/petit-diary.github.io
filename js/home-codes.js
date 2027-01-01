@@ -3,6 +3,13 @@
 let homeCodesExpanded = false;
 let homeCodesOpen = false;
 
+function isRecentPromoCode(code, nowMs) {
+  const addedMs = code && code.added ? Date.parse(code.added) : NaN;
+  if (!Number.isFinite(addedMs)) return false;
+  const ageMs = nowMs - addedMs;
+  return ageMs >= -86400000 && ageMs < 7 * 86400000;
+}
+
 function getHomePromoStats(nowMs) {
   const codes = (window.EVENTS_DATA && window.EVENTS_DATA.codes) || [];
   const used = state.usedCodes || {};
@@ -63,6 +70,12 @@ function renderHomeCodesHtml(nowMs) {
   const sorted = [...activeList].sort((a, b) => {
     const ua = !!used[a.code], ub = !!used[b.code];
     if (ua !== ub) return ua ? 1 : -1;
+    const na = isRecentPromoCode(a, nowMs), nb = isRecentPromoCode(b, nowMs);
+    if (na !== nb) return na ? -1 : 1;
+    if (na && nb) {
+      const da = Date.parse(a.added), db = Date.parse(b.added);
+      if (da !== db) return db - da;
+    }
     const ea = a.end ? Date.parse(a.end) : Infinity;
     const eb = b.end ? Date.parse(b.end) : Infinity;
     return ea - eb;
@@ -88,13 +101,17 @@ function renderHomeCodesHtml(nowMs) {
       <div class="codes-grid">
         ${shown.map(c => {
           const isUsed = !!used[c.code];
+          const isNew = isRecentPromoCode(c, nowMs);
           const expSoon = c.end && (Date.parse(c.end) - nowMs < 7 * 86400000);
           const expTxt = c.end ? t("Until {d}").replace("{d}", fmtShortDate(c.end)) : t("No expiry");
           return `
             <div class="code-card${isUsed ? " used" : ""}">
               <div class="code-top">
                 <span class="code-str">${esc(c.code)}</span>
-                <span class="code-badge${expSoon ? " exp" : ""}">${esc(expTxt)}</span>
+                <span class="code-badges">
+                  ${isNew ? `<span class="code-badge new">${esc(pickText("Новое", "New"))}</span>` : ""}
+                  <span class="code-badge${expSoon ? " exp" : ""}">${esc(expTxt)}</span>
+                </span>
               </div>
               <div class="code-rw">${esc(pickText(c.rwRu, c.rwEn))}</div>
               <div class="code-actions">
