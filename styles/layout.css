@@ -939,21 +939,22 @@
   }
   .sidebar{
     position:fixed;
-    top:10px;
-    left:auto;
-    right:10px;
-    bottom:auto;
-    width:276px;
-    max-width:calc(100vw - 20px);
-    max-height:calc(100vh - 20px);
-    max-height:calc(100dvh - 20px);
-    padding:6px 8px calc(16px + env(safe-area-inset-bottom,0px));
+    inset:0;
+    width:100%;
+    max-width:100%;
+    height:100vh;
+    height:100dvh;
+    max-height:100vh;
+    max-height:100dvh;
+    padding:0;
+    gap:10px;
+    background-color:var(--surface);
     z-index:95;
     overflow-y:auto;
     overscroll-behavior:contain;
     -webkit-overflow-scrolling:touch;
     touch-action:pan-y;
-    transform:translateX(calc(100% + 24px));
+    transform:translateX(100%);
     transition:transform 220ms var(--ease);
   }
   .sidebar .sidebar-credits{
@@ -964,7 +965,42 @@
     margin-top:16px;
   }
   .phone-shell{
-    border-radius:28px;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+    background:transparent;
+    padding:calc(14px + env(safe-area-inset-top,0px)) 16px 12px;
+    gap:14px;
+    flex:1 0 auto;
+  }
+  .phone-notch{
+    display:none;
+  }
+  #sidebarNav{
+    flex:1 1 auto;
+    display:flex;
+    flex-direction:column;
+  }
+  .phone-grid{
+    flex:1 1 auto;
+    align-content:space-evenly;
+    row-gap:10px;
+  }
+  .phone-app-ico{
+    width:58px;
+    height:58px;
+    border-radius:18px;
+  }
+  .phone-app-ico .game-ic,
+  .phone-app-ico .icon-chunky{
+    width:31px;
+    height:31px;
+  }
+  .phone-app-lbl{
+    font-size:11px;
+  }
+  .sidebar-install{
+    margin:0 16px calc(18px + env(safe-area-inset-bottom,0px));
   }
   .sidebar.open{transform:translateX(0)}
 }
@@ -1165,4 +1201,72 @@
 }
 @media (max-width:960px){
   .account-label{display:none}
+}
+
+/* Floating back-to-top button */
+.scroll-top-btn{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  z-index:35;
+  width:52px;
+  height:52px;
+  padding:0;
+  border-radius:50%;
+  border:1.5px solid var(--border-strong);
+  background-color:var(--surface);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  color:var(--ink);
+  box-shadow:0 4px 14px rgba(4,10,30,0.32),var(--highlight);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(10px);
+  transition:opacity 180ms var(--ease),transform 180ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease),background-color 150ms var(--ease);
+}
+.scroll-top-btn svg{
+  width:24px;
+  height:24px;
+}
+.scroll-top-btn.is-visible{
+  opacity:0.94;
+  pointer-events:auto;
+  transform:none;
+}
+.scroll-top-btn:hover{
+  opacity:1;
+  border-color:var(--accent-border);
+  color:var(--accent);
+  background-color:var(--surface-raised);
+}
+.scroll-top-btn:active{
+  transform:scale(0.95);
+}
+@media (max-width:900px){
+  .scroll-top-btn{
+    left:50%;
+    right:auto;
+    bottom:calc(16px + env(safe-area-inset-bottom,0px));
+    width:42px;
+    height:42px;
+    transform:translate(-50%,10px);
+  }
+  .scroll-top-btn svg{
+    width:20px;
+    height:20px;
+  }
+  .scroll-top-btn.is-visible{
+    transform:translateX(-50%);
+  }
+  .scroll-top-btn:active{
+    transform:translateX(-50%) scale(0.95);
+  }
+}
+body.sidebar-open .scroll-top-btn,
+body:has(.modal-backdrop:not(.hidden)) .scroll-top-btn{
+  opacity:0;
+  pointer-events:none;
 }

@@ -7,6 +7,13 @@
   backdrop-filter:blur(12px);
   -webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid var(--border);
+  transition:transform 220ms var(--ease);
+}
+@media (max-width:900px){
+  .topbar.is-scroll-hidden{
+    transform:translateY(-100%);
+    pointer-events:none;
+  }
 }
 .topbar-inner{
   max-width:var(--max-w);
