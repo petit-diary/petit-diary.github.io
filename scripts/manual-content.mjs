@@ -74,6 +74,15 @@ export const CURRENT_SEASON = {
 
 export const CODES = [
   {
+    "code": "PTPL2027GIFT",
+    "rwRu": "Росток Луки ×40",
+    "rwEn": "Lucasprout ×40",
+    "tagRu": "Оф.",
+    "tagEn": "Official",
+    "end": "2027-04-01T23:59:59+08:00",
+    "added": "2027-01-01"
+  },
+  {
     "code": "9ANAGW395R5Z",
     "rwRu": "Росток Луки ×60",
     "rwEn": "Lucasprout ×60",
