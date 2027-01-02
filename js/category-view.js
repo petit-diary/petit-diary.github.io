@@ -92,7 +92,7 @@ function renderOmnidexCategoryView(c, sets) {
     for (const it of allItems) {
       const det = window.ITEM_DETAILS[it[0]];
       if (!det || det.t !== "c") continue;
-      const kd = getCreatureKind(det);
+      const kd = getCreatureKind(det, it[0]);
       if (kd) kindCounts[kd]++;
       if (det.ru[0]) {
         if (!regMap.has(det.ru[0])) regMap.set(det.ru[0], { en: det.en[0] || det.ru[0], count: 0 });

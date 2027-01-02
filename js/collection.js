@@ -542,11 +542,33 @@ function renderIngChip(ig, isEn, interactive) {
   return `<span class="ing-chip">${inner}</span>`;
 }
 
+const CREA_WATER_SETS = new Set(["s94026", "s94027", "s94007", "s94004", "s94009", "s94003", "s94001", "s94005", "s94006", "s94010", "s94011"]);
+const CREA_LAND_SETS = new Set(["s94028", "s94022", "s94024", "s94023", "s94020", "s94018", "s94019", "s94021", "s94025"]);
+const CREA_SHORE_SETS = new Set(["s94029", "s94016", "s94014", "s94012", "s94013", "s94015", "s94017"]);
 const CREA_WATER_HABITATS = new Set(["Горное озеро", "Под водопадом", "Прибрежье", "Равнинное озеро", "Река"]);
 const CREA_SHORE_HABITATS = new Set(["Приливная зона"]);
 const CREA_LAND_HABITATS = new Set(["В воздухе", "Жеода", "На стволах и ветвях", "Рядом с кустами", "Рядом с посевами", "Рядом с цветами", "Скала", "Трава"]);
+let _creaKindByKey = null;
 
-function getCreatureKind(det) {
+function getCreaKindByKey(key) {
+  if (!key) return "";
+  if (!_creaKindByKey) {
+    _creaKindByKey = new Map();
+    const sets = (window.OMNIDEX_DATA && window.OMNIDEX_DATA.creatures) || [];
+    for (const s of sets) {
+      const kind = CREA_WATER_SETS.has(s.id) ? "water" : (CREA_LAND_SETS.has(s.id) ? "land" : (CREA_SHORE_SETS.has(s.id) ? "shore" : ""));
+      if (!kind || !Array.isArray(s.items)) continue;
+      for (const it of s.items) {
+        if (it && it[0]) _creaKindByKey.set(it[0], kind);
+      }
+    }
+  }
+  return _creaKindByKey.get(key) || "";
+}
+
+function getCreatureKind(det, key) {
+  const bySet = getCreaKindByKey(key);
+  if (bySet) return bySet;
   const hab = (det && det.ru && det.ru[1]) || "";
   if (CREA_WATER_HABITATS.has(hab)) return "water";
   if (CREA_SHORE_HABITATS.has(hab)) return "shore";
@@ -705,7 +727,7 @@ function collectOmnidexBlocks(catId, sets) {
       if (isCreatures) {
         const det = window.ITEM_DETAILS[key];
         if (det && det.t === "c") {
-          if (creaKind && getCreatureKind(det) !== creaKind) return false;
+          if (creaKind && getCreatureKind(det, key) !== creaKind) return false;
           if (creaRegion && det.ru[0] !== creaRegion) return false;
           if (creaHabitat && det.ru[1] !== creaHabitat) return false;
           const seasonRu = (det.ru[2] || "").toLowerCase();
